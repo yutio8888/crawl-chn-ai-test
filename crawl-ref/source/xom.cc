@@ -5940,6 +5940,7 @@ static void _xom_duel(int)
     // Three major styles, chosen at random:
 
     // 1) Something completely harmless.
+    bool harmless = false;
     if (one_chance_in(20))
     {
         const int to_make = random_range(8, 12);
@@ -5951,6 +5952,7 @@ static void _xom_duel(int)
             if (monster* mons = create_monster(mg))
                 mons->add_ench(mon_enchant(ENCH_SLOWLY_DYING, nullptr, random_range(30, 60)));
         }
+        harmless = true;
     }
     // 2) A very sad Pan lord
     else if (you.experience_level >= 14 && one_chance_in(6))
@@ -6011,6 +6013,15 @@ static void _xom_duel(int)
 
     god_speaks(GOD_XOM, _get_xom_speech("duel").c_str());
     more();
+
+    // Duels from explore effects can only happen if the player is already
+    // healthy, but the much rarer mid-combat ones have no such protection. Try
+    // to avoid being *too* mean.
+    if (!harmless && you.hp * 2 < you.hp_max)
+    {
+        god_speaks(GOD_XOM, T_("Xom even heals you! (How generous.)"));
+        you.heal((you.hp_max * 2 / 3) - you.hp);
+    }
 
     take_note(Note(NOTE_XOM_EFFECT, -1, -1, "duel"), true);
 }
@@ -6449,8 +6460,23 @@ static void _xom_guardian()
                   && mons_class_intel(mon_type) == I_HUMAN
                     ? make_name()
                     : do_mon_name_replacements(getRandMonNameString("bland name"));
-    string other_name = coinflip() ? "Other " : "Not-";
-    string other_other_name = other_name + other_name;
+
+    string other_name = "Other ";
+    string other_other_name = "Other Other ";
+
+    // Smaller chance for other name prefixes
+    switch (random2(5))
+    {
+        case 0:
+            other_name = "Not-";
+            other_other_name = "Not-Not-";
+            break;
+
+        case 1:
+            other_name = "Cooler ";
+            other_other_name = "Even Cooler ";
+            break;
+    }
     for (int i = 0; i < count; ++i)
     {
         if (monster *summons = create_monster(mg))
