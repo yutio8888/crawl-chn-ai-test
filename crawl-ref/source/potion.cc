@@ -941,7 +941,12 @@ public:
         // Oni drunk brawling will skip this check if any monsters are in range,
         // so this is entirely for the case where there isn't.
         if (reason)
-            *reason = T_("There's no one nearby to share it with.");
+        {
+            if (you.has_mutation(MUT_DRUNKEN_BRAWLING))
+                *reason = T_("There's no one nearby to share it with.");
+            else
+                *reason = T_("Now is no time to get drunk.");
+        }
         return false;
     }
 

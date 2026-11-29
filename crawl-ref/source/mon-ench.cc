@@ -1152,18 +1152,15 @@ void monster::remove_enchantment_effect(const mon_enchant &me, bool quiet)
         break;
 
     case ENCH_MISDIRECTED:
-        // If we're still targeting the shadow, immediately return focus to the player
-        if (foe == me.agent()->mindex())
+        // When this ends, immediately return focus to the player
+        foe = MHITYOU;
+        behaviour = BEH_SEEK;
+        if (can_see(you))
         {
-            foe = MHITYOU;
-            behaviour = BEH_SEEK;
-            if (can_see(you))
-            {
-                target = you.pos();
-                mprf_p(T_("%1$s turns %2$s attention back to you."),
-                       name(DESC_THE).c_str(),
-                       pronoun(PRONOUN_POSSESSIVE).c_str());
-            }
+            target = you.pos();
+            mprf_p(T_("%1$s turns %2$s attention back to you."),
+                   name(DESC_THE).c_str(),
+                   pronoun(PRONOUN_POSSESSIVE).c_str());
         }
         break;
 
