@@ -1317,9 +1317,9 @@ bool mon_special_ability(monster* mons)
                     }
                     else
                     {
-                        mprf(T_("%1$s is distracted by %2$s."),
-                             mi->name(DESC_THE).c_str(),
-                             mons->name(DESC_THE).c_str());
+                        mprf_p(T_("%1$s is distracted by %2$s."),
+                               mi->name(DESC_THE).c_str(),
+                               mons->name(DESC_THE).c_str());
                     }
                 }
                 mi->add_ench(mon_enchant(ENCH_MISDIRECTED, mons, INFINITE_DURATION));
