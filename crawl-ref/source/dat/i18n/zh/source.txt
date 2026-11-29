@@ -4255,6 +4255,9 @@ Floor.
 %s is distracted by your tail.
 %s被你的尾巴分散了注意力。
 %%%%
+%1$s is distracted by %2$s.
+%1$s被%2$s分散了注意力。
+%%%%
  flows with the water.
  随水流移动。
 %%%%
@@ -10040,6 +10043,9 @@ Really drink that potion of mutation while resistant to mutation?
 %%%%
 There's no one nearby to share it with.
 附近没有可以分享的对象。
+%%%%
+Now is no time to get drunk.
+现在可不是喝醉的时候。
 %%%%
 You feel guileless.
 你感到天真无邪。
@@ -53738,6 +53744,9 @@ Vines sprout from %s and you feel ready to entangle everything with %s.
 With no witnesses left, you stow your disguise for future use.
 周围已无目击者，你将伪装收好以备后用。
 %%%%
+Xom even heals you! (How generous.)
+佐姆甚至还治疗了你！（真是慷慨。）
+%%%%
 Xom grants you %s devoted guardians.
 佐姆赐予你%s个忠诚的守卫。
 %%%%
@@ -53761,6 +53770,24 @@ Xom sends your guardian elsewhere.
 %%%%
 Xom sends your guardians elsewhere.
 佐姆把你的守卫们送往了别处。
+%%%%
+Other %s
+另一个%s
+%%%%
+Other Other %s
+又另一个%s
+%%%%
+Not-%s
+非%s
+%%%%
+Not-Not-%s
+非非%s
+%%%%
+Cooler %s
+更酷的%s
+%%%%
+Even Cooler %s
+更更酷的%s
 %%%%
 You are blinded by the light!
 你被强光刺瞎了！
