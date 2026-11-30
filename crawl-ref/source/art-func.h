@@ -274,6 +274,7 @@ static void _OLGREB_melee_effects(item_def* /*weapon*/, actor* attacker,
         if (defender->alive())
             defender->poison(attacker, 2, true);
     }
+    atk->trigger_attunement_mp_gain();
 }
 
 ////////////////////////////////////////////////////
@@ -890,17 +891,12 @@ static int _calc_elemental_staff_damage(beam_type flavour,
     return resist_adjust_damage(defender, flavour, postac);
 }
 
-static void _ELEMENTAL_STAFF_melee_effects(item_def*, actor* attacker,
-                                           actor* defender, int, melee_attack* atk)
+static void _do_elemental_staff_damage(actor* attacker, actor* defender,
+                                       melee_attack* atk)
 {
-    const int evoc = attacker->skill(SK_EVOCATIONS, 27);
-    if (!defender->alive() || !(x_chance_in_y(evoc, 27*27) || x_chance_in_y(evoc, 27*27)))
-        return;
-
-    const int effect = random2(4);
     beam_type flavour = BEAM_NONE;
 
-    switch (effect)
+    switch (random2(4))
     {
     case 0:
         flavour = BEAM_FIRE;
@@ -930,20 +926,20 @@ static void _ELEMENTAL_STAFF_melee_effects(item_def*, actor* attacker,
                                  ? defender->pronoun(PRONOUN_REFLEXIVE)
                                  : defender->name(DESC_THE);
     const string punctuation = attack_strength_punctuation(bonus_dam);
-    switch (effect)
+    switch (flavour)
     {
-    case 0:
+    case BEAM_FIRE:
         mprf_p(C_("artefact elemental staff burn", "%1$s %2$s %3$s%4$s"),
                attacker_name.c_str(), attacker->conj_verb("burn").c_str(),
                defender_name.c_str(), punctuation.c_str());
         break;
-    case 1:
+    case BEAM_COLD:
         mprf_p(C_("artefact elemental staff freeze",
                   "%1$s %2$s %3$s%4$s"),
                attacker_name.c_str(), attacker->conj_verb("freeze").c_str(),
                defender_name.c_str(), punctuation.c_str());
         break;
-    case 2:
+    case BEAM_ELECTRICITY:
         mprf_p(C_("artefact elemental staff electrocute",
                   "%1$s %2$s %3$s%4$s"),
                attacker_name.c_str(),
@@ -951,7 +947,7 @@ static void _ELEMENTAL_STAFF_melee_effects(item_def*, actor* attacker,
                defender_name.c_str(), punctuation.c_str());
         break;
     default:
-    case 3:
+    case BEAM_MMISSILE:
         mprf_p(C_("artefact elemental staff crush", "%1$s %2$s %3$s%4$s"),
                attacker_name.c_str(), attacker->conj_verb("crush").c_str(),
                defender_name.c_str(), punctuation.c_str());
@@ -962,6 +958,15 @@ static void _ELEMENTAL_STAFF_melee_effects(item_def*, actor* attacker,
 
     if (defender->alive() && flavour != BEAM_NONE)
         defender->expose_to_element(flavour, 2, attacker);
+}
+
+static void _ELEMENTAL_STAFF_melee_effects(item_def*, actor* attacker,
+                                           actor* defender, int, melee_attack* atk)
+{
+    const int evoc = attacker->skill(SK_EVOCATIONS, 27);
+    if (defender->alive() && (x_chance_in_y(evoc, 27*27) || x_chance_in_y(evoc, 27*27)))
+        _do_elemental_staff_damage(attacker, defender, atk);
+    atk->trigger_attunement_mp_gain();
 }
 
 ///////////////////////////////////////////////////

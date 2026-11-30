@@ -84,6 +84,8 @@ public:
     // Whether the attack targeted at least one hostile non-firewood target.
     bool did_attack_hostiles() const;
 
+    void trigger_attunement_mp_gain();
+
 private:
     // Owned complete high-damage clause; fragments cannot express result grammar.
     string hit_format;

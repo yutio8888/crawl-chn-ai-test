@@ -3659,6 +3659,18 @@ string melee_attack::staff_message(stave_type staff, int dam) const
     }
 }
 
+void melee_attack::trigger_attunement_mp_gain()
+{
+    if (attacker->is_player()
+        && you.wearing_ego(OBJ_ARMOUR, SPARM_ATTUNEMENT)
+        && !you.get_mutation_level(MUT_NO_ARTIFICE)
+        && you.magic_points < you.max_magic_points)
+    {
+        mpr(T_("You draw in some of the released energy."));
+        inc_mp(1 + one_chance_in(3) + one_chance_in(3));
+    }
+}
+
 bool melee_attack::apply_staff_damage()
 {
     if (!weapon)
@@ -3699,14 +3711,7 @@ bool melee_attack::apply_staff_damage()
         if (defender->alive() && flavour == BEAM_POISON)
             defender->poison(attacker, 2);
     }
-
-    if (attacker->is_player()
-        && you.wearing_ego(OBJ_ARMOUR, SPARM_ATTUNEMENT)
-        && you.magic_points < you.max_magic_points)
-    {
-        mpr(T_("You draw in some of the released energy."));
-        inc_mp(1 + one_chance_in(3) + one_chance_in(3));
-    }
+    trigger_attunement_mp_gain();
 
     return true;
 }
@@ -5391,7 +5396,8 @@ void melee_attack::cleave_setup()
     }
 
     // If sunder will trigger, we need to apply it before finding cleave targets.
-    if (is_sundering_weapon() && attacker->sunder_is_ready())
+    // Ripostes neither trigger nor charge sunder.
+    if (is_sundering_weapon() && attacker->sunder_is_ready() && !is_riposte)
     {
         is_sunder = true;
         attk_cleaves = true;

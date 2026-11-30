@@ -5940,6 +5940,7 @@ static void _xom_duel(int)
     // Three major styles, chosen at random:
 
     // 1) Something completely harmless.
+    bool harmless = false;
     if (one_chance_in(20))
     {
         const int to_make = random_range(8, 12);
@@ -5951,6 +5952,7 @@ static void _xom_duel(int)
             if (monster* mons = create_monster(mg))
                 mons->add_ench(mon_enchant(ENCH_SLOWLY_DYING, nullptr, random_range(30, 60)));
         }
+        harmless = true;
     }
     // 2) A very sad Pan lord
     else if (you.experience_level >= 14 && one_chance_in(6))
@@ -6011,6 +6013,15 @@ static void _xom_duel(int)
 
     god_speaks(GOD_XOM, _get_xom_speech("duel").c_str());
     more();
+
+    // Duels from explore effects can only happen if the player is already
+    // healthy, but the much rarer mid-combat ones have no such protection. Try
+    // to avoid being *too* mean.
+    if (!harmless && you.hp * 2 < you.hp_max)
+    {
+        god_speaks(GOD_XOM, T_("Xom even heals you! (How generous.)"));
+        you.heal((you.hp_max * 2 / 3) - you.hp);
+    }
 
     take_note(Note(NOTE_XOM_EFFECT, -1, -1, "duel"), true);
 }
@@ -6449,8 +6460,24 @@ static void _xom_guardian()
                   && mons_class_intel(mon_type) == I_HUMAN
                     ? make_name()
                     : do_mon_name_replacements(getRandMonNameString("bland name"));
-    string other_name = coinflip() ? "Other " : "Not-";
-    string other_other_name = other_name + other_name;
+
+    // Smaller chance for other name prefixes. The prefix templates own any
+    // separator they need, so Chinese names don't pick up a stray space.
+    const char *other_name_fmt = T_("Other %s");
+    const char *other_other_name_fmt = T_("Other Other %s");
+
+    switch (random2(5))
+    {
+        case 0:
+            other_name_fmt = T_("Not-%s");
+            other_other_name_fmt = T_("Not-Not-%s");
+            break;
+
+        case 1:
+            other_name_fmt = T_("Cooler %s");
+            other_other_name_fmt = T_("Even Cooler %s");
+            break;
+    }
     for (int i = 0; i < count; ++i)
     {
         if (monster *summons = create_monster(mg))
@@ -6461,10 +6488,9 @@ static void _xom_guardian()
 
             summons->flags |= (MF_GUARDIAN | MF_NO_REWARD | MF_HARD_RESET);
 
-            summons->mname = make_stringf("%s%s",
-                                          i == 0 ? "" :
-                                          i == 1 ? other_name.c_str() : other_other_name.c_str(),
-                                          name.c_str());
+            summons->mname = i == 0 ? name
+                    : replace_all(i == 1 ? other_name_fmt : other_other_name_fmt,
+                                  "%s", name);
             summons->props[DBNAME_KEY] = mons_class_name(mon_type);
 
             if (summons->type == MONS_REAPER)
