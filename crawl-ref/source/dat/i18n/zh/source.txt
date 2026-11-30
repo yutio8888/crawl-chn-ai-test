@@ -55198,3 +55198,30 @@ You are now level %d!
 %%%%
 Protean flesh bursts from your body and begins taking on the form of %s!
 千变血肉从你体内迸发而出，开始化为%s的形态！
+%%%%
+%1$s is distracted by %2$s.
+%1$s被%2$s分散了注意力。
+%%%%
+Now is no time to get drunk.
+现在不是喝醉的时候。
+%%%%
+Xom even heals you! (How generous.)
+佐姆甚至还治疗了你！（多么慷慨。）
+%%%%
+Other 
+另一个
+%%%%
+Other Other 
+另一个另一个
+%%%%
+Not-
+冒牌
+%%%%
+Not-Not-
+冒牌冒牌
+%%%%
+Cooler 
+更酷的
+%%%%
+Even Cooler 
+还要更酷的

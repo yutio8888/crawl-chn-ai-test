@@ -770,9 +770,10 @@ static bool _salvo_shot_tracer(coord_def source, coord_def target, bool pierce,
     {
         for (const coord_def& pos : tracer.path_taken)
         {
-            if (actor_at(pos) && tracer.hit_count[actor_at(pos)->mid])
+            monster *m = monster_at(pos);
+            if (m && tracer.hit_count[m->mid] && !tracer.ignores_monster(m))
             {
-                *first_hit = actor_at(pos)->mid;
+                *first_hit = m->mid;
                 break;
             }
         }
@@ -786,7 +787,7 @@ static bool _salvo_shot_tracer(coord_def source, coord_def target, bool pierce,
 vector<coord_def> get_salvo_targets(const coord_def& orig_target, int num_targets,
                                     int max_range, beam_type flavour)
 {
-    mid_t primary;
+    mid_t primary = 0;
     vector<coord_def> targs;
 
     // Add primary target from the originating shot.
