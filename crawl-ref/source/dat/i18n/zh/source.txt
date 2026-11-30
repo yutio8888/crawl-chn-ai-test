@@ -53775,19 +53775,19 @@ Other %s
 另一个%s
 %%%%
 Other Other %s
-又另一个%s
+另一个另一个%s
 %%%%
 Not-%s
-非%s
+冒牌%s
 %%%%
 Not-Not-%s
-非非%s
+冒牌冒牌%s
 %%%%
 Cooler %s
 更酷的%s
 %%%%
 Even Cooler %s
-更更酷的%s
+还要更酷的%s
 %%%%
 You are blinded by the light!
 你被强光刺瞎了！
