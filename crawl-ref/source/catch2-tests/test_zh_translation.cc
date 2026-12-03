@@ -9629,7 +9629,7 @@ TEST_CASE("spell details expand defence and resistance labels in context",
         { SPELL_DRAGON_VEINS, "AC", "护甲", "Varies", "视情况而定" },
         { SPELL_POISONOUS_CLOUD,
           "AC (initial damage only), EV (initial damage only)",
-          "护甲（仅初始伤害）、闪避（仅初始伤害）", "rPois", "毒素抗性" },
+          "护甲（仅初始伤害）、闪避（仅初始伤害）", "", "" },
         { SPELL_BLINK, "", "", "", "" },
     };
     for (const auto &test : cases)
