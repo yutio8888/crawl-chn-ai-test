@@ -460,7 +460,7 @@ Ensnare spell
 %%%%
 Ensorcelled Hibernation spell
 
-降低目标的代谢率，诱导冬眠。目标苏醒后，将在一段时间内无法再次入睡。
+降低目标的代谢率，诱导冬眠。目标苏醒后，将在一段时间内无法再次入睡。具有寒冷抗性的生物免疫此法术。
 %%%%
 Entropic Weave spell
 
