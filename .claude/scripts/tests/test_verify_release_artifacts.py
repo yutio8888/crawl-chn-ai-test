@@ -26,7 +26,7 @@ MODULE = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = MODULE
 SPEC.loader.exec_module(MODULE)
 
-TAG = "0.34.1-zh5-1-001"
+TAG = "0.35.0-zh1-1-001"
 COMMIT = "a" * 40
 
 
@@ -267,11 +267,11 @@ class ReleaseArtifactTest(unittest.TestCase):
         self.assertIn(TAG.encode(), first_manifest)
         self.assertIn(COMMIT.encode(), first_manifest)
         self.assertIn(
-            b"Included: Windows Tiles; macOS Tiles; Android", first_manifest
+            b"Included: Windows Tiles; Windows Console; Linux Console x86_64; macOS Tiles; Android",
+            first_manifest,
         )
-        self.assertIn(b"Linux (CI build only)", first_manifest)
-        self.assertNotIn(b"Deferred: macOS", first_manifest)
-        self.assertNotIn(b"Deferred: Linux (CI build only); Android", first_manifest)
+        self.assertNotIn(b"Deferred:", first_manifest)
+        self.assertEqual(5, len(first_checksums.splitlines()))
 
     def test_trunk_closed_world_set_and_evidence(self) -> None:
         for tag in ("0.35-trunk-001", "0.36-trunk-999"):
@@ -281,8 +281,15 @@ class ReleaseArtifactTest(unittest.TestCase):
                 self.rules = MODULE.release_rules(tag, self.source_root)
                 self._write_valid_set()
                 self._validate(tag=tag)
-                self.assertIn(tag.encode(), (self.root / "RELEASE-MANIFEST.txt").read_bytes())
+                manifest = (self.root / "RELEASE-MANIFEST.txt").read_bytes()
+                self.assertIn(tag.encode(), manifest)
+                self.assertIn(b"Included: Windows Tiles; macOS Tiles; Android", manifest)
+                self.assertIn(b"Deferred: Linux (CI build only)", manifest)
+                self.assertEqual(3, len(self.rules))
                 self.assertTrue(all(tag in rule.filename for rule in self.rules))
+                extra = self.artifacts / f"stone_soup-{tag}-console-win32.zip"
+                extra.write_bytes(b"unexpected console package")
+                self.assert_rejected("artifact set mismatch", tag=tag)
 
     def test_trunk_macos_paths_and_stable_root_rejection(self) -> None:
         tag = "0.35-trunk-001"
@@ -301,11 +308,13 @@ class ReleaseArtifactTest(unittest.TestCase):
         (mounted / macos.root).rename(mounted / "Dungeon Crawl Stone Soup - Tiles.app")
         self.assert_rejected("expected mounted root", tag=tag)
 
-    def test_release_scope_is_exactly_windows_macos_and_android(self) -> None:
-        self.assertEqual(3, len(self.rules))
+    def test_stable_release_scope_is_exactly_five_packages(self) -> None:
+        self.assertEqual(5, len(self.rules))
         self.assertEqual(
             {
                 f"stone_soup-{TAG}-tiles-win32.zip",
+                f"stone_soup-{TAG}-console-win32.zip",
+                f"stone_soup-{TAG}-console-linux-x86_64.zip",
                 f"stone_soup-{TAG}-tiles-macosx.dmg",
                 f"stone_soup-{TAG}-android.apk",
             },
@@ -327,6 +336,41 @@ class ReleaseArtifactTest(unittest.TestCase):
             for library in MODULE.ANDROID_LIBRARIES:
                 self.assertIn(f"lib/{abi}/{library}", android.required_files)
 
+    def test_stable_revisions_use_their_own_console_root(self) -> None:
+        for tag, major in (("0.34.1-zh5-1-021", "0.34"), ("0.35.2-zh2-7-999", "0.35")):
+            with self.subTest(tag=tag):
+                for artifact in self.artifacts.iterdir():
+                    artifact.unlink()
+                self.rules = MODULE.release_rules(tag, self.source_root)
+                self._write_valid_set()
+                self._validate(tag=tag)
+                consoles = [rule.root for rule in self.rules if "-console-" in rule.filename]
+                self.assertEqual([f"stone_soup-console-{major}"] * 2, consoles)
+
+    def test_stable_console_packages_are_required(self) -> None:
+        for rule in (item for item in self.rules if "-console-" in item.filename):
+            with self.subTest(package=rule.filename):
+                archive = self.artifacts / rule.filename
+                archive.unlink()
+                self.assert_rejected(f"missing=.*{rule.filename}")
+                self._write_zip(rule, self._payloads(rule))
+
+    def test_linux_console_requires_new_major_root_readme_and_executable_mode(self) -> None:
+        rule = next(item for item in self.rules if item.filename.endswith("-linux-x86_64.zip"))
+        payloads = self._payloads(rule)
+        previous_root = {name.replace("stone_soup-console-0.35", "stone_soup-console-0.34"): data
+                         for name, data in payloads.items()}
+        self._write_zip(rule, previous_root)
+        self.assert_rejected("outside expected root")
+
+        readme = f"{rule.root}/README-linux.txt"
+        self._write_zip(rule, {name: data for name, data in payloads.items() if name != readme})
+        self.assert_rejected("missing required.*README-linux")
+        self._write_zip(rule, {**payloads, readme: b"changed README"})
+        self.assert_rejected("archived content differs.*README-linux")
+        self._write_zip(rule, payloads, mode_overrides={f"{rule.root}/crawl": stat.S_IFREG | 0o644})
+        self.assert_rejected("executable bit is missing")
+
     def test_tag_and_commit_identity_are_strict(self) -> None:
         for tag in (
             "0.34.1",
@@ -335,7 +379,11 @@ class ReleaseArtifactTest(unittest.TestCase):
             "0.34.1-zh5-1-000",
             "0.34.1-zh5-1-1000",
             "v0.34.1-zh5-1-001",
-            "0.35.0-zh5-1-001",
+            "0.35.0-zh0-1-001",
+            "0.35.0-zh01-1-001",
+            "0.35.0-zh1-01-001",
+            "0.35.0-zh1-1-000",
+            "0.35.0-zh1-1-1000",
             "0.35-trunk-000",
             "0.35-trunk-1",
             "0.35-trunk-1000",
@@ -989,7 +1037,7 @@ class ReleaseArtifactTest(unittest.TestCase):
         )
         dmg.write_bytes(original_dmg)
 
-        other_tag = "0.34.1-zh5-1-002"
+        other_tag = "0.35.0-zh1-1-002"
         mutations = (
             ("evidence tag mismatch",
              valid.replace(f"Release tag: {TAG}", f"Release tag: {other_tag}")),

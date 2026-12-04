@@ -255,26 +255,65 @@ class AgentDocumentationTests(unittest.TestCase):
                     self.assertNotIn(phrase, text)
                 self.assertIn("zh-translator", text)
 
-    def test_release_notes_describe_trunk_save_directory(self) -> None:
+    def test_release_notes_use_stable_file_and_trunk_template(self) -> None:
         workflow = yaml.safe_load((ROOT / ".github/workflows/ci.yml").read_text())
         step = next(step for step in workflow["jobs"]["release_draft"]["steps"]
-                    if "release-notes.md" in step.get("run", "")
-                    and "# DCSS" in step["run"])
+                    if step.get("name") == "Prepare release notes")
         with tempfile.TemporaryDirectory(dir="/tmp") as directory:
-            for tag in ("0.35-trunk-001", "0.34.1-zh5-1-001"):
-                env = dict(os.environ, GITHUB_REF_NAME=tag,
-                           GITHUB_SHA="a" * 40, RUNNER_TEMP=directory)
-                subprocess.run(["bash", "-eu", "-c", step["run"]],
-                               env=env, check=True, capture_output=True)
-                notes = (Path(directory) / "release-notes.md").read_text()
-                windows = next(line for line in notes.splitlines()
-                               if line.startswith("- Windows Tiles："))
-                if "trunk" in tag:
-                    self.assertIn(r"%APPDATA%\crawl-trunk", windows)
-                    self.assertNotIn("便携", windows)
-                else:
-                    self.assertEqual("- Windows Tiles：便携 ZIP，解压后运行 `crawl.exe`。",
-                                     windows)
+            for tag in ("0.35-trunk-001", "0.35.0-zh1-1-001"):
+                with self.subTest(tag=tag):
+                    env = dict(os.environ, GITHUB_REF_NAME=tag,
+                               GITHUB_SHA="a" * 40, RUNNER_TEMP=directory)
+                    subprocess.run(["bash", "-eu", "-c", step["run"]], cwd=ROOT,
+                                   env=env, check=True, capture_output=True)
+                    notes = (Path(directory) / "release-notes.md").read_text()
+                    if "-trunk-" in tag:
+                        self.assertIn(r"%APPDATA%\crawl-trunk", notes)
+                        self.assertIn("Linux：仅保留 CI 编译验证", notes)
+                    else:
+                        original = (ROOT / "docs/releases" / f"{tag}.md").read_text()
+                        self.assertEqual(original + f"\n构建提交：`{env['GITHUB_SHA']}`。\n", notes)
+                        self.assertIn("console-linux-x86_64.zip", notes)
+
+            env["GITHUB_REF_NAME"] = "0.35.0-zh999-1-999"
+            missing_notes = subprocess.run(["bash", "-c", step["run"]], cwd=ROOT,
+                                           env=env, capture_output=True)
+            self.assertNotEqual(0, missing_notes.returncode)
+            self.assertIn(b"docs/releases/0.35.0-zh999-1-999.md", missing_notes.stderr)
+
+    def test_release_draft_asset_count_and_prerelease_flag(self) -> None:
+        workflow = yaml.safe_load((ROOT / ".github/workflows/ci.yml").read_text())
+        step = next(step for step in workflow["jobs"]["release_draft"]["steps"]
+                    if step.get("name") == "Create draft release once")
+        with tempfile.TemporaryDirectory(dir="/tmp") as directory:
+            root = Path(directory)
+            # Intercept gh so this contract test cannot create a real Release.
+            fake_gh = root / "gh"
+            fake_gh.write_text('#!/bin/sh\nprintf "%s\\n" "$@"\n')
+            fake_gh.chmod(0o755)
+            assets = root / "release-assets"
+            assets.mkdir()
+            for tag, count in (("0.35.0-zh1-1-001", 7), ("0.35-trunk-001", 5)):
+                with self.subTest(tag=tag):
+                    for asset in assets.iterdir():
+                        asset.unlink()
+                    env = dict(os.environ, GITHUB_REF_NAME=tag, RUNNER_TEMP=directory,
+                               PATH=directory + os.pathsep + os.environ["PATH"])
+                    for index in range(count - 1):
+                        (assets / f"asset-{index}").touch()
+                    incomplete = subprocess.run(["bash", "-c", step["run"]], env=env,
+                                                text=True, capture_output=True)
+                    self.assertNotEqual(0, incomplete.returncode)
+                    self.assertIn(f"Expected {count} release assets", incomplete.stderr)
+                    (assets / "last-asset").touch()
+                    result = subprocess.run(["bash", "-c", step["run"]], env=env,
+                                            text=True, capture_output=True, check=True)
+                    args = result.stdout.splitlines()
+                    self.assertEqual(args[:3], ["release", "create", tag])
+                    self.assertIn("--draft", args)
+                    self.assertEqual(count, sum(arg.startswith(str(assets) + "/") for arg in args))
+                    self.assertEqual("-trunk-" in tag, "--prerelease" in args)
+                    self.assertEqual("-trunk-" in tag, "--latest=false" in args)
 
     def test_chinese_deploy_contract_is_fail_closed(self) -> None:
         font = ROOT / "crawl-ref/source/dat/tiles/MapleMono-NF-CN-Regular.ttf"
@@ -340,11 +379,11 @@ class AgentDocumentationTests(unittest.TestCase):
             "zh_tooling_tests", "zh_ci_gate", "zh_runtime_catch2",
             "zh_runtime_full", "zh_help_runtime", "linting",
             "build_macos_tiles", "build_windows_tiles", "build_android",
-
+            "build_windows_console", "build_linux_console",
         }, set(release["needs"]))
         self.assertEqual({
             "windows-tiles", "macos-tiles-app", "android-release-apk",
-            "macos-tiles-dmg-evidence",
+            "macos-tiles-dmg-evidence", "windows-console", "linux-console",
         }, {
             step["with"]["name"] for step in release["steps"]
             if step.get("uses", "").startswith("actions/download-artifact@")
@@ -377,12 +416,11 @@ class AgentDocumentationTests(unittest.TestCase):
         self.assertIn("--dmg-evidence", release_run)
         self.assertIn("build-tools/36.0.0/apksigner", release_run)
         self.assertIn("--draft --verify-tag", release_run)
-        self.assertIn("Expected 5 release assets", release_run)
         self.assertNotIn("gh release upload", release_run)
         self.assertNotIn("gh release edit", release_run)
         # PyYAML's YAML 1.1 loader represents the unquoted `on` key as True.
         triggers = workflow[True]
-        self.assertIn("0.34.1-zh[0-9]*-[0-9]*-[0-9][0-9][0-9]",
+        self.assertIn("[0-9]*.[0-9]*.[0-9]*-zh[0-9]*-[0-9]*-[0-9][0-9][0-9]",
                       triggers["push"]["tags"])
         self.assertEqual(
             ["chn-0.34.1-base", "chn-0.35-base", "chn-trunk"],
@@ -576,14 +614,14 @@ class AgentDocumentationTests(unittest.TestCase):
                 if "run" in step:
                     self.assertIn("set -euo pipefail", step["run"])
                 self.assertEqual(
-                    "${{ (startsWith(github.ref, 'refs/tags/0.34.1-zh') || "
-                    "(startsWith(github.ref, 'refs/tags/') && "
+                    "${{ (startsWith(github.ref, 'refs/tags/') && "
+                    "(contains(github.ref_name, '-zh') || "
                     "contains(github.ref_name, '-trunk-'))) }}",
                     step["if"],
                 )
 
             require_run = require["run"]
-            self.assertIn("^0\\.34\\.1-zh[1-9][0-9]*-", require_run)
+            self.assertIn(r"^[0-9]+\.[0-9]+\.[0-9]+-zh[1-9][0-9]*-", require_run)
             self.assertIn("base64 --decode", require_run)
             for secret in (
                 "ANDROID_KEYSTORE_BASE64",
@@ -713,6 +751,7 @@ class AgentDocumentationTests(unittest.TestCase):
             ("schedule", "refs/heads/chn-trunk", True, False, False),
             ("workflow_dispatch", "refs/heads/chn-0.34.1-base", True, False, False),
             ("push", "refs/tags/0.34.1-zh5-1-014", False, True, False),
+            ("push", "refs/tags/0.35.0-zh1-1-001", False, True, False),
             ("push", "refs/tags/0.35-trunk-004", False, True, False),
         )
         evaluate = r"""
@@ -762,6 +801,7 @@ process.stdout.write(JSON.stringify(results));
             ("refs/heads/topic-trunk-test", ["ubuntu-latest"]),
             ("refs/tags/ci-probe", ["ubuntu-latest"]),
             ("refs/tags/0.34.1-zh5-1-013", ["ubuntu-latest", "macos-latest"]),
+            ("refs/tags/0.35.0-zh1-1-001", ["ubuntu-latest", "macos-latest"]),
             ("refs/tags/0.35.0-trunk-013", ["ubuntu-latest", "macos-latest"]),
         ]
         evaluate = r"""

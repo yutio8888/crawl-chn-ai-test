@@ -1363,8 +1363,8 @@ GENERATED_FILES := $(GENERATED_HEADERS) art-data.h mi-enum.h \
 
 LANGUAGES = $(filter-out en, $(notdir $(wildcard dat/descript/??)))
 SRC_PKG_BASE  := stone_soup
-# Export to gen_ver.pl and recursive make; never select stable/final tags.
-GIT_DESCRIBE_FLAGS := --match '*-a[0-9]*' --match '*-trunk-[0-9][0-9][0-9]'
+# Export to gen_ver.pl and recursive make; select alpha and downstream release tags.
+GIT_DESCRIBE_FLAGS := --match '*-a[0-9]*' --match '*-trunk-[0-9][0-9][0-9]' --match '*-zh[0-9]*-[0-9]*-[0-9][0-9][0-9]'
 export GIT_DESCRIBE_FLAGS
 SRC_VERSION   := $(shell git describe $(GIT_DESCRIBE_FLAGS) $(MERGE_BASE) 2>/dev/null || cat util/release_ver)
 MAJOR_VERSION = $(shell echo "$(SRC_VERSION)"|$(SED) -r 's/-.*//;s/^([^.]+\.[^.]+).*/\1/')
@@ -2225,6 +2225,19 @@ endif
 	$(RM) -r build-win
 
 package-windows-zips: package-windows-tiles package-windows-console
+
+# Relocatable console package: runtime data and executable share one directory.
+# Keep distribution dependencies explicit rather than shipping host libraries.
+.PHONY: package-linux-console
+package-linux-console:
+	@test "$(shell uname -s)" = Linux && test "$(shell uname -m)" = x86_64
+	@test "$(GAME)" = crawl && test -z "$(TILES)$(CROSSHOST)"
+	@test ! -e build-linux-console
+	+$(MAKE) DATADIR= SAVEDIR= prefix= bin_prefix=. DESTDIR=build-linux-console/stone_soup-console-$(MAJOR_VERSION) install
+	cp -p $(ZIP_DOCS) build-linux-console/stone_soup-console-$(MAJOR_VERSION)/
+	cp -p util/linux-console-README.txt build-linux-console/stone_soup-console-$(MAJOR_VERSION)/README-linux.txt
+	cd build-linux-console && zip -9r ../stone_soup-$(SRC_VERSION)-console-linux-x86_64.zip stone_soup-console-$(MAJOR_VERSION)
+	$(RM) -r build-linux-console
 
 #############################################################################
 # Building Mac app bundles

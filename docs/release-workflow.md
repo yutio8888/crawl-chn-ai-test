@@ -10,15 +10,15 @@ release issue 中；首个正式版的
 
 ## 版本与平台范围
 
-- 上游内容基线：`0.34.1`。
-- 下游正式版标签：`0.34.1-zhA-B-CCC`。`A` 是中文版主版本，`B` 是该主版本下的
+- 当前候选以上游 `0.35.0` 为内容基线，目标分支为 `chn-0.35-base`。
+- 下游正式版标签为 `X.Y.Z-zhA-B-CCC`，其中 `X.Y.Z` 是上游版本。`A` 是中文版主版本，`B` 是该主版本下的
   发布系列，两者均从 1 开始且不补零；`CCC` 是系列内候选/修订序号，范围为
   `001`–`999`，固定三位并单调递增。
-- 新规则的首个候选标签为 `0.34.1-zh5-1-001`。新候选使用同一系列中下一个未被
-  使用的 `CCC`（先 `git fetch --tags origin`，再以 `git tag -l '0.34.1-zh*'` 为准），
+- 0.35 线的首个候选标签为 `0.35.0-zh1-1-001`。新候选使用同一系列中下一个未被
+  使用的 `CCC`（先 `git fetch --tags origin`，再查 `git tag -l 'X.Y.Z-zh*'`），
   不得移动或复用任何已有标签；
   旧规则下的 `0.34.1-zh1` 至 `0.34.1-zh4` 同样作为历史标签保留。
-- 正式平台：稳定线（`chn-0.34.1-base`）为 Windows Tiles、Windows Console（ASCII／字符版）、
+- 正式平台：稳定线为 Windows Tiles、Windows Console（ASCII／字符版）、
   Linux Console x86_64、macOS Tiles、Android（五平台、七项资产，以稳定线工作流为准）；
   trunk 预发布线（`chn-trunk`）当前分发 Windows Tiles、macOS Tiles、Android（三平台、
   五项资产），Linux Console 保留日常 CI 编译验证，不进入 trunk 资产范围。
@@ -30,12 +30,13 @@ release issue 中；首个正式版的
 
 ## 自动门禁
 
-推送匹配 Actions glob `0.34.1-zh[0-9]*-[0-9]*-[0-9][0-9][0-9]` 的标签后，
-`.github/workflows/ci.yml` 会先用严格正则拒绝不合法标签，再执行以下门禁：
+推送匹配 Actions glob `[0-9]*.[0-9]*.[0-9]*-zh[0-9]*-[0-9]*-[0-9][0-9][0-9]` 的标签后，
+`.github/workflows/ci.yml` 使用严格正则校验标签格式，并要求 `X.Y` 与候选可达的最高
+上游 annotated a 标签主版本一致。
 
 1. 运行工具测试、静态 ZH CI、Catch2、帮助系统运行时测试和完整 L1+L2+L3 运行时；
 2. 构建对应分支范围的分发包（`chn-trunk` 为 Windows Tiles ZIP、macOS Tiles ad-hoc 签名 DMG
-   及四 ABI Android APK，Linux Console 作为独立 CI 质量信号；`chn-0.34.1-base` 另含
+   及四 ABI Android APK，Linux Console 保留 CI 编译；稳定线另含
    Windows Console ZIP 与 Linux Console x86_64 ZIP 且均阻塞草稿 Release）；
 3. `build_macos_tiles`（`macos-latest`）在上传前用 `--dmg-only` 对 DMG 完成全量校验：
    `hdiutil attach -readonly` 挂载，按标签提交的 `git archive` 干净源码树核对封闭目录、
@@ -44,7 +45,8 @@ release issue 中；首个正式版的
    才写出绑定标签、40 位提交 SHA、精确文件名与 SHA-256 的校验凭证，并作为
    `macos-tiles-dmg-evidence` 与 `macos-tiles-app` 一同上传；
 4. `release_draft`（`ubuntu-latest`，不再等待 macOS runner）下载全部平台产物，验证其形成
-   精确的封闭集合：Windows ZIP 与 APK 在本 job 内完整校验，APK 作为 ZIP 独立校验路径与
+   精确的封闭集合：Windows ZIP、稳定线的 Linux Console ZIP 与 APK 在本 job 内完整校验。Linux ZIP 须包含
+   `stone_soup-console-X.Y` 目录、可执行的 `crawl` 和 `README-linux.txt`。APK 作为 ZIP 独立校验路径与
    成员，并用固定的 Android build-tools `36.0.0` `apksigner verify` 复核下载后的最终文件
    签名；macOS DMG 以 `--dmg-evidence` 核对下载文件的 SHA-256 及凭证中的标签、提交与文件名，
    凭证缺失、格式不符或任一字段不一致都会失败；
@@ -56,7 +58,8 @@ release issue 中；首个正式版的
    `x86_64` 的 `libmain.so` 与 `libpcre.so`；
 6. 生成 `SHA256SUMS` 与绑定标签、40 位提交 SHA、平台范围的
    `RELEASE-MANIFEST.txt`；
-7. 仅创建一次 GitHub 草稿 Release。
+7. 稳定版读取 `docs/releases/<tag>.md` 并追加构建提交 SHA，trunk 使用动态模板。
+   校验资产数后仅创建一次 GitHub 草稿 Release，只有 trunk 草稿标为 prerelease。
 
 校验器是 `.claude/scripts/verify_release_artifacts.py`。缺少文件、空文件、未知产物、
 内容漂移、不可执行主程序、重复/大小写冲突成员、路径穿越、符号链接、特殊归档成员或
@@ -79,7 +82,8 @@ APK 的 `res/` 普通资源文件按 Android 的精确路径查找语义区分�
    不得出现在命令行参数值或日志中。任一必需 secret 缺失、Base64 无法解码或解码结果
    为空时，标签 job 会在 release Gradle 构建前失败；密码、alias 或 keystore 内容错误会
    在签名阶段失败，未签名或签名无法验证的 APK 不会上传。
-2. 确认候选工作树已提交且干净，版本范围、延期平台和已知问题已经写入 release issue。
+2. 确认候选工作树已提交且干净，版本和已知问题已写入 release issue。稳定版还须提交
+   与标签同名的发布说明，例如 [0.35.0-zh1-1-001](releases/0.35.0-zh1-1-001.md)。
 3. 按 `.agents/policies/review-contract.md` 使用 `--base <base> --head <candidate>`
    运行匹配 profile，或复用内容及依赖未变化的验证证据，并由
    `classify_reviewers.py` 路由领域审查；现有 GitHub Actions CI 必须通过。
@@ -181,8 +185,7 @@ Windows 上的 `~` 解析到 `%APPDATA%`；Linux/macOS 在运行时解析到用�
 macOS trunk 的应用包为 `Dungeon Crawl Stone Soup Trunk - Tiles.app`，
 bundle identifier 为 `net.sourceforge.crawl-ref.trunk`，可与稳定版同时放入
 `/Applications`。通过 `APP_NAME` 和 `BUNDLE_IDENTIFIER` 构建参数生成名称和同一份 plist；
-两项默认值保持稳定版原样。CI 仅在非 `0.34.1-zh*` 标签构建中传入 macOS/Windows
-隔离参数。存读档及并存安装由测试玩家在发布后验证，并在发布说明中列为待验证项。
+两项默认值保持稳定版原样。带 `-zh` 的稳定版标签使用 macOS/Windows 默认构建参数。存读档及并存安装由测试玩家在发布后验证，并在发布说明中列为待验证项。
 
 ## 验收组织与故障处理建议
 

@@ -49,7 +49,7 @@ expect_failure() {
 REMOTE="$TMP_ROOT/origin.git"
 SEED="$TMP_ROOT/seed"
 BUILD="$TMP_ROOT/build"
-TAG="0.34.1-zh5-1-001"
+TAG="0.35.0-zh1-1-001"
 
 git init -q --bare "$REMOTE"
 git init -q "$SEED"
@@ -59,13 +59,13 @@ mkdir -p "$SEED/crawl-ref/source/util"
 printf '%s\n' "placeholder" > "$SEED/crawl-ref/source/util/release_ver"
 git -C "$SEED" add crawl-ref/source/util/release_ver
 git -C "$SEED" commit -qm base
-COMMIT=$(git -C "$SEED" rev-parse HEAD)
-git -C "$SEED" tag -a "0.34-a0" -m "upstream alpha"
+ALPHA_COMMIT=$(git -C "$SEED" rev-parse HEAD)
+git -C "$SEED" tag -a "0.35-a0" -m "upstream alpha"
 git -C "$SEED" commit --allow-empty -qm release
 COMMIT=$(git -C "$SEED" rev-parse HEAD)
 git -C "$SEED" tag -a "$TAG" -m "$TAG"
 git -C "$SEED" remote add origin "$REMOTE"
-git -C "$SEED" push -q origin HEAD:refs/heads/main "refs/tags/$TAG" "refs/tags/0.34-a0"
+git -C "$SEED" push -q origin HEAD:refs/heads/main "refs/tags/$TAG" "refs/tags/0.35-a0"
 
 git clone -q "$REMOTE" "$BUILD"
 git -C "$BUILD" config user.email test@example.invalid
@@ -112,38 +112,38 @@ else
     fail "release_ver contains the exact release tag"
 fi
 
-# Higher lightweight or non-X.Y-aN alpha names must not displace 0.34-a0.
+# Higher lightweight or non-X.Y-aN alpha names must not displace 0.35-a0.
 # `git describe --exact-match` prefers the newest taggerdate when several
 # annotated tags point at one commit, so pin this decoy tag to a fixed earlier
 # date: otherwise crossing a one-second boundary during fixture setup makes the
 # assertion below time-dependent.
-git -C "$BUILD" tag "0.35-a0" "$COMMIT"
+git -C "$BUILD" tag "0.36-a0" "$COMMIT"
 GIT_COMMITTER_DATE="2000-01-01T00:00:00 +0000" \
-    git -C "$BUILD" tag -a "0.35-a0-extra" -m extra "$COMMIT"
+    git -C "$BUILD" tag -a "0.36-a0-extra" -m extra "$COMMIT"
 expect_success "stable gate ignores lightweight and non-standard alpha tags" \
     run_tag_build "$TAG" "$COMMIT"
-git -C "$BUILD" tag -a "0.35-a1" -m alpha "$COMMIT"
-expect_failure "stable gate rejects a reachable annotated 0.35 alpha" \
+git -C "$BUILD" tag -a "0.36-a1" -m alpha "$ALPHA_COMMIT"
+expect_failure "stable gate rejects a reachable annotated 0.36 alpha" \
     run_tag_build "$TAG" "$COMMIT"
-git -C "$BUILD" tag -d "0.35-a0" "0.35-a0-extra" "0.35-a1" >/dev/null
+git -C "$BUILD" tag -d "0.36-a0" "0.36-a0-extra" "0.36-a1" >/dev/null
 
 WRONG_COMMIT="0000000000000000000000000000000000000000"
 expect_failure "tag pointing at another commit is rejected" \
     run_tag_build "$TAG" "$WRONG_COMMIT"
 
 expect_failure "invalid release tag name is rejected before fetch" \
-    run_tag_build "0.34.1-zh5-1-000" "$COMMIT"
+    run_tag_build "0.35.0-zh1-1-000" "$COMMIT"
 
 expect_failure "legacy single-component release tag is rejected" \
     run_tag_build "0.34.1-zh5" "$COMMIT"
 
-LIGHTWEIGHT_TAG="0.34.1-zh5-1-002"
+LIGHTWEIGHT_TAG="0.35.0-zh1-1-002"
 git -C "$SEED" tag "$LIGHTWEIGHT_TAG" "$COMMIT"
 git -C "$SEED" push -q origin "refs/tags/$LIGHTWEIGHT_TAG"
 expect_failure "remote lightweight release tag is rejected" \
     run_tag_build "$LIGHTWEIGHT_TAG" "$COMMIT"
 
-git -C "$BUILD" tag -d "$TAG" "$LIGHTWEIGHT_TAG" "0.34-a0" >/dev/null 2>&1 || true
+git -C "$BUILD" tag -d "$TAG" "$LIGHTWEIGHT_TAG" "0.35-a0" >/dev/null 2>&1 || true
 expect_failure "non-tag build fails without an upstream alpha tag" \
     env -C "$BUILD" GITHUB_REF_TYPE=branch bash "$ENSURE_VERSION"
 

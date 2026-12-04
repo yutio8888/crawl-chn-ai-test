@@ -42,6 +42,13 @@ bash util/build-console.sh
 
 The helper configures the console ccache profile and builds the `crawl` binary.
 
+Stable releases use `make -j4 package-linux-console` on Ubuntu 22.04 x86_64.
+The ZIP contains `stone_soup-console-X.Y/` with the executable, data and settings,
+plus `README-linux.txt` listing runtime dependencies. The workflow unpacks the
+versioned ZIP, runs `./crawl -version`, and checks `ldd` for missing libraries.
+The Windows Console release ZIP uses
+`make -j4 CROSSHOST=x86_64-w64-mingw32 package-windows-console`.
+
 ## macOS Tiles DMG
 
 From the main worktree on macOS:
@@ -187,7 +194,7 @@ Release tags skip the four-ABI Debug build, its test-signing secrets, and the
 and uploads the versioned file as `android-release-apk`:
 
 ```text
-stone_soup-0.34.1-zhA-B-CCC-android.apk
+stone_soup-X.Y.Z-zhA-B-CCC-android.apk
 ```
 
 Android's Gradle dependency cache does not cache native C++ objects. The host

@@ -116,12 +116,12 @@ def pr_value(value):
     if "${{" not in value:
         return value
     ternary = re.fullmatch(
-        r"\$\{\{\s*startsWith\(github.ref, 'refs/tags/0\.34\.1-zh'\)"
+        r"\$\{\{\s*startsWith\(github.ref, 'refs/tags/'\) && contains\(github.ref_name, '-zh'\)"
         r"\s*&&\s*'[^']*'\s*\|\|\s*'([^']*)'\s*\}\}", value)
     if ternary:
         return ternary.group(1)
-    release = "${{ (startsWith(github.ref, 'refs/tags/0.34.1-zh') || (startsWith(github.ref, 'refs/tags/') && contains(github.ref_name, '-trunk-'))) }}"
-    if value == release:
+    release = "${{ (startsWith(github.ref, 'refs/tags/') && (contains(github.ref_name, '-zh') || contains(github.ref_name, '-trunk-'))) }}"
+    if value in (release, "${{ startsWith(github.ref, 'refs/tags/') && contains(github.ref_name, '-zh') }}"):
         return "false"
     raise BuildError("unsupported workflow expression; cannot prove PR equivalence")
 

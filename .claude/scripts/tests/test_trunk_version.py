@@ -135,9 +135,9 @@ class TrunkVersionTest(unittest.TestCase):
         short = expected.split('-g')[0].rsplit('-', 1)[0] if '-g' in expected else expected
         self.assertIn(f'#define CRAWL_VERSION_SHORT "{short}"', header)
 
-    def test_alpha_development_and_interfering_stable_tags(self):
+    def test_alpha_development_ignores_upstream_final_and_legacy_zh_tags(self):
         commit = self.alpha()
-        self.tag('0.34.1-zh5-1-010')
+        self.tag('0.34.1-zh4')
         self.tag('0.35.0')
         expected = self.git('describe', '--match', '*-a[0-9]*').strip()
         self.assertRegex(expected, r'^0\.35-a0-1-g[0-9a-f]+$')
@@ -151,6 +151,31 @@ class TrunkVersionTest(unittest.TestCase):
         self.tag(tag)
         self.ensure(tag)
         self.assertEqual(tag + '\n', (self.util / 'release_ver').read_text())
+
+    def test_stable_035_exact_version_in_make_perl_and_android(self):
+        self.alpha()
+        self.tag('0.35.0')
+        self.commit()
+        tag = '0.35.0-zh1-1-001'
+        self.tag(tag)
+        self.ensure(tag)
+        self.assertEqual(tag + '\n', (self.util / 'release_ver').read_text())
+        self.assertEqual(tag, self.git('describe', '--exact-match').strip())
+        header = self.generate()
+        self.assertIn('CRAWL_VERSION_MAJOR "0.35"', header)
+        self.assertIn('CRAWL_VERSION_RELEASE VER_FINAL', header)
+        self.assertIn(f'CRAWL_VERSION_SHORT "{tag}"', header)
+        self.assertIn(f'CRAWL_VERSION_LONG "{tag}"', header)
+
+        template = self.source / 'android-project/app/build.gradle.in'
+        template.parent.mkdir(parents=True)
+        shutil.copy2(SOURCE / 'android-project/app/build.gradle.in', template)
+        self.run_cmd(['make', '-j4', 'ANDROID=147', 'TILES=y', 'NPROC=4',
+                      'android-project/app/build.gradle'], cwd=self.source)
+        config = template.with_suffix('').read_text()
+        self.assertIn('applicationId = "org.develz.crawl"', config)
+        self.assertIn('crawlAppName: "Dungeon Crawl Stone Soup"', config)
+        self.assertIn(f'versionName = "{tag}"', config)
 
     def test_stable_zh_tag_rejects_trunk_before_version_write(self):
         self.alpha()

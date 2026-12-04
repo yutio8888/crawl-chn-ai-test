@@ -49,15 +49,16 @@ resolve_upstream_alpha_tag() {
     return 1
 }
 
-describe_flags=(--match '*-a[0-9]*' --match '*-trunk-[0-9][0-9][0-9]')
+describe_flags=(--match '*-a[0-9]*' --match '*-trunk-[0-9][0-9][0-9]' --match '*-zh[0-9]*-[0-9]*-[0-9][0-9][0-9]')
+stable_tag_re='^[0-9]+\.[0-9]+\.[0-9]+-zh[1-9][0-9]*-[1-9][0-9]*-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2})$'
 trunk_tag_re='^[0-9]+\.[0-9]+-trunk-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2})$'
 
 if [[ "${GITHUB_REF_TYPE:-}" == "tag" ]]; then
     tag="${GITHUB_REF_NAME:-}"
     commit="${GITHUB_SHA:-}"
 
-    [[ "$tag" =~ $trunk_tag_re || "$tag" =~ ^0\.34\.1-zh[1-9][0-9]*-[1-9][0-9]*-(00[1-9]|0[1-9][0-9]|[1-9][0-9]{2})$ ]] \
-        || die "release tag must match X.Y-trunk-NNN or 0.34.1-zhA-B-CCC (001-999)"
+    [[ "$tag" =~ $trunk_tag_re || "$tag" =~ $stable_tag_re ]] \
+        || die "release tag must match X.Y-trunk-NNN or X.Y.Z-zhA-B-CCC (001-999)"
     [[ "$commit" =~ ^[0-9a-f]{40}$ ]] \
         || die "GITHUB_SHA must be a lowercase 40-character commit SHA"
 
@@ -97,8 +98,10 @@ if [[ "${GITHUB_REF_TYPE:-}" == "tag" ]]; then
         [[ "${tag%%-trunk-*}" == "$upstream_major" ]] \
             || die "trunk major version ${tag%%-trunk-*} differs from upstream $alpha_tag"
     else
-        [[ "$upstream_major" == "0.34" ]] \
-            || die "stable zh release requires upstream 0.34, got $alpha_tag"
+        upstream_version=${tag%%-zh*}
+        stable_major=${upstream_version%.*}
+        [[ "$stable_major" == "$upstream_major" ]] \
+            || die "stable zh release requires upstream $stable_major, got $alpha_tag"
     fi
 
     printf '%s\n' "$tag" > "$release_ver"
