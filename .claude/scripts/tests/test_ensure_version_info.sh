@@ -113,8 +113,13 @@ else
 fi
 
 # Higher lightweight or non-X.Y-aN alpha names must not displace 0.34-a0.
+# `git describe --exact-match` prefers the newest taggerdate when several
+# annotated tags point at one commit, so pin this decoy tag to a fixed earlier
+# date: otherwise crossing a one-second boundary during fixture setup makes the
+# assertion below time-dependent.
 git -C "$BUILD" tag "0.35-a0" "$COMMIT"
-git -C "$BUILD" tag -a "0.35-a0-extra" -m extra "$COMMIT"
+GIT_COMMITTER_DATE="2000-01-01T00:00:00 +0000" \
+    git -C "$BUILD" tag -a "0.35-a0-extra" -m extra "$COMMIT"
 expect_success "stable gate ignores lightweight and non-standard alpha tags" \
     run_tag_build "$TAG" "$COMMIT"
 git -C "$BUILD" tag -a "0.35-a1" -m alpha "$COMMIT"
