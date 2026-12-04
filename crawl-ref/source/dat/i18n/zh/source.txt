@@ -36935,7 +36935,7 @@ rF, insubstantial
 火焰抗性、虚体
 %%%%
 Varies (rF (50%) / rC (50%) / none)
-视情况而定（火焰抗性50%、寒冷抗性50%、无）
+视情况而定（影响50%伤害的火焰抗性、影响50%伤害的寒冷抗性、无）
 %%%%
 AC (x3 for rubble, x1 otherwise)
 护甲（碎石为3次减伤判定，其余为1次）
@@ -36947,7 +36947,7 @@ AC (initial damage only), EV (initial damage only)
 护甲（仅初始伤害）、闪避（仅初始伤害）
 %%%%
 rC (50% for explosion, 100% otherwise)
-寒冷抗性（爆炸的减伤为50%，其余为100%）
+寒冷抗性（影响爆炸伤害的50%，其余伤害的100%）
 %%%%
 AC (explosion only)
 护甲（仅爆炸）
