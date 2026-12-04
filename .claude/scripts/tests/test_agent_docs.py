@@ -289,7 +289,17 @@ class AgentDocumentationTests(unittest.TestCase):
             root = Path(directory)
             # Intercept gh so this contract test cannot create a real Release.
             fake_gh = root / "gh"
-            fake_gh.write_text('#!/bin/sh\nprintf "%s\\n" "$@"\n')
+            fake_gh.write_text(
+                '#!/bin/sh\n'
+                'case "$1" in\n'
+                '  api)\n'
+                '    [ "$2" = "--paginate" ] && '
+                '[ "$3" = "repos/owner/repository/releases?per_page=100" ] || exit 2\n'
+                '    printf "%s\\n" "$EXISTING_RELEASE_TAG" ;;\n'
+                '  release) printf "%s\\n" "$@" ;;\n'
+                '  *) exit 2 ;;\n'
+                'esac\n'
+            )
             fake_gh.chmod(0o755)
             assets = root / "release-assets"
             assets.mkdir()
@@ -298,6 +308,7 @@ class AgentDocumentationTests(unittest.TestCase):
                     for asset in assets.iterdir():
                         asset.unlink()
                     env = dict(os.environ, GITHUB_REF_NAME=tag, RUNNER_TEMP=directory,
+                               GITHUB_REPOSITORY="owner/repository", EXISTING_RELEASE_TAG="0.34.1-zh5-1-021",
                                PATH=directory + os.pathsep + os.environ["PATH"])
                     for index in range(count - 1):
                         (assets / f"asset-{index}").touch()
@@ -314,6 +325,12 @@ class AgentDocumentationTests(unittest.TestCase):
                     self.assertEqual(count, sum(arg.startswith(str(assets) + "/") for arg in args))
                     self.assertEqual("-trunk-" in tag, "--prerelease" in args)
                     self.assertEqual("-trunk-" in tag, "--latest=false" in args)
+                    env["EXISTING_RELEASE_TAG"] = tag
+                    duplicate = subprocess.run(["bash", "-c", step["run"]], env=env,
+                                               text=True, capture_output=True)
+                    self.assertNotEqual(0, duplicate.returncode)
+                    self.assertIn(f"Release already exists for {tag}", duplicate.stderr)
+                    self.assertEqual("", duplicate.stdout)
 
     def test_chinese_deploy_contract_is_fail_closed(self) -> None:
         font = ROOT / "crawl-ref/source/dat/tiles/MapleMono-NF-CN-Regular.ttf"

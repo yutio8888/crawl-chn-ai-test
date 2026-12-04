@@ -967,6 +967,13 @@ jobs:
             echo "Expected $expected_assets release assets after evidence generation" >&2
             exit 1
           fi
+          # Listing releases includes drafts, unlike looking up a release by tag.
+          existing_tags=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq '.[].tag_name')
+          if grep -Fxq -- "$GITHUB_REF_NAME" <<< "$existing_tags"; then
+            echo "Release already exists for $GITHUB_REF_NAME" >&2
+            exit 1
+          fi
           gh release create "$GITHUB_REF_NAME" "${assets[@]}" \
             --draft --verify-tag --title "$title" ${release_flags[@]+"${release_flags[@]}"} \
             --notes-file "$RUNNER_TEMP/release-notes.md"
