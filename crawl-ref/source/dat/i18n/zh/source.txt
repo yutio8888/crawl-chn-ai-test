@@ -36925,6 +36925,33 @@ rF, rElec (one beam each)
 Flying, gelatinous, insubstantial
 飞行、胶质、虚体
 %%%%
+Varies (rF / rC / rElec / rPois)
+视情况而定（火焰抗性、寒冷抗性、电击抗性、毒素抗性）
+%%%%
+AC (50% for electric explosions, 100% otherwise)
+护甲（电击爆炸的减伤为50%，其余为100%）
+%%%%
+rF, insubstantial
+火焰抗性、虚体
+%%%%
+Varies (rF (50%) / rC (50%) / none)
+视情况而定（影响50%伤害的火焰抗性、影响50%伤害的寒冷抗性、无）
+%%%%
+AC (x3 for rubble, x1 otherwise)
+护甲（碎石为3次减伤判定，其余为1次）
+%%%%
+rNeg (5% per level), rTorment
+负能量抗性（每级5%）、折磨抗性
+%%%%
+AC (initial damage only), EV (initial damage only)
+护甲（仅初始伤害）、闪避（仅初始伤害）
+%%%%
+rC (50% for explosion, 100% otherwise)
+寒冷抗性（影响爆炸伤害的50%，其余伤害的100%）
+%%%%
+AC (explosion only)
+护甲（仅爆炸）
+%%%%
 AC (50%)
 护甲（减伤效果为50%）
 %%%%
@@ -48840,6 +48867,12 @@ spell resistance|rCorr
 %%%%
 spell resistance|rSteam
 蒸汽抗性
+%%%%
+spell resistance|rDrown
+溺水抗性
+%%%%
+spell resistance|rHoly
+神圣抗性
 %%%%
 scintillating statue
 闪光雕像
