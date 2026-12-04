@@ -47,7 +47,9 @@ The ZIP contains `stone_soup-console-X.Y/` with the executable, data and setting
 plus `README-linux.txt` listing runtime dependencies. The workflow unpacks the
 versioned ZIP, runs `./crawl -version`, and checks `ldd` for missing libraries.
 The Windows Console release ZIP uses
-`make -j4 CROSSHOST=x86_64-w64-mingw32 package-windows-console`.
+`make -j4 CROSSHOST=x86_64-w64-mingw32 package-windows-console`. Pull requests
+to a stable base branch also run this packaging target to verify the Windows
+console build.
 
 ## macOS Tiles DMG
 

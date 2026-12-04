@@ -548,7 +548,9 @@ jobs:
           if-no-files-found: error
 
   build_windows_console:
-    if: ${{ startsWith(github.ref, 'refs/tags/') && contains(github.ref_name, '-zh') }}
+    if: >-
+      ${{ (startsWith(github.ref, 'refs/tags/') && contains(github.ref_name, '-zh')) ||
+      (github.event_name == 'pull_request' && endsWith(github.base_ref, '-base')) }}
     permissions:
       contents: read
 
@@ -574,6 +576,7 @@ jobs:
         run: make CROSSHOST=x86_64-w64-mingw32 package-windows-console -j4
         working-directory: crawl-ref/source
       - name: Upload Windows console package
+        if: ${{ startsWith(github.ref, 'refs/tags/') && contains(github.ref_name, '-zh') }}
         uses: actions/upload-artifact@v4
         with:
           name: windows-console
