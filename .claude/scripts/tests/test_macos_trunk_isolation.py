@@ -108,9 +108,9 @@ class MacosIsolationTest(unittest.TestCase):
         # The actual Makefile derives Tiles from MAKECMDGOALS. This empty goal
         # selects that branch while executing only the plist recipe on Linux.
         probe.write_text('.PHONY: identity-tiles\nidentity-tiles:\n')
-        for label, app, identifier, extra in (
-            ('stable', STABLE_APP, 'net.sourceforge.crawl-ref', []),
-            ('trunk', TRUNK_APP, 'net.sourceforge.crawl-ref.trunk',
+        for label, version, app, identifier, extra in (
+            ('stable', '0.35.0-zh1-1-001', STABLE_APP, 'net.sourceforge.crawl-ref', []),
+            ('trunk', '0.35-trunk-001', TRUNK_APP, 'net.sourceforge.crawl-ref.trunk',
              [f'APP_NAME={TRUNK_APP}', 'BUNDLE_IDENTIFIER=net.sourceforge.crawl-ref.trunk']),
         ):
             with self.subTest(label=label):
@@ -118,7 +118,7 @@ class MacosIsolationTest(unittest.TestCase):
                 bundle = staging / f'{app} - Tiles.app'
                 (bundle / 'Contents').mkdir(parents=True)
                 args = ['make', '-j4', '-f', 'Makefile.app-bundle',
-                        f'STAGING_DIR={staging}', 'SRC_VERSION=0.35-trunk-001', *extra]
+                        f'STAGING_DIR={staging}', f'SRC_VERSION={version}', *extra]
                 output = self.command([*args, '-n', 'tiles-dmg'], cwd=MAC)
                 self.assertIn(f'{app} - Tiles.app', output)  # codesign quoted path
                 self.assertIn(f'{app} Tiles', output)  # DMG volume name
@@ -129,7 +129,7 @@ class MacosIsolationTest(unittest.TestCase):
                 self.assertEqual(app, plist['CFBundleDisplayName'])
                 self.assertEqual(identifier, plist['CFBundleIdentifier'])
                 self.assertEqual(f'{app} - Tiles', plist['CFBundleExecutable'])
-                self.assertEqual('0.35-trunk-001', plist['CFBundleVersion'])
+                self.assertEqual(version, plist['CFBundleVersion'])
 
     def test_ci_build_parameters_preserve_stable_tag_defaults(self):
         workflow = yaml.safe_load((ROOT / '.github/workflows/ci.yml').read_text())
@@ -144,6 +144,7 @@ class MacosIsolationTest(unittest.TestCase):
         fake_make.chmod(0o755)
         for ref, trunk in (
             ('refs/tags/0.34.1-zh5-1-001', False),
+            ('refs/tags/0.35.0-zh1-1-001', False),
             ('refs/tags/0.35-trunk-001', True),
             ('refs/heads/chn-trunk', True),
         ):

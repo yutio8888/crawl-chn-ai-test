@@ -24,7 +24,7 @@ mkdir dirname($outfile);
 # Make exports the same flags to recursive builds. Direct invocations (including
 # detached checkouts) use the identical default.
 my $describe_flags = $ENV{GIT_DESCRIBE_FLAGS}
-    // q{--match '*-a[0-9]*' --match '*-trunk-[0-9][0-9][0-9]'};
+    // q{--match '*-a[0-9]*' --match '*-trunk-[0-9][0-9][0-9]' --match '*-zh[0-9]*-[0-9]*-[0-9][0-9][0-9]'};
 my $in_git = `git rev-parse --is-inside-work-tree 2> $nullfile`;
 if ($in_git)
 {

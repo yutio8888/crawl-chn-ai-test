@@ -16,7 +16,7 @@ from pathlib import Path, PurePosixPath
 
 
 RELEASE_TAG_RE = re.compile(
-    r"(?:0\.34\.1-zh[1-9][0-9]*-[1-9][0-9]*|[0-9]+\.[0-9]+-trunk)-"
+    r"(?:[0-9]+\.[0-9]+\.[0-9]+-zh[1-9][0-9]*-[1-9][0-9]*|[0-9]+\.[0-9]+-trunk)-"
     r"(?:00[1-9]|0[1-9][0-9]|[1-9][0-9]{2})\Z"
 )
 COMMIT_RE = re.compile(r"[0-9a-f]{40}\Z")
@@ -78,7 +78,7 @@ def artifact_rules(tag: str) -> tuple[ArtifactRule, ...]:
     macos_executable = (
         f"{macos_root}/Contents/MacOS/{macos_name}"
     )
-    return (
+    platforms = (
         ArtifactRule(
             filename=f"stone_soup-{tag}-tiles-win32.zip",
             archive_type="zip",
@@ -167,6 +167,56 @@ def artifact_rules(tag: str) -> tuple[ArtifactRule, ...]:
             executable_files=(),
             content_sources=(),
             data_root="assets/dat",
+            normalize_text_crlf=False,
+        ),
+    )
+    if "-trunk-" in tag:
+        return platforms
+
+    console_root = f"stone_soup-console-{major}"
+    return (
+        *platforms,
+        ArtifactRule(
+            filename=f"stone_soup-{tag}-console-win32.zip",
+            archive_type="zip",
+            root=console_root,
+            required_files=(
+                f"{console_root}/crawl.exe",
+                f"{console_root}/settings/init.txt",
+                f"{console_root}/LICENSE",
+            ),
+            executable_files=(),
+            content_sources=(
+                ContentSource(
+                    f"{console_root}/settings/init.txt",
+                    "crawl-ref/settings/init.txt",
+                    normalize_crlf=True,
+                ),
+                ContentSource(f"{console_root}/LICENSE", "LICENSE"),
+            ),
+            data_root=f"{console_root}/dat",
+            normalize_text_crlf=True,
+        ),
+        ArtifactRule(
+            filename=f"stone_soup-{tag}-console-linux-x86_64.zip",
+            archive_type="zip",
+            root=console_root,
+            required_files=(
+                f"{console_root}/crawl",
+                f"{console_root}/settings/init.txt",
+                f"{console_root}/README-linux.txt",
+                f"{console_root}/LICENSE",
+            ),
+            executable_files=(f"{console_root}/crawl",),
+            content_sources=(
+                ContentSource(f"{console_root}/settings/init.txt", "crawl-ref/settings/init.txt"),
+                ContentSource(
+                    f"{console_root}/README-linux.txt",
+                    "crawl-ref/source/util/linux-console-README.txt",
+                ),
+                ContentSource(f"{console_root}/LICENSE", "LICENSE"),
+            ),
+            data_root=f"{console_root}/dat",
             normalize_text_crlf=False,
         ),
     )
@@ -730,7 +780,7 @@ def _sha256(path: Path) -> str:
 def _validate_identity(tag: str, commit: str) -> None:
     if RELEASE_TAG_RE.fullmatch(tag) is None:
         raise ReleaseArtifactError(
-            "release tag must match '0.34.1-zhA-B-CCC' with A and B >= 1 "
+            "release tag must match 'X.Y.Z-zhA-B-CCC' with A and B >= 1 "
             "and CCC in the range 001-999, or X.Y-trunk-NNN with NNN in 001-999"
         )
     if COMMIT_RE.fullmatch(commit) is None:
@@ -903,11 +953,19 @@ def validate_release(
 
     digests = [(rule.filename, _sha256(artifacts_dir / rule.filename)) for rule in rules]
     checksums = "".join(f"{digest}  {name}\n" for name, digest in digests)
+    if "-trunk-" in tag:
+        platform_scope = (
+            "Included: Windows Tiles; macOS Tiles; Android\n"
+            "Deferred: Linux (CI build only)\n"
+        )
+    else:
+        platform_scope = (
+            "Included: Windows Tiles; Windows Console; Linux Console x86_64; macOS Tiles; Android\n"
+        )
     manifest = (
         f"Release tag: {tag}\n"
         f"Commit: {commit}\n"
-        "Included: Windows Tiles; macOS Tiles; Android\n"
-        "Deferred: Linux (CI build only)\n"
+        f"{platform_scope}"
         "Artifacts:\n"
         + "".join(f"- {name}: sha256:{digest}\n" for name, digest in digests)
     )
@@ -985,8 +1043,7 @@ def main() -> int:
         print(f"OK: validated macOS DMG {args.dmg_only.name} for {args.tag}")
     else:
         print(
-            f"OK: validated Windows, macOS, and Android release artifacts "
-            f"for {args.tag}"
+            f"OK: validated {len(artifact_rules(args.tag))} platform packages for {args.tag}"
         )
     return 0
 

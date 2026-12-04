@@ -72,7 +72,8 @@ class LocalBuildTests(unittest.TestCase):
             self.assertEqual([s["name"] for s in steps], list(lb.TARGETS[target][3]))
             self.assertIn("--fetch-upstream-tags", steps[0]["run"])
             if target == "linux":
-                self.assertEqual(steps[1]["run"].strip(), "make -j4 SAVEDIR='~/.crawl-trunk'")
+                self.assertEqual(lb.pr_value(steps[1]["env"]["RELEASE_PACKAGE"]), "false")
+                self.assertIn("make -j4 SAVEDIR='~/.crawl-trunk'", steps[1]["run"])
             elif target == "windows":
                 self.assertEqual(lb.pr_value(steps[1]["env"]["RELEASE_PACKAGE"]), "false")
                 self.assertIn("CROSSHOST=x86_64-w64-mingw32", steps[1]["run"])
