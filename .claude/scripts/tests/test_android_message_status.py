@@ -353,6 +353,169 @@ struct Dungeon : Region {
 '''
 
 
+def top_bar_layout_fixture() -> str:
+    return COMMON + r'''
+#include <climits>
+#include <cstdint>
+#define ASSERT(x) assert(x)
+static const int ENV_SHOW_DIAMETER = 17;
+static const int GXM = 80;
+static const int map_stat_margin = 4;
+static const int min_stat_height = 13;
+static const int min_cjk_sidebar_cols = 14;
+static const int min_top_bar_text_rows = 6;
+static const int max_top_bar_text_rows = 7;
+
+template <typename T = int>
+using fixedp = double;
+
+struct VColour { int a = 0; };
+struct {
+    int species = 1;
+} you;
+namespace species { bool is_valid(int s) { return s > 0; } }
+bool in_headless_mode() { return false; }
+
+float display_dpi = 2.625f;
+float jni_get_display_density() { return display_dpi; }
+struct HiDPIState {
+    int game_scale = 2;
+    constexpr int apply_game_scale(int n) const
+''' + body("tilesdl.h", "constexpr int apply_game_scale(int n) const") + r'''
+} display_density;
+
+struct {
+    double tile_map_scale = 0.5;
+    double tile_viewport_scale = 1.0;
+    int tile_cell_pixels = 32;
+    int tile_use_small_layout = 0;
+    int tile_sidebar_pixels = 32;
+    int game_scale = 2;
+    int msg_min_height = 7;
+    int msg_max_height = 10;
+    int view_max_width = 33;
+    int view_max_height = 21;
+    VColour tile_overlay_col;
+    int tile_overlay_alpha_percent = 50;
+    bool tile_force_overlay = false;
+    int tile_min_stat_width_characters = 42;
+} Options;
+
+struct {
+    coord_def viewsz, msgsz, hudsz;
+    int init_calls = 0;
+    void init_view() { ++init_calls; }
+} crawl_view;
+
+int end_calls = 0;
+void end(int, bool, const char *) { ++end_calls; }
+
+struct LayoutFont {
+    int cw = 12, ch = 26;
+    int char_width() const { return cw; }
+    int max_width(int n) const { return cw * n; }
+};
+
+struct LayoutPolicy {
+    bool top_hud = true;
+    bool legacy_tabs = false;
+    void update(int, int, int, int, int) {}
+    bool uses_legacy_tabbed_sidebar() const { return legacy_tabs; }
+    bool uses_top_hud() const { return top_hud; }
+};
+
+struct LayoutRegion {
+    int sx = 0, sy = 0, ex = 0, ey = 0, ox = 0, oy = 0;
+    int dx = 1, dy = 1, mx = 0, my = 0, wx = 0, wy = 0;
+    int tile_iw = 0, tile_ih = 0;
+    bool enabled = true, overlay = false, small_layout = false;
+    LayoutFont region_font;
+
+    const LayoutFont &font() const { return region_font; }
+    int grid_width_to_pixels(int x) const { return x * dx; }
+    int grid_height_to_pixels(int y) const { return y * dy; }
+    void set_enabled(bool e) { enabled = e; }
+    void set_overlay(bool o, const VColour &) { overlay = o; }
+    void set_small_layout(bool s, const coord_def &) { small_layout = s; }
+    void place(int x, int y, int margin = 0) {
+        sx = x; sy = y; ox = oy = margin;
+        ex = sx + wx; ey = sy + wy;
+    }
+    void resize(int x, int y) { mx = x; my = y; wx = x * dx; wy = y * dy; }
+    void resize_to_fit(int w, int h) {
+        if (w < 0 || h < 0) {
+            mx = wx = my = wy = 0;
+            ex = sx;
+            ey = sy;
+            return;
+        }
+        int inner_x = w - 2 * ox;
+        int inner_y = h - 2 * oy;
+        mx = dx > 0 ? inner_x / dx : 0;
+        my = dy > 0 ? inner_y / dy : 0;
+        wx = ox * 2 + mx * dx;
+        wy = oy * 2 + my * dy;
+        ex = sx + w;
+        ey = sy + h;
+    }
+};
+
+static int round_up_to_multiple(int a, int b)
+''' + body("tilesdl.cc", "static int round_up_to_multiple(int a, int b)") + r'''
+
+static int top_bar_message_height_limit(int win_w, int win_h,
+                                        int min_top_bar_h,
+                                        int preferred_h, int one_row_h)
+''' + body("tilesdl.cc", "static int top_bar_message_height_limit(int win_w, int win_h,") + r'''
+
+struct TilesFramework {
+    coord_def m_windowsz{540, 840};
+    bool m_map_mode_enabled = false;
+    bool m_small_layout = true;
+    bool m_has_spells = true;
+    bool m_has_abilities = true;
+    bool m_quick_row_spells = false;
+    bool m_quick_row_abilities = false;
+    bool m_quick_row_shown = false;
+    int m_stat_x_divider = 0;
+    int m_stat_col = 0;
+    int quick_row_y = -1;
+    int statcol_fallback_calls = 0;
+    LayoutPolicy *m_layout_policy = nullptr;
+    LayoutFont *m_stat_font = nullptr;
+    LayoutFont *m_msg_font = nullptr;
+    LayoutRegion *m_region_tile = nullptr;
+    LayoutRegion *m_region_msg = nullptr;
+    LayoutRegion *m_region_stat = nullptr;
+    LayoutRegion *m_region_tab = nullptr;
+    LayoutRegion *m_region_crt = nullptr;
+    LayoutRegion *m_region_quick_spl = nullptr;
+    LayoutRegion *m_region_quick_abl = nullptr;
+    map<int, LayoutRegion *> m_tabs;
+    typedef map<int, LayoutRegion *>::iterator tab_iterator;
+
+    bool is_using_small_layout() const { return m_small_layout; }
+    bool is_cjk_primary_font() const { return true; }
+    int layout_tab_margin() const { return 0; }
+    void layout_statcol() { ++statcol_fallback_calls; }
+    void quick_row_live_lists(bool &spells, bool &abilities) {
+        spells = m_has_spells;
+        abilities = m_has_abilities;
+    }
+    void place_quick_row(int row_y, bool spells, bool abilities) {
+        quick_row_y = row_y;
+        m_region_quick_spl->place(0, row_y, 0);
+        m_region_quick_abl->place(0, row_y, 0);
+        m_region_quick_spl->resize(spells ? 1 : 0, spells ? 1 : 0);
+        m_region_quick_abl->resize(abilities ? 1 : 0, abilities ? 1 : 0);
+    }
+
+    void do_layout()
+''' + body("tilesdl.cc", "void TilesFramework::do_layout()") + r'''
+};
+'''
+
+
 class AndroidMessageStatusTests(unittest.TestCase):
     def run_cpp(self, source: str) -> None:
         quickbar.TargetingSafetyTests.run_cpp(self, source)
@@ -727,6 +890,129 @@ int main() {
             }
         }
     }
+}
+''')
+
+    def test_top_bar_message_height_matrix_and_invariants(self) -> None:
+        self.run_cpp(top_bar_layout_fixture() + r'''
+struct Case {
+    const char *name;
+    int win_w, win_h;
+    int stat_dy, msg_dy;
+    double viewport_scale;
+    float dpi;
+    int game_scale;
+    int msg_min_height;
+    bool expect_top_bar;
+    int min_msg_rows, max_msg_rows;
+    int min_tile_dy;
+    bool expect_quick_row;
+};
+
+int main() {
+    LayoutPolicy policy;
+    LayoutFont stat_font, msg_font;
+    LayoutRegion tile, msg, stat, tab, crt, qspl, qabl;
+    TilesFramework tiles;
+    tiles.m_layout_policy = &policy;
+    tiles.m_stat_font = &stat_font;
+    tiles.m_msg_font = &msg_font;
+    tiles.m_region_tile = &tile;
+    tiles.m_region_msg = &msg;
+    tiles.m_region_stat = &stat;
+    tiles.m_region_tab = &tab;
+    tiles.m_region_crt = &crt;
+    tiles.m_region_quick_spl = &qspl;
+    tiles.m_region_quick_abl = &qabl;
+
+    const Case matrix[] = {
+        // 20:9 1080x2400 portrait (game_scale=2)
+        {"20:9 portrait + compact kb (100% font)",   540,  840, 16, 26, 1.00, 2.625f, 2,  7, true,  7,  7, 32, false},
+        {"20:9 portrait + compact kb (tall CJK)",    540,  820, 18, 30, 1.00, 2.625f, 2,  7, true,  7,  7, 29, false},
+        {"20:9 portrait + full kb (100% font)",      540,  680, 16, 26, 1.00, 2.625f, 2,  7, true,  7,  7, 23, false},
+        {"20:9 portrait + full kb (tall CJK)",       540,  650, 18, 30, 1.00, 2.625f, 2,  7, true,  7,  7, 19, false},
+        {"20:9 portrait + no kb",                    540, 1140, 16, 28, 1.00, 2.625f, 2,  7, true,  7,  7, 32, true},
+        // 16:9 1080x1920 portrait (game_scale=2)
+        {"16:9 portrait + compact kb",               540,  610, 16, 28, 1.00, 3.000f, 2,  7, true,  7,  7, 18, false},
+        {"16:9 portrait + full kb (win_h < win_w)",  540,  480, 16, 28, 1.00, 3.000f, 2,  7, true,  5,  5, 12, false},
+        {"16:9 portrait + full kb (tall CJK)",       540,  475, 18, 30, 1.00, 3.000f, 2,  7, true,  5,  5, 12, false},
+        // 720p 720x1280 portrait (game_scale=1)
+        {"720p portrait + compact kb",               720,  760, 20, 35, 1.32, 2.000f, 1,  7, true,  7,  7, 22, false},
+        {"720p portrait + full kb",                  720,  640, 20, 35, 1.32, 2.000f, 1,  7, true,  6,  6, 17, false},
+        // Landscape phones keep compact 1/8 cap so dungeon stays visible
+        {"20:9 landscape + no kb",                  1200,  540, 16, 28, 1.00, 2.625f, 2,  7, true,  2,  2, 21, false},
+        {"20:9 landscape + soft kb",                1200,  270, 16, 28, 1.00, 2.625f, 2,  7, true,  1,  1,  8, false},
+        {"16:9 landscape + soft kb",                 960,  250, 16, 28, 1.00, 3.000f, 2,  7, true,  1,  1,  7, false},
+        {"16:9 landscape + tall kb",                 960,  200, 16, 28, 1.00, 3.000f, 2,  7, true,  1,  1,  4, false},
+        // Split-screen and extreme short surfaces
+        {"20:9 split-screen + kb",                   540,  275, 16, 28, 1.00, 2.625f, 2,  7, true,  1,  1,  8, false},
+        {"tiny square split-screen",                 170,  170, 16, 28, 1.00, 2.625f, 2,  7, true,  1,  1,  2, false},
+        {"impossible short landscape fallback",      960,  140, 16, 28, 1.00, 3.000f, 2,  7, false, 0, 99,  1, false},
+        // Custom user msg_min_height values
+        {"custom smaller msg_min_height=4",          540,  820, 16, 28, 1.00, 2.625f, 2,  4, true,  4,  4, 32, true},
+        {"custom larger msg_min_height=12 (tall)",   540, 1140, 16, 28, 1.00, 2.625f, 2, 12, true, 12, 12, 32, true},
+        {"custom huge msg_min_height=30 (capped)",   540,  820, 16, 28, 1.00, 2.625f, 2, 30, true,  9,  9, 26, false},
+    };
+
+    for (const Case &c : matrix) {
+        tiles.m_windowsz = coord_def(c.win_w, c.win_h);
+        tiles.statcol_fallback_calls = 0;
+        tiles.quick_row_y = -1;
+        end_calls = 0;
+        stat.dx = 10; stat.dy = c.stat_dy;
+        msg.dx = 12; msg.dy = c.msg_dy;
+        tab.dx = 32; tab.dy = 32;
+        crt.dx = 10; crt.dy = 16;
+        Options.tile_viewport_scale = c.viewport_scale;
+        Options.game_scale = display_density.game_scale = c.game_scale;
+        Options.msg_min_height = c.msg_min_height;
+        display_dpi = c.dpi;
+
+        tiles.do_layout();
+
+        assert(end_calls == 0);
+        const bool used_top_bar = (tiles.statcol_fallback_calls == 0);
+        assert(used_top_bar == c.expect_top_bar);
+        assert(tiles.m_quick_row_shown == c.expect_quick_row);
+        if (!used_top_bar) {
+            assert(!tiles.m_quick_row_shown);
+            assert(qspl.mx == 0 && qspl.my == 0);
+            assert(qabl.mx == 0 && qabl.my == 0);
+            continue;
+        }
+        assert(msg.my >= c.min_msg_rows && msg.my <= c.max_msg_rows);
+        assert(crawl_view.msgsz.y == msg.my);
+        assert(tile.dy >= c.min_tile_dy);
+        assert(tile.tile_ih >= ENV_SHOW_DIAMETER * tile.dy);
+        // Verify strict non-overlapping top-to-bottom partition:
+        // [0..stat.ey] <= dungeon [stat.ey..stat.ey+tile_ih] <= msg [msg.sy..msg.ey] <= quick_row [quick_row_y..win_h]
+        const int quick_h = tiles.m_quick_row_shown ? qspl.dy : 0;
+        assert(stat.sy >= 2);
+        assert(stat.ey + tile.tile_ih == msg.sy);
+        assert(msg.ey == c.win_h - quick_h);
+        if (tiles.m_quick_row_shown)
+            assert(tiles.quick_row_y == c.win_h - quick_h);
+        // On portrait/tall surfaces, the 48dp message history button above msg.sy still fits.
+        const int touch = display_density.apply_game_scale(
+            static_cast<int>(ceil(48 * c.dpi)) + c.game_scale - 1);
+        if (c.min_msg_rows >= 5)
+            assert(msg.sy >= touch);
+    }
+
+    // Direct boundary, single-row floor, 3:2 transition, and overflow checks.
+    assert(top_bar_message_height_limit(540, 360, 100, 196, 28) == 120); // exact 3:2 -> relaxed (360/3)
+    assert(top_bar_message_height_limit(540, 359, 100, 196, 28) == 44);  // >3:2 -> compact (359/8)
+    assert(top_bar_message_height_limit(960, 200, 100, 196, 40) == 40);  // single-row floor when one_row > win_h/8
+    assert(top_bar_message_height_limit(540, 200, 100, 196, 80) == 80);  // single-row floor when one_row > relaxed cap
+    assert(top_bar_message_height_limit(540, 800, 100, 0, 28) == 0);     // zero preferred
+    assert(top_bar_message_height_limit(540, 800, 100, -10, 28) == 0);   // negative preferred clamped
+    assert(top_bar_message_height_limit(540, 800, 100, 100, 0) == 100);  // zero one_row, no div-by-zero
+    assert(top_bar_message_height_limit(0, 0, 100, 196, 28) == 28);      // zero window
+    assert(top_bar_message_height_limit(-100, -100, 100, 196, 28) == 28);// negative window
+    // Large values must not overflow 32-bit int cross-multiplication.
+    assert(top_bar_message_height_limit(INT_MAX, INT_MAX, 100, 500, 28) == 500);
+    assert(top_bar_message_height_limit(INT_MAX, 1000, 100, 500, 28) == 125);
+    assert(top_bar_message_height_limit(1000, INT_MAX, 100, 500, 28) == 500);
 }
 ''')
 
