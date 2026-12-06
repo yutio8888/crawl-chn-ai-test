@@ -892,6 +892,35 @@ static int round_up_to_multiple(int a, int b)
 }
 
 /**
+ * Computes the vertical pixel budget for the bottom message overlay in the
+ * top-HUD layout. Wide/short surfaces (landscape phones with a soft keyboard
+ * or short split-screen windows) keep a compact 1/8-height cap so the dungeon
+ * stays visible; portrait and near-square surfaces relax the cap up to 1/3 of
+ * the surface height while preserving at least half of the post-HUD budget
+ * and ENV_SHOW_DIAMETER pixels for the dungeon.
+ */
+static int top_bar_message_height_limit(int win_w, int win_h,
+                                        int min_top_bar_h,
+                                        int preferred_h, int one_row_h)
+{
+    const int compact_cap = max(0, win_h / 8);
+    // Treat surfaces wider than 3:2 as landscape / short split-screen.
+    // A 16:9 portrait phone with a full soft keyboard can be slightly wider
+    // than tall (e.g. 1080x950, ratio ~1.14) and still needs multi-line logs.
+    const bool wide_short = static_cast<int64_t>(win_w) * 2
+                            > static_cast<int64_t>(win_h) * 3;
+    int cap = compact_cap;
+    if (!wide_short && win_h > 0)
+    {
+        const int post_top = max(0, win_h - max(0, min_top_bar_h));
+        const int dungeon_budget = min(post_top / 2,
+                                       max(0, post_top - ENV_SHOW_DIAMETER));
+        cap = min(win_h / 3, max(compact_cap, dungeon_budget));
+    }
+    return min(max(0, preferred_h), max(max(0, one_row_h), cap));
+}
+
+/**
  * Calculates and sets the layout of the main game screen, based on the
  * available screen estate (window or screensize) and options.
  */
@@ -970,15 +999,15 @@ void TilesFramework::do_layout()
     // insufficient at phone-scale font sizes. Scale the gap with the actual
     // stat line height while retaining the previous minimum for tiny fonts.
     const int top_bar_top_padding = max(2, m_region_stat->dy / 4);
-    const auto top_bar_message_height = [this]()
+    const int min_top_bar_h = top_bar_top_padding
+                              + m_region_stat->dy * min_top_bar_text_rows;
+    const auto top_bar_message_height = [this, min_top_bar_h]()
     {
         const int preferred =
             m_region_msg->grid_height_to_pixels(Options.msg_min_height);
         const int one_row = m_region_msg->grid_height_to_pixels(1);
-        // A landscape phone with the touch keyboard visible has a very short
-        // SDL surface. Keep the message overlay useful without letting its
-        // desktop-oriented minimum force the dungeon out of the viewport.
-        return min(preferred, max(one_row, m_windowsz.y / 8));
+        return top_bar_message_height_limit(m_windowsz.x, m_windowsz.y,
+                                            min_top_bar_h, preferred, one_row);
     };
 
     // Extremely short windows (Android split-screen or a visible soft
@@ -987,9 +1016,6 @@ void TilesFramework::do_layout()
     // negative tile sizes and pass them to round_up_to_multiple().
     if (use_top_bar)
     {
-        const int min_top_bar_h = top_bar_top_padding
-                                  + m_region_stat->dy
-                                    * min_top_bar_text_rows;
         const int msg_min_h = top_bar_message_height();
         // Reserve the optional quick row only when the full LOS fits at the
         // configured tile size. Otherwise it would shrink the dungeon merely
