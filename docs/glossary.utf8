@@ -449,7 +449,7 @@ Donald title	冒险者唐纳德	domain=monster-titles; source=EN/ZH; Scope / com
 Doom Bolt	厄运箭	domain=spells; source=EN/ZH; 备注=✅ 现行
 Doomsaying	宣告厄运	domain=spells; source=EN/ZH; 备注=✅
 dopey	愚钝	domain=mutations; source=EN/ZH; Scope / comment=mutation; source=mutations.txt
-doppleganger	二重身	domain=status; source=EN/ZH; 依据 / 作用域=佐姆人偶剧团：复制你亲手击杀的敌人；decision=D-C-109
+doppleganger	二重身	domain=status; source=EN/ZH; 依据 / 作用域=佐姆人偶剧团：复制你击杀的敌人；decision=D-C-109
 doubled heal-on-kills	杀敌治疗加倍	domain=mutations; source=EN/ZH; 依据 / 作用域=form 伪变异／特征标签；slaughter:fakemuts；不声称是可遗传突变；decision=D-C-098
 Dowan	多万	domain=unique-monsters; source=EN/ZH; Scope / comment=unique-monster; source=source.txt
 Dowan title	多万，杜维莎的哥哥	domain=monster-titles; source=EN/ZH; Scope / comment=monster-title; source=database/zh/montitle.txt

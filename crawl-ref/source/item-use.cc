@@ -2748,20 +2748,20 @@ void do_plinking_effect()
             switch (random2(3))
             {
                 case 0:
-                    shot.name = "tiny gold coin";
+                    shot.name = N_("tiny gold coin");
                     shot.tile_beam = TILE_GOLD01;
                     break;
 
                 case 1:
-                    shot.name = "orange crystal pebble";
+                    shot.name = N_("orange crystal pebble");
                     break;
 
                 case 2:
-                    shot.name = "fossilised glass eye";
+                    shot.name = N_("fossilised glass eye");
                     break;
 
                 case 3:
-                    shot.name = "glittering crystal";
+                    shot.name = N_("glittering crystal");
                     break;
             }
         }
