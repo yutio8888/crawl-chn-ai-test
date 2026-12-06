@@ -1200,6 +1200,7 @@ bool fill_status_info(int status, status_info& inf)
     {
         if (you.attribute[ATTR_XOM_FLOOR_LOCK] > 0)
         {
+            inf.db_key = "Lock";
             inf.light_text = make_stringf(T_("Lock (%d)"), you.attribute[ATTR_XOM_FLOOR_LOCK]);
             inf.light_colour = LIGHTMAGENTA;
         }
@@ -1214,6 +1215,7 @@ bool fill_status_info(int status, status_info& inf)
         if (you.attribute[ATTR_XOM_BLESSING] == XOM_BLESSING_SNEAKY
             && you.props.exists(XOM_DISGUISE_RECOVERY_KEY))
         {
+            inf.db_key = "-Disguise";
             inf.light_text = "-Disguise";
             inf.light_colour = YELLOW;
             inf.short_text = "on disguise cooldown";
@@ -1638,35 +1640,68 @@ static void _describe_xom_blessing(status_info& inf)
             const size_t suffix_len = next_glyph(const_cast<char*>(brand_name.c_str()))
                                       - brand_name.c_str();
             const string suffix = brand_name.substr(0, suffix_len);
+            inf.db_key = "Cleave+";
             inf.light_text = T_("Cleave+");
             inf.light_text_formatted = make_stringf(T_("<red>C<yellow>l<green>e<cyan>a<lightblue>v<magenta>e<lightmagenta>+<white>%s"),
                                                     suffix.c_str());
             inf.short_text = make_stringf(T_("blessing of cleaving (%s)"),
                                           brand_type_name(brand, false));
+            {
+                ScopedLangEn english;
+                inf.short_db_key = make_stringf("blessing of cleaving (%s)",
+                                                brand_type_name(brand, false));
+            }
         }
         break;
 
         case XOM_BLESSING_CHAOS_EISEGESIS:
+        {
+            const spell_type spell = static_cast<spell_type>(you.props[EISEGESIS_SPELL].get_int());
+            inf.db_key = "Eisegesis";
             inf.light_text = C_("status", "Eisegesis");
             inf.light_text_formatted = T_("<red>E<lightred>i<yellow>s<green>e<cyan>g<lightcyan>e<blue>s<magenta>i<lightmagenta>s");
             inf.short_text = make_stringf(T_("blessing of eisegesis (%s)"),
-                                          spell_title(static_cast<spell_type>(you.props[EISEGESIS_SPELL].get_int())));
+                                          spell_title(spell));
+            {
+                ScopedLangEn english;
+                inf.short_db_key = make_stringf("blessing of eisegesis (%s)",
+                                                spell_title(spell));
+            }
             break;
+        }
 
         case XOM_BLESSING_GUARDIAN:
+        {
+            const monster_type gtype = xom_guardian_type();
+            inf.db_key = "Guardian";
             inf.light_text = T_("Guardian");
             inf.light_text_formatted = T_("<red>G<lightred>u<yellow>a<green>r<lightgreen>d<blue>i<lightblue>a<lightmagenta>n");
             inf.short_text = make_stringf(T_("blessing of guardians (%s)"),
-                                          mons_type_name(xom_guardian_type(), DESC_PLAIN).c_str());
+                                          mons_type_name(gtype, DESC_PLAIN).c_str());
+            {
+                ScopedLangEn english;
+                inf.short_db_key = make_stringf("blessing of guardians (%s)",
+                                                mons_type_name(gtype, DESC_PLAIN).c_str());
+            }
             break;
+        }
 
         case XOM_BLESSING_SPELLSTRIDE:
+        {
+            const spell_type spell = static_cast<spell_type>(you.props[XOM_SPELLSTRIDE_SPELL].get_int());
+            inf.db_key = "Spellstride";
             inf.light_text = T_("Spellstride");
             inf.light_text_formatted = T_("<red>S<lightred>p<yellow>e<green>l<lightgreen>l<lightcyan>s"
                                           "<cyan>t<blue>r<lightblue>i<magenta>d<lightmagenta>e");
             inf.short_text = make_stringf(T_("blessing of spellstride (%s)"),
-                                          spell_title(static_cast<spell_type>(you.props[XOM_SPELLSTRIDE_SPELL].get_int())));
+                                          spell_title(spell));
+            {
+                ScopedLangEn english;
+                inf.short_db_key = make_stringf("blessing of spellstride (%s)",
+                                                spell_title(spell));
+            }
             break;
+        }
 
         case XOM_BLESSING_MANNEQUINS:
         {
@@ -1679,6 +1714,7 @@ static void _describe_xom_blessing(status_info& inf)
             string count_msg = make_stringf(T_("<lightblue>(+%d)</lightblue>"), count);
             inf.light_text_formatted = make_stringf(T_("<red>T<yellow>r<green>o<cyan>u<lightblue>p<magenta>e %s"),
                                                     count > 0 ? count_msg.c_str() : "");
+            inf.short_db_key = "blessing of mannequins";
             inf.short_text = T_("blessing of mannequins");
             break;
         }
@@ -1687,23 +1723,29 @@ static void _describe_xom_blessing(status_info& inf)
         {
             const monster* shape = find_chaos_battleshape();
             const bool charged = shape && shape->has_ench(ENCH_SPELL_CHARGED);
+            inf.db_key = "Battleshape";
             inf.light_text = C_("status", "Battleshape");
             inf.light_text_formatted = make_stringf(T_("<red>B<lightred>a<yellow>t<green>t<lightgreen>l<cyan>e"
                                                        "<lightcyan>s<blue>h<lightblue>a<magenta>p<lightmagenta>e%s"),
                                                     charged ? "<white>!!!" : "");
+            inf.short_db_key = "blessing of battleshape";
             inf.short_text = T_("blessing of battleshape");
             break;
         }
 
         case XOM_BLESSING_PROTEAN:
+            inf.db_key = "Protean";
             inf.light_text = T_("Protean");
             inf.light_text_formatted = T_("<red>P<yellow>r<green>o<cyan>t<blue>e<lightblue>a<magenta>n");
+            inf.short_db_key = "blessing of protean form";
             inf.short_text = T_("blessing of protean form");
             break;
 
         case XOM_BLESSING_SNEAKY:
+            inf.db_key = "Sneaky";
             inf.light_text = T_("Sneaky");
             inf.light_text_formatted = T_("<red>S<yellow>n<green>e<blue>a<lightblue>k<lightmagenta>y");
+            inf.short_db_key = "blessing of disguise";
             inf.short_text = T_("blessing of disguise");
             break;
 

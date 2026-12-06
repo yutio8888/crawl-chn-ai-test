@@ -948,7 +948,7 @@
 | guardian | 守卫 | 佐姆赐予的持久盟友及怪物标签；decision=D-C-109 |
 | minibane | 短暂灾祸 | 佐姆施加的超短时灾祸；消息后缀“（……但只持续很短时间）”；decision=D-C-109 |
 | floor lock | 封梯 | 佐姆锁死本层全部楼梯的机制；状态灯 Lock(%d)；decision=D-C-109 |
-| doppleganger | 二重身 | 佐姆人偶剧团：复制你亲手击杀的敌人；decision=D-C-109 |
+| doppleganger | 二重身 | 佐姆人偶剧团：复制你击杀的敌人；decision=D-C-109 |
 
 <!-- domain:backgrounds -->
 ## 十五、角色背景

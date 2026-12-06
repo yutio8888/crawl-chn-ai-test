@@ -2620,7 +2620,7 @@ A flurry of magic pours from %s injured body!
 一股魔法从%s受伤的身体中涌出！
 %%%%
 %s weapon unleashes a flurry of shooting stars!
-%s武器释放出一阵流星！
+%s武器释放出一阵流星雨！
 %%%%
 A forested plane collides here with a resounding crunch!
 一个森林遍布的位面在这里碰撞，发出了响亮的嘎吱声！
@@ -39638,6 +39638,9 @@ foot|paws
 foot|tail
 尾巴
 %%%%
+foot|smoke trail
+烟尾
+%%%%
 foot|foot
 脚
 %%%%
@@ -50048,19 +50051,19 @@ skill title|Prime Anarchist
 头号无政府主义者
 %%%%
 skill title|Unburdened By Reality
-摆脱现实
+超脱现实者
 %%%%
 skill title|Connoisseur of Chaos
 混沌鉴赏家
 %%%%
 skill title|Procedurally Generated
-程序生成
+程序生成体
 %%%%
 skill title|Crown Chesspiece
 王冠棋子
 %%%%
 skill title|Profoundly Silly
-极度滑稽
+极度荒唐者
 %%%%
 skill title|Dismantled Masterpiece
 被拆解的杰作
@@ -53658,7 +53661,7 @@ The starcursed mass shrieks in your mind.
 %s被强光刺瞎了。
 %%%%
 %s shimmers and splits into %s!
-%s闪烁着分裂成了%s个！
+%s闪烁着分裂成了%s 个！
 %%%%
 %s to avoid %s notice.
 %s，以避开%s注意。
@@ -53673,28 +53676,28 @@ The starcursed mass shrieks in your mind.
 <lightblue>(+%d)</lightblue>
 %%%%
 <red>B<lightred>a<yellow>t<green>t<lightgreen>l<cyan>e<lightcyan>s<blue>h<lightblue>a<magenta>p<lightmagenta>e%s
-<red>混<lightred>沌<yellow>战<green>斗<lightgreen>形<cyan>态<lightcyan>·<blue>共<lightblue>鸣<magenta>体<lightmagenta>！%s
+<red>战<cyan>形%s
 %%%%
 <red>C<yellow>l<green>e<cyan>a<lightblue>v<magenta>e<lightmagenta>+<white>%s
-<red>顺<yellow>劈<green>加<cyan>成<lightblue>·<magenta>附<lightmagenta>+<white>%s
+<red>顺<yellow>劈<lightmagenta>+<white>%s
 %%%%
 <red>E<lightred>i<yellow>s<green>e<cyan>g<lightcyan>e<blue>s<magenta>i<lightmagenta>s
-<red>混<lightred>沌<yellow>曲<green>解<cyan>·<lightcyan>妄<blue>释<magenta>经<lightmagenta>文
+<red>曲<cyan>解
 %%%%
 <red>G<lightred>u<yellow>a<green>r<lightgreen>d<blue>i<lightblue>a<lightmagenta>n
-<red>佐<lightred>姆<yellow>守<green>卫<lightgreen>·<blue>护<lightblue>佑<lightmagenta>者
+<red>守<cyan>卫
 %%%%
 <red>P<yellow>r<green>o<cyan>t<blue>e<lightblue>a<magenta>n
-<red>千<yellow>变<green>万<cyan>化<blue>·<lightblue>肉<magenta>身
+<red>千<cyan>变
 %%%%
 <red>S<lightred>p<yellow>e<green>l<lightgreen>l<lightcyan>s<cyan>t<blue>r<lightblue>i<magenta>d<lightmagenta>e
-<red>法<lightred>术<yellow>阔<green>步<lightgreen>·<lightcyan>踏<cyan>咒<blue>留<lightblue>痕<magenta>行<lightmagenta>者
+<red>法<yellow>术<cyan>阔<lightmagenta>步
 %%%%
 <red>S<yellow>n<green>e<blue>a<lightblue>k<lightmagenta>y
-<red>诡<yellow>秘<green>伪<blue>装<lightblue>大<lightmagenta>师
+<red>诡<lightmagenta>秘
 %%%%
 <red>T<yellow>r<green>o<cyan>u<lightblue>p<magenta>e %s
-<red>木<yellow>偶<green>戏<cyan>剧<lightblue>团<magenta>队 %s
+<red>剧<cyan>团 %s
 %%%%
 A chaotic battlecube coalesces beside you.
 一个混沌战斗立方在你身旁凝聚成形。
@@ -53772,7 +53775,7 @@ With no witnesses left, you stow your disguise for future use.
 周围已无目击者，你将伪装收好以备后用。
 %%%%
 Xom grants you %s devoted guardians.
-佐姆赐予你%s个忠诚的守卫。
+佐姆赐予你%s 名忠诚的守卫。
 %%%%
 Xom grants you a devoted guardian.
 佐姆赐予你一个忠诚的守卫。
@@ -53808,7 +53811,7 @@ You disguise yourself as a common bush
 你将自己伪装成一丛普通的灌木
 %%%%
 You disguise yourself as a convenient statue
-你将自己伪装成一尊顺眼的雕像
+你将自己伪装成一尊现成的雕像
 %%%%
 You disguise yourself as a nondescript pile of rubble
 你将自己伪装成一堆不起眼的碎石
@@ -55132,7 +55135,6 @@ You feel a bracing wind giving you strength to keep fighting!
 When you are badly injured, it rapidly regenerates a percentage of your health.
 当你身受重伤时，它会迅速为你恢复一定比例的生命值。
 %%%%
-%%%%
 %s mannequin
 %s人偶
 %%%%
@@ -55258,3 +55260,21 @@ Cooler
 %%%%
 Even Cooler 
 还要更酷的
+%%%%
+most pitiful
+最可怜的
+%%%%
+pebble
+小石子
+%%%%
+tiny gold coin
+小金币
+%%%%
+orange crystal pebble
+橙色水晶小石子
+%%%%
+fossilised glass eye
+石化玻璃眼珠
+%%%%
+glittering crystal
+闪光水晶

@@ -4338,8 +4338,11 @@ static string _beam_display_name(const bolt &beam)
     }
     if (beam.origin_spell == SPELL_LRD)
         return fragmentation_name_display(beam.name);
-    if (Options.language == lang_t::ZH && beam.origin_spell != SPELL_NO_SPELL)
+    if (Options.language == lang_t::ZH && beam.origin_spell != SPELL_NO_SPELL
+        && beam.origin_spell != SPELL_PLINKING)
+    {
         return spell_title(beam.origin_spell);
+    }
     return T_(beam.name.c_str());
 }
 
