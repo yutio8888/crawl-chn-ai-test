@@ -220,22 +220,22 @@ static const char *_xom_message_arrays[NUM_XOM_MESSAGE_TYPES][6] =
 {
     // XM_NORMAL
     {
-        "Xom is interested.",
-        "Xom is mildly amused.",
-        "Xom is amused.",
-        "Xom is highly amused!",
-        "Xom thinks this is hilarious!",
-        "Xom roars with laughter!"
+        N_("Xom is interested."),
+        N_("Xom is mildly amused."),
+        N_("Xom is amused."),
+        N_("Xom is highly amused!"),
+        N_("Xom thinks this is hilarious!"),
+        N_("Xom roars with laughter!")
     },
 
     // XM_INTRIGUED
     {
-        "Xom is interested.",
-        "Xom is very interested.",
-        "Xom is extremely interested.",
-        "Xom is intrigued!",
-        "Xom is very intrigued!",
-        "Xom is fascinated!"
+        N_("Xom is interested."),
+        N_("Xom is very interested."),
+        N_("Xom is extremely interested."),
+        N_("Xom is intrigued!"),
+        N_("Xom is very intrigued!"),
+        N_("Xom is fascinated!")
     }
 };
 
@@ -355,13 +355,13 @@ static void _xom_is_stimulated(int maxinterestingness,
         return;
     }
 
-    god_speaks(GOD_XOM,
-               ((interestingness > 160) ? message_array[5] :
-                (interestingness >  80) ? message_array[4] :
-                (interestingness >  60) ? message_array[3] :
-                (interestingness >  40) ? message_array[2] :
-                (interestingness >  20) ? message_array[1]
-                                        : message_array[0]));
+    const char* message = (interestingness > 160) ? message_array[5] :
+                          (interestingness >  80) ? message_array[4] :
+                          (interestingness >  60) ? message_array[3] :
+                          (interestingness >  40) ? message_array[2] :
+                          (interestingness >  20) ? message_array[1]
+                                                  : message_array[0];
+    god_speaks(GOD_XOM, T_(message));
 }
 
 void xom_is_stimulated(int maxinterestingness, xom_message_type message_type,
@@ -4497,14 +4497,14 @@ static const string _player_leg_name()
     if (you.species == SP_NAGA
         || you.species == SP_MERFOLK && you.fishtail)
     {
-        return "tail";
+        return C_("foot", "tail");
     }
     else if (you.species == SP_DJINNI)
-        return "smoke trail";
+        return C_("foot", "smoke trail");
     else if (you.species == SP_OCTOPODE)
-        return "tentacles";
+        return C_("foot", "tentacles");
     else
-        return "legs";
+        return C_("foot", "legs");
 }
 
 static void _xom_reaching(int)
@@ -4688,9 +4688,11 @@ static void _xom_hall_of_mirrors(int)
     }
 
     god_speaks(GOD_XOM, _get_xom_speech("mirrors").c_str());
+    const string count = Options.language == lang_t::ZH
+                         ? to_string(group.size()) : number_in_words_en(group.size());
     mprf(MSGCH_WARN, T_("%s shimmers and splits into %s!"),
          orig->name(DESC_THE).c_str(),
-         number_in_words(group.size()).c_str());
+         count.c_str());
 }
 
 static void _xom_make_traps(int)
@@ -5646,13 +5648,13 @@ xom_event_type xom_acts_exploration()
 void xom_check_lost_item(const item_def& item)
 {
     if (is_unrandom_artefact(item))
-        xom_is_stimulated(100, "Xom snickers.", true);
+        xom_is_stimulated(100, N_("Xom snickers."), true);
 }
 
 void xom_check_destroyed_item(const item_def& item)
 {
     if (is_unrandom_artefact(item))
-        xom_is_stimulated(100, "Xom snickers.", true);
+        xom_is_stimulated(100, N_("Xom snickers."), true);
 }
 
 static bool _death_is_funny(const kill_method_type killed_by)
@@ -5970,7 +5972,7 @@ static void _xom_duel(int)
                 mons->spells.clear();
                 mons->set_ghost(ghd);
                 mons->ghost_demon_init();
-                mons->props[XOM_PAN_LORD_DESC] = "most pitiful";
+                mons->props[XOM_PAN_LORD_DESC] = N_("most pitiful");
                 behaviour_event(mons, ME_ANNOY, &you, you.pos());
             }
         }
@@ -6508,7 +6510,9 @@ static void _xom_guardian()
         if (made_count > 1)
         {
             god_speaks(GOD_XOM, _get_xom_speech("guardian summon plural").c_str());
-            mprf(T_("Xom grants you %s devoted guardians."), number_in_words(made_count).c_str());
+            const string count = Options.language == lang_t::ZH
+                                 ? to_string(made_count) : number_in_words_en(made_count);
+            mprf(T_("Xom grants you %s devoted guardians."), count.c_str());
         }
         else
         {

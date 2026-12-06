@@ -13889,3 +13889,203 @@ TEST_CASE_METHOD(ZhTranslationFixture, "artefact name cores reach actual monster
         CHECK(line.find("{勇武") == string::npos);
     }
 }
+
+TEST_CASE_METHOD(ZhTranslationFixture, "Xom stimulation translates stock and custom reactions",
+                 "[zh-translation][xom]")
+{
+    unwind_var<god_type> religion(you.religion, GOD_XOM);
+    const char* const stock[] = {
+        "Xom is interested.", "Xom is mildly amused.", "Xom is amused.",
+        "Xom is highly amused!", "Xom thinks this is hilarious!",
+        "Xom roars with laughter!", "Xom is very interested.",
+        "Xom is extremely interested.", "Xom is intrigued!",
+        "Xom is very intrigued!", "Xom is fascinated!",
+    };
+    for (const char* key : stock)
+    {
+        CAPTURE(key);
+        CHECK(string(T_(key)) != key);
+    }
+
+    msg::tee messages;
+    // The minimum positive stimulation always selects the first stock line.
+    xom_is_stimulated(1, XM_NORMAL, true);
+    xom_is_stimulated(1, XM_INTRIGUED, true);
+    xom_is_stimulated(1, "Xom snickers.", true);
+    xom_is_stimulated(1, "Xom snickers loudly.", true);
+    const string output = messages.get_store();
+    CHECK(output.find("佐姆感到好奇。") != string::npos);
+    CHECK(output.find("佐姆窃笑着。") != string::npos);
+    CHECK(output.find("佐姆大声嗤笑着。") != string::npos);
+    CHECK(output.find("Xom ") == string::npos);
+}
+
+TEST_CASE_METHOD(ZhTranslationFixture, "Xom reaching localizes and deduplicates limbs",
+                 "[zh-translation][xom]")
+{
+    unwind_var<player> restore_player(you);
+    you = player();
+    you.religion = GOD_XOM;
+    you.hp = you.hp_max = 20;
+    no_notes suppress_notes;
+    const pair<species_type, const char*> cases[] = {
+        {SP_OCTOPODE, "你的触手变得无比修长！"},
+        {SP_HUMAN, "你的手臂和腿变得无比修长！"},
+        {SP_NAGA, "你的鳞片覆盖的手臂和尾巴变得无比修长！"},
+        {SP_DJINNI, "你的手臂和烟尾变得无比修长！"},
+    };
+    for (const auto& entry : cases)
+    {
+        you.species = entry.first;
+        you.duration[DUR_REACH] = 0;
+        msg::tee messages;
+        xom_take_action(XOM_GOOD_REACHING, 0);
+        CAPTURE(entry.first, messages.get_store());
+        CHECK(messages.get_store().find(entry.second) != string::npos);
+    }
+}
+
+TEST_CASE_METHOD(ZhTranslationFixture, "Xom status lights resolve descriptions and short rainbow labels",
+                 "[zh-translation][xom]")
+{
+    init_monsters();
+    init_spell_descs();
+    unwind_var<player> restore_player(you);
+    you = player();
+    you.species = SP_HUMAN;
+    you.attribute[ATTR_XOM_FLOOR_LOCK] = 2;
+    you.props[XOM_DISGUISE_RECOVERY_KEY] = 1;
+    you.props[XOM_CLEAVE_BRAND_KEY] = static_cast<int>(SPWPN_FLAMING);
+    you.props[EISEGESIS_SPELL] = static_cast<int>(SPELL_MAGIC_DART);
+    you.props[XOM_SPELLSTRIDE_SPELL] = static_cast<int>(SPELL_MAGIC_DART);
+
+    const auto check_status = [](int status, const char* key)
+    {
+        status_info zh;
+        REQUIRE(fill_status_info(status, zh));
+        CAPTURE(status, key);
+        CHECK(zh.db_key == key);
+        string expected = getLongDescription(string(key) + " status");
+        trim_string_right(expected);
+        REQUIRE_FALSE(expected.empty());
+        CHECK(status_light_description(zh) == expected);
+        {
+            ScopedLangEn english;
+            status_info en;
+            REQUIRE(fill_status_info(status, en));
+            CHECK(en.db_key == key);
+            CHECK(zh.short_db_key == en.short_text);
+            CHECK(en.short_db_key == en.short_text);
+        }
+        return zh;
+    };
+    check_status(STATUS_FLOOR_LOCK, "Lock");
+    const struct
+    {
+        int blessing;
+        const char* key;
+        string rainbow;
+    } cases[] = {
+        {XOM_BLESSING_CLEAVE, "Cleave+", "<red>顺<yellow>劈<lightmagenta>+<white>火"},
+        {XOM_BLESSING_CHAOS_EISEGESIS, "Eisegesis", "<red>曲<cyan>解"},
+        {XOM_BLESSING_GUARDIAN, "Guardian", "<red>守<cyan>卫"},
+        {XOM_BLESSING_SPELLSTRIDE, "Spellstride", "<red>法<yellow>术<cyan>阔<lightmagenta>步"},
+        {XOM_BLESSING_MANNEQUINS, "Troupe", "<red>剧<cyan>团 "},
+        {XOM_BLESSING_BATTLESHAPE, "Battleshape", "<red>战<cyan>形"},
+        {XOM_BLESSING_PROTEAN, "Protean", "<red>千<cyan>变"},
+        {XOM_BLESSING_SNEAKY, "Sneaky", "<red>诡<lightmagenta>秘"},
+    };
+    for (const auto& entry : cases)
+    {
+        you.attribute[ATTR_XOM_BLESSING] = entry.blessing;
+        const status_info info = check_status(STATUS_XOM_BLESSING, entry.key);
+        CAPTURE(entry.key);
+        REQUIRE_FALSE(info.short_db_key.empty());
+        CHECK(info.short_text != info.short_db_key);
+        CHECK(info.light_text_formatted == entry.rainbow);
+    }
+    const status_info disguise = check_status(STATUS_DISGUISE_COOLDOWN, "-Disguise");
+    CHECK(disguise.short_db_key == "on disguise cooldown");
+
+    you.attribute[ATTR_XOM_BLESSING] = XOM_BLESSING_MANNEQUINS;
+    auto& troupe = you.props[XOM_MANNEQUIN_TROUPE].get_vector();
+    troupe.push_back(1);
+    troupe.push_back(2);
+    CHECK(check_status(STATUS_XOM_BLESSING, "Troupe+").light_text_formatted
+          == "<red>剧<cyan>团 <lightblue>(+2)</lightblue>");
+
+    scoped_monspeak_world world;
+    monster* shape = world.place(MONS_CHAOS_BATTLESHAPE);
+    REQUIRE(shape);
+    you.props[CHAOS_BATTLESHAPE_KEY] = static_cast<int>(shape->mid);
+    REQUIRE(shape->add_ench(mon_enchant(ENCH_SPELL_CHARGED, shape, INFINITE_DURATION)));
+    you.attribute[ATTR_XOM_BLESSING] = XOM_BLESSING_BATTLESHAPE;
+    CHECK(check_status(STATUS_XOM_BLESSING, "Battleshape").light_text_formatted
+          == "<red>战<cyan>形<white>!!!");
+}
+
+TEST_CASE_METHOD(ZhTranslationFixture, "Xom's weakened Pan lord has a localized descriptor",
+                 "[zh-translation][xom]")
+{
+    init_monsters();
+    monster_info lord(MONS_PANDEMONIUM_LORD);
+    lord.mname = "Pitiful";
+    lord.props[XOM_PAN_LORD_DESC] = "most pitiful";
+    describe_info description;
+    bool has_stats = false;
+    get_monster_db_desc(lord, description, has_stats);
+    CHECK(description.body.str().find("最可怜的") != string::npos);
+    CHECK(lord.props[XOM_PAN_LORD_DESC].get_string() == "most pitiful");
+}
+
+TEST_CASE("Plinking beam hits display the individual projectile in both languages",
+          "[zh-translation][xom][beam]")
+{
+    init_properties();
+    init_monsters();
+    init_zap_index();
+    init_spell_descs();
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    TranslationFixture translation(language, language == lang_t::ZH ? "zh" : nullptr);
+    unwind_var<player> restore_player(you);
+    you = player();
+    you.species = SP_HUMAN;
+    you.hp = you.hp_max = 1000;
+    scoped_monspeak_world world;
+    monster* source = world.place(MONS_SALAMANDER_TYRANT);
+    REQUIRE(source);
+    unwind_var<int> restore_items(env.igrid(you.pos()), NON_ITEM);
+    unwinder clear_gold([] { destroy_item(env.igrid(you.pos()), true); });
+    no_notes suppress_notes;
+    rng::subgenerator random(0x504C494E4BULL, 0x584F4DULL);
+    const pair<const char*, const char*> projectiles[] = {
+        {"pebble", "小石子"}, {"tiny gold coin", "小金币"},
+        {"orange crystal pebble", "橙色水晶小石子"},
+        {"fossilised glass eye", "石化玻璃眼珠"}, {"glittering crystal", "闪光水晶"},
+    };
+    for (const auto& entry : projectiles)
+    {
+        bolt beam;
+        beam.name = entry.first;
+        beam.flavour = beam.real_flavour = BEAM_MMISSILE;
+        beam.thrower = KILL_MON_MISSILE;
+        beam.source_id = source->mid;
+        beam.origin_spell = SPELL_PLINKING;
+        beam.source = beam.target = you.pos();
+        beam.hit = AUTOMATIC_HIT;
+        beam.damage = dice_def(1, 1);
+        msg::tee messages;
+        beam.fire();
+        CAPTURE(language, entry.first, messages.get_store());
+        CHECK(beam.msg_generated);
+        CHECK(messages.get_store().find(language == lang_t::ZH ? entry.second : entry.first)
+              != string::npos);
+        CHECK(beam.name == entry.first);
+        if (beam.name == "tiny gold coin")
+        {
+            const int gold = env.igrid(you.pos());
+            REQUIRE(gold != NON_ITEM);
+            CHECK(env.item[gold].base_type == OBJ_GOLD);
+        }
+    }
+}

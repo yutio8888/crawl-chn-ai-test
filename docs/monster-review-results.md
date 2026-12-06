@@ -1,8 +1,8 @@
 # Issue #24 怪物翻译全量复审结果
 
 - 基线：`7e7e7e78f5ab7c7fc5f5ee458a205850510ad15c`
-- 术语表 SHA-256：`5b6811355a66fd90bbd8a5bc75d0f349bb43d2058e206774c58d21320f6eafee`
-- 清单 SHA-256：`3fdf7911ba8255b27ba131750d8672414ace54b8b4693c122cc4f99d253bd1fe`
+- 术语表 SHA-256：`60191f701402899988385a072522c0558fb7335c5265ccec70fa90b5445ef3e0`
+- 清单 SHA-256：`e199110f3830e5a217ec87c0890cf817df6e2cfb2ecf7aaf251460fd6255981d`
 - 身份总数：816（现行 692；兼容枚举 124）
 - 证据规则：每行绑定 enum 身份、生命周期、暴露类型、现行中英名称、genus/species、生产数据文件及描述存在性；完整原始字段由同一清单命令生成的 JSON 提供。
 - 终态规则：兼容枚举没有现行 `dat/mons` 定义或显示消费者，统一记为 `defer implementation`；现行项逐项对照后，未改动者为 `keep`，名称改动为 `adjust`，描述改动为 `retranslate`。
@@ -724,7 +724,7 @@
 | `monster:MONS_KOBOLD_BLASTMINER` | current; exposure=ordinary; name=kobold blastminer→狗头人爆破矿工; genus=MONS_KOBOLD; species=MONS_KOBOLD; data=crawl-ref/source/dat/mons/kobold-blastminer.yaml; desc=EN/ZH | keep |
 | `monster:MONS_INUGAMI` | current; exposure=ordinary; name=inugami→犬神; genus=MONS_HOUND; species=MONS_INUGAMI; data=crawl-ref/source/dat/mons/inugami.yaml; desc=EN/ZH | retranslate: description corrected |
 | `monster:MONS_PROTEAN_PROGENITOR` | current; exposure=ordinary; name=protean progenitor→千变始祖; genus=MONS_GIANT; species=MONS_PROTEAN_PROGENITOR; data=crawl-ref/source/dat/mons/protean-progenitor.yaml; desc=EN/ZH | retranslate: description corrected |
-| `monster:MONS_ASPIRING_FLESH` | current; exposure=ordinary; name=aspiring flesh→渴望之肉; genus=MONS_ASPIRING_FLESH; species=MONS_ASPIRING_FLESH; data=crawl-ref/source/dat/mons/aspiring-flesh.yaml; desc=EN/ZH | keep |
+| `monster:MONS_ASPIRING_FLESH` | current; exposure=ordinary; name=aspiring flesh→渴望之肉; genus=MONS_ASPIRING_FLESH; species=MONS_ASPIRING_FLESH; data=crawl-ref/source/dat/mons/aspiring-flesh.yaml; desc=EN/ZH | retranslate: description corrected |
 | `monster:MONS_ONI` | current; exposure=ordinary; name=oni→鬼; genus=MONS_ONI; species=MONS_ONI; data=crawl-ref/source/dat/mons/oni.yaml; desc=EN/ZH | keep |
 | `monster:MONS_BOMBARDIER_BEETLE` | current; exposure=ordinary; name=bombardier beetle→投弹甲虫; genus=MONS_BOMBARDIER_BEETLE; species=MONS_BOMBARDIER_BEETLE; data=crawl-ref/source/dat/mons/bombardier-beetle.yaml; desc=EN/ZH | keep |
 | `monster:MONS_WEEPING_SKULL` | current; exposure=ordinary; name=weeping skull→哭泣颅骨; genus=MONS_WEEPING_SKULL; species=MONS_WEEPING_SKULL; data=crawl-ref/source/dat/mons/weeping-skull.yaml; desc=EN/ZH | keep |
