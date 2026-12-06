@@ -2,7 +2,7 @@
 
 - 基线：`7e7e7e78f5ab7c7fc5f5ee458a205850510ad15c`
 - 术语表 SHA-256：`60191f701402899988385a072522c0558fb7335c5265ccec70fa90b5445ef3e0`
-- 清单 SHA-256：`e199110f3830e5a217ec87c0890cf817df6e2cfb2ecf7aaf251460fd6255981d`
+- 清单 SHA-256：`3baa122068bb87f521e6fb8ac075a87f4d0d969d052ce2e43065332e40cc0e58`
 - 身份总数：816（现行 692；兼容枚举 124）
 - 证据规则：每行绑定 enum 身份、生命周期、暴露类型、现行中英名称、genus/species、生产数据文件及描述存在性；完整原始字段由同一清单命令生成的 JSON 提供。
 - 终态规则：兼容枚举没有现行 `dat/mons` 定义或显示消费者，统一记为 `defer implementation`；现行项逐项对照后，未改动者为 `keep`，名称改动为 `adjust`，描述改动为 `retranslate`。
