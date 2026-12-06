@@ -2926,7 +2926,7 @@ _mon_hex_zap(ZAP_ILL_OMEN, BEAM_ILL_OMEN),
 
 {
     ZAP_PLINK,
-    "pebble",
+    N_("pebble"),
     new dicedef_calculator<1, 7, 1, 5>,
     new tohit_calculator<30, 1, 5>,
     nullptr,
