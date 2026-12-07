@@ -2966,7 +2966,11 @@ bool targeter_single_monster::valid_aim(coord_def a)
         return notify_fail("");
 
     if (hostile_only && mons_aligned(&you, mon))
-        return notify_fail(no_hostile_msg);
+    {
+        return notify_fail(no_hostile_msg.empty()
+                           ? T_("You can only target hostiles.")
+                           : no_hostile_msg);
+    }
 
     return true;
 }
