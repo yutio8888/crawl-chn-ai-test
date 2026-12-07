@@ -643,10 +643,10 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - name: Setup Gradle 9.5.0
+      - name: Setup Gradle 9.9.3
         uses: gradle/actions/setup-gradle@v3
         with:
-          gradle-version: 9.5.0
+          gradle-version: 9.9.3
       - name: Install Android SDK 36 and pinned NDK
         shell: bash
         run: |
@@ -654,7 +654,7 @@ jobs:
           sdk_root="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
           sdkmanager="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
           [[ -x "$sdkmanager" ]]
-          "$sdkmanager" --sdk_root="$sdk_root" "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358"
+          "$sdkmanager" --sdk_root="$sdk_root" "platforms;android-36" "build-tools;36.0.0" "ndk;30.0.16248370"
           [[ -f "$sdk_root/platforms/android-36/android.jar" ]]
           [[ -x "$sdk_root/build-tools/36.0.0/apksigner" ]]
       - name: Ensure version info
@@ -689,7 +689,7 @@ jobs:
         run: |
           set -euo pipefail
           sdk_root="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
-          readelf="$sdk_root/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf"
+          readelf="$sdk_root/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf"
           [[ -x "$readelf" ]]
           bash .claude/scripts/check_android_pcre_apk.sh \
             --apk crawl-ref/source/android-project/app/build/outputs/apk/debug/app-debug.apk \
@@ -790,7 +790,7 @@ jobs:
         run: |
           set -euo pipefail
           sdk_root="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
-          readelf="$sdk_root/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf"
+          readelf="$sdk_root/ndk/30.0.16248370/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf"
           [[ -x "$readelf" ]]
           bash .claude/scripts/check_android_pcre_apk.sh \
             --apk "stone_soup-${GITHUB_REF_NAME}-android.apk" \
