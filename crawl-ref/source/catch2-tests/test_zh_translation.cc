@@ -14089,3 +14089,53 @@ TEST_CASE("Plinking beam hits display the individual projectile in both language
         }
     }
 }
+
+TEST_CASE("0.35 remaining Chinese translation gaps stay fixed",
+          "[zh-translation]")
+{
+    init_properties();
+    init_monsters();
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    TranslationFixture translation(language,
+                                   language == lang_t::ZH ? "zh" : nullptr);
+    unwind_var<player> restore_player(you);
+    you = player();
+    you.species = SP_HUMAN;
+    you.hp = you.hp_max = 100;
+
+    SECTION("targeter_single_monster default hostile-only prompt translates")
+    {
+        scoped_monspeak_world world;
+        monster* ally = world.place(MONS_GOBLIN);
+        REQUIRE(ally != nullptr);
+        ally->base_attitude = ATT_FRIENDLY;
+
+        targeter_single_monster hitfunc;
+        CHECK_FALSE(hitfunc.valid_aim(ally->pos()));
+        if (language == lang_t::ZH)
+            CHECK(hitfunc.why_not == "你只能瞄准敌对目标。");
+        else
+            CHECK(hitfunc.why_not == "You can only target hostiles.");
+    }
+
+    SECTION("Gozag powers reflects Purchase Blessing in 0.35")
+    {
+        const string desc = getLongDescription("Gozag powers");
+        if (language == lang_t::ZH)
+        {
+            CHECK(desc.find("短期祝福") != string::npos);
+            CHECK(desc.find("即时药水效果") == string::npos);
+        }
+        else
+            CHECK(desc.find("short-term blessings") != string::npos);
+    }
+
+    SECTION("Partisan of Prune curse message uses updated weapon name")
+    {
+        const string msg = T_("The curse of the Prune grips you.");
+        if (language == lang_t::ZH)
+            CHECK(msg == "梅干阔头枪的诅咒攫住了你。");
+        else
+            CHECK(msg == "The curse of the Prune grips you.");
+    }
+}

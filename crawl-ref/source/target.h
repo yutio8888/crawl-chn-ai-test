@@ -807,7 +807,7 @@ class targeter_single_monster : public targeter_smite
 {
 public:
     targeter_single_monster(bool hostile_only = true,
-                            string no_hostile_message = "You can only target hostiles.");
+                            string no_hostile_message = "");
     bool valid_aim(coord_def a) override;
 
 private:

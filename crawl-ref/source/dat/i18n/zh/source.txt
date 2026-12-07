@@ -18277,7 +18277,7 @@ A demonic guardian appears!
 一个恶魔守护者出现了！
 %%%%
 The curse of the Prune grips you.
-梅干长柄刀的诅咒攫住了你。
+梅干阔头枪的诅咒攫住了你。
 %%%%
 You cannot enter the water in your current form.
 你当前形态下无法进入水中。
@@ -44089,6 +44089,9 @@ There's nothing to be tempered there.
 %%%%
 You cannot target a construct which is already augmented.
 你无法以已经强化的构装体为目标。
+%%%%
+You can only target hostiles.
+你只能瞄准敌对目标。
 %%%%
 You can only target your own Forgecraft constructs.
 你只能选择自己用锻造系法术制造的构装体。
