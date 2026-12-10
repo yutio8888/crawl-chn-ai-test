@@ -649,6 +649,36 @@ const char* brand_type_name(brand_type brand, bool terse)
         return terse ? C_("weapon brand terse", "drain")
                      : C_("weapon brand full name", "draining");
     }
+    if (brand == SPWPN_FLAMING)
+    {
+        return terse ? C_("weapon brand terse", "flame")
+                     : C_("weapon brand full name", "flaming");
+    }
+    if (brand == SPWPN_FREEZING)
+    {
+        return terse ? C_("weapon brand terse", "freeze")
+                     : C_("weapon brand full name", "freezing");
+    }
+    if (brand == SPWPN_HOLY_WRATH)
+    {
+        return terse ? C_("weapon brand terse", "holy")
+                     : C_("weapon brand full name", "holy wrath");
+    }
+    if (brand == SPWPN_ELECTROCUTION)
+    {
+        return terse ? C_("weapon brand terse", "elec")
+                     : C_("weapon brand full name", "electrocution");
+    }
+    if (brand == SPWPN_ACID)
+    {
+        return terse ? C_("weapon brand terse", "acid")
+                     : C_("weapon brand full name", "acid");
+    }
+    if (brand == SPWPN_WEAKNESS)
+    {
+        return terse ? C_("weapon brand terse", "weak")
+                     : C_("weapon brand full name", "weakness");
+    }
 
     return T_(terse ? weapon_brands_terse[brand]
                     : weapon_brands_verbose[brand]);
@@ -661,6 +691,12 @@ const char* brand_type_adj(brand_type brand)
 
     if (brand == SPWPN_DRAINING)
         return C_("weapon brand adjective", "draining");
+    if (brand == SPWPN_HOLY_WRATH)
+        return C_("weapon brand adjective", "holy");
+    if (brand == SPWPN_ELECTROCUTION)
+        return C_("weapon brand adjective", "electric");
+    if (brand == SPWPN_SPEED)
+        return C_("weapon brand adjective", "fast");
 
     return T_(weapon_brands_adj[brand]);
 }
@@ -2003,8 +2039,9 @@ string item_def::name_aux(description_level_type desc, bool terse, bool ident,
             }
         }
 
-        // Structural: ZH puts ego before base name; EN puts it after.
+        // Full Chinese names use an ego prefix. Compact labels use braces.
         {
+            const bool prefix_ego = Options.language == lang_t::ZH && !terse;
             string ego_str;
             if (identified && !dbname && !qualname && !is_artefact(*this))
             {
@@ -2012,23 +2049,22 @@ string item_def::name_aux(description_level_type desc, bool terse, bool ident,
 
                 if (sparm != SPARM_NORMAL)
                 {
-                    if (!terse && Options.language != lang_t::ZH)
-                        ego_str = string(" of ") + armour_ego_name(*this, terse);
-                    else if (terse && Options.language != lang_t::ZH)
+                    if (terse)
                         ego_str = string(" {") + armour_ego_name(*this, terse) + "}";
-                    else if (Options.language == lang_t::ZH)
+                    else if (prefix_ego)
                         ego_str = make_stringf(C_("item ego prefix", "of %s"),
                                                armour_ego_name(*this, terse));
+                    else
+                        ego_str = string(" of ") + armour_ego_name(*this, terse);
                 }
             }
 
-            if (Options.language == lang_t::ZH && !ego_str.empty())
-                buff << ego_str; // ego before base name in Chinese
+            if (prefix_ego)
+                buff << ego_str;
 
             buff << item_base_name(*this);
 
-            // EN only: ego after base name
-            if (Options.language != lang_t::ZH && !ego_str.empty())
+            if (!prefix_ego)
                 buff << ego_str;
         }
 
