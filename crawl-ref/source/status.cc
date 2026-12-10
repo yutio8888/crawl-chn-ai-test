@@ -162,24 +162,23 @@ static int _dur_colour(int exp_colour, bool expiring)
     }
 }
 
+// Keep the English @: key for Lua even when the short text is localized.
+static void _set_short_status(status_info& inf, const char* key)
+{
+    if (inf.short_db_key.empty())
+        inf.short_db_key = key;
+    inf.short_text = C_("status", key);
+}
+
 static void _mark_expiring(status_info& inf, bool expiring)
 {
     inf.is_expiring = expiring;
     if (expiring)
     {
         if (!inf.short_text.empty())
-        {
-            // Keep the canonical English key separate from display suffixes.
-            if (inf.short_db_key.empty())
-                inf.short_db_key = inf.short_text + " (expiring)";
-            inf.short_text = string(C_("status", inf.short_text.c_str()))
-                             + T_(" (expiring)");
-        }
+            inf.short_text += T_(" (expiring)");
         if (!inf.long_text.empty())
-        {
-            inf.long_text = string(T_("Expiring: "))
-                            + C_("status", inf.long_text.c_str());
-        }
+            inf.long_text = string(T_("Expiring: ")) + inf.long_text;
     }
 }
 
@@ -207,11 +206,13 @@ static bool _fill_inf_from_ddef(duration_type dur, status_info& inf)
     inf.light_text   = C_("status", ddef->light_text);
     inf.short_text   = C_("status", same_label ? ddef->light_text
                                                : ddef->short_text);
-    inf.long_text    = T_(ddef->long_text);
-    if (ddef->duration_has_flag(D_EXPIRES))
+    const bool can_expire = ddef->duration_has_flag(D_EXPIRES);
+    const bool expiring = can_expire && dur_expiring(dur);
+    inf.long_text = C_("status", ddef->long_text);
+    if (can_expire)
     {
-        inf.light_colour = _dur_colour(inf.light_colour, dur_expiring(dur));
-        _mark_expiring(inf, dur_expiring(dur));
+        inf.light_colour = _dur_colour(inf.light_colour, expiring);
+        _mark_expiring(inf, expiring);
     }
 
     return true;
@@ -277,7 +278,7 @@ bool fill_status_info(int status, status_info& inf)
         const string key = comma_separated_line(stat_keys.begin(), stat_keys.end(),
                                                 " and ", ", ");
 
-        inf.light_text   = T_("Crippled");
+        inf.light_text   = C_("status", "Crippled");
         inf.db_key       = "Crippled";
         inf.light_colour = LIGHTRED;
         inf.short_db_key = make_stringf("lost %s", key.c_str());
@@ -296,7 +297,7 @@ bool fill_status_info(int status, status_info& inf)
             break;
         }
 
-        inf.light_text = T_("Breath");
+        inf.light_text = C_("status", "Breath");
         inf.db_key     = "Breath";
 
         const int num = draconian_breath_uses_available();
@@ -322,7 +323,7 @@ bool fill_status_info(int status, status_info& inf)
             if (yred_cannot_light_torch_reason().empty())
             {
                 inf.light_colour = DARKGRAY;
-                inf.light_text = T_("Torch");
+                inf.light_text = C_("status", "Torch");
                 inf.db_key     = "Torch";
             }
         }
@@ -336,7 +337,7 @@ bool fill_status_info(int status, status_info& inf)
                                     yred_get_torch_power());
             }
             else
-                inf.light_text = T_("Torch");
+                inf.light_text = C_("status", "Torch");
 
             inf.db_key     = "Torch";
             inf.short_db_key = "lit torch";
@@ -385,10 +386,10 @@ bool fill_status_info(int status, status_info& inf)
                 && you.props.exists(RENOUNCE_POTIONS_TIMER_KEY)))
         {
             inf.light_colour = !you.can_drink(false) ? DARKGREY : RED;
-            inf.light_text   = T_("-Potion");
+            inf.light_text   = C_("status", "-Potion");
             inf.db_key       = "-Potion";
             inf.short_db_key = "unable to drink";
-            inf.short_text   = T_("unable to drink");
+            inf.short_text   = C_("status", "unable to drink");
             inf.long_text    = T_("You cannot drink potions.");
         }
         break;
@@ -413,10 +414,10 @@ bool fill_status_info(int status, status_info& inf)
         if (you.beheld())
         {
             inf.light_colour = RED;
-            inf.light_text   = T_("Mesm");
+            inf.light_text   = C_("status", "Mesm");
             inf.db_key       = "Mesm";
             inf.short_db_key = "mesmerised";
-            inf.short_text   = T_("mesmerised");
+            inf.short_text   = C_("status", "mesmerised");
             inf.long_text    = T_("You are mesmerised.");
         }
         break;
@@ -426,10 +427,10 @@ bool fill_status_info(int status, status_info& inf)
             && you.elapsed_time > 0)
         {
             inf.light_colour = WHITE;
-            inf.light_text   = T_("Peek");
+            inf.light_text   = C_("status", "Peek");
             inf.db_key       = "Peek";
             inf.short_db_key = "peeking";
-            inf.short_text   = T_("peeking");
+            inf.short_text   = C_("status", "peeking");
             inf.long_text    = T_("You are peeking down the stairs.");
         }
         break;
@@ -442,7 +443,7 @@ bool fill_status_info(int status, status_info& inf)
         if (you.backlit())
         {
             inf.short_db_key = "glowing";
-            inf.short_text = T_("glowing");
+            inf.short_text = C_("status", "glowing");
             inf.long_text  = T_("You are glowing.");
         }
         break;
@@ -460,10 +461,9 @@ bool fill_status_info(int status, status_info& inf)
         if (you.attribute[ATTR_HELD])
         {
             inf.light_colour = RED;
-            inf.light_text   = T_("Held");
+            inf.light_text   = C_("status", "Held");
             inf.db_key       = "Held";
-            inf.short_db_key = "held";
-            inf.short_text   = T_("held");
+            _set_short_status(inf, NC_("status", "held"));
             inf.long_text    = make_stringf(C_("status", "You are %s."), held_status());
         }
         break;
@@ -569,15 +569,15 @@ bool fill_status_info(int status, status_info& inf)
             ASSERT(cstr);
 
             inf.light_colour = YELLOW;
-            inf.light_text   = T_("Constr");
+            inf.light_text   = C_("status", "Constr");
             inf.db_key       = "Constr";
 
             if (you.constricted_type == CONSTRICT_ROOTS)
-                inf.short_text   = "constricted (roots)";
+                _set_short_status(inf, NC_("status", "constricted (roots)"));
             else if (you.constricted_type == CONSTRICT_BVC)
-                inf.short_text   = "constricted (zombie hands)";
+                _set_short_status(inf, NC_("status", "constricted (zombie hands)"));
             else
-                inf.short_text   = "constricted";
+                _set_short_status(inf, NC_("status", "constricted"));
         }
         break;
 
@@ -593,16 +593,16 @@ bool fill_status_info(int status, status_info& inf)
             if (Options.equip_bar)
             {
                 inf.light_colour = LIGHTRED;
-                inf.light_text   = T_("Sil");
+                inf.light_text   = C_("status", "Sil");
                 inf.db_key       = "Sil";
             }
-            inf.short_text   = "silenced";
-            inf.long_text    = "You are silenced.";
+            _set_short_status(inf, NC_("status", "silenced"));
+            inf.long_text    = C_("status", "You are silenced.");
         }
         if (Options.equip_bar && you.duration[DUR_SILENCE])
         {
             inf.light_colour = LIGHTMAGENTA;
-            inf.light_text = T_("Sil");
+            inf.light_text = C_("status", "Sil");
             inf.db_key     = "Sil";
         }
         break;
@@ -614,8 +614,8 @@ bool fill_status_info(int status, status_info& inf)
             inf.light_text
                = make_stringf(T_("Lash (%u)"),
                               you.attribute[ATTR_SERPENTS_LASH]);
-            inf.short_text = "serpent's lash";
-            inf.long_text = "You are moving at supernatural speed.";
+            _set_short_status(inf, NC_("status", "serpent's lash"));
+            inf.long_text = C_("status", "You are moving at supernatural speed.");
         }
         break;
 
@@ -677,17 +677,17 @@ bool fill_status_info(int status, status_info& inf)
         if (intensity >= 13)
         {
             inf.light_colour = LIGHTRED;
-            inf.light_text = T_("Fire++");
+            inf.light_text = C_("status", "Fire++");
             inf.db_key     = "Fire++";
         }
         else if (intensity > 7)
         {
-            inf.light_text = T_("Fire+");
+            inf.light_text = C_("status", "Fire+");
             inf.db_key     = "Fire+";
         }
         else
         {
-            inf.light_text = T_("Fire");
+            inf.light_text = C_("status", "Fire");
             inf.db_key     = "Fire";
         }
         break;
@@ -697,7 +697,7 @@ bool fill_status_info(int status, status_info& inf)
         if (env.level_state & LSTATE_BEOGH && can_convert_to_beogh())
         {
             inf.light_colour = WHITE;
-            inf.light_text = T_("Beogh");
+            inf.light_text = C_("status", "Beogh");
             inf.db_key     = "Beogh";
         }
         break;
@@ -705,7 +705,7 @@ bool fill_status_info(int status, status_info& inf)
     case DUR_FLOODED:
         inf.light_text  = C_("status", "Flooded");
         inf.db_key      = "Flooded";
-        inf.short_text  = "flooded lungs";
+        _set_short_status(inf, NC_("status", "flooded lungs"));
         inf.long_text   = make_stringf(T_("Your lungs are flooded with %s and you "
                                        "cannot breathe."),
                                        C_("flood substance", you.props[WATER_HOLD_SUBSTANCE_KEY].get_string().c_str()));
@@ -771,7 +771,7 @@ bool fill_status_info(int status, status_info& inf)
         if (you.digging)
         {
             inf.light_colour = WHITE;
-            inf.light_text   = T_("Dig");
+            inf.light_text   = C_("status", "Dig");
             inf.db_key       = "Dig";
         }
         break;
@@ -802,7 +802,7 @@ bool fill_status_info(int status, status_info& inf)
                                 (bribe >= 1000) ? LIGHTBLUE
                                                 : BLUE;
 
-            inf.light_text = T_("Bribe");
+            inf.light_text = C_("status", "Bribe");
             inf.db_key     = "Bribe";
             inf.short_db_key = make_stringf("bribing [%s]",
                 comma_separated_line(places.begin(), places.end(), ", ", ", ").c_str());
@@ -828,20 +828,20 @@ bool fill_status_info(int status, status_info& inf)
         if (horror >= HORROR_LVL_OVERWHELMING)
         {
             inf.light_colour = RED;
-            inf.short_text   = "overwhelmed with horror";
-            inf.long_text    = "Horror overwhelms you!";
+            _set_short_status(inf, NC_("status", "overwhelmed with horror"));
+            inf.long_text    = C_("status", "Horror overwhelms you!");
         }
         else if (horror >= HORROR_LVL_EXTREME)
         {
             inf.light_colour = LIGHTRED;
-            inf.short_text   = "extremely horrified";
-            inf.long_text    = "You are extremely horrified!";
+            _set_short_status(inf, NC_("status", "extremely horrified"));
+            inf.long_text    = C_("status", "You are extremely horrified!");
         }
         else if (horror)
         {
             inf.light_colour = YELLOW;
-            inf.short_text   = "horrified";
-            inf.long_text    = "You are horrified!";
+            _set_short_status(inf, NC_("status", "horrified"));
+            inf.long_text    = C_("status", "You are horrified!");
         }
         break;
     }
@@ -851,7 +851,7 @@ bool fill_status_info(int status, status_info& inf)
         cloud_type cloud = cloud_type_at(you.pos());
         if (Options.cloud_status && cloud != CLOUD_NONE)
         {
-            inf.light_text = T_("Cloud");
+            inf.light_text = C_("status", "Cloud");
             inf.db_key     = "Cloud";
             // TODO: make the colour based on the cloud's color; requires elemental
             // status lights, though.
@@ -867,7 +867,7 @@ bool fill_status_info(int status, status_info& inf)
         if (player_has_orb())
         {
             inf.light_colour = LIGHTMAGENTA;
-            inf.light_text = T_("Orb");
+            inf.light_text = C_("status", "Orb");
             inf.db_key     = "Orb";
         }
         else if (you.unrand_equipped(UNRAND_CHARLATANS_ORB))
@@ -879,7 +879,7 @@ bool fill_status_info(int status, status_info& inf)
         else if (orb_limits_translocation())
         {
             inf.light_colour = MAGENTA;
-            inf.light_text = T_("Orb");
+            inf.light_text = C_("status", "Orb");
             inf.db_key     = "Orb";
         }
 
@@ -899,10 +899,10 @@ bool fill_status_info(int status, status_info& inf)
         if (okawaru_duel_active())
         {
             inf.light_colour = WHITE;
-            inf.light_text   = T_("Duel");
+            inf.light_text   = C_("status", "Duel");
             inf.db_key       = "Duel";
-            inf.short_text   = "duelling";
-            inf.long_text    = "You are engaged in single combat.";
+            _set_short_status(inf, NC_("status", "duelling"));
+            inf.long_text    = C_("status", "You are engaged in single combat.");
         }
         break;
 
@@ -910,10 +910,10 @@ bool fill_status_info(int status, status_info& inf)
         if (canine_familiar_is_alive())
         {
             inf.light_colour = WHITE;
-            inf.light_text   = T_("Dog");
+            inf.light_text   = C_("status", "Dog");
             inf.db_key       = "Dog";
-            inf.short_text   = "inugami summoned";
-            inf.long_text    = "Your inugami has been summoned.";
+            _set_short_status(inf, NC_("status", "inugami summoned"));
+            inf.long_text    = C_("status", "Your inugami has been summoned.");
         }
         break;
 
@@ -925,8 +925,8 @@ bool fill_status_info(int status, status_info& inf)
             inf.light_colour = RED;
             inf.light_text   = T_("-Scroll");
             inf.db_key       = "-Scroll";
-            inf.short_text   = "unable to read";
-            inf.long_text    = "You cannot read scrolls.";
+            _set_short_status(inf, NC_("status", "unable to read"));
+            inf.long_text    = C_("status", "You cannot read scrolls.");
         }
         break;
 
@@ -940,10 +940,10 @@ bool fill_status_info(int status, status_info& inf)
             break;
         }
         inf.light_colour = RED;
-        inf.light_text   = T_("rF0");
+        inf.light_text   = C_("status", "rF0");
         inf.db_key       = "rF0";
-        inf.short_text   = "fire susceptible";
-        inf.long_text    = "You cannot resist fire.";
+        _set_short_status(inf, NC_("status", "fire susceptible"));
+        inf.long_text    = C_("status", "You cannot resist fire.");
         break;
 
     case STATUS_LOWERED_WL:
@@ -964,17 +964,16 @@ bool fill_status_info(int status, status_info& inf)
             && you.props[GRAVE_CLAW_CHARGES_KEY].get_int() == 0)
         {
             inf.light_colour = DARKGREY;
-            inf.light_text = T_("-GClaw");
+            inf.light_text = C_("status", "-GClaw");
             inf.db_key     = "-GClaw";
         }
         break;
 
     case DUR_GROWING_DESTRUCTION:
     {
-        inf.light_text = "Destr";
         const int stacks = you.props[MAKHLEB_ATROCITY_STACKS_KEY].get_int();
-        for (int i = 0; i < stacks - 1; ++i)
-            inf.light_text += "+";
+        const string light = "Destr" + string(max(stacks - 1, 0), '+');
+        inf.light_text = C_("status", light.c_str());
         if (stacks == MAKHLEB_ATROCITY_MAX_STACKS)
             inf.light_colour = LIGHTBLUE;
     }
@@ -984,7 +983,7 @@ bool fill_status_info(int status, status_info& inf)
     {
         if (player_in_branch(BRANCH_CRUCIBLE))
         {
-            inf.light_text = T_("Pact");
+            inf.light_text = C_("status", "Pact");
             inf.db_key     = "Pact";
             const int debt = you.props[MAKHLEB_CRUCIBLE_DEBT_KEY].get_int();
             if (debt > 20)
@@ -1010,7 +1009,7 @@ bool fill_status_info(int status, status_info& inf)
         if (paragon_defense_bonus_active())
         {
             inf.light_colour = WHITE;
-            inf.light_text = T_("Protected");
+            inf.light_text = C_("status", "Protected");
             inf.db_key     = "Protected";
         }
         break;
@@ -1018,10 +1017,10 @@ bool fill_status_info(int status, status_info& inf)
 
     case DUR_FORTRESS_BLAST_TIMER:
         inf.light_colour = WHITE;
-        inf.light_text = T_("Blast") + string(max(0, (40 - you.duration[DUR_FORTRESS_BLAST_TIMER]) / 10), '.');
+        inf.light_text = C_("status", "Blast") + string(max(0, (40 - you.duration[DUR_FORTRESS_BLAST_TIMER]) / 10), '.');
         inf.db_key     = "Blast";
         inf.short_db_key = "fortress blast";
-        inf.short_text = T_("fortress blast");
+        inf.short_text = C_("status", "fortress blast");
         inf.long_text = T_("Preparing a Fortress Blast.");
         break;
 
@@ -1031,8 +1030,8 @@ bool fill_status_info(int status, status_info& inf)
             inf.light_text   = T_("!Tele!");
             inf.db_key       = "!Tele!";
             inf.light_colour = RED;
-            inf.short_text   = "teleporting to hostiles";
-            inf.long_text    = "You are about to teleport to other enemies.";
+            _set_short_status(inf, NC_("status", "teleporting to hostiles"));
+            inf.long_text    = C_("status", "You are about to teleport to other enemies.");
         }
         break;
 
@@ -1087,16 +1086,16 @@ bool fill_status_info(int status, status_info& inf)
                 && !you.duration[DUR_SHROUD_TIMEOUT])
         {
             inf.light_colour = GREEN;
-            inf.light_text   = T_("Shroud");
+            inf.light_text   = C_("status", "Shroud");
             inf.db_key       = "Shroud";
-            inf.short_text   = "slimy shroud";
+            _set_short_status(inf, NC_("status", "slimy shroud"));
         }
         break;
 
     case STATUS_OSTRACISM:
         if (you.attribute[ATTR_OSTRACISM] > 0)
         {
-            inf.light_text = T_("Ostracised");
+            inf.light_text = C_("status", "Ostracised");
             inf.db_key     = "Ostracised";
             if (!god_cares_about_ostracism())
                 inf.light_colour = DARKGREY;
@@ -1119,7 +1118,7 @@ bool fill_status_info(int status, status_info& inf)
             else
                 inf.light_colour = RED;
 
-            inf.light_text = T_("Tesseract");
+            inf.light_text = C_("status", "Tesseract");
             inf.db_key     = "Tesseract";
         }
         break;
@@ -1128,7 +1127,7 @@ bool fill_status_info(int status, status_info& inf)
         if (you.sunder_is_ready())
         {
             inf.light_colour = WHITE;
-            inf.light_text = T_("Sunder");
+            inf.light_text = C_("status", "Sunder");
             inf.db_key     = "Sunder";
         }
         break;
@@ -1152,7 +1151,7 @@ bool fill_status_info(int status, status_info& inf)
     {
         if (you.form == transformation::jademantle && you.props.exists(JADEMANTLE_CRYSTAL_KEY))
         {
-            inf.light_text = NC_("status", "Crystals");
+            inf.light_text = C_("status", "Crystals");
             inf.db_key = "Crystals";
             inf.light_colour = LIGHTGREEN;
 
@@ -1172,7 +1171,7 @@ bool fill_status_info(int status, status_info& inf)
         {
             if (you.props.exists(HYPNOGECKO_LOST_TAIL_KEY))
             {
-                inf.light_text = NC_("status", "-Tail");
+                inf.light_text = C_("status", "-Tail");
                 inf.db_key = "-Tail";
                 inf.light_colour = YELLOW;
             }
@@ -1183,7 +1182,7 @@ bool fill_status_info(int status, status_info& inf)
     {
         cloud_struct dummy;
         dummy.type = mistmane_cloud_type(static_cast<potion_type>(you.props[MISTMANE_VAPOUR_KEY].get_int()));
-        inf.light_text = NC_("status", "Vapour");
+        inf.light_text = C_("status", "Vapour");
         inf.db_key = "Vapour";
         inf.light_colour = element_colour(get_cloud_colour(dummy), you.pos(), true);
         {
@@ -1216,9 +1215,9 @@ bool fill_status_info(int status, status_info& inf)
             && you.props.exists(XOM_DISGUISE_RECOVERY_KEY))
         {
             inf.db_key = "-Disguise";
-            inf.light_text = "-Disguise";
+            inf.light_text = C_("status", "-Disguise");
             inf.light_colour = YELLOW;
-            inf.short_text = "on disguise cooldown";
+            _set_short_status(inf, NC_("status", "on disguise cooldown"));
         }
         break;
 
@@ -1226,7 +1225,7 @@ bool fill_status_info(int status, status_info& inf)
         if (!found)
         {
             inf.light_colour = RED;
-            inf.light_text   = T_("Missing");
+            inf.light_text   = C_("status", "Missing");
             inf.db_key       = "Missing";
             inf.short_text   = "missing status";
             inf.long_text    = "Missing status description.";
@@ -1234,18 +1233,6 @@ bool fill_status_info(int status, status_info& inf)
         }
         else
             break;
-    }
-    // Translate any remaining English text for Chinese mode
-    if (inf.short_db_key.empty())
-        inf.short_db_key = inf.short_text;
-    if (Options.language == lang_t::ZH)
-    {
-        if (!inf.light_text.empty())
-            inf.light_text = C_("status", inf.light_text.c_str());
-        if (!inf.short_text.empty())
-            inf.short_text = C_("status", inf.short_text.c_str());
-        if (!inf.long_text.empty())
-            inf.long_text = C_("status", inf.long_text.c_str());
     }
     return true;
 }
@@ -1317,7 +1304,7 @@ static void _describe_zot(status_info& inf)
     if (lvl > 0)
     {
         inf.short_db_key = "bezotted";
-        inf.short_text = T_("bezotted");
+        inf.short_text = C_("status", "bezotted");
         inf.long_text = T_("Zot is approaching!");
     }
     else if (!Options.always_show_zot && !you.has_mutation(MUT_SHORT_LIFESPAN)
@@ -1383,24 +1370,24 @@ static void _describe_rev(status_info& inf)
             inf.light_colour = BLUE;
             inf.light_text   = C_("status", "Rev");
             inf.db_key       = "Rev";
-            inf.short_text   = "revving";
-            inf.long_text    = "You're starting to limber up.";
+            _set_short_status(inf, NC_("status", "revving"));
+            inf.long_text    = C_("status", "You're starting to limber up.");
             return;
 
         case 2:
             inf.light_colour = LIGHTBLUE;
-            inf.light_text   = T_("Rev+");
+            inf.light_text   = C_("status", "Rev+");
             inf.db_key       = "Rev";
-            inf.short_text   = "revving";
-            inf.long_text    = "You're limbering up.";
+            _set_short_status(inf, NC_("status", "revving"));
+            inf.long_text    = C_("status", "You're limbering up.");
             return;
 
         case 3:
             inf.light_colour = WHITE;
-            inf.light_text   = T_("Rev*");
+            inf.light_text   = C_("status", "Rev*");
             inf.db_key       = "Rev";
-            inf.short_text   = "revved";
-            inf.long_text    = "You're fully limbered up.";
+            _set_short_status(inf, NC_("status", "revved"));
+            inf.long_text    = C_("status", "You're fully limbered up.");
             return;
     }
 }
@@ -1409,20 +1396,23 @@ static void _describe_regen(status_info& inf)
 {
     if (you.duration[DUR_TROGS_HAND])
     {
-        inf.light_colour = _dur_colour(BLUE, dur_expiring(DUR_TROGS_HAND));
-        inf.light_text = T_("Regen Will++");
+        const bool expiring = dur_expiring(DUR_TROGS_HAND);
+        inf.light_colour = _dur_colour(BLUE, expiring);
+        inf.light_text = C_("status", "Regen Will++");
         inf.db_key     = "Regen Will++";
-        inf.short_text = "regenerating";
-        inf.long_text  = "You are regenerating.";
-        _mark_expiring(inf, dur_expiring(DUR_TROGS_HAND));
+        _set_short_status(inf, NC_("status", "regenerating"));
+        inf.long_text  = C_("status", "You are regenerating.");
+        if (expiring)
+            inf.short_db_key += " (expiring)";
+        _mark_expiring(inf, expiring);
     }
     else if (regeneration_is_inhibited())
     {
         inf.light_colour = RED;
         inf.light_text = T_("-Regen");
         inf.db_key     = "-Regen";
-        inf.short_text = "inhibited regen";
-        inf.long_text = "Your regeneration is inhibited by nearby monsters.";
+        _set_short_status(inf, NC_("status", "inhibited regen"));
+        inf.long_text = C_("status", "Your regeneration is inhibited by nearby monsters.");
     }
 }
 
@@ -1432,7 +1422,7 @@ static void _describe_poison(status_info& inf)
                                   : ((you.hp - max(0, poison_survival())) * 100 / you.hp);
     inf.light_colour = (player_res_poison(false) >= 3
                         ? DARKGREY : _bad_ench_colour(pois_perc, 35, 100));
-    inf.light_text   = T_("Pois");
+    inf.light_text   = C_("status", "Pois");
     inf.db_key       = "Pois";
     const char *const adj_key =
          (pois_perc >= 100) ? N_("lethally") :
@@ -1455,27 +1445,30 @@ static void _describe_speed(status_info& inf)
     if (slow && fast)
     {
         inf.light_colour = MAGENTA;
-        inf.light_text   = T_("Fast+Slow");
+        inf.light_text   = C_("status", "Fast+Slow");
         inf.db_key       = "Fast+Slow";
-        inf.short_text   = "hasted and slowed";
-        inf.long_text = "You are under both slowing and hasting effects.";
+        _set_short_status(inf, NC_("status", "hasted and slowed"));
+        inf.long_text = C_("status", "You are under both slowing and hasting effects.");
     }
     else if (slow)
     {
         inf.light_colour = RED;
         inf.light_text   = C_("status", "Slow");
         inf.db_key       = "Slow";
-        inf.short_text   = "slowed";
-        inf.long_text    = "You are slowed.";
+        _set_short_status(inf, NC_("status", "slowed"));
+        inf.long_text    = C_("status", "You are slowed.");
     }
     else if (fast)
     {
-        inf.light_colour = _dur_colour(BLUE, dur_expiring(DUR_HASTE));
-        inf.light_text   = T_("Fast");
+        const bool expiring = dur_expiring(DUR_HASTE);
+        inf.light_colour = _dur_colour(BLUE, expiring);
+        inf.light_text   = C_("status", "Fast");
         inf.db_key       = "Fast";
-        inf.short_text = "hasted";
-        inf.long_text = "Your actions are hasted.";
-        _mark_expiring(inf, dur_expiring(DUR_HASTE));
+        _set_short_status(inf, NC_("status", "hasted"));
+        inf.long_text = C_("status", "Your actions are hasted.");
+        if (expiring)
+            inf.short_db_key += " (expiring)";
+        _mark_expiring(inf, expiring);
     }
 }
 
@@ -1489,11 +1482,13 @@ static void _describe_airborne(status_info& inf)
     const bool emergency = you.props[EMERGENCY_FLIGHT_KEY].get_bool();
 
     inf.light_colour = perm ? WHITE : emergency ? LIGHTRED : BLUE;
-    inf.light_text   = T_("Fly");
+    inf.light_text   = C_("status", "Fly");
     inf.db_key       = "Fly";
-    inf.short_text   = "flying";
-    inf.long_text    = "You are flying.";
+    _set_short_status(inf, NC_("status", "flying"));
+    inf.long_text    = C_("status", "You are flying.");
     inf.light_colour = _dur_colour(inf.light_colour, expiring);
+    if (expiring)
+        inf.short_db_key += " (expiring)";
     _mark_expiring(inf, expiring);
 }
 
@@ -1512,7 +1507,7 @@ static void _describe_transform(status_info& inf)
     // short_name is the untranslated formdata identity, before status display
     // localization. Bat Swarm retains its historical TextDB stem.
     inf.db_key = you.form == transformation::bat_swarm ? "Swarm" : form->short_name;
-    inf.light_text = form->short_name;
+    inf.light_text = form->get_short_name();
     inf.short_text = form->get_long_name();
     inf.long_text = form->get_description();
 
@@ -1521,6 +1516,10 @@ static void _describe_transform(status_info& inf)
         ScopedLangEn english;
         inf.short_db_key = form->get_long_name();
     }
+    // Most forms return their English long name. Special forms can already
+    // return localized descriptions with dynamic values.
+    if (inf.short_text == inf.short_db_key)
+        inf.short_text = C_("status", inf.short_db_key.c_str());
     if (expire && !inf.short_db_key.empty())
         inf.short_db_key += " (expiring)";
     inf.light_colour = _dur_colour(GREEN, expire);
@@ -1543,7 +1542,7 @@ static void _describe_terrain(status_info& inf)
         break;
     case DNGN_LAVA:
         inf.light_colour = RED;
-        inf.light_text = T_("Lava");
+        inf.light_text = C_("status", "Lava");
         inf.db_key     = "Lava";
         break;
     default:
@@ -1557,7 +1556,7 @@ static void _describe_invisible(status_info& inf)
         return;
 
     inf.light_colour = _dur_colour(BLUE, dur_expiring(DUR_INVIS));
-    inf.light_text   = T_("Invis");
+    inf.light_text   = C_("status", "Invis");
     inf.db_key       = "Invis";
     inf.short_db_key = "invisible";
     inf.short_text = C_("status", "invisible");
@@ -1597,28 +1596,25 @@ static void _describe_channelled_spell(status_info& inf)
         // player's turn, which mostly happens in webtiles. Great!
         case SPELL_FLAME_WAVE:
             inf.light_colour = WHITE;
-            inf.light_text   = T_("Wave") + string(max(turns - 1, 0), '+');
+            inf.light_text   = C_("status", "Wave") + string(max(turns - 1, 0), '+');
             inf.db_key       = "Wave";
             break;
 
         case SPELL_SEARING_RAY:
             inf.light_colour = WHITE;
-            inf.light_text   = T_("Ray") + string(max(turns - 1, 0), '+');
+            inf.light_text   = C_("status", "Ray") + string(max(turns - 1, 0), '+');
             inf.db_key       = "Ray";
             break;
 
         case SPELL_MAXWELLS_COUPLING:
             inf.light_colour = LIGHTCYAN;
-            // Keep an owned display string and publish the raw English frame
-            // as the canonical key, so the shared status translation and the
-            // status.txt detail lookup both apply after this switch.
-            inf.light_text   = _charge_text();
-            inf.db_key       = inf.light_text;
+            inf.db_key       = _charge_text();
+            inf.light_text   = C_("status", inf.db_key.c_str());
             break;
 
         case SPELL_CLOCKWORK_BEE:
             inf.light_colour = CYAN;
-            inf.light_text = T_("Winding") + string(max(turns - 1, 0), '.');
+            inf.light_text = C_("status", "Winding") + string(max(turns - 1, 0), '.');
             inf.db_key     = "Winding";
             break;
 
