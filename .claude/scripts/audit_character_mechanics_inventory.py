@@ -369,13 +369,14 @@ def case_fragments(body, prefix):
 
 def status_display_literals(fragment):
     display = []
-    assignments = re.finditer(
-        r"\binf\.(light_text|short_text|long_text)\s*=\s*(.*?);",
+    statements = re.finditer(
+        r"(?:\binf\.(?:light_text|short_text|long_text)\s*=\s*"
+        r"|\b_set_short_status\s*\(\s*inf\s*,\s*)(.*?);",
         fragment,
         re.DOTALL,
     )
-    for assignment in assignments:
-        expression = assignment.group(2)
+    for statement in statements:
+        expression = statement.group(1)
         # C_ and deferred NC_ both carry a context argument, not display text.
         # Remove that argument only: a real key named "status" still counts.
         display_expression = re.sub(
