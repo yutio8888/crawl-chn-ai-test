@@ -972,8 +972,8 @@ bool fill_status_info(int status, status_info& inf)
     case DUR_GROWING_DESTRUCTION:
     {
         const int stacks = you.props[MAKHLEB_ATROCITY_STACKS_KEY].get_int();
-        const string light = "Destr" + string(max(stacks - 1, 0), '+');
-        inf.light_text = C_("status", light.c_str());
+        inf.light_text = string(C_("status", "Destr"))
+                         + string(max(stacks - 1, 0), '+');
         if (stacks == MAKHLEB_ATROCITY_MAX_STACKS)
             inf.light_colour = LIGHTBLUE;
     }

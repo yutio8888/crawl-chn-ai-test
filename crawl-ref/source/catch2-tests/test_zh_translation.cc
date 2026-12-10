@@ -12205,6 +12205,14 @@ TEST_CASE("Tier A status lights localize before adding countdowns",
     you.props[STICKY_FLAME_POWER_KEY] = 13;
     check_light(DUR_STICKY_FLAME, "Fire++", "Fire++", "着火++");
 
+    you.duration[DUR_GROWING_DESTRUCTION] = 100;
+    you.props[MAKHLEB_ATROCITY_STACKS_KEY] = 1;
+    check_light(DUR_GROWING_DESTRUCTION, "Destr", "Destr", "毁灭");
+    you.props[MAKHLEB_ATROCITY_STACKS_KEY] = 2;
+    check_light(DUR_GROWING_DESTRUCTION, "Destr", "Destr+", "毁灭+");
+    you.props[MAKHLEB_ATROCITY_STACKS_KEY] = 3;
+    check_light(DUR_GROWING_DESTRUCTION, "Destr", "Destr++", "毁灭++");
+
     you.duration[DUR_HASTE] = 100;
     const auto fast = check_light(STATUS_SPEED, "Fast", "Fast", "加速");
     CHECK(fast.short_db_key == "hasted");
