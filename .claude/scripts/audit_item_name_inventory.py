@@ -1579,7 +1579,9 @@ def unrand_rows(db, source_db, base_db, base_source_db, review_base):
         "ghost crab claws", 'giant spiked club "carina at dusk"',
         "hana's scimitar", "ice dragon arcanist's scales",
         'lance "wyrmbane"',  # D-B-023: approved lance terminology.
-        'morningstar "eos"', "partisan of prune", "staff of five virtues",
+        'morningstar "eos"',
+        'pair of quick blades "gyre" and "gimble"',  # D-C-120: name order.
+        "partisan of prune", "staff of five virtues",
         "stagehand's sword", "swamp witch's dragon scales", "sword of cerebov",
     }
     if changed_names != expected_changed_names:
@@ -1589,6 +1591,7 @@ def unrand_rows(db, source_db, base_db, base_source_db, review_base):
         )
     adjust_names = {
         "partisan of prune", 'morningstar "eos"', 'lance "wyrmbane"',
+        'pair of quick blades "gyre" and "gimble"',
     }
 
     rows = []
