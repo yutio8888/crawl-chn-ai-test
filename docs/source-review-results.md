@@ -18723,3 +18723,26 @@ PT37、PT41、PT43 仅修中文显示接缝，没有新术语或源键：衍生�
 ## 2026-11-12 抽检修正
 
 S03：盟友命令首列统一为第15显示列（前缀14格），s/f统一为第39列；S04：改为“你身上的光芒更亮了。”；S25：玩家鬼魂括注 ghost 改为“鬼魂”，spectre 保持“幽灵”（D-C-113）。
+
+## 第三批 B2-a 现行 SourceDB 与生产消费者
+
+本节记录 D-C-133 的现行采用值和对应入口。前文审核终态保留在各次冻结清单中。
+
+| 项目 | 现行键与译名 | 直接消费者 |
+|---|---|---|
+| P1-S01 | Sap Magic → 法术阻滞，`status\|Sap` → 阻滞，`status\|magic-sapped`、`magic-sapped` → 施法受阻 | 施加、加重、阻止后续施法及消散文案，怪物检视，解除药水，状态灯、顶栏和帮助。 |
+| P1-S02 | Stunning Burst → 麻痹电爆 | 法术与射线名称，怪物发射一股电流的消息。 |
+| P1-S03 | Shock → 电击术 | 气元素使背景、法术列表和详情、先祖元素师升级。 |
+| P1-S04 | Mindburst → 心智爆裂 | 法术、魔杖与伤害类型。 |
+| P1-S05 | Gloom → 阴霾，thick gloom → 浓重阴霾 | 法术、云名及怪物被阴霾笼罩消息。 |
+| P1-S06 | Hellfire Court → 地狱火宫廷 | 法术和阿斯摩蒂斯权杖效果名称。 |
+| P1-S07 | Vex、`status\|Vexed`、`flag short\|vexed` → 烦乱，`flag long\|lashing out in frustration` → 狂躁乱击 | 法术、玩家状态及怪物长短状态。 |
+| P1-S08 | Pyrrhic Recollection → 燃忆追思，`flag short\|ablaze` → 燃忆，`flag long\|ablaze with memories` → 燃忆施法 | 无名氏法术和怪物检视，实际点燃记忆的消息仍显示获得的法术。 |
+| P1-S09 | Ignition → 燃爆 | 法术标题，爆炸射线按原意显示为火球。 |
+| P1-S10 | Fulsome Fusillade → 试剂倾射，`status\|Fusillade` → 倾射，`status\|raining reagents` → 正在倾射试剂 | 状态、法力不足、施放及结束消息。 |
+| P1-W01 | `status\|revving` → 暖机中，`status\|revved` → 暖机完毕，RevGuard → 暖机护卫 | 三档状态说明和顶栏，护甲及施法法力消耗说明。 |
+| P1-W02 | `status\|fire susceptible` → 无法抗火，`status\|fire vulnerable` → 火焰易伤 | 两种火抗机制说明，`topbar status` 分别显示 rF0 和 rF-。 |
+| P1-W03 | `status\|Phobia (-%d)` → 幽闭(-%d)，`status\|Phobia` → 幽闭 | 状态灯与顶栏保留数值，帮助使用无数值标题。 |
+| P1-W04 | `status\|enshackling` → 镣铐领域 | 持续状态短名、长说明及帮助。 |
+| P1-W05 | flagged portal → 挂旗传送门 | 堡垒入口地形显示和检查。 |
+| P1-W06 | sparks → 电火花 | 电火花云雾显示与检查，Lua 和 TextDB 名称保持英文。 |

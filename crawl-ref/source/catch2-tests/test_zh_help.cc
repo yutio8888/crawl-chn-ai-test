@@ -1395,6 +1395,14 @@ TEST_CASE("zh-help: status and passive rows agree with their selected titles",
     } entries[] = {
         {LOOKUP_HELP_STATUS, "Jinx", "厄灵"},
         {LOOKUP_HELP_STATUS, "Ruin", "破灭"},
+        {LOOKUP_HELP_STATUS, "Sap", "阻滞"},
+        {LOOKUP_HELP_STATUS, "Fusillade", "倾射"},
+        {LOOKUP_HELP_STATUS, "Rev", "暖机"},
+        {LOOKUP_HELP_STATUS, "Rev+", "暖机+"},
+        {LOOKUP_HELP_STATUS, "Rev*", "暖机*"},
+        {LOOKUP_HELP_STATUS, "Phobia", "幽闭"},
+        {LOOKUP_HELP_STATUS, "Shackles", "镣铐"},
+        {LOOKUP_HELP_STATUS, "Vexed", "烦乱"},
         {LOOKUP_HELP_STATUS, "Ostracised", "神恩隔绝"},
         {LOOKUP_HELP_STATUS, "Destr", "毁灭"},
         {LOOKUP_HELP_STATUS, "Destr+", "毁灭+"},
@@ -1432,6 +1440,53 @@ TEST_CASE("zh-help: status and passive rows agree with their selected titles",
             REQUIRE_FALSE(info.body.str().empty());
             CHECK(info.body.str() == getLongDescription(canonical_key));
         }
+    }
+}
+
+TEST_CASE("Tier B2-a spell lookup keeps English keys and localized titles",
+          "[zh-help][tier-b2a][menu-display]")
+{
+    init_spell_descs();
+    init_spell_name_cache();
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    const bool zh = language == lang_t::ZH;
+    TranslationFixture translation(language, zh ? "zh" : nullptr);
+
+    const struct
+    {
+        spell_type spell;
+        const char* en;
+        const char* zh;
+    } spells[] = {
+        {SPELL_SAP_MAGIC, "Sap Magic", "法术阻滞"},
+        {SPELL_STUNNING_BURST, "Stunning Burst", "麻痹电爆"},
+        {SPELL_SHOCK, "Shock", "电击术"},
+        {SPELL_MINDBURST, "Mindburst", "心智爆裂"},
+        {SPELL_GLOOM, "Gloom", "阴霾"},
+        {SPELL_HELLFIRE_COURT, "Hellfire Court", "地狱火宫廷"},
+        {SPELL_VEX, "Vex", "烦乱"},
+        {SPELL_PYRRHIC_RECOLLECTION, "Pyrrhic Recollection", "燃忆追思"},
+        {SPELL_IGNITION, "Ignition", "燃爆"},
+        {SPELL_FULSOME_FUSILLADE, "Fulsome Fusillade", "试剂倾射"},
+    };
+    for (const auto& entry : spells)
+    {
+        CAPTURE(entry.en, zh);
+        const string name = lowercase_string(entry.en);
+        const string key = name + " spell";
+        const auto keys = lookup_help_matching_keys(LOOKUP_HELP_SPELL, name);
+        REQUIRE(std::find(keys.begin(), keys.end(), key) != keys.end());
+        CHECK(string(spell_english_name(entry.spell)) == entry.en);
+        CHECK(spell_by_name(entry.en) == entry.spell);
+        CHECK(string(spell_title(entry.spell)) == (zh ? entry.zh : entry.en));
+
+        string label;
+        const auto info = lookup_help_text_entry_for_test(LOOKUP_HELP_SPELL, key, label);
+        CHECK(label == (zh ? entry.zh : entry.en));
+        CHECK(info.title == label);
+        const string body = getLongDescription(key);
+        REQUIRE_FALSE(body.empty());
+        CHECK(info.body.str().find(body) != string::npos);
     }
 }
 
@@ -1619,9 +1674,8 @@ TEST_CASE_METHOD(ZhTranslationFixture,
     REQUIRE(NUM_LOOKUP_HELP_TYPES == sizeof(english) / sizeof(*english));
     REQUIRE(NUM_LOOKUP_HELP_TYPES == sizeof(chinese) / sizeof(*chinese));
     const auto check_english_queries = [] {
-        // Spell recapping deliberately localizes the returned menu text.
         const auto keys = lookup_help_matching_keys(LOOKUP_HELP_SPELL, "magic dart");
-        const string expected = make_stringf(T_("%s spell"), spell_title(SPELL_MAGIC_DART));
+        const string expected = "magic dart spell";
         CHECK(std::find(keys.begin(), keys.end(), expected) != keys.end());
         CHECK_FALSE(getLongDescription("magic dart spell").empty());
         bool exact = false;
@@ -1645,13 +1699,10 @@ TEST_CASE_METHOD(ZhTranslationFixture,
             CHECK(lookup_help_type_name(lht) == english[i]);
             auto en_keys = lookup_help_matching_keys(lht, ".+");
             std::sort(en_keys.begin(), en_keys.end());
-            // These three recap functions already produce localized display
+            // These two recap functions already produce localized display
             // values. Other query lists retain their canonical English keys.
-            if (lht != LOOKUP_HELP_SPELL && lht != LOOKUP_HELP_ABILITY
-                && lht != LOOKUP_HELP_FEATURE)
-            {
+            if (lht != LOOKUP_HELP_ABILITY && lht != LOOKUP_HELP_FEATURE)
                 CHECK(en_keys == zh_keys);
-            }
             else
                 CHECK(en_keys.size() == zh_keys.size());
         }

@@ -664,7 +664,8 @@ bool fill_status_info(int status, status_info& inf)
             if (stacks > 0)
             {
                 inf.light_colour = LIGHTRED;
-                inf.light_text = make_stringf(T_("Phobia (-%d)"), stacks);
+                inf.light_text = make_stringf(C_("status", "Phobia (-%d)"), stacks);
+                inf.db_key = "Phobia";
             }
         }
     break;

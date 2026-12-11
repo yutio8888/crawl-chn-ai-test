@@ -595,24 +595,10 @@ static void _recap_item_keys(vector<string> &keys)
     }
 }
 
-/**
- * Fixup spell names. (Correcting capitalization, mainly.)
- *
- * @param[in,out] keys      A lowercased list of spell names.
- */
-static void _recap_spell_keys(vector<string> &keys)
+static spell_type _spell_from_lookup_key(string name)
 {
-    for (unsigned int i = 0, size = keys.size(); i < size; i++)
-    {
-        // Strip " spell" suffix safely (UTF-8 aware).
-        // strip_suffix checks ends_with before erasing, so it never cuts
-        // a multibyte character — unlike the old .substr(0, len-6) which
-        // blindly chops 6 bytes regardless of content.
-        strip_suffix(keys[i], " spell");
-        // then get the real name
-        keys[i] = make_stringf(T_("%s spell"),
-                               spell_title(spell_by_name(keys[i])));
-    }
+    strip_suffix(name, " spell");
+    return spell_by_name(name);
 }
 
 /**
@@ -811,9 +797,12 @@ static MenuEntry* _spell_menu_gen(char letter, const string &str, string &key)
 {
     MenuEntry* me = _simple_menu_gen(letter, str, key);
 
-    const spell_type spell = spell_by_name(str);
+    const spell_type spell = _spell_from_lookup_key(key);
     if (spell != SPELL_NO_SPELL)
+    {
+        me->text = spell_title(spell);
         me->add_tile(tile_def(tileidx_spell(spell)));
+    }
     me->colour = is_player_spell(spell) ? WHITE
                                         : DARKGREY; // monster-only
 
@@ -1223,15 +1212,10 @@ static int _describe_monster(const string &key, const string &suffix,
  * @param footer    A footer to append to the end of descriptions.
  * @return          The keypress the user made to exit.
  */
-static int _describe_spell(const string &key, const string &suffix,
+static int _describe_spell(const string &key, const string &/*suffix*/,
                              string /*footer*/)
 {
-    string spell_name = key;
-    if (!strip_suffix(spell_name, suffix))
-        spell_name = key.substr(0, key.size() - suffix.size());
-    spell_type spell = spell_by_name(spell_name, true);
-    if (spell == SPELL_NO_SPELL)
-        spell = spell_by_name(key, true);
+    const spell_type spell = _spell_from_lookup_key(key);
     ASSERT(spell != SPELL_NO_SPELL);
     describe_spell(spell);
     return 0;
@@ -1583,7 +1567,7 @@ static const vector<LookupType> lookup_types = {
     LookupType('M', "monster", NC_("lookup type", "monster"), nullptr, _monster_filter,
                _get_monster_keys, nullptr, nullptr,
                _describe_monster, lookup_type::toggleable_sort),
-    LookupType('S', "spell", NC_("lookup type", "spell"), _recap_spell_keys, _spell_filter,
+    LookupType('S', "spell", NC_("lookup type", "spell"), nullptr, _spell_filter,
                nullptr, nullptr, _spell_menu_gen,
                _describe_spell, lookup_type::db_suffix),
     LookupType('K', "skill", NC_("lookup type", "skill"), nullptr, nullptr,
@@ -1727,11 +1711,18 @@ vector<string> lookup_help_matching_keys(lookup_help_type lht, const string &reg
 describe_info lookup_help_text_entry_for_test(lookup_help_type lht, string key,
                                               string &label)
 {
-    ASSERT(lht == LOOKUP_HELP_STATUS || lht == LOOKUP_HELP_PASSIVE);
+    ASSERT(lht == LOOKUP_HELP_STATUS || lht == LOOKUP_HELP_PASSIVE
+           || lht == LOOKUP_HELP_SPELL);
     const auto &lookup = lookup_types[lht];
     const unique_ptr<MenuEntry> entry(lookup.make_menu_entry('a', key));
     label = entry->text;
     const string &selected_key = *static_cast<const string *>(entry->data);
+    if (lht == LOOKUP_HELP_SPELL)
+    {
+        describe_info inf;
+        get_spell_desc(_spell_from_lookup_key(selected_key), inf);
+        return inf;
+    }
     return _key_description(selected_key, lookup.suffix(), "", "", "");
 }
 

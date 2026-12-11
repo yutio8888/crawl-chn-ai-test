@@ -214,7 +214,7 @@ Throw Klown Pie cast
 %%%%
 Stunning Burst cast
 
-@The_monster@射出一道电脉冲，@projectile_target@。
+@The_monster@射出一股电流，@projectile_target@。
 %%%%
 Conjure Living Spells cast
 
