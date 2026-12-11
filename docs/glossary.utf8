@@ -574,11 +574,16 @@ Fire++	着火++	domain=status; source=EN/ZH; Scope / comment=着火强度状态�
 Fireball	火球	domain=spells; source=EN/ZH; 备注=✅；投掷会爆炸的火焰球
 FireExpos	火焰暴露	domain=items; source=EN/ZH; 依据 / 作用域=art-data.txt；火伤触发 exposed；decision=D-C-095
 FireWiz	火焰施法辅助	domain=items; source=EN/ZH; 依据 / 作用域=art-data.txt；提高火焰魔法成功率；decision=D-C-095
+flag long|ablaze with memories	燃忆施法	domain=status; source=EN/ZH; Scope / comment=无名氏点燃记忆的怪物检视标签；decision=D-C-133
+flag long|lashing out in frustration	狂躁乱击	domain=status; source=EN/ZH; Scope / comment=怪物检视标签；decision=D-C-133
 flag long|mute	失声	domain=status; source=EN/ZH; Scope / comment=怪物详情；decision=D-C-132
 flag long|radiating silence	散发沉默场	domain=status; source=EN/ZH; Scope / comment=怪物详情；decision=D-C-132
+flag short|ablaze	燃忆	domain=status; source=EN/ZH; Scope / comment=无名氏点燃记忆的怪物短标签；decision=D-C-133
 flag short|mute	失声	domain=status; source=EN/ZH; Scope / comment=辛使怪物永久失声；decision=D-C-132
 flag short|silencing	沉默场	domain=status; source=EN/ZH; Scope / comment=怪物主动产生的沉默场；decision=D-C-132
 flag short|unsilenced	免疫沉默	domain=status; source=EN/ZH; Scope / comment=怪物处于沉默场内仍可施法，长标签为“不受沉默影响”；decision=D-C-132
+flag short|vexed	烦乱	domain=status; source=EN/ZH; Scope / comment=怪物短标签；decision=D-C-133
+flagged portal	挂旗传送门	domain=core; source=EN/ZH; 依据 / 作用域=堡垒入口地形名与说明；decision=D-C-133
 flail	链枷	domain=items; source=EN/ZH; Scope / comment=weapon；武器名、物品与怪物说明统一；quotes.txt 文学引文中的“连枷”保留，因英文引文含 flail，故不设 reject= 扫描；decision=D-C-124
 Flame	火焰	domain=magic; source=EN/ZH; 状态=✅ 已确认（7 项现行；另有 3 项已移除兼容；复合标题允许“焰／烈焰”）
 Flame Tongue	火焰之舌	domain=spells; source=EN/ZH; 备注=⚠️ 已移除／TAG 34 兼容；暂缓术语；恢复时复审
@@ -636,7 +641,7 @@ Fugue	赋格	domain=status; source=EN/ZH; Scope / comment=DUR_FUGUE，含状态�
 Fugue of the Fallen	亡灵赋格	domain=spells; source=EN/ZH; 备注=✅
 Fulminant Prism	爆裂棱镜	domain=spells; source=EN/ZH; 备注=✅
 Fulsome Distillation	精华蒸馏	domain=spells; source=EN/ZH; 备注=⚠️ 已移除兼容；暂缓术语；恢复时复审
-Fulsome Fusillade	猛烈连射	domain=spells; source=EN/ZH; 备注=✅
+Fulsome Fusillade	试剂倾射	domain=spells; source=EN/ZH; 备注=✅；召唤并持续倾射炼金试剂；decision=D-C-133
 Funeral Dirge	葬礼哀歌	domain=spells; source=EN/ZH; 备注=✅
 fungal shambler	蹒跚菌怪	domain=monsters; source=EN/ZH; 依据 / 作用域=monsters.txt；吞噬活体后游荡的寄生菌；decision=D-C-095
 fungus-form	真菌形态	domain=magic; source=EN/ZH; 依据 / 作用域=fungus:long_name；A 档审核对齐状态灯“真菌”；D-C-098 原登记为“菌类形态”
@@ -677,7 +682,7 @@ glimmer	微光	domain=status; source=EN/ZH; 依据 / 作用域=cloud.cc / clouds
 Glimmer Dmg	微光伤害	domain=magic; source=EN/ZH; 依据 / 作用域=Vision 数据中的伤害标签；与 glimmer 云共用词根；decision=D-C-095
 glimmercast	微光施放	domain=mutations; source=EN/ZH; 依据 / 作用域=vision.yaml；把施法残余转为攻击；decision=D-C-095
 glimmering dart	微光飞镖	domain=combat; source=EN/ZH; 依据 / 作用域=zap-data.h 灵视攻击显示名；glimmer → 微光、Dart → 飞镖；decision=D-C-098
-Gloom	阴郁	domain=spells; source=EN/ZH; 备注=✅
+Gloom	阴霾	domain=spells; source=EN/ZH; 备注=✅；法术与同一阴霾意象的消息、云雾；decision=D-C-133
 Gloorx Vloq	格洛克斯·弗洛克	domain=unique-monsters; source=EN/ZH; Scope / comment=unique-monster; source=source.txt
 Gloorx Vloq title	格洛克斯·弗洛克，暗之恶魔领主	domain=monster-titles; source=EN/ZH; Scope / comment=monster-title; source=database/zh/montitle.txt
 glowmurk ghast	浊光怨灵	domain=monsters; source=EN/ZH; 依据 / 作用域=monsters.txt；闪烁的溺亡幽影，接触后消散；decision=D-C-095
@@ -725,7 +730,7 @@ Heavenly Storm	天堂风暴	domain=abilities; source=EN/ZH; 依据 / 作用域=�
 heavily diminished spells	法术严重削弱	domain=mutations; source=EN/ZH; 依据 / 作用域=form 伪变异／特征标签；jelly:badmuts；不声称是可遗传突变；decision=D-C-098
 Hedge Wizard	杂学巫师	domain=backgrounds; source=EN/ZH; Scope / comment=background; source=backgrounds.txt
 Held	受困	domain=status; source=EN/ZH; Scope / comment=status; source=status.txt
-Hellfire Court	地狱火法庭	domain=spells; source=EN/ZH; 备注=✅
+Hellfire Court	地狱火宫廷	domain=spells; source=EN/ZH; 备注=✅；召唤火焰与天谴恶魔，神器同名效果沿用；decision=D-C-133
 Hellfire Mortar	地狱火迫击炮	domain=spells; source=EN/ZH; 备注=✅
 hellion	地狱魔	domain=monsters; source=EN/ZH; Scope / comment=MONS_HELLION 名称及派生／复数／所有格显示；不含其他 hell 系怪物或普通地狱叙述；decision=D-C-119; reject=地狱骑兵
 Hepliaklqana	惠普利亚卡纳	domain=gods; source=EN/ZH; 类型=音译
@@ -786,7 +791,7 @@ Ignacio	伊格纳西奥	domain=unique-monsters; source=EN/ZH; Scope / comment=un
 Ignacio title	伊格纳西奥，剧痛大师	domain=monster-titles; source=EN/ZH; Scope / comment=monster-title; source=database/zh/montitle.txt
 Ignis	伊格尼斯	domain=gods; source=EN/ZH; 类型=音译; 裁决=[D-A-051]
 Ignite Poison	点燃毒素	domain=spells; source=EN/ZH; 备注=✅
-Ignition	点火	domain=spells; source=EN/ZH; 备注=✅
+Ignition	燃爆	domain=spells; source=EN/ZH; 备注=✅；在施法者周围的敌人身上引爆火球；decision=D-C-133
 Ijyb	艾吉布	domain=unique-monsters; source=EN/ZH; Scope / comment=unique-monster; source=source.txt
 Ijyb title	爱钻研的艾吉布	domain=monster-titles; source=EN/ZH; Scope / comment=monster-title; source=database/zh/montitle.txt
 Ill Omen	凶兆	domain=spells; source=EN/ZH; 备注=✅
@@ -901,6 +906,7 @@ Magic Dart	魔法飞弹	domain=spells; source=EN/ZH; 备注=✅
 magic points	法力	domain=core; source=EN/ZH; 注意事项=施法资源；普通 magic 仍为魔法；decision=D-C-115
 magic regeneration	法力再生	domain=items; source=EN/ZH; Scope / comment=jewellery effect; decision=D-B-020
 magic shield	法力护盾	domain=mutations; source=EN/ZH; Scope / comment=由法力分摊所受伤害的变异；decision=D-C-115
+magic-sapped	施法受阻	domain=status; source=EN/ZH; Scope / comment=怪物受法术阻滞的长短标签；decision=D-C-133
 magical power	法力强化	domain=items; source=EN/ZH; Scope / comment=jewellery effect; decision=D-B-020
 Magma Barrage	岩浆弹幕	domain=spells; source=EN/ZH; 备注=✅
 Magnavolt	磁暴	domain=spells; source=EN/ZH; 备注=✅
@@ -949,7 +955,7 @@ Miasma cloud	瘴气云	domain=spells; source=EN/ZH; 备注=⚠️ 已移除／TA
 Might	强壮	domain=spells; source=EN/ZH; 备注=✅；法术显示标题，区别于状态/机制域 `Might → 强效
 Might	强效	domain=core; source=EN/ZH; 注意事项=状态名；近战攻击额外增加 1–10 点伤害；药水名称见 D-B-022 | domain=status; source=EN/ZH; Scope / comment=status; source=status.txt
 Might Other	强壮他人	domain=spells; source=EN/ZH; 备注=✅；对附近友方施加同类近战伤害增益
-Mindburst	心智爆发	domain=spells; source=EN/ZH; 备注=✅
+Mindburst	心智爆裂	domain=spells; source=EN/ZH; 备注=✅；法术与魔杖名称共用词根；decision=D-C-133
 minibane	短暂灾祸	domain=status; source=EN/ZH; 依据 / 作用域=佐姆施加的超短时灾祸；消息后缀“（……但只持续很短时间）”；decision=D-C-109
 Minor Healing	小型治疗	domain=spells; source=EN/ZH; 备注=✅；治疗施法者身体所受的少量伤害
 minotaur	牛头人	domain=species; source=EN/ZH
@@ -1131,7 +1137,7 @@ psychic force	精神冲击	domain=combat; source=EN/ZH; 依据 / 作用域=finef
 purified mutation catalyst	净化诱变催化器	domain=core; source=EN/ZH; 依据 / 作用域=feature-data.h / features.txt；可打破的实验装置，非背包药剂；decision=D-C-095
 Pyre Arrow	烈火箭	domain=spells; source=EN/ZH; 备注=✅；液态火焰附着目标并持续灼烧
 Pyroclastic Surge	火山碎屑涌	domain=spells; source=EN/ZH; 备注=✅
-Pyrrhic Recollection	惨胜回忆	domain=spells; source=EN/ZH; 备注=✅
+Pyrrhic Recollection	燃忆追思	domain=spells; source=EN/ZH; 备注=✅；无名氏点燃记忆施法；decision=D-C-133
 Qazlal	卡兹拉尔	domain=gods; source=EN/ZH; 类型=音译
 quarterstaff	长棍	domain=items; source=EN/ZH; Scope / comment=weapon; decision=D-B-017
 Quicksilver Bolt	水银箭	domain=spells; source=EN/ZH; 备注=✅ 现行
@@ -1176,6 +1182,7 @@ Resistance	抗性	domain=status; source=EN/ZH; Scope / comment=status; source=st
 Resonance Strike	共鸣打击	domain=spells; source=EN/ZH; 备注=✅；经目标附近造物级联并逐个增强
 Resurrect	复活术	domain=spells; source=EN/ZH; 备注=⚠️ 已移除兼容；暂缓术语；恢复时复审
 revenant	归来者	domain=species; source=EN/ZH
+RevGuard	暖机护卫	domain=items; source=EN/ZH; 依据 / 作用域=护甲加成随暖机提升；decision=D-C-133
 rFire∞	火抗∞	domain=combat; source=EN/ZH; 依据 / 作用域=正文中“没有 rFire∞ 的敌人”等免疫限定；使用数学无穷大 U+221E，前后不加空格；decision=D-C-123
 riddle compulsion	谜语冲动	domain=mutations; source=EN/ZH; 依据 / 作用域=form 伪变异／特征标签；sphinx:badmuts；不声称是可遗传突变；decision=D-C-098
 Rimeblight	霜疫	domain=spells; source=EN/ZH; 备注=✅；从体内冻结宿主并可能在死亡时传播
@@ -1206,7 +1213,7 @@ Salvo	齐射	domain=items; source=EN/ZH; 依据 / 作用域=art-data.txt / statu
 Sanctuary	庇护所	domain=abilities; source=EN/ZH; Scope / comment=ability; source=ability.txt
 Sandblast	沙爆	domain=spells; source=EN/ZH; 备注=📝
 sanguine talisman	血色护符	domain=items; source=EN/ZH; Scope / comment=talisman; decision=D-B-018
-Sap Magic	削弱魔法	domain=spells; source=EN/ZH; 备注=✅
+Sap Magic	法术阻滞	domain=spells; source=EN/ZH; 备注=✅；玩家施法后短暂无法再施法，怪物施放巫师法术后受到反魔法影响；decision=D-C-133
 Sargol	萨格尔	domain=gods; source=EN/ZH; 类型=盐之荒原神灵；既有两写法一致化，非新命名; 裁决=[D-C-118]
 says	说 / 说道	domain=dialogue; source=EN/ZH; 适用角色=通用
 Scarab	甲虫	domain=magic; source=EN/ZH; 依据 / 作用域=form 名称／伤害标签；sun-scarab:short_name；decision=D-C-098
@@ -1258,7 +1265,7 @@ Sheza	谢扎	domain=gods; source=EN/ZH; 类型=盐之荒原神灵；与谢扎之
 Sheza's Dance	谢扎之舞	domain=spells; source=EN/ZH; 备注=✅；从各处召来并活化武器
 shield	盾牌	domain=combat; source=EN/ZH
 Shields	盾牌	domain=skills; source=EN/ZH; Scope / comment=skill; source=source.txt; decision=D-C-001
-Shock	震击	domain=spells; source=EN/ZH; 备注=✅
+Shock	电击	domain=items; source=EN/ZH; 依据 / 作用域=风暴女王之盾属性标题的裸键，与神器短铭同译；法术名见 `spell title|Shock`；decision=D-C-133
 ShootingStar	流星	domain=items; source=EN/ZH; 依据 / 作用域=art-data.txt；命中／击退产生 shooting star；非装备伤害形容词；decision=D-C-095
 Short Blades	短刃	domain=skills; source=EN/ZH; Scope / comment=skill; source=source.txt; decision=D-C-001
 shortbow	短弓	domain=items; source=EN/ZH; 依据 / 作用域=基础武器名；catalog、hints、Hunter 与 tutorial 一致；decision=D-C-096
@@ -1310,6 +1317,7 @@ soul	灵魂	domain=core; source=EN/ZH
 Soul Splinter	灵魂分裂	domain=spells; source=EN/ZH; 备注=✅
 South Wind's embodiment	南风化身	domain=mutations; source=EN/ZH; 依据 / 作用域=mutation-data.h；同系列；decision=D-C-095
 spark swarm	火花群	domain=mutations; source=EN/ZH; 依据 / 作用域=对齐稳定版共享 catalog 名称；火星与余烬环绕并照亮受火／电伤害的敌人，现象描述不作为名称；decision=D-C-098（取代 D-C-095 的火星群译法）
+sparks	电火花	domain=core; source=EN/ZH; 依据 / 作用域=CLOUD_ELECTRICITY 的无害电火花轨迹，普通火花按语境翻译；decision=D-C-133
 Spatial Maelstrom	空间乱流	domain=monsters; source=EN/ZH; Scope / comment=monster; source=source.txt; distinguished from spatial vortex → 空间漩涡
 spatial vortex	空间漩涡	domain=monsters; source=EN/ZH; Scope / comment=monster; source=source.txt
 Spawn Tentacles	生成触须	domain=spells; source=EN/ZH; 备注=✅
@@ -1336,6 +1344,7 @@ spell school|Air	空气系	domain=magic; source=EN/ZH
 spell school|Earth	大地系	domain=magic; source=EN/ZH
 spell school|Fire	火焰系	domain=magic; source=EN/ZH
 spell school|Ice	寒冰系	domain=magic; source=EN/ZH
+spell title|Shock	电击术	domain=spells; source=EN/ZH; 备注=✅；Shock 法术标题及直接引用；decision=D-C-133
 Spellcasting	施法能力	domain=skills; source=EN/ZH; Scope / comment=skill; source=source.txt; decision=D-C-001
 spellpower	法术威力	domain=core; source=EN/ZH; 注意事项=**绝不**译为"法力"——法力 = MP
 Spellspark Servitor	法术火花仆从	domain=spells; source=EN/ZH; 备注=✅
@@ -1380,13 +1389,25 @@ status|confused	混乱	domain=status; source=EN/ZH; 依据 / 作用域=玩家困
 status|Destr	毁灭	domain=status; source=EN/ZH; Scope / comment=马科列布正面增益，保留 + 和 ++；decision=D-C-070/D-C-132
 status|Disguised	伪装	domain=status; source=EN/ZH; 依据 / 作用域=伪装状态灯；敌人无法察觉，攻击或施法会解除；短标签 `status|perfectly disguised` → 完美伪装；decision=D-C-109
 status|Eisegesis	曲解	domain=status; source=EN/ZH; 依据 / 作用域=佐姆混沌曲解祝福状态灯短标签（2 字）；与 Divine Exegesis 的“释经”相对；完整词根见“曲解经文”；decision=D-C-109
+status|enshackling	镣铐领域	domain=status; source=EN/ZH; Scope / comment=主动维持伊莱德莱姆努尔的镣铐，状态灯为镣铐；decision=D-C-133
+status|fire susceptible	无法抗火	domain=status; source=EN/ZH; Scope / comment=伊格尼斯神罚，紧凑栏显示 rF0；decision=D-C-133
+status|fire vulnerable	火焰易伤	domain=status; source=EN/ZH; Scope / comment=火焰承伤增加，紧凑栏显示 rF-；decision=D-C-133
 status|Fugue	赋格	domain=status; source=EN/ZH; Scope / comment=DUR_FUGUE状态灯；decision=D-C-115；reject=神游
+status|Fusillade	倾射	domain=status; source=EN/ZH; Scope / comment=试剂倾射状态灯与帮助标题；decision=D-C-133
 status|Horr	惊骇	domain=status; source=EN/ZH; Scope / comment=DUR_HORROR状态灯；decision=D-C-115；reject=恐惧
 status|Jinx	厄灵	domain=status; source=EN/ZH; Scope / comment=厄灵之咬的正面状态灯；decision=D-C-132
 status|jinxed	厄灵环绕	domain=status; source=EN/ZH; Scope / comment=厄灵之咬的短状态说明；decision=D-C-132
+status|magic-sapped	施法受阻	domain=status; source=EN/ZH; Scope / comment=法术阻滞短状态及解除药水提示；decision=D-C-133
 status|Ostracised	神恩隔绝	domain=status; source=EN/ZH; Scope / comment=暂时降低有效虔诚值；decision=D-C-132
+status|Phobia	幽闭	domain=status; source=EN/ZH; Scope / comment=幽闭恐惧的状态帮助标题；decision=D-C-133
+status|Phobia (-%d)	幽闭(-%d)	domain=status; source=EN/ZH; Scope / comment=幽闭恐惧的 HUD 惩罚，保留数值；decision=D-C-133
+status|raining reagents	正在倾射试剂	domain=status; source=EN/ZH; Scope / comment=试剂倾射短状态；decision=D-C-133
+status|revved	暖机完毕	domain=status; source=EN/ZH; Scope / comment=齿轮地精完成暖机；decision=D-C-133
+status|revving	暖机中	domain=status; source=EN/ZH; Scope / comment=齿轮地精正在暖机，沿用状态灯暖机词根；decision=D-C-133
 status|Ruin	破灭	domain=status; source=EN/ZH; Scope / comment=破灭印记的负面状态灯；decision=D-C-132
+status|Sap	阻滞	domain=status; source=EN/ZH; Scope / comment=法术阻滞状态灯与帮助标题；decision=D-C-133
 status|sign of ruin	破灭印记	domain=status; source=EN/ZH; Scope / comment=破灭状态短说明；decision=D-C-132
+status|Vexed	烦乱	domain=status; source=EN/ZH; Scope / comment=玩家烦乱状态；decision=D-C-133
 Staves	杖类	domain=skills; source=EN/ZH; Scope / comment=skill; source=source.txt; decision=D-C-001
 stealthy	善于潜行	domain=mutations; source=EN/ZH; 依据 / 作用域=form 伪变异／特征标签；hypnogecko:fakemuts；不声称是可遗传突变；decision=D-C-098
 Steam Ball	蒸汽球	domain=spells; source=EN/ZH; 备注=✅
@@ -1408,7 +1429,7 @@ storm-form	风暴形态	domain=magic; source=EN/ZH; 依据 / 作用域=form 名�
 Striking	打击术	domain=spells; source=EN/ZH; 备注=⚠️ 已移除兼容；暂缓术语；恢复时复审
 Strip Willpower	剥离意志力	domain=spells; source=EN/ZH; 备注=✅
 strong	强壮	domain=mutations; source=EN/ZH; Scope / comment=mutation; source=mutations.txt
-Stunning Burst	眩晕爆发	domain=spells; source=EN/ZH; 备注=✅
+Stunning Burst	麻痹电爆	domain=spells; source=EN/ZH; 备注=✅；电击可引起短暂麻痹；decision=D-C-133
 Sublimation of Blood	血液升华	domain=spells; source=EN/ZH; 备注=✅
 Subnivean	雪下的	domain=core; source=EN/ZH; 依据 / 作用域=randbook.txt；积雪下方，非零下温度；decision=D-C-095
 Summ	召唤	domain=magic; source=EN/ZH; 作用域=学派简称；法术列表；D-C-101
@@ -1558,7 +1579,7 @@ Venom Bolt	毒液箭	domain=spells; source=EN/ZH; 备注=✅ 现行
 vertiginous	头晕	domain=status; source=EN/ZH; 依据 / 作用域=DUR_VERTIGO 的状态短名（status 语境）；同 Vertigo；decision=D-C-116
 Vertigo	头晕	domain=status; source=EN/ZH; 依据 / 作用域=DUR_VERTIGO 的状态灯、状态说明及明确施加该状态的描述；英文内部身份、存档与 TextDB 键不改；与 Dazed“眩晕”区分；decision=D-C-116
 very stealthy	潜行极佳	domain=mutations; source=EN/ZH; 依据 / 作用域=form 伪变异／特征标签；bat-swarm:fakemuts, vampire:fakemuts；不声称是可遗传突变；decision=D-C-098
-Vex	激怒	domain=spells; source=EN/ZH; 备注=✅
+Vex	烦乱	domain=spells; source=EN/ZH; 备注=✅；强迫目标攻击相邻位置；decision=D-C-133
 Vhi	维	domain=core; source=EN/ZH; 依据 / 作用域=randbook.txt Air owner；复用既有法术专名；decision=D-C-095
 Vhi's Electric Charge	维之电击冲锋	domain=spells; source=EN/ZH; 备注=🆕；`charge` 是向敌人冲锋，不是静态“电荷”
 Vhi's Electrolunge	维之电击突进	domain=spells; source=EN/ZH; 备注=🆕；怪物版近身突进，与玩家版“冲锋”区分
@@ -1581,6 +1602,7 @@ Vv	芙芙	domain=unique-monsters; source=EN/ZH; Scope / comment=unique-monster; 
 Vv title	流亡的芙芙	domain=monster-titles; source=EN/ZH; Scope / comment=monster-title; source=database/zh/montitle.txt
 Wall of Brambles	荆棘之墙	domain=spells; source=EN/ZH; 备注=trunk 已被 Cage of Brambles 替代；保留历史标题，不用于新法术；decision=D-C-095
 wand	魔杖	domain=items; source=EN/ZH
+wand of mindburst	心智爆裂魔杖	domain=items; source=EN/ZH; column3=与 Mindburst 法术共用词根；decision=D-C-133
 Wanderer	漫游者	domain=backgrounds; source=EN/ZH; Scope / comment=background; source=backgrounds.txt
 Warning Cry	警告之嚎	domain=spells; source=EN/ZH; 备注=✅
 Warp Body	扭曲身体	domain=spells; source=EN/ZH; 备注=✅；造成少量伤害和短暂变异，变异过多时改为玻璃化

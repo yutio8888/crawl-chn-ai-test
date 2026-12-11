@@ -5600,17 +5600,17 @@ static void _get_spell_description(const spell_type spell,
  * Provide the text description of a given spell.
  *
  * @param spell     The spell in question.
- * @param inf[out]  The spell's description is concatenated onto the end of
- *                  inf.body.
+ * @param inf[out]  The spell's title and description.
+ * @param mon_owner The monster casting the spell, if any.
  */
-#ifdef USE_TILE_LOCAL
-void get_spell_desc(const spell_type spell, describe_info &inf)
+void get_spell_desc(spell_type spell, describe_info &inf,
+                    const monster_info *mon_owner)
 {
     string desc;
-    _get_spell_description(spell, nullptr, desc);
+    _get_spell_description(spell, mon_owner, desc);
+    inf.title = spell_title(spell);
     inf.body << desc;
 }
-#endif
 
 /**
  * Examine a given spell. List its description and details, and handle
@@ -5625,8 +5625,9 @@ void describe_spell(spell_type spell, const monster_info *mon_owner,
 {
     UNUSED(item);
 
-    string desc;
-    _get_spell_description(spell, mon_owner, desc);
+    describe_info info;
+    get_spell_desc(spell, info, mon_owner);
+    string desc = info.body.str();
 
     auto vbox = make_shared<Box>(Widget::VERT);
 #ifdef USE_TILE_LOCAL
@@ -5640,7 +5641,7 @@ void describe_spell(spell_type spell, const monster_info *mon_owner,
     title_hbox->add_child(std::move(spell_icon));
 #endif
 
-    string spl_title = spell_title(spell);
+    const string &spl_title = info.title;
     trim_string(desc);
 
     auto title = make_shared<Text>();

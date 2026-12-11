@@ -74,11 +74,38 @@ def _split_variants(value: str) -> tuple[str, ...]:
     return tuple(part.strip() for part in re.split(r"\s+/\s+", value) if part.strip())
 
 
+def _split_markdown_row(line: str) -> list[str]:
+    """Split on unescaped Markdown pipes and decode escaped \\| literals."""
+    stripped = line.strip()
+    if stripped.startswith("|"):
+        stripped = stripped[1:]
+    if stripped.endswith("|"):
+        stripped = stripped[:-1]
+    cells: list[str] = []
+    cell: list[str] = []
+    escaped = False
+    for char in stripped:
+        if escaped:
+            if char == "|":
+                cell.append("|")
+            else:
+                cell.extend(("\\", char))
+            escaped = False
+        elif char == "\\":
+            escaped = True
+        elif char == "|":
+            cells.append(_clean_cell("".join(cell)))
+            cell = []
+        else:
+            cell.append(char)
+    if escaped:
+        cell.append("\\")
+    cells.append(_clean_cell("".join(cell)))
+    return cells
+
+
 def _parse_table(domain: str, lines: list[str]) -> list[Term]:
-    rows = [
-        [_clean_cell(cell) for cell in line.strip().strip("|").split("|")]
-        for line in lines
-    ]
+    rows = [_split_markdown_row(line) for line in lines]
     if len(rows) < 2 or len(rows[0]) < 2:
         return []
 
@@ -281,9 +308,11 @@ def render_markdown(context: dict) -> str:
         "|---|---|---|---|",
     ]
     for term in context["terms"]:
-        targets = " / ".join(term["targets"])
+        domain = term["domain"].replace("|", "\\|")
+        source = term["source"].replace("|", "\\|")
+        targets = " / ".join(term["targets"]).replace("|", "\\|")
         comment = term["comment"].replace("|", "\\|")
-        lines.append(f"| {term['domain']} | {term['source']} | {targets} | {comment} |")
+        lines.append(f"| {domain} | {source} | {targets} | {comment} |")
     if not context["terms"]:
         lines.append("| — | No matching tabular terms | — | Query exact terms if needed |")
     if context["omitted_terms"]:
