@@ -4460,7 +4460,7 @@ Granted powers:
 神授能力：
 %%%%
  grants %s healing and protection!
- 为%s施加理想重塑，治疗并保护了对方！
+ 为%s疗伤，并给予保护！
 %%%%
  grants you a gift!
 赐予了你一份礼物！
@@ -7371,7 +7371,7 @@ The flames covering %s go out.
  剧烈地燃烧！
 %%%%
 The flow of time bends around you.
-你弯折了周围的时间流。
+你周围的时间流弯曲了。
 %%%%
 The forest abruptly stops moving.
 森林突然停止了移动。
@@ -7812,7 +7812,7 @@ The winds around you start to calm down.
 你周围的风开始平息了。
 %%%%
 The world around you is engulfed in lightless night!
-原初夜幕降临，四周被无光的黑夜吞没！
+你周围的一切都被漆黑的原初夜幕吞没了！
 %%%%
 The world leaves you behind!
 世界将你抛弃在身后！
@@ -8794,7 +8794,7 @@ You are already a vessel of slaughter!
 你已经是屠戮化身了！
 %%%%
 You are already burning your memories away!
-你已经在燃魂，正在消耗记忆！
+你的记忆已经在燃烧了！
 %%%%
 You are already engulfed in a heavenly storm!
 你已经被天堂风暴吞没了！
@@ -8809,7 +8809,7 @@ You are already lashing out.
 你已经发动灵蛇疾闪了。
 %%%%
 You are already making a cacophony!
-你的护甲仍在喧闹！
+你已经闹出一片喧嚣了！
 %%%%
 You are already unleashing the legions of chaos!
 你已经在释放混沌军团了！
@@ -8983,7 +8983,7 @@ You are too terrified to wall jump!
 你太惊恐了，无法蹬墙跳！
 %%%%
 You are unable to access your magic!
-你暂时无法施法！
+你无法施法！
 %%%%
 You are unable to make a sound!
 你无法发出声音！
@@ -9208,7 +9208,7 @@ You can bribe the following branches of the dungeon:\n
 你可以贿赂以下地下城分支区域：\n
 %%%%
 You can feel time thicken for a moment.
-你感到时间流瞬间变得黏滞。
+你感到时间流一时变得黏滞。
 %%%%
 You can no longer %s %s!
 你不能再%s%s了！
@@ -9706,7 +9706,7 @@ You conjure a globe of magical energy.
 你召唤出一个由魔法能量构成的法球。
 %%%%
 You conjure up an array of volatile reagents!
-你召唤出一批不稳定的试剂，准备倾射而出！
+你召出了一批不稳定的试剂！
 %%%%
 You consecrate your suffering and invoke the rites of blood!
 你献祭了自己的痛苦并举行了血之仪式！
@@ -10738,7 +10738,7 @@ You lock target on %s and prepare to deploy your bee.
 你锁定了%s并准备部署你的蜜蜂。
 %%%%
 You lose access to your magic!
-法术阻滞使你暂时无法施法！
+你已无法再施法！
 %%%%
 The residue of your spell condenses into glimmer.
 你的法术残余凝聚成微光。
@@ -11035,7 +11035,7 @@ You see nothing there to target.
 你在那里看不到任何目标。
 %%%%
 You send your armour flying and begin to make an unholy cacophony!
-你驱使护甲飞出，四周顿时响起一阵骇人的喧嚣！
+你驱使护甲飞出，闹出一阵骇人的喧嚣！
 %%%%
 You sense a hostile presence.
 你感知到了一个敌对的存在。
@@ -11577,7 +11577,7 @@ Your divine stamina has worn off.
 你的活力祝福消退了。
 %%%%
 Your divine stamina protects you from poison!
-你的活力祝福保护了你免受毒素伤害！
+你的活力祝福替你挡住了毒素！
 %%%%
 Your divine vigour has faded away.
 你的神圣活力消退了。
@@ -11607,7 +11607,7 @@ Your fire resistance burns away!
 你的火焰抗性被烧尽了！
 %%%%
 Your flames flare with remembrance!
-你的记忆燃起烈焰，燃魂开始了！
+追忆让你的燃魂之火猛然腾起！
 %%%%
 Your form twists in death.
 你的形态在死亡时扭曲变形。
@@ -11685,7 +11685,7 @@ Your magical essence is drained by the effort!
 这番努力损耗了你的魔法精华！
 %%%%
 Your magical reserves are too exhausted to conjure more reagents.
-你的法力不足，无法召唤更多试剂继续倾射。
+你的法力不足，无法召出更多试剂。
 %%%%
 Your maw growls hungrily at the sight of %s, but you resist your urges.
 你的吞噬之口在看到%s时饥饿地咆哮起来，但你抵抗住了冲动。
@@ -18454,7 +18454,7 @@ You feel %s sick.
 你感觉%s不适。
 %%%%
 Your divine stamina protects you from miasma!
-你的活力祝福挡住了瘴气的附加效果！
+你的活力祝福保护你免受瘴气！
 %%%%
 You dive into the water, extinguishing the flames!
 你浸入水中，火焰熄灭了！
@@ -18565,7 +18565,7 @@ Your clear mind protects you.
 你清醒的心智保护了你。
 %%%%
 You are overwhelmed with despair!
-你被绝望压得心神烦乱！
+你被绝望吞没了！
 %%%%
 Your divine stamina protects you from sickness!
 你的活力祝福保护你免受疾病！
@@ -21529,7 +21529,7 @@ slightly transparent
 略显透明
 %%%%
 sheltered from injuries
-伤害减半
+受到庇护
 %%%%
 incited by Gozag
 被哥萨戈煽动
@@ -22927,7 +22927,7 @@ You feel less protected from physical attacks.
 你感到物理防护减弱了。
 %%%%
 You feel less slimy.
-你身上的黏液消退了。
+你感觉没那么黏了。
 %%%%
 Your bloodlust subsides.
 你的嗜血欲望消退了。
@@ -26405,7 +26405,7 @@ There are no visible enemies. Unleash your apocalypse anyway?
 没有可见的敌人。仍然释放你的天启吗？
 %%%%
 There's no one hasty visible. Invoke Slouch anyway?
-没有可见的生物会受到影响。仍发动怠慢惩戒吗？
+视野内没有行动迅捷的生物。仍要发动怠慢惩戒吗？
 %%%%
 There's no open space to fill with poison.
 没有可填充毒气的空地。
@@ -26471,7 +26471,7 @@ Your body shudders with the violent release of wild energies!
 你的身体因狂野能量的猛烈释放而剧烈颤抖！
 %%%%
 Your flames quiet as the last of your memories are burnt away.
-记忆已燃尽，燃魂的火焰平息了。
+最后一份记忆燃尽，燃魂之火也随之平息。
 %%%%
 Your vengeful prayer will end if you leave here. Continue?
 如果你离开这里，你的复仇祈祷将会终止。继续吗？
@@ -26549,7 +26549,7 @@ Barbed spikes are embedded in your body.
 倒刺尖刺嵌在了你的身体里。
 %%%%
 Casting spells may cause you to lose access to your magic.
-施法可能使你暂时无法再施法。
+施法可能使你失去施法能力。
 %%%%
 Even fiends shall kneel before you now.
 即使是恶魔现在也会在你面前下跪。
@@ -26813,7 +26813,7 @@ You are channelling the dead.
 你正在引导死者。
 %%%%
 You are channelling the inexorable grasp of Yredelemnul.
-你正在引导伊莱德莱姆努尔无可挣脱的掌控，维持镣铐领域。
+你正在引导伊莱德莱姆努尔无可挣脱的镣铐领域。
 %%%%
 You are chanting a vengeful prayer.
 你正在吟唱复仇祷文。
@@ -26864,7 +26864,7 @@ You are losing your grip on the fallen.
 你对亡者的掌控正在减弱。
 %%%%
 You are making an unholy racket with your haunted armour.
-你附身的护甲正闹出骇人的声响。
+你正驱使附身的护甲闹出骇人的声响。
 %%%%
 You are more vulnerable to fire.
 你更容易受到火焰伤害。
@@ -27002,7 +27002,7 @@ You are unable to speak a word of chaos.
 你无法说出混沌之语。
 %%%%
 You are unleashing a barrage of alchemical reagents.
-你正在向敌人倾射炼金试剂。
+你正在倾射一连串炼金试剂。
 %%%%
 You are untethered in space.
 你在空间中不受束缚。
@@ -27899,7 +27899,7 @@ Your fingernails shrink to normal size.
 你的指甲缩回了正常大小。
 %%%%
 Your flames burn bright with remembrance.
-你的燃魂之火因追忆而明亮。
+你的燃魂之火因追忆而熊熊燃烧。
 %%%%
 Your flames grow less ravenous.
 你的火焰变得不那么贪婪了。
@@ -41193,7 +41193,7 @@ status|You are horrified!
 你感到惊骇！
 %%%%
 status|You are moving at supernatural speed.
-你正以灵蛇般的速度疾闪。
+你正以超自然的速度疾闪。
 %%%%
 status|You are regenerating.
 你正在恢复生命。
@@ -50804,7 +50804,7 @@ Do you wish to donate about half of your money?
 你希望捐献约一半的金钱吗？
 %%%%
 Clouds around you coalesce and take form!
-你周围的云雾凝聚成了元素盟友！
+你周围的云雾凝聚成形！
 %%%%
  doubts %s magic when faced with ultimate truth!
 面对终极真相，开始怀疑%s魔法！
@@ -50816,10 +50816,10 @@ Clouds around you coalesce and take form!
 被真相的重负压得缓慢了！
 %%%%
 %s swap places with %s!
-%s施展移形换位，与%s交换了位置！
+%s与%s交换了位置！
 %%%%
 %s swaps places with %s!
-%s与%s在移形换位中交换了位置！
+%s与%s交换了位置！
 %%%%
  (press <w>%1$c</w> on the <w>%2$s</w>bility menu to recruit an apostle)
 （在能力菜单（<w>%2$s</w>）中按<w>%1$c</w>招募使徒）
@@ -55367,10 +55367,10 @@ status|You are divinely vitalised.
 你受到了活力祝福。
 %%%%
 status|You are making an unholy racket with your haunted armour.
-你附身的护甲正闹出骇人的声响。
+你正驱使附身的护甲闹出骇人的声响。
 %%%%
 status|Your flames burn bright with remembrance.
-你的燃魂之火因追忆而明亮。
+你的燃魂之火因追忆而熊熊燃烧。
 %%%%
 status|You are enveloped in primordial darkness.
 你被原初夜幕笼罩。
