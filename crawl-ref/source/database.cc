@@ -2439,6 +2439,17 @@ string getMiscString(const string &misc, const string &suffix)
     return txt;
 }
 
+vector<string> getMiscStringVariants(const string &key, bool untranslated)
+{
+    const auto entry = _parse_weighted_entry(
+        _query_database(MiscDB, key, true, false, untranslated));
+    vector<string> variants;
+    if (entry.error.empty())
+        for (const auto &variant : entry.variants)
+            variants.push_back(variant.raw_pattern);
+    return variants;
+}
+
 static weighted_lookup_result _getWeightedSelectionAtOrdinal(
     TextDB &db, const string &key, const string &suffix, bool base_only,
     size_t ordinal)

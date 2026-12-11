@@ -874,7 +874,7 @@
 | `status\|Finesse` | 神速 | 奥卡瓦鲁的攻击速度状态灯及帮助标题；decision=D-C-134 |
 | `status\|finesse-ful` | 攻击神速 | 奥卡瓦鲁的攻击速度短状态；decision=D-C-134 |
 | `status\|vitalised` | 活力祝福 | 辛的短状态；状态灯用“活力”；decision=D-C-134 |
-| `status\|Slime` | 黏液化 | 吉瓦的武器裹黏液状态及帮助标题；decision=D-C-134 |
+| `status\|Slime` | 黏液化 | 吉瓦的武器裹黏液状态及帮助标题；玩家自身转化的 Slimifying 为“黏液化中”，紧凑栏分别用“黏液”和“液化”；decision=D-C-134 |
 | `status\|slimy` | 黏液化 | 吉瓦武器裹黏液的短状态；decision=D-C-134 |
 | `status\|Lash` | 疾闪 | 灵蛇疾闪帮助标题，不带剩余次数；decision=D-C-134 |
 | `status\|Lash (%u)` | 疾闪(%u) | 灵蛇疾闪状态灯，带剩余次数；decision=D-C-134 |
@@ -1078,10 +1078,10 @@
 | Bend Time | 延缓时间 | 切布理亚多的邻近减速能力；decision=D-C-134 |
 | Temporal Distortion | 时间扭曲 | 切布理亚多让怪物经历额外时间流逝的能力；decision=D-C-134 |
 | Vitalisation | 活力祝福 | 辛的暂时属性提升与保护能力；decision=D-C-134 |
-| Finesse | 疾速战技 | 奥卡瓦鲁的攻击速度能力；Heroism 为“战斗技巧”；decision=D-C-134 |
+| Finesse | 疾速战技 | 奥卡瓦鲁的攻击速度能力；常规武器攻击间隔减半，固定攻速武器除外；能力菜单的 Heroism 为“英勇气概”；decision=D-C-134 |
 | Slouch | 怠慢惩戒 | 切布理亚多对移动更快怪物的伤害能力；decision=D-C-134 |
 | Step From Time | 跳脱时间 | 切布理亚多暂时离开时间流的能力；decision=D-C-134 |
-| Elemental Force | 元素大军 | 卡兹拉尔将自己产生的部分云雾化为元素盟友的能力；decision=D-C-134 |
+| Elemental Force | 元素大军 | 卡兹拉尔的信徒将自己产生的部分云雾化为元素盟友的能力；decision=D-C-134 |
 | Draw Stack | 抽牌堆 | 尼姆雷斯按预设顺序抽取牌堆的下一张牌；decision=D-C-134 |
 | stacked deck | 牌堆 | 尼姆雷斯已排好顺序的牌；常规 deck 仍称“牌组”；decision=D-C-134 |
 | Sacrifice Nimbleness | 献祭灵巧 | 入的闪避技能献祭，消耗列为“灵巧”；decision=D-C-134 |

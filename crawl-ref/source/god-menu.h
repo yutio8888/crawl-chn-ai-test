@@ -12,7 +12,7 @@ class GodMenuEntry : public MenuEntry
 {
 public:
     GodMenuEntry(god_type god, bool long_name = false);
-    string get_filter_text() const override;
+    bool matches_filter(const text_pattern &pattern) const override;
 
     virtual string _get_text_preface() const override;
 

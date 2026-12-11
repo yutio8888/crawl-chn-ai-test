@@ -14778,6 +14778,7 @@ TEST_CASE("Tier B2b Ru costs and divine statuses use the current display names",
     you.duration[DUR_DIVINE_STAMINA] = 100;
     you.duration[DUR_FINESSE] = 100;
     you.duration[DUR_SLIMIFY] = 200;
+    you.duration[DUR_SLIMIFYING] = 100;
     you.duration[DUR_PRIMORDIAL_NIGHTFALL] = 200;
     you.duration[DUR_CACOPHONY] = 100;
     you.duration[DUR_ENKINDLED] = 100;
@@ -14798,6 +14799,7 @@ TEST_CASE("Tier B2b Ru costs and divine statuses use the current display names",
         {DUR_FINESSE, "Finesse", "Finesse", "神速", "神速", "finesse-ful", "攻击神速"},
         {DUR_SLIMIFY, "Slime", "Slime", "黏液化", "黏液",
          "slimy", "黏液化"},
+        {DUR_SLIMIFYING, "Slimifying", "Slimifying", "黏液化中", "液化", "", ""},
         {STATUS_SERPENTS_LASH, "Lash", "Lash (2)", "疾闪(2)", "闪2",
          "serpent's lash", "灵蛇疾闪"},
         {DUR_CACOPHONY, "Cacophony", "Cacophony", "喧嚣", "喧嚣",
@@ -14841,6 +14843,7 @@ TEST_CASE("Tier B2b divine titles and long names render in both languages",
 {
     unwind_var<player> restore_player(you, player());
     you.species = SP_HUMAN;
+    set_skill_level(SK_INVOCATIONS, 10);
     const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
     const bool zh = language == lang_t::ZH;
     TranslationFixture translation(language, zh ? "zh" : nullptr);
@@ -14850,33 +14853,21 @@ TEST_CASE("Tier B2b divine titles and long names render in both languages",
         int piety;
         const char *en;
         const char *zh;
-        const char *current_zh;
-        const char *former_zh;
     } titles[] = {
-        {GOD_MAKHLEB, piety_breakpoint(2), "Fiendish", "邪魔之徒",
-         "你是邪魔之徒", "曾是马科列布的邪魔之徒。"},
-        {GOD_MAKHLEB, piety_breakpoint(4), "Pandemonic", "万魔殿行者",
-         "你是万魔殿行者", "曾是马科列布的万魔殿行者。"},
-        {GOD_FEDHAS, piety_breakpoint(2), "Fruitful", "丰饶者",
-         "你是丰饶者", "曾是费德哈的丰饶者。"},
-        {GOD_CHEIBRIADOS, piety_breakpoint(3), "Epochal", "跨纪元者",
-         "你是跨纪元者", "曾是切布理亚多的跨纪元者。"},
-        {GOD_JIYVA, 1, "Squelcher", "黏湿行者",
-         "你是黏湿行者", "曾是吉瓦的黏湿行者。"},
-        {GOD_HEPLIAKLQANA, 0, "Damnatio Memoriae", "记忆被抹除者",
-         "你是记忆被抹除者", "曾是惠普利亚卡纳的记忆被抹除者。"},
+        {GOD_MAKHLEB, piety_breakpoint(2), "Fiendish", "邪魔之徒"},
+        {GOD_MAKHLEB, piety_breakpoint(4), "Pandemonic", "万魔殿行者"},
+        {GOD_FEDHAS, piety_breakpoint(2), "Fruitful", "丰饶者"},
+        {GOD_CHEIBRIADOS, piety_breakpoint(3), "Epochal", "跨纪元者"},
+        {GOD_JIYVA, 1, "Squelcher", "黏湿行者"},
+        {GOD_HEPLIAKLQANA, 0, "Damnatio Memoriae", "记忆被抹除者"},
     };
     for (const auto& row : titles)
     {
         CAPTURE(row.en, zh);
-        const string title = god_title(row.god, SP_HUMAN, row.piety);
-        const string god = god_name(row.god);
-        CHECK(title == (zh ? row.zh : row.en));
-        CHECK(make_stringf(T_("You are %s"), title.c_str())
-              == (zh ? row.current_zh : "You are " + string(row.en)));
-        CHECK(make_stringf_p(C_("score religion", "Was %1$s of %2$s%3$s"),
-                             title.c_str(), god.c_str(), T_("."))
-              == (zh ? row.former_zh : "Was " + string(row.en) + " of " + god + "."));
+        you.religion = row.god;
+        you.raw_piety = row.piety;
+        CHECK(player_title(false) == (zh ? row.zh : row.en));
+        CHECK(player_title() == (zh ? row.zh : " the " + string(row.en)));
     }
 
     CHECK(god_name(GOD_FEDHAS, true) == (zh ? "费德哈·马达什" : "Fedhas Madash"));

@@ -324,8 +324,9 @@ namespace
 
 static ability_type _ability_from_lookup_key(string key)
 {
-    strip_suffix(key, " ability");
-    return ability_by_name(key);
+    if (!strip_suffix(key, " ability"))
+        return ABIL_NON_ABILITY;
+    return ability_by_english_name(key);
 }
 
 static string _lookup_title(const string &key, const string &suffix);
@@ -552,12 +553,7 @@ static bool _feature_filter(string key, string /*body*/)
 
 static bool _ability_filter(string key, string /*body*/)
 {
-    lowercase(key);
-
-    if (!strip_suffix(key, " ability"))
-        return true;
-
-    return !string_matches_ability_name(key);
+    return _ability_from_lookup_key(lowercase_string(key)) == ABIL_NON_ABILITY;
 }
 
 static bool _status_filter(string key, string /*body*/)
