@@ -57,6 +57,9 @@
 #include "transform.h"
 #include "viewchar.h"
 #include "view.h"
+#ifdef USE_TILE_LOCAL
+#include "windowmanager.h"
+#endif
 #include "xom.h"
 
 
@@ -2850,17 +2853,26 @@ static void _append_overview_screen_item(column_composer& cols,
     const int item_idx = item.link;
     const char equip_char = index_to_letter(item_idx);
 
-    string str = make_stringf(
-                    "<w>%c</w> - <%s>%s%s</%s>",
-                    equip_char,
-                    colname.c_str(),
-                    melded ? (T_("melded ")) : "",
-                    chop_string(item.name(DESC_PLAIN, true),
-                            melded ? sw - 32 : sw - 25, false).c_str(),
-                    colname.c_str());
+    const int item_width = max(20, sw - 25);
+    string full_text = string(melded ? T_("melded ") : "")
+                       + item.name(DESC_PLAIN, true);
+    string joined;
+    do
+    {
+        const string line = replace_all(
+            wordwrap_line(full_text, item_width, false, false), "<", "<<");
+        if (joined.empty())
+            joined = make_stringf("<w>%c</w> - ", equip_char);
+        else
+            joined += "\n    ";
+        // The column composer parses each line independently.
+        joined += make_stringf("<%s>%s</%s>", colname.c_str(), line.c_str(),
+                              colname.c_str());
+    }
+    while (!full_text.empty());
     equip_chars.push_back(equip_char);
 
-    cols.add_formatted(1, str.c_str(), false);
+    cols.add_formatted(1, joined, false);
 }
 
 // helper for print_overview_screen
@@ -3313,7 +3325,7 @@ static string _resist_composer(const char * name, int spacing, int value,
     return out;
 }
 
-static vector<formatted_string> _get_overview_resistances(
+vector<formatted_string> get_overview_resistances(
     vector<char> &equip_chars, int sw)
 {
     // Two columns.
@@ -3381,7 +3393,13 @@ static vector<formatted_string> _get_overview_resistances(
 class overview_popup : public formatted_scroller
 {
 public:
-    overview_popup() {};
+    overview_popup() : formatted_scroller(FS_PREWRAPPED_TEXT)
+    {
+#ifdef __ANDROID__
+        if (tiles.is_using_small_layout())
+            m_flags &= ~FS_PREWRAPPED_TEXT;
+#endif
+    }
     vector<char> equip_chars;
 private:
     maybe_bool process_key(int ch) override
@@ -3395,10 +3413,22 @@ private:
     };
 };
 
+static int _overview_screen_cols()
+{
+#ifdef USE_TILE_LOCAL
+    if (!wm || tiles.is_using_small_layout() || !tiles.get_crt_font())
+        return 80;
+    // Reserve room for the popup's margins and border.
+    const int char_width = max(1, static_cast<int>(tiles.get_crt_font()->char_width()));
+    return min(max((wm->screen_width() - 164) / char_width, 80), 110);
+#else
+    return min(max(get_number_of_cols(), 80), 120);
+#endif
+}
+
 void print_overview_screen()
 {
-    // TODO: this should handle window resizes
-    constexpr int num_cols = 80;
+    const int num_cols = _overview_screen_cols();
     overview_popup overview;
 
     overview.set_more();
@@ -3410,12 +3440,10 @@ void print_overview_screen()
         overview.add_formatted_string(bline, true);
     overview.add_text("\n");
 
+    for (const formatted_string &line
+            : get_overview_resistances(overview.equip_chars, num_cols))
     {
-        vector<formatted_string> blines =
-            _get_overview_resistances(overview.equip_chars, num_cols);
-
-        for (unsigned int i = 0; i < blines.size(); ++i)
-            overview.add_text(blines[i].to_colour_string() + "\n");
+        overview.add_formatted_string(line, true);
     }
 
     overview.add_text("\n");
@@ -3437,7 +3465,7 @@ string dump_overview_screen()
 
     vector<char> equip_chars;
     for (const formatted_string &bline
-            : _get_overview_resistances(equip_chars, 640))
+            : get_overview_resistances(equip_chars, 640))
     {
         text += bline;
         text += "\n";
