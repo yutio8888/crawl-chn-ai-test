@@ -18743,7 +18743,7 @@ S03：盟友命令首列统一为第15显示列（前缀14格），s/f统一为�
 | P1-W01 | `status\|revving` → 暖机中，`status\|revved` → 暖机完毕，RevGuard → 暖机护卫 | 三档状态灯分别查找 `Rev status`、`Rev+ status`、`Rev* status`，共享暖机显示词根。暖机护卫说明保留护甲及施法法力消耗机制。 |
 | P1-W02 | `status\|fire susceptible` → 无法抗火，`status\|fire vulnerable` → 火焰易伤 | 两种火抗机制说明，`topbar status` 分别显示 rF0 和 rF-。 |
 | P1-W03 | `status\|Phobia (-%d)` → 幽闭(-%d)，`status\|Phobia` → 幽闭 | 状态灯与顶栏保留数值，帮助使用无数值标题。 |
-| P1-W04 | `status\|enshackling` → 镣铐领域 | 持续状态短名、长说明及帮助。锁链伤害领域内的敌人，吸取可吸命目标的生命时为玩家回复生命。 |
+| P1-W04 | `status\|enshackling` → 镣铐领域 | 持续状态短名、长说明及帮助。正文写伊莱德莱姆努尔以吸命锁链笼罩这片区域。 |
 | P1-W05 | flagged portal → 挂旗传送门 | 堡垒入口地形显示和检查。 |
 | P1-W06 | sparks → 电火花 | 电火花云雾显示与检查，Lua 和 TextDB 名称保持英文。 |
 
@@ -18753,9 +18753,9 @@ P1-S07 补记：`Vexed by %s for %d turns`（玩家笔记）、`... while vexed%
 
 | 项目 | 现行显示依据 |
 |---|---|
-| P1-G01～G05 | `religion.cc` 神祇能力行、`god-abil.cc` 发动和返回提示、`player-act.cc` 狂暴提前结束消息。Slouch 的能力名、无有效目标确认、攻击友方确认的动作标签采用“怠慢惩戒”。活力祝福的瘴气保护提示为“你的活力祝福挡住了瘴气的附加效果！”，疾速战技首次发动提示为“你现在可以施展快如闪电的攻击。” |
-| P1-G06～G10 | 元素召唤消息写明凝成元素盟友，普通元素之力的共用措辞仍用于卡兹拉尔神罚。牌堆相关动态参数使用“牌堆”。激发潜能的限制与恢复消息、移形换位和理想重塑的发动消息均已核对。 |
-| P1-G11～G14 | `status.cc` 与 `output.cc` 分别显示“黏液化”及“黏液化中”，击败笔记继续由 `KILL_SLIMIFIED` 映射。解除药水按既有可解除属性列出短状态。喧嚣袭敌发动和状态消息描述护甲的声响，再次发动时显示“你的护甲仍在喧闹！”。燃魂消散消息同时适用于耗尽记忆与到期清除余量。恩赐变形标签仍称屠戮形态。 |
+| P1-G01～G05 | `religion.cc` 神祇能力行、`god-abil.cc` 发动和返回提示、`player-act.cc` 狂暴提前结束消息。Slouch 的能力名、无迅捷目标确认、攻击友方确认的动作标签采用“怠慢惩戒”。活力祝福的瘴气保护提示为“你的活力祝福保护你免受瘴气！”，疾速战技首次发动提示为“你现在可以施展快如闪电的攻击。” |
+| P1-G06～G10 | 元素召唤消息写云雾凝聚成形，普通元素之力的共用措辞仍用于卡兹拉尔神罚。牌堆相关动态参数使用“牌堆”。激发潜能的提示保留能力名，换位与治疗消息分别描述交换位置和得到治疗与保护。 |
+| P1-G11～G14 | `status.cc` 与 `output.cc` 分别显示“黏液化”及“黏液化中”，击败笔记继续由 `KILL_SLIMIFIED` 映射。解除药水按既有可解除属性列出短状态。喧嚣袭敌发动和状态消息描述护甲的声响，再次发动时显示“你已经闹出一片喧嚣了！”。燃魂消散消息写最后一份记忆燃尽时火焰平息。恩赐变形标签仍称屠戮形态。 |
 | P1-G15～G16 | 称号由 `describe-god.cc` 的槽位提供，六条具体称号均进入 OmegaT 导出，并由 `player_title()` 验证角色显示。墓志铭消费显示值，死亡记录按英文身份保存与查询。费德哈神罚归因沿 `notes.cc`／`hiscores.cc` 解析规范来源文本。 |
 
 ## 第四批 B2b 现行神祇与能力用词
@@ -18764,38 +18764,38 @@ D-C-134 记录了每个项目的 C++ 机制依据。此处记录现行用词及�
 
 | 项目 | 生产身份 | 现行结论 |
 |---|---|---|
-| P1-G01 | `ABIL_CHEIBRIADOS_TIME_BEND`、`ABIL_CHEIBRIADOS_DISTORTION` | 延缓时间尝试使相邻的非固定怪物减速。时间扭曲保留。 |
-| P1-G02 | `ABIL_ZIN_VITALISATION` | 活力祝福可防常规混乱与瘴气附加效果，强制混乱与瘴气云直接伤害仍生效。 |
-| P1-G03 | `ABIL_OKAWARU_FINESSE` | 疾速战技将常规武器和徒手攻击间隔减半，固定攻速武器除外。 |
-| P1-G04 | `ABIL_CHEIBRIADOS_SLOUCH` | 怠慢惩戒排除麻痹、被辛震慑、完全石化及隔透明墙可见的怪物，移速达标的眩晕怪物仍可受伤。 |
-| P1-G05 | `ABIL_CHEIBRIADOS_TIME_STEP` | 跳脱时间期间玩家自身不经历这段时间，再入睡限于符合条件且原本能入睡的怪物。返回时的行动优先权不涵盖隔透明墙可见的怪物。 |
-| P1-G06 | `ABIL_QAZLAL_ELEMENTAL_FORCE` | 元素大军使用信徒自己产生的部分云雾。 |
+| P1-G01 | `ABIL_CHEIBRIADOS_TIME_BEND`、`ABIL_CHEIBRIADOS_DISTORTION` | 延缓时间尝试使相邻生物减速，祈神越高越难抵抗。时间扭曲保留。 |
+| P1-G02 | `ABIL_ZIN_VITALISATION` | 活力祝福暂时提高三项属性，并保护玩家免受中毒、混乱、石化、疾病和腐臭瘟疫云影响。 |
+| P1-G03 | `ABIL_OKAWARU_FINESSE` | 疾速战技大幅提高攻击速度，祈神技能可延长持续时间。 |
+| P1-G04 | `ABIL_CHEIBRIADOS_SLOUCH` | 怠慢惩戒伤害视野内移动更快的怪物，速度差越大，伤害越高。 |
+| P1-G05 | `ABIL_CHEIBRIADOS_TIME_STEP` | 跳脱时间使玩家暂时离开时间流，并以离开时的状态返回。祈神技能提高怪物再度入睡的可能性。 |
+| P1-G06 | `ABIL_QAZLAL_ELEMENTAL_FORCE` | 元素大军使元素云凝聚为友方元素生物，祈神技能提高每次凝聚的数量上限。 |
 | P1-G07 | `ABIL_NEMELEX_DRAW_STACK` | 抽牌堆从已排好顺序的牌堆抽牌，查看帮助时按现有存档属性只读显示。 |
 | P1-G08 | `ABIL_RU_SACRIFICE_NIMBLENESS`、`ABIL_RU_SACRIFICE_ARTIFICE` | 改为献祭灵巧、献祭器物。 |
-| P1-G09 | `ABIL_RU_DRAW_OUT_POWER` | 改为激发潜能。 |
-| P1-G10 | `ABIL_HEPLIAKLQANA_TRANSFERENCE`、`ABIL_HEPLIAKLQANA_IDEALISE` | 移形换位使指定生物穿越记忆领域并与先祖换位，可选自己。理想重塑保留。 |
-| P1-G11 | `ABIL_JIYVA_SLIMIFY` | 黏液化仅由直接近战命中触发，转化受地形限制，并保留原本友好怪物的阵营。 |
-| P1-G12 | `ABIL_WU_JIAN_SERPENTS_LASH` | 灵蛇疾闪剩一次时蹬墙跳仍需半时，武术攻击增伤且无法闪避，盾牌仍可格挡。 |
-| P1-G13 | `ABIL_CACOPHONY`、`ABIL_ENKINDLE` | 喧嚣袭敌的噪音消息也适用于无敌人时，状态正文将攻击限定在附近有敌人时。燃魂只强化符合条件的伤害法术。 |
-| P1-G14 | `ABIL_MAKHLEB_VESSEL_OF_SLAUGHTER`、`ABIL_DITHMENOS_PRIMORDIAL_NIGHTFALL` | 屠戮化身保留。原初夜幕期间提高潜行下限，狂暴或已献祭潜行时潜行仍为零。 |
+| P1-G09 | `ABIL_RU_DRAW_OUT_POWER` | 激发潜能恢复生命值和法力，并解除捕网、蛛网、缠绕、石化、减速和混乱等束缚。 |
+| P1-G10 | `ABIL_HEPLIAKLQANA_TRANSFERENCE`、`ABIL_HEPLIAKLQANA_IDEALISE` | 移形换位使指定生物穿越记忆领域并与先祖换位。虔诚很高时，目标附近的生物会陷入衰竭。理想重塑保留。 |
+| P1-G11 | `ABIL_JIYVA_SLIMIFY` | 黏液化将下一次击中的活物或有形亡灵转化为中立的史莱姆。 |
+| P1-G12 | `ABIL_WU_JIAN_SERPENTS_LASH` | 灵蛇疾闪使最多两格的普通移动瞬间完成，武术攻击伤害更高且总能命中。 |
+| P1-G13 | `ABIL_CACOPHONY`、`ABIL_ENKINDLE` | 喧嚣袭敌使附身护甲自主攻击。燃魂消耗记忆来强化伤害法术。 |
+| P1-G14 | `ABIL_MAKHLEB_VESSEL_OF_SLAUGHTER`、`ABIL_DITHMENOS_PRIMORDIAL_NIGHTFALL` | 屠戮化身保留。原初夜幕将视野降至零后渐渐恢复，期间提高潜行能力。 |
 | P1-G15 | `title:GOD_MAKHLEB:4`、`title:GOD_MAKHLEB:6`、`title:GOD_FEDHAS:4`、`title:GOD_CHEIBRIADOS:5`、`title:GOD_JIYVA:1`、`title:GOD_HEPLIAKLQANA:0` | 分别改为邪魔之徒、万魔殿行者、丰饶者、跨纪元者、黏湿行者、记忆被抹除者。 |
 | P1-G16 | `fedhas lastname`、`xom lastname` 的 Elder Chaos God 变体 | 改为费德哈·马达什、混沌古神佐姆。费德哈祭坛与死亡归因采用新长名，佐姆保留各变体的权重。 |
 
 ## 第四批 B2b 现行状态与描述
 
-D-C-134 的能力正文与状态说明已对照生产机制复核。变更名称沿用
+D-C-134 的能力正文与状态说明依照英文原文的范围。现行名称沿用
 [前表的生产身份](#第四批-b2b-现行神祇与能力用词)。
 
 | 冻结身份或生产入口 | 现行说明 |
 |---|---|
-| `duration:DUR_DIVINE_STAMINA`、`vit status` | 状态灯“活力”、短状态“活力祝福”。正文写明三项属性，以及强制混乱和瘴气云直接伤害的例外。 |
-| `duration:DUR_FINESSE`、`finesse status` | “神速”与“攻击神速”，常规武器和徒手攻击间隔减半，固定攻速武器除外。 |
+| `duration:DUR_DIVINE_STAMINA`、`vit status` | 状态灯“活力”、短状态“活力祝福”。正文说明保护玩家免受中毒、混乱、石化和疾病影响，并提高和维持三项属性。 |
+| `duration:DUR_FINESSE`、`finesse status` | “神速”与“攻击神速”。正文说明攻击速度大幅提高。 |
 | `ability_description:draw ability`、`ability_description:stack five ability` | 常规牌组与排好顺序的牌堆区分，Draw Stack 详情由 `_nemelex_desc` 生成。 |
 | `ability_description:sacrifice nimbleness ability`、`ability_description:sacrifice artifice ability` | 禁用闪避及魔力释放技能的条件写清，消耗列显示“灵巧”和“器物”。 |
 | `duration:DUR_SLIMIFY`、`duration:DUR_SLIMIFYING`、`slime status`、`slimifying status` | 武器“黏液化”（紧凑栏“黏液”），玩家自身转化“黏液化中”（紧凑栏“液化”）。 |
-| `status:STATUS_SERPENTS_LASH`、`lash status` | “疾闪(%u)”与“闪%u”都保留剩余次数。详情使用 `Lash`，明确蹬墙跳半时条件与盾牌格挡例外。 |
-| `duration:DUR_CACOPHONY`、`cacophony status` | 状态灯和短状态“喧嚣”，长状态描述声响，正文说明附近有敌人时附身护甲才发动攻击，并保留自主行动、伤害承担、穿射和负面状态说明。 |
-| `duration:DUR_ENKINDLED`、`enkindled status`、`memories status` | “燃魂(%d)”与“魂%d”保留剩余记忆量，短状态为“燃魂”。记忆通过成功施放符合条件的法术消耗，状态结束时清除余量。 |
+| `status:STATUS_SERPENTS_LASH`、`lash status` | “疾闪(%u)”与“闪%u”都保留剩余次数。详情使用 `Lash`，说明移动瞬间完成，武术攻击伤害更高且总能命中。 |
+| `duration:DUR_CACOPHONY`、`cacophony status` | 状态灯和短状态“喧嚣”，长状态描述声响。正文说明护甲自主行动、所受伤害不会波及玩家、可供穿射，以及攻击可能施加的负面状态。 |
+| `duration:DUR_ENKINDLED`、`enkindled status`、`memories status` | “燃魂(%d)”与“魂%d”保留剩余记忆量，短状态为“燃魂”。伤害法术消耗记忆，记忆状态说明此刻发动燃魂可施放多少个法术。 |
 | `mutation:MUT_MAKHLEB_MARK_FANATIC`、`ability_description:vessel of slaughter ability` | 印记授予屠戮化身，屠戮形态结束后触发血肉熔炉。 |
 | `duration:DUR_PRIMORDIAL_NIGHTFALL`、`nightfall status` | 原初夜幕从零视野逐步恢复，四列紧凑栏用“夜幕”。 |
 
