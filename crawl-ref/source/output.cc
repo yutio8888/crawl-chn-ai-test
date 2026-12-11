@@ -1401,30 +1401,36 @@ int status_light_at(int x, int y)
 }
 #endif
 
-static void _add_status_light_to_out(int i, vector<status_light>& out)
+formatted_string status_light_text(int status, bool top_bar)
 {
     status_info inf;
+    if (!fill_status_info(status, inf) || inf.light_text.empty())
+        return formatted_string();
 
-    if (fill_status_info(i, inf) && !inf.light_text.empty())
+    if (top_bar && Options.language == lang_t::ZH)
     {
-        string light_text = inf.light_text;
-        if (_uses_top_bar() && Options.language == lang_t::ZH)
+        // Keep established one-character lights. Longer lights may have an
+        // explicit top-bar label.
+        const int light_width = strwidth(inf.light_text);
+        if (!inf.db_key.empty()
+            && (inf.light_text == inf.db_key || light_width > 2))
         {
-            // Preserve established one-character Chinese status lights. For
-            // longer lights, prefer a top-bar label, then the translated @:
-            // description. Conventional Tiles and Console never enter here.
-            const bool original_one_char = inf.light_text != inf.db_key
-                                           && strwidth(inf.light_text) <= 2;
-            if (!original_one_char)
+            const char* label =
+                i18n_source_lookup_exact("topbar status", inf.db_key.c_str());
+            if (label && *label)
+            {
+                return formatted_string(chop_string(label, 4, false),
+                                        inf.light_colour);
+            }
+            // Only shorten long localized base labels. Progress suffixes can
+            // be part of the light text or the lookup key itself (Fire++).
+            if (inf.db_key.back() != '+'
+                && (inf.light_text == inf.db_key
+                    || (light_width > 4
+                        && inf.light_text == C_("status", inf.db_key.c_str()))))
             {
                 string topbar_text;
-                if (!inf.db_key.empty())
-                {
-                    topbar_text = C_("topbar status", inf.db_key.c_str());
-                    if (topbar_text == inf.db_key)
-                        topbar_text.clear();
-                }
-                if (topbar_text.empty() && !inf.short_db_key.empty())
+                if (!inf.short_db_key.empty())
                 {
                     topbar_text = C_("status", inf.short_db_key.c_str());
                     if (topbar_text == inf.short_db_key)
@@ -1433,17 +1439,24 @@ static void _add_status_light_to_out(int i, vector<status_light>& out)
                 if (topbar_text.empty())
                     topbar_text = inf.short_text;
                 if (!topbar_text.empty())
-                    light_text = chop_string(topbar_text, 4, false);
+                {
+                    return formatted_string(chop_string(topbar_text, 4, false),
+                                            inf.light_colour);
+                }
             }
         }
-        if (!inf.light_text_formatted.empty()
-            && !(_uses_top_bar() && Options.language == lang_t::ZH))
-        {
-            out.emplace_back(formatted_string::parse_string(inf.light_text_formatted), i);
-        }
-        else
-            out.emplace_back(formatted_string(light_text, inf.light_colour), i);
     }
+    else if (!inf.light_text_formatted.empty())
+        return formatted_string::parse_string(inf.light_text_formatted);
+
+    return formatted_string(inf.light_text, inf.light_colour);
+}
+
+static void _add_status_light_to_out(int i, vector<status_light>& out)
+{
+    formatted_string text = status_light_text(i, _uses_top_bar());
+    if (!text.empty())
+        out.emplace_back(std::move(text), i);
 }
 
 // The colour scheme for these flags is currently:

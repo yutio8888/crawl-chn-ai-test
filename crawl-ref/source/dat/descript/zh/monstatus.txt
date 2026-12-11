@@ -640,7 +640,7 @@ weak-willed monstatus
 %%%%
 winding a clockwork bee monstatus
 
-这个生物正在准备发射一只发条蜜蜂，必须专注于这个任务数回合。
+这个生物正在准备发射一只发条蜂，必须专注于这个任务数回合。
 大多数阻止该生物施法的效果也会中断这个进程。
 %%%%
 withering away monstatus

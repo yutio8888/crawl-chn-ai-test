@@ -188,7 +188,7 @@
 | flux-form | 变形形态 | form 名称／伤害标签；flux:long_name；decision=D-C-098 |
 | Contam Dmg | 污染伤害 | form 名称／伤害短标签；flux:special_damage_name；沿用 D-C-098 的作用域；魔法污染简称，裁决 [D-C-112] |
 | crab-form | 蟹形态 | form 名称／伤害标签；fortress-crab:long_name；decision=D-C-098 |
-| fungus-form | 菌类形态 | form 名称／伤害标签；fungus:long_name；decision=D-C-098 |
+| fungus-form | 真菌形态 | fungus:long_name；A 档审核对齐状态灯“真菌”；D-C-098 原登记为“菌类形态” |
 | Hive | 蜂巢 | form 名称／伤害标签；hive:short_name；decision=D-C-098 |
 | hive-form | 蜂巢形态 | form 名称／伤害标签；hive:long_name；decision=D-C-098 |
 | jelly-form | 果冻形态 | form 名称／伤害标签；jelly:long_name；decision=D-C-098 |
@@ -507,6 +507,12 @@
 | flux bauble | 变形球 | bauble; decision=D-B-020 |
 | great mace | 巨型钉头锤 | weapon; decision=D-B-017 |
 | magic regeneration | 法力再生 | jewellery effect; decision=D-B-020 |
+| RegenMP | 法力再生 | 项链短标；与完整效果名一致；decision=D-B-020、D-C-115 |
+| RegenMP+ | 法力再生+ | 固定神器铭文；沿用法力再生词根；decision=D-C-115 |
+| Dissipate | 消散 | 消散项链的效果短标 |
+| Infuse | 灌注 | 护甲附魔短标；decision=D-B-020 |
+| SInv | 识破隐形 | 护甲及装备属性短标 |
+| wizardry | 施法辅助 | 戒指效果、被动标签及旧版法杖词根；与 Wiz 一致，表示提高施法成功率 |
 | magical power | 法力强化 | jewellery effect; decision=D-B-020 |
 | mayhem | 暴乱 | armour ego; decision=D-B-020 |
 | moonshine | 私酒 | potion effect; decision=D-B-020 |
@@ -1073,6 +1079,7 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | clumsy | 笨拙 | mutation; source=mutations.txt |
 | high mp | 高法力 | mutation; source=mutations.txt |
 | low mp | 低法力 | mutation; source=mutations.txt |
+| magic shield | 法力护盾 | 由法力分摊所受伤害的变异；decision=D-C-115 |
 | camouflage | 伪装 | mutation; source=mutations.txt |
 | horns | 角 | mutation; source=mutations.txt |
 | beak | 鸟喙 | mutation; source=mutations.txt |
@@ -1913,7 +1920,7 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | Deflect Missiles | 偏转飞弹 | ✅；排斥力场提高对所有投射物的闪避 |
 | Delayed Fireball | 延迟火球 | ⚠️ 已移除兼容；暂缓术语；恢复时复审 |
 | Detonation Catalyst | 引爆催化剂 | ✅ |
-| Diamond Sawblades | 钻石锯片 | ✅ |
+| Diamond Sawblades | 钻石锯刃 | ✅ |
 | Dig | 挖掘 | ✅ |
 | Dimension Anchor | 维度锚定 | ✅ |
 | Dimensional Bullseye | 维度靶心 | ✅ |
@@ -2012,8 +2019,8 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | Kinetic Grapnel | 动力抓钩 | ✅ |
 | Kiss of Death | 死亡之吻 | ✅；衰竭目标并暂时降低施法者生命值 |
 | Landbreaker | 裂地 | ✅ |
-| Launch Bomblet | 发射小型炸弹 | ✅；弹道无视火线并将炸弹部署在目标附近 |
-| Launch Clockwork Bee | 发射发条蜜蜂 | ✅；制造、上紧发条并放出机械蜜蜂 |
+| Launch Bomblet | 发射小型爆弹 | ✅；弹道无视火线并将爆弹部署在目标附近 |
+| Launch Clockwork Bee | 发射发条蜂 | ✅；制造、上紧发条并放出机械蜜蜂 |
 | Launch Sporangium | 发射孢子囊 | ✅；追踪目标并以酸液爆炸生成原生质体 |
 | Legendary Destruction | 传奇毁灭 | ✅；立刻连续产生两种爆炸法术效果 |
 | Lesser Beckoning | 次级招引 | 🆕；把目标拉至施法者相邻位置，不是召唤法术 |
@@ -2033,7 +2040,7 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | Melee | 近战 | ✅ |
 | Mesmerise | 迷魂 | ✅；5 级怪物诅咒法术，使冒险者无法主动远离施法者、使其他生物眩晕；与 Sleep「沉睡」及 Charm「魅惑」区分；裁决=[D-A-043] |
 | Metabolic Englaciation | 代谢冻结 | 🆕；降低周围生物代谢并减速 |
-| Metal Splinters | 金属碎刺 | ✅ |
+| Metal Splinters | 金属碎片 | ✅ |
 | Might | 强壮 | ✅；法术显示标题，区别于状态/机制域 `Might → 强效` |
 | Might Other | 强壮他人 | ✅；对附近友方施加同类近战伤害增益 |
 | Mindburst | 心智爆发 | ✅ |
@@ -2127,7 +2134,7 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | Sticks to Snakes | 棍变蛇 | ✅ |
 | Sticky Flame | 黏着火焰 | ✅ |
 | Still Winds | 静止风 | ✅ |
-| Sting | 刺痛 | 🆕 |
+| Sting | 毒刺 | 🆕 |
 | Stoke Flames | 煽旺火焰 | 📝；`stoke` 指添燃料使火势更旺 |
 | Stoneskin | 石肤术 | ⚠️ 已移除兼容；暂缓术语；恢复时复审 |
 | Striking | 打击术 | ⚠️ 已移除兼容；暂缓术语；恢复时复审 |

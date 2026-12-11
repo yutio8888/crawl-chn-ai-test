@@ -346,7 +346,7 @@
           "behavior": { "implies_gesture": false, "audible": false },
           "templates": [
             { "language": "en", "relation": "NONE", "pattern": "${actor} launches a bomblet." },
-            { "language": "zh", "relation": "NONE", "pattern": "${actor}发射一枚小型炸弹。" }
+            { "language": "zh", "relation": "NONE", "pattern": "${actor}发射一枚小型爆弹。" }
           ]
         }],
         "materialization_cases": [], "recursive_dependency_fingerprints": {}

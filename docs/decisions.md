@@ -2329,6 +2329,8 @@ Agent memory is not authoritative. Resolve current context from this file and
 - **Choice**: 保留 `Launch Sporangium → 发射孢子囊`、
   `Launch Clockwork Bee → 发射发条蜜蜂` 与
   `Launch Bomblet → 发射小型炸弹`。
+- **2026-12-10 trunk A 档复核（P1-A13）**：按实际投送实体名，将后二者
+  对齐为“发射发条蜂”和“发射小型爆弹”。系列动词仍为“发射”。
 - **Series rule**: 对实体进行投送时，`Launch → 发射`。
 - **Rationale**: 三项均实际把孢子囊、机械蜜蜂或小型炸弹送向战场。
 - **Description corrections**: 重译 `Launch Bomblet` 的现行部署机制；
@@ -2858,6 +2860,8 @@ Agent memory is not authoritative. Resolve current context from this file and
   31 项已移除兼容
 - **Choice**: 将 `Ravenous Swarm → 贪婪虫群` 重译为“饥渴蝠群”；
   其余 50 项保留或在无当前机制时暂沿用。
+- **2026-12-10 trunk A 档复核（P1-A13）**：`Diamond Sawblades` 的法术标题
+  改为“钻石锯刃”，与该法术生成的锯刃同名。
 - **Rationale**: Ravenous Swarm 实际释放吸血蝙蝠，旧译“虫群”误示
   生物类别；“饥渴蝠群”同时恢复 ravenous 与 bats 的效果语义。
   已移除兼容标题没有当前实现，不作推测性改名。
@@ -4467,6 +4471,8 @@ glossary 仅补明此 trance 消息的机制作用域，仍保留一般恍惚、
     与对应派生长名同根。Scarab 保留短名“甲虫”，不把短名扩大成
     完整形体描述“太阳圣甲虫”；Quill 形态的“刺毛”是身体特征，
     不据此重命名已经定稿的“棘刺护符”。
+  - 2026-12-10 trunk A 档复核（P2-C01）：`fungus-form` 对齐状态灯“真菌”，
+    将本轮登记的“菌类形态”更新为“真菌形态”。
   - gift timeout → 神赐等待计数、base skill target → 基础技能目标，
     以及 lonesome duellist 都是在完整 catalog 消息中出现的组成术语，
     不是缺失的同名独立键。等待计数只确认 0–255 的值域；技能目标

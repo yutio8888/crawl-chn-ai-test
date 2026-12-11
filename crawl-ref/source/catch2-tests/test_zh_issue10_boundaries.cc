@@ -964,7 +964,7 @@ TEST_CASE("family: real clockwork bee target and dormancy messages keep owner gr
     if (language == lang_t::ZH)
     {
         CHECK(targeted.find("的的") == string::npos);
-        CHECK(targeted.find(player_owner ? "你的发条蜜蜂" : "某人的发条蜜蜂") != string::npos);
+        CHECK(targeted.find(player_owner ? "你的发条蜂" : "某人的发条蜂") != string::npos);
     }
     else
     {
@@ -981,7 +981,7 @@ TEST_CASE("family: real clockwork bee target and dormancy messages keep owner gr
         CHECK(dormant.find("Your") == string::npos);
         CHECK(dormant.find("The") == string::npos);
         CHECK(dormant.find("的的") == string::npos);
-        CHECK(dormant.find("发条蜜蜂") != string::npos);
+        CHECK(dormant.find("发条蜂") != string::npos);
     }
     else
         CHECK(dormant.find(player_owner ? "Your clockwork bee" : "The clockwork bee") != string::npos);
@@ -1009,7 +1009,7 @@ TEST_CASE("family: real monster bee launch and interrupted winding use a subject
     if (language == lang_t::ZH)
     {
         CHECK(launched.find("的的") == string::npos);
-        CHECK(launched.find("发条蜜蜂") != string::npos);
+        CHECK(launched.find("发条蜂") != string::npos);
     }
     else
         CHECK(launched.find("clockwork bee launches itself at you") != string::npos);

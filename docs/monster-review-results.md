@@ -1,8 +1,8 @@
 # Issue #24 怪物翻译全量复审结果
 
 - 基线：`7e7e7e78f5ab7c7fc5f5ee458a205850510ad15c`
-- 术语表 SHA-256：`60191f701402899988385a072522c0558fb7335c5265ccec70fa90b5445ef3e0`
-- 清单 SHA-256：`3baa122068bb87f521e6fb8ac075a87f4d0d969d052ce2e43065332e40cc0e58`
+- 术语表 SHA-256：`217c65c56fc5f1019b955848aff82d52dba55b24811c428c62d9e21f2e2d1afe`
+- 清单 SHA-256：`e238fa6c472bbb39b5d250eb51a767ec1fdef099707ec2cc9a7627d70d109c7b`
 - 身份总数：816（现行 692；兼容枚举 124）
 - 证据规则：每行绑定 enum 身份、生命周期、暴露类型、现行中英名称、genus/species、生产数据文件及描述存在性；完整原始字段由同一清单命令生成的 JSON 提供。
 - 终态规则：兼容枚举没有现行 `dat/mons` 定义或显示消费者，统一记为 `defer implementation`；现行项逐项对照后，未改动者为 `keep`，名称改动为 `adjust`，描述改动为 `retranslate`。
@@ -95,7 +95,7 @@
 | `monster:MONS_SLIME_CREATURE` | current; exposure=ordinary; name=slime creature→史莱姆生物; genus=MONS_JELLY; species=MONS_SLIME_CREATURE; data=crawl-ref/source/dat/mons/slime-creature.yaml; desc=EN/ZH | keep |
 | `monster:MONS_PULSATING_LUMP` | compatibility_enum; exposure=N/A; current consumer=none; source=crawl-ref/source/monster-type.h | defer implementation: restore only with a current definition and display consumer |
 | `monster:MONS_GLASS_EYE` | current; exposure=ordinary; name=glass eye→玻璃眼; genus=MONS_FLOATING_EYE; species=MONS_GLASS_EYE; data=crawl-ref/source/dat/mons/glass-eye.yaml; desc=EN/ZH | retranslate: description corrected |
-| `monster:MONS_EYE_OF_DRAINING` | current; exposure=ordinary; name=eye of draining→吸取之眼; genus=MONS_FLOATING_EYE; species=MONS_EYE_OF_DRAINING; data=crawl-ref/source/dat/mons/eye-of-draining.yaml; desc=EN/ZH | retranslate: description corrected |
+| `monster:MONS_EYE_OF_DRAINING` | current; exposure=ordinary; name=eye of draining→衰竭之眼; genus=MONS_FLOATING_EYE; species=MONS_EYE_OF_DRAINING; data=crawl-ref/source/dat/mons/eye-of-draining.yaml; desc=EN/ZH | retranslate: name and description corrected |
 | `monster:MONS_SHINING_EYE` | current; exposure=ordinary; name=shining eye→闪耀之眼; genus=MONS_FLOATING_EYE; species=MONS_SHINING_EYE; data=crawl-ref/source/dat/mons/shining-eye.yaml; desc=EN/ZH | keep |
 | `monster:MONS_EYE_OF_DEVASTATION` | current; exposure=ordinary; name=eye of devastation→毁灭之眼; genus=MONS_FLOATING_EYE; species=MONS_EYE_OF_DEVASTATION; data=crawl-ref/source/dat/mons/eye-of-devastation.yaml; desc=EN/ZH | keep |
 | `monster:MONS_GREAT_ORB_OF_EYES` | current; exposure=ordinary; name=great orb of eyes→巨眼之球; genus=MONS_FLOATING_EYE; species=MONS_GREAT_ORB_OF_EYES; data=crawl-ref/source/dat/mons/great-orb-of-eyes.yaml; desc=EN/ZH | keep |
@@ -227,7 +227,7 @@
 | `monster:MONS_DEEP_ELF_HIGH_PRIEST` | current; exposure=ordinary; name=deep elf high priest→精灵大祭司; genus=MONS_ELF; species=MONS_ELF; data=crawl-ref/source/dat/mons/deep-elf-high-priest.yaml; desc=EN/ZH | retranslate: description corrected |
 | `monster:MONS_DEEP_ELF_DEMONOLOGIST` | current; exposure=ordinary; name=deep elf demonologist→精灵恶魔学家; genus=MONS_ELF; species=MONS_ELF; data=crawl-ref/source/dat/mons/deep-elf-demonologist.yaml; desc=EN/ZH | retranslate: description corrected |
 | `monster:MONS_DEEP_ELF_ANNIHILATOR` | current; exposure=ordinary; name=deep elf annihilator→精灵湮灭者; genus=MONS_ELF; species=MONS_ELF; data=crawl-ref/source/dat/mons/deep-elf-annihilator.yaml; desc=EN/ZH | keep |
-| `monster:MONS_DEEP_ELF_SORCERER` | current; exposure=ordinary; name=deep elf sorcerer→精灵巫师; genus=MONS_ELF; species=MONS_ELF; data=crawl-ref/source/dat/mons/deep-elf-sorcerer.yaml; desc=EN/ZH | keep |
+| `monster:MONS_DEEP_ELF_SORCERER` | current; exposure=ordinary; name=deep elf sorcerer→精灵术士; genus=MONS_ELF; species=MONS_ELF; data=crawl-ref/source/dat/mons/deep-elf-sorcerer.yaml; desc=EN/ZH | adjust: display name corrected |
 | `monster:MONS_DEEP_ELF_DEATH_MAGE` | current; exposure=ordinary; name=deep elf death mage→精灵死亡法师; genus=MONS_ELF; species=MONS_ELF; data=crawl-ref/source/dat/mons/deep-elf-death-mage.yaml; desc=EN/ZH | keep |
 | `monster:MONS_DEEP_ELF_BLADEMASTER` | current; exposure=ordinary; name=deep elf blademaster→精灵剑圣; genus=MONS_ELF; species=MONS_ELF; data=crawl-ref/source/dat/mons/deep-elf-blademaster.yaml; desc=EN/ZH | keep |
 | `monster:MONS_DEEP_ELF_MASTER_ARCHER` | current; exposure=ordinary; name=deep elf master archer→精灵神射手; genus=MONS_ELF; species=MONS_ELF; data=crawl-ref/source/dat/mons/deep-elf-master-archer.yaml; desc=EN/ZH | keep |
@@ -339,7 +339,7 @@
 | `monster:MONS_TORMENTOR` | current; exposure=ordinary; name=tormentor→折磨者; genus=MONS_TORMENTOR; species=MONS_TORMENTOR; data=crawl-ref/source/dat/mons/tormentor.yaml; desc=EN/ZH | keep |
 | `monster:MONS_REAPER` | current; exposure=ordinary; name=reaper→收割者; genus=MONS_REAPER; species=MONS_REAPER; data=crawl-ref/source/dat/mons/reaper.yaml; desc=EN/ZH | keep |
 | `monster:MONS_SOUL_EATER` | current; exposure=ordinary; name=soul eater→噬魂者; genus=MONS_SOUL_EATER; species=MONS_SOUL_EATER; data=crawl-ref/source/dat/mons/soul-eater.yaml; desc=EN/ZH | keep |
-| `monster:MONS_ICE_DEVIL` | current; exposure=ordinary; name=ice devil→冰魔; genus=MONS_ICE_DEVIL; species=MONS_ICE_DEVIL; data=crawl-ref/source/dat/mons/ice-devil.yaml; desc=EN/ZH | keep |
+| `monster:MONS_ICE_DEVIL` | current; exposure=ordinary; name=ice devil→冰魔鬼; genus=MONS_ICE_DEVIL; species=MONS_ICE_DEVIL; data=crawl-ref/source/dat/mons/ice-devil.yaml; desc=EN/ZH | adjust: display name corrected |
 | `monster:MONS_BLUE_DEVIL` | compatibility_enum; exposure=N/A; current consumer=none; source=crawl-ref/source/monster-type.h | defer implementation: restore only with a current definition and display consumer |
 | `monster:MONS_SIN_BEAST` | current; exposure=ordinary; name=sin beast→罪孽兽; genus=MONS_SIN_BEAST; species=MONS_SIN_BEAST; data=crawl-ref/source/dat/mons/sin-beast.yaml; desc=EN/ZH | retranslate: description corrected |
 | `monster:MONS_RUST_DEVIL` | current; exposure=ordinary; name=rust devil→锈蚀魔鬼; genus=MONS_RUST_DEVIL; species=MONS_RUST_DEVIL; data=crawl-ref/source/dat/mons/rust-devil.yaml; desc=EN/ZH | retranslate: description corrected |
@@ -737,7 +737,7 @@
 | `monster:MONS_OBSIDIAN_BAT` | current; exposure=ordinary; name=obsidian bat→黑曜石蝙蝠; genus=MONS_BAT; species=MONS_OBSIDIAN_BAT; data=crawl-ref/source/dat/mons/obsidian-bat.yaml; desc=EN/ZH | retranslate: description corrected |
 | `monster:MONS_PILE_OF_DEBRIS` | current; exposure=ordinary; name=pile of debris→碎石堆; genus=MONS_PILE_OF_DEBRIS; species=MONS_PILE_OF_DEBRIS; data=crawl-ref/source/dat/mons/pile-of-debris.yaml; desc=EN/ZH | keep |
 | `monster:MONS_PILLAR_OF_RIME` | current; exposure=ordinary; name=pillar of rime→霜柱; genus=MONS_PILLAR_OF_RIME; species=MONS_PILLAR_OF_RIME; data=crawl-ref/source/dat/mons/pillar-of-rime.yaml; desc=EN/ZH | keep |
-| `monster:MONS_HOARFROST_CANNON` | current; exposure=ordinary; name=hoarfrost cannon→霜冻炮; genus=MONS_HOARFROST_CANNON; species=MONS_HOARFROST_CANNON; data=crawl-ref/source/dat/mons/hoarfrost-cannon.yaml; desc=EN/ZH | keep |
+| `monster:MONS_HOARFROST_CANNON` | current; exposure=ordinary; name=hoarfrost cannon→白霜炮; genus=MONS_HOARFROST_CANNON; species=MONS_HOARFROST_CANNON; data=crawl-ref/source/dat/mons/hoarfrost-cannon.yaml; desc=EN/ZH | adjust: display name corrected |
 | `monster:MONS_ELECTROFERRIC_VORTEX` | compatibility_enum; exposure=N/A; current consumer=none; source=crawl-ref/source/monster-type.h | defer implementation: restore only with a current definition and display consumer |
 | `monster:MONS_POLTERGUARDIAN` | current; exposure=ordinary; name=polterguardian→骚灵护卫; genus=MONS_POLTERGUARDIAN; species=MONS_POLTERGUARDIAN; data=crawl-ref/source/dat/mons/polterguardian.yaml; desc=EN/ZH | retranslate: description corrected |
 | `monster:MONS_MARROWCUDA` | current; exposure=ordinary; name=marrowcuda→骨髓梭鱼; genus=MONS_MARROWCUDA; species=MONS_MARROWCUDA; data=crawl-ref/source/dat/mons/marrowcuda.yaml; desc=EN/ZH | retranslate: description corrected |
@@ -756,8 +756,8 @@
 | `monster:MONS_DIAMOND_SAWBLADE` | current; exposure=ordinary; name=diamond sawblade→钻石锯刃; genus=MONS_DIAMOND_SAWBLADE; species=MONS_DIAMOND_SAWBLADE; data=crawl-ref/source/dat/mons/diamond-sawblade.yaml; desc=EN/ZH | keep |
 | `monster:MONS_PLATINUM_PARAGON` | current; exposure=ordinary; name=platinum paragon→白金典范; genus=MONS_GOLEM; species=MONS_PLATINUM_PARAGON; data=crawl-ref/source/dat/mons/platinum-paragon.yaml; desc=EN/ZH | retranslate: description corrected |
 | `monster:MONS_WALKING_ALEMBIC` | current; exposure=ordinary; name=walking alembic→行走的蒸馏器; genus=MONS_GOLEM; species=MONS_WALKING_ALEMBIC; data=crawl-ref/source/dat/mons/walking-alembic.yaml; desc=EN/ZH | keep |
-| `monster:MONS_MONARCH_BOMB` | current; exposure=ordinary; name=monarch bomb→君主炸弹; genus=MONS_MONARCH_BOMB; species=MONS_MONARCH_BOMB; data=crawl-ref/source/dat/mons/monarch-bomb.yaml; desc=EN/ZH | keep |
-| `monster:MONS_BOMBLET` | current; exposure=ordinary; name=bomblet→爆弹; genus=MONS_BOMBLET; species=MONS_BOMBLET; data=crawl-ref/source/dat/mons/bomblet.yaml; desc=EN/ZH | keep |
+| `monster:MONS_MONARCH_BOMB` | current; exposure=ordinary; name=monarch bomb→君主炸弹; genus=MONS_MONARCH_BOMB; species=MONS_MONARCH_BOMB; data=crawl-ref/source/dat/mons/monarch-bomb.yaml; desc=EN/ZH | retranslate: description corrected |
+| `monster:MONS_BOMBLET` | current; exposure=ordinary; name=bomblet→小型爆弹; genus=MONS_BOMBLET; species=MONS_BOMBLET; data=crawl-ref/source/dat/mons/bomblet.yaml; desc=EN/ZH | adjust: display name corrected |
 | `monster:MONS_SPLINTERFROST_BARRICADE` | current; exposure=ordinary; name=splinterfrost barricade→碎冰壁垒; genus=MONS_SPLINTERFROST_BARRICADE; species=MONS_SPLINTERFROST_BARRICADE; data=crawl-ref/source/dat/mons/splinterfrost-barricade.yaml; desc=EN/ZH | retranslate: description corrected |
 | `monster:MONS_SEISMOSAURUS` | current; exposure=ordinary; name=seismosaurus→地震龙; genus=MONS_GIANT_LIZARD; species=MONS_SEISMOSAURUS; data=crawl-ref/source/dat/mons/seismosaurus.yaml; desc=EN/ZH | keep |
 | `monster:MONS_SEISMOSAURUS_EGG` | current; exposure=ordinary; name=seismosaurus egg→地震龙蛋; genus=MONS_SEISMOSAURUS_EGG; species=MONS_SEISMOSAURUS_EGG; data=crawl-ref/source/dat/mons/seismosaurus-egg.yaml; desc=EN/ZH | retranslate: description corrected |
@@ -828,6 +828,10 @@
 | `monster:MONS_BOREAS` | current; exposure=unique; name=Boreas→玻瑞阿斯; genus=MONS_CENTAUR; species=MONS_CENTAUR; data=crawl-ref/source/dat/mons/boreas.yaml; desc=EN/ZH | retranslate: name and description corrected |
 
 ## Full-content semantic review
+
+### 2026-12-11 P1-A13 专名同步
+
+`monster-body:monarch bomb` 的 `bomblets` 指君主炸弹在近战部署、也可在远处发射的 `MONS_BOMBLET`。现行正文统一为「它可以迅速用小型爆弹填满一片区域，当其创造者命令时，将引爆所有爆弹（以及它自己），造成毁灭性效果。」
 
 ### 2026-11-01 全正文与专用动态组续审
 前文813枚举卡为既有规范生产事实与历史差异分类；本节保存750个冻结正文/动态身份的逐项语义审查，不能把前文自动分类当作本节语义结论。

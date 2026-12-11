@@ -303,7 +303,7 @@ static int you_unarmed_ego(lua_State *ls)
         terse = lua_toboolean(ls, 1);
 
     brand_type brand = get_form()->get_uc_brand();
-    const string s = brand_type_name(brand, terse);
+    const string s = brand_type_name_en(brand, terse);
     if (!s.empty())
     {
         lua_pushstring(ls, s.c_str());
