@@ -91,6 +91,19 @@ class GlossaryQueryTest(unittest.TestCase):
         matched = {term["source"]: term["targets"] for term in context["terms"]}
         self.assertEqual(["电击术"], matched.get("spell title|Shock"))
 
+        rendered = glossary_query.render_markdown(context)
+        shock_rows = [
+            line for line in rendered.splitlines()
+            if "spell title" in line and "Shock" in line
+        ]
+        self.assertEqual(1, len(shock_rows))
+        cells = glossary_query._split_markdown_row(shock_rows[0])
+        self.assertEqual(4, len(cells))
+        self.assertEqual("items", cells[0])
+        self.assertEqual("spell title|Shock", cells[1])
+        self.assertEqual("电击术", cells[2])
+        self.assertIn("spell context key", cells[3])
+
 
 if __name__ == "__main__":
     unittest.main()

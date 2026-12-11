@@ -308,9 +308,11 @@ def render_markdown(context: dict) -> str:
         "|---|---|---|---|",
     ]
     for term in context["terms"]:
-        targets = " / ".join(term["targets"])
+        domain = term["domain"].replace("|", "\\|")
+        source = term["source"].replace("|", "\\|")
+        targets = " / ".join(term["targets"]).replace("|", "\\|")
         comment = term["comment"].replace("|", "\\|")
-        lines.append(f"| {term['domain']} | {term['source']} | {targets} | {comment} |")
+        lines.append(f"| {domain} | {source} | {targets} | {comment} |")
     if not context["terms"]:
         lines.append("| — | No matching tabular terms | — | Query exact terms if needed |")
     if context["omitted_terms"]:
