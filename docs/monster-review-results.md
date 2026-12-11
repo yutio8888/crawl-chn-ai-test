@@ -1,8 +1,8 @@
 # Issue #24 怪物翻译全量复审结果
 
 - 基线：`7e7e7e78f5ab7c7fc5f5ee458a205850510ad15c`
-- 术语表 SHA-256：`217c65c56fc5f1019b955848aff82d52dba55b24811c428c62d9e21f2e2d1afe`
-- 清单 SHA-256：`e238fa6c472bbb39b5d250eb51a767ec1fdef099707ec2cc9a7627d70d109c7b`
+- 术语表 SHA-256：`4eda25551bbf8c774a866fe6635029fae14123e114d1c2e1c6eb288bfca1ed1d`
+- 清单 SHA-256：`47632c26814b974d67aa631bf18677fafc09fac6e1dc89b634538571aac0aa6a`
 - 身份总数：816（现行 692；兼容枚举 124）
 - 证据规则：每行绑定 enum 身份、生命周期、暴露类型、现行中英名称、genus/species、生产数据文件及描述存在性；完整原始字段由同一清单命令生成的 JSON 提供。
 - 终态规则：兼容枚举没有现行 `dat/mons` 定义或显示消费者，统一记为 `defer implementation`；现行项逐项对照后，未改动者为 `keep`，名称改动为 `adjust`，描述改动为 `retranslate`。
@@ -419,7 +419,7 @@
 | `monster:MONS_SILVER_STAR` | compatibility_enum; exposure=N/A; current consumer=none; source=crawl-ref/source/monster-type.h | defer implementation: restore only with a current definition and display consumer |
 | `monster:MONS_BLESSED_TOE` | compatibility_enum; exposure=N/A; current consumer=none; source=crawl-ref/source/monster-type.h | defer implementation: restore only with a current definition and display consumer |
 | `monster:MONS_SHEDU` | compatibility_enum; exposure=N/A; current consumer=none; source=crawl-ref/source/monster-type.h | defer implementation: restore only with a current definition and display consumer |
-| `monster:MONS_OPHAN` | current; exposure=ordinary; name=ophan→奥法; genus=MONS_ANGEL; species=MONS_OPHAN; data=crawl-ref/source/dat/mons/ophan.yaml; desc=EN/ZH | retranslate: description corrected |
+| `monster:MONS_OPHAN` | current; exposure=ordinary; name=ophan→座天使; genus=MONS_ANGEL; species=MONS_OPHAN; data=crawl-ref/source/dat/mons/ophan.yaml; desc=EN/ZH | retranslate: name and description corrected |
 | `monster:MONS_SPIRIT` | compatibility_enum; exposure=N/A; current consumer=none; source=crawl-ref/source/monster-type.h | defer implementation: restore only with a current definition and display consumer |
 | `monster:MONS_PALADIN` | compatibility_enum; exposure=N/A; current consumer=none; source=crawl-ref/source/monster-type.h | defer implementation: restore only with a current definition and display consumer |
 | `monster:MONS_APIS` | current; exposure=ordinary; name=apis→阿匹斯; genus=MONS_APIS; species=MONS_APIS; data=crawl-ref/source/dat/mons/apis.yaml; desc=EN/ZH | retranslate: description corrected |
@@ -828,6 +828,10 @@
 | `monster:MONS_BOREAS` | current; exposure=unique; name=Boreas→玻瑞阿斯; genus=MONS_CENTAUR; species=MONS_CENTAUR; data=crawl-ref/source/dat/mons/boreas.yaml; desc=EN/ZH | retranslate: name and description corrected |
 
 ## Full-content semantic review
+
+### 2026-12-11 P0-10 座天使
+
+`MONS_OPHAN` 的轮状天使现名为“座天使”。`ophan` 仍用于生成、描述和施法消息查找。可见的净化火焰消息由施法者槽取得显示名，不可见时仍显示“有什么东西”。正文和引文沿用轮状天使的原有描写。
 
 ### 2026-12-11 P1-A13 专名同步
 

@@ -24,6 +24,7 @@
 
 #include "i18n.h"
 
+#include "spl-cast.h"
 #include "spl-util.h"        // spell_by_name, spell_title, init_spell_name_cache,
                              // init_spell_descs, spell_removed, NUM_SPELLS
 #include "spell-type.h"
@@ -1381,6 +1382,87 @@ TEST_CASE_METHOD(ZhTranslationFixture,
     // Non-blocking on key count (sandbox DB may be sparse); the scan issues
     // are emitted for the aggregator. Just require the pass completed.
     REQUIRE(true);
+}
+
+TEST_CASE("zh-help: status and passive rows agree with their selected titles",
+          "[zh-help][menu-display]")
+{
+    const struct
+    {
+        lookup_help_type type;
+        const char* en;
+        const char* zh;
+    } entries[] = {
+        {LOOKUP_HELP_STATUS, "Jinx", "厄灵"},
+        {LOOKUP_HELP_STATUS, "Ruin", "破灭"},
+        {LOOKUP_HELP_STATUS, "Ostracised", "神恩隔绝"},
+        {LOOKUP_HELP_STATUS, "Destr", "毁灭"},
+        {LOOKUP_HELP_STATUS, "Destr+", "毁灭+"},
+        {LOOKUP_HELP_STATUS, "Destr++", "毁灭++"},
+        {LOOKUP_HELP_STATUS, "Destr+++", "毁灭+++"},
+        {LOOKUP_HELP_STATUS, "Fire+", "着火+"},
+        {LOOKUP_HELP_STATUS, "Fire++", "着火++"},
+        {LOOKUP_HELP_STATUS, "Wave+", "火焰波+"},
+        {LOOKUP_HELP_PASSIVE, "Harm", "双向增伤"},
+    };
+
+    for (const lang_t language : {lang_t::EN, lang_t::ZH})
+    {
+        const bool zh = language == lang_t::ZH;
+        TranslationFixture translation(language, zh ? "zh" : nullptr);
+        const auto statuses = lookup_help_matching_keys(LOOKUP_HELP_STATUS, ".+");
+        const auto passives = lookup_help_matching_keys(LOOKUP_HELP_PASSIVE, ".+");
+        CHECK(string(T_("Jinx")) == (zh ? "灾星" : "Jinx"));
+
+        for (const auto &entry : entries)
+        {
+            const bool status = entry.type == LOOKUP_HELP_STATUS;
+            const auto &keys = status ? statuses : passives;
+            const string canonical_key = lowercase_string(entry.en)
+                                         + (status ? " status" : " passive");
+            INFO(canonical_key << ", Chinese mode: " << zh);
+            const auto key = std::find(keys.begin(), keys.end(), canonical_key);
+            REQUIRE(key != keys.end());
+
+            string label;
+            const auto info = lookup_help_text_entry_for_test(entry.type, *key, label);
+            const char* expected = zh ? entry.zh : entry.en;
+            CHECK(label == expected);
+            CHECK(info.title == expected);
+            REQUIRE_FALSE(info.body.str().empty());
+            CHECK(info.body.str() == getLongDescription(canonical_key));
+        }
+    }
+}
+
+TEST_CASE("zh-help: Jinxbite target inspection formats its percent chance",
+          "[zh-help][targeting]")
+{
+    init_monsters();
+    init_spell_descs();
+    unwind_var<player> restore_player(you, player());
+    you.species = SP_HUMAN;
+    you.base_stats[STAT_INT] = 10;
+    you.duration[DUR_JINXBITE] = 10;
+
+    const coord_def pos(1, 1);
+    unwind_var<map_cell> restore_cell(env.map_knowledge(pos), map_cell());
+    const monster_info target(MONS_ORC, MONS_ORC);
+    env.map_knowledge(pos).set_monster(target);
+    const int chance = hex_success_chance(apply_willpower_bypass(you, target.willpower()),
+                                          calc_spell_power(SPELL_JINXBITE), 100);
+
+    for (const lang_t language : {lang_t::EN, lang_t::ZH})
+    {
+        const bool zh = language == lang_t::ZH;
+        TranslationFixture translation(language, zh ? "zh" : nullptr);
+        const char* en = "chance to call a sprite on attack: %d%%";
+        const char* expected = zh ? "攻击时唤来厄灵的几率：%d%%" : en;
+        CHECK(string(T_(en)) == expected);
+        const string display = cell_monster_description(pos);
+        INFO(display);
+        CHECK(display.find(make_stringf(expected, chance)) != string::npos);
+    }
 }
 
 TEST_CASE_METHOD(ZhTranslationFixture,

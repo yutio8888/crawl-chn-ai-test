@@ -562,6 +562,7 @@
 | vampirism | 吸血 | weapon brand verbose; decision=D-B-016/D-B-020 |
 | vamp | 吸血 | weapon brand terse; decision=D-B-016/D-B-020 |
 | vampiric | 吸血 | weapon brand adjective; decision=D-B-016/D-B-020 |
+| harm | 双向增伤 | 围巾附魔完整名、紧凑 Harm 和神器属性共用；同时提高造成和承受的伤害；decision=D-C-132 |
 
 ---
 
@@ -872,6 +873,18 @@
 | Fear | 恐惧 | Fear机制，保留；区别Horror惊骇；decision=D-C-115 |
 | Horror | 惊骇 | DUR_HORROR：怯懦导致的攻击/法术惩罚；不是Fear；普通叙述或怪物专名不机械改；decision=D-C-115 |
 | `status\|Horr` | 惊骇 | DUR_HORROR状态灯；decision=D-C-115；reject=恐惧 |
+| `status\|Jinx` | 厄灵 | 厄灵之咬的正面状态灯；decision=D-C-132 |
+| `status\|jinxed` | 厄灵环绕 | 厄灵之咬的短状态说明；decision=D-C-132 |
+| `status\|Destr` | 毁灭 | 马科列布正面增益，保留 + 和 ++；decision=D-C-070/D-C-132 |
+| `status\|Ruin` | 破灭 | 破灭印记的负面状态灯；decision=D-C-132 |
+| `status\|sign of ruin` | 破灭印记 | 破灭状态短说明；decision=D-C-132 |
+| `status\|Ostracised` | 神恩隔绝 | 暂时降低有效虔诚值；decision=D-C-132 |
+| `topbar status\|Ostracised` | 失佑 | 神恩隔绝的四列顶栏状态灯；decision=D-C-132 |
+| `flag short\|silencing` | 沉默场 | 怪物主动产生的沉默场；decision=D-C-132 |
+| `flag long\|radiating silence` | 散发沉默场 | 怪物详情；decision=D-C-132 |
+| `flag short\|mute` | 失声 | 辛使怪物永久失声；decision=D-C-132 |
+| `flag long\|mute` | 失声 | 怪物详情；decision=D-C-132 |
+| `flag short\|unsilenced` | 免疫沉默 | 怪物处于沉默场内仍可施法，长标签为“不受沉默影响”；decision=D-C-132 |
 | Fugue | 赋格 | DUR_FUGUE，含状态、持续与结束消息；法术仍为亡灵赋格；damned/fallen灵魂限定不混并；book of decay的普通神游叙述保留；decision=D-C-115 |
 | `status\|Fugue` | 赋格 | DUR_FUGUE状态灯；decision=D-C-115；reject=神游 |
 | Your fugue has ended. | 你的赋格结束了。 | DUR_FUGUE专用结束键；不涉及普通神游；decision=D-C-115；reject=神游 |
@@ -1077,6 +1090,9 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | weak | 虚弱 | mutation; source=mutations.txt |
 | dopey | 愚钝 | mutation; source=mutations.txt |
 | clumsy | 笨拙 | mutation; source=mutations.txt |
+| meek | 软弱 | MUT_MEEK 普通负面变异，影响攻击伤害与命中；decision=D-C-132 |
+| `mutation\|meek` | 软弱 | MUT_MEEK 显示键；decision=D-C-132 |
+| cowardly | 懦弱 | MUT_COWARDICE，入的永久献祭；decision=D-C-132 |
 | high mp | 高法力 | mutation; source=mutations.txt |
 | low mp | 低法力 | mutation; source=mutations.txt |
 | magic shield | 法力护盾 | 由法力分摊所受伤害的变异；decision=D-C-115 |
@@ -1200,6 +1216,7 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | ancient lich | 远古巫妖 | monster; source=source.txt |
 | ancient zyme | 古酶 | monster; source=source.txt |
 | angel | 天使 | monster; source=source.txt |
+| ophan | 座天使 | 神圣轮状怪物，与天使、智天使、炽天使同系；decision=D-C-132 |
 | armataur | 甲马人 | monster; trunk 已移除，保留历史兼容；decision=D-C-095 |
 | armour echo | 铠甲回响 | monster; source=source.txt |
 | apis | 阿匹斯 | monster; source=source.txt |
@@ -2015,7 +2032,7 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | Invisibility Other | 使他人隐形 | 🆕；使附近盟友隐形 |
 | Iron Shot | 铁弹 | ✅；`shot` 指重型金属弹体，不机械统一为“射击” |
 | Irradiate | 辐射 | ✅ |
-| Jinxbite | 厄运之咬 | ✅ |
+| Jinxbite | 厄灵之咬 | ✅；decision=D-C-132 |
 | Kinetic Grapnel | 动力抓钩 | ✅ |
 | Kiss of Death | 死亡之吻 | ✅；衰竭目标并暂时降低施法者生命值 |
 | Landbreaker | 裂地 | ✅ |
@@ -2053,7 +2070,7 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | Old Deflect Missiles | 旧版偏转飞弹 | ⚠️ 已移除兼容；暂缓术语；恢复时复审 |
 | Orb of Destruction | 毁灭法球 | ✅；缓慢追踪、初生时伤害较低的纯毁灭魔力法球 |
 | Orb of Electricity | 电光球 | ✅；命中时产生大型电能爆炸 |
-| Ostracise | 排斥 | ✅ |
+| Ostracise | 隔绝神恩 | ✅；decision=D-C-132 |
 | Pain | 痛苦 | ✅ |
 | Paralyse | 麻痹 | ✅ |
 | Passage of Golubria | 戈卢布里亚之通道 | ✅ |
@@ -2106,7 +2123,7 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | Shred | 撕裂 | ✅ |
 | Shroud of Golubria | 戈卢布里亚之幕 | ⚠️ 已移除兼容；暂缓术语；恢复时复审 |
 | Sigil of Binding | 束缚符文 | ✅ |
-| Sign of Ruin | 毁灭印记 | 🆕 |
+| Sign of Ruin | 破灭印记 | 🆕；decision=D-C-132 |
 | Silence | 沉默 | 🆕 |
 | Silver Blast | 白银冲击 | ⚠️ 已移除兼容；暂缓术语；恢复时复审 |
 | Singularity | 奇点术 | ⚠️ 已移除兼容；暂缓术语；恢复时复审 |
