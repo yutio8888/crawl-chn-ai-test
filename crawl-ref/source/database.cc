@@ -2254,7 +2254,7 @@ static string _query_database(TextDB &db, string key, bool canonicalise_key,
     }
 
     // Query the DB.
-    datum result;
+    datum result{};
 
     if (db.translation && !untranslated)
         result = _database_fetch(db.translation->get(), key);
@@ -2437,6 +2437,17 @@ string getMiscString(const string &misc, const string &suffix)
     _execute_embedded_lua(txt);
 
     return txt;
+}
+
+vector<string> getMiscStringVariants(const string &key, bool untranslated)
+{
+    const auto entry = _parse_weighted_entry(
+        _query_database(MiscDB, key, true, false, untranslated));
+    vector<string> variants;
+    if (entry.error.empty())
+        for (const auto &variant : entry.variants)
+            variants.push_back(variant.raw_pattern);
+    return variants;
 }
 
 static weighted_lookup_result _getWeightedSelectionAtOrdinal(

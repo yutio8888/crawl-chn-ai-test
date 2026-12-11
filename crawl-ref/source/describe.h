@@ -101,6 +101,7 @@ void describe_spell(spell_type spelled,
                     const monster_info *mon_owner = nullptr,
                     const item_def* item = nullptr);
 
+describe_info get_ability_description(ability_type ability);
 void describe_ability(ability_type ability);
 void describe_deck(deck_type deck);
 void describe_mutation(mutation_type mut);

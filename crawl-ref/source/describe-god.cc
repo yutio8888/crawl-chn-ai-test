@@ -1104,13 +1104,20 @@ static formatted_string _describe_god_powers(god_type which_god)
     return desc;
 }
 
-static formatted_string _god_overview_description(god_type which_god)
+describe_info get_god_description(god_type which_god)
+{
+    describe_info inf;
+    inf.title = god_name(which_god, true);
+    inf.body << getLongDescription(_god_name_en(which_god));
+    return inf;
+}
+
+static formatted_string _god_overview_description(god_type which_god,
+                                                  const string &body)
 {
     formatted_string desc;
 
-    // Print god's description.
-    const string god_desc = getLongDescription(_god_name_en(which_god));
-    desc += trimmed_string(god_desc) + "\n";
+    desc += trimmed_string(body) + "\n";
 
     // Title only shown for our own god.
     if (you_worship(which_god))
@@ -1145,7 +1152,8 @@ static void build_partial_god_ui(god_type which_god, shared_ptr<ui::Popup>& popu
 {
     formatted_string topline;
     topline.textcolour(god_colour(which_god));
-    topline += formatted_string(uppercase_first(god_name(which_god, true)));
+    const describe_info inf = get_god_description(which_god);
+    topline += formatted_string(uppercase_first(inf.title));
 
     auto vbox = make_shared<Box>(Widget::VERT);
     vbox->set_cross_alignment(Widget::STRETCH);
@@ -1172,7 +1180,7 @@ static void build_partial_god_ui(god_type which_god, shared_ptr<ui::Popup>& popu
     more_sw->current() = 0;
 
     const formatted_string descs[4] = {
-        _god_overview_description(which_god),
+        _god_overview_description(which_god, inf.body.str()),
         _detailed_god_description(which_god),
         _god_wrath_description(which_god),
         _god_extra_description(which_god)
@@ -1255,10 +1263,11 @@ static void _send_god_ui(god_type god, bool is_altar)
     tiles.json_close_object();
 
     tiles.json_write_int("colour", god_colour(god));
-    tiles.json_write_string("name", god_name(god, true));
+    const describe_info inf = get_god_description(god);
+    tiles.json_write_string("name", inf.title);
     tiles.json_write_bool("is_altar", is_altar);
 
-    tiles.json_write_string("description", getLongDescription(_god_name_en(god)));
+    tiles.json_write_string("description", inf.body.str());
     if (you_worship(god))
         tiles.json_write_string("title", god_title(god, you.species, you.piety()));
     tiles.json_write_string("favour", you_worship(god) ?

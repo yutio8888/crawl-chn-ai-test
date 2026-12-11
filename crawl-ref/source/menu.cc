@@ -1876,7 +1876,7 @@ bool Menu::filter_with_regex(const char *re)
     for (unsigned int i = 0; i < items.size(); ++i)
     {
         if (items[i]->level == MEL_ITEM
-            && tpat.matches(items[i]->get_filter_text()))
+            && items[i]->matches_filter(tpat))
         {
             select_index(i);
             if (flags & MF_SINGLESELECT)
@@ -2912,9 +2912,8 @@ bool Menu::is_selectable(int item) const
     if (select_filter.empty())
         return true;
 
-    string text = items[item]->get_filter_text();
     for (const text_pattern &pat : select_filter)
-        if (pat.matches(text))
+        if (items[item]->matches_filter(pat))
             return true;
 
     return false;

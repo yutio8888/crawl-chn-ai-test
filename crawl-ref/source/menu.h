@@ -187,6 +187,11 @@ public:
         return get_text();
     }
 
+    virtual bool matches_filter(const text_pattern &pattern) const
+    {
+        return pattern.matches(get_filter_text());
+    }
+
     virtual bool get_tiles(vector<tile_def>& tileset) const;
 
     virtual void add_tile(tile_def tile);

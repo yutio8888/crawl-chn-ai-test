@@ -24,7 +24,7 @@ except AuditRootError as error:
 DEFAULT_SOURCE = ROOT / "docs/glossary.md"
 DEFAULT_OUTPUT = ROOT / "docs/glossary.utf8"
 EXPORT_DOMAINS = {
-    "gods", "magic", "core", "combat", "items", "dialogue", "shouts",
+    "gods", "god-titles", "magic", "core", "combat", "items", "dialogue", "shouts",
     "species", "skills", "status", "backgrounds", "abilities", "mutations",
     "monsters", "unique-monsters", "monster-titles",
     "spells",
@@ -103,6 +103,8 @@ def parse_tables(path: Path):
             header = parsed[0]
             data = parsed[1:]
         if len(header) < 2:
+            continue
+        if domain == "god-titles" and header[:2] != ["EN", "ZH"]:
             continue
 
         # Normalize human-facing table-header variants in the exported comment.

@@ -879,15 +879,19 @@ ability_flags get_ability_flags(ability_type ability)
     return abil.flags;
 }
 
-/**
- * Is there a valid ability with a name matching that given?
- *
- * @param key   The name in question. (Not case sensitive.)
- * @return      true if such an ability exists; false if not.
- */
-bool string_matches_ability_name(const string& key)
+// Look up a canonical ability identity without considering display aliases.
+ability_type ability_by_english_name(const string &key)
 {
-    return ability_by_name(key) != ABIL_NON_ABILITY;
+    const string canonical_key = lowercase_string(key);
+    for (const auto &abil : _get_ability_list())
+    {
+        if (abil.ability != ABIL_NON_ABILITY
+            && lowercase_string(ability_name(abil.ability, true)) == canonical_key)
+        {
+            return abil.ability;
+        }
+    }
+    return ABIL_NON_ABILITY;
 }
 
 static bool _invis_causes_drain()

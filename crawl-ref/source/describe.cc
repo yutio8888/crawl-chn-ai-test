@@ -5700,11 +5700,17 @@ void describe_spell(spell_type spell, const monster_info *mon_owner,
  *
  * @param ability   The ability in question.
  */
-void describe_ability(ability_type ability)
+describe_info get_ability_description(ability_type ability)
 {
     describe_info inf;
     inf.title = ability_name(ability);
     inf.body << get_ability_desc(ability, false);
+    return inf;
+}
+
+void describe_ability(ability_type ability)
+{
+    const describe_info inf = get_ability_description(ability);
     tile_def tile = tile_def(tileidx_ability(ability));
     show_description(inf, &tile);
 }
