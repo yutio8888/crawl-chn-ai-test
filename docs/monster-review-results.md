@@ -1,8 +1,8 @@
 # Issue #24 怪物翻译全量复审结果
 
 - 基线：`7e7e7e78f5ab7c7fc5f5ee458a205850510ad15c`
-- 术语表 SHA-256：`60191f701402899988385a072522c0558fb7335c5265ccec70fa90b5445ef3e0`
-- 清单 SHA-256：`4c5897497d463a7b7271ace6f7bf3e865fca5c8ae414a5abd4e88e414446991e`
+- 术语表 SHA-256：`217c65c56fc5f1019b955848aff82d52dba55b24811c428c62d9e21f2e2d1afe`
+- 清单 SHA-256：`e238fa6c472bbb39b5d250eb51a767ec1fdef099707ec2cc9a7627d70d109c7b`
 - 身份总数：816（现行 692；兼容枚举 124）
 - 证据规则：每行绑定 enum 身份、生命周期、暴露类型、现行中英名称、genus/species、生产数据文件及描述存在性；完整原始字段由同一清单命令生成的 JSON 提供。
 - 终态规则：兼容枚举没有现行 `dat/mons` 定义或显示消费者，统一记为 `defer implementation`；现行项逐项对照后，未改动者为 `keep`，名称改动为 `adjust`，描述改动为 `retranslate`。
@@ -756,7 +756,7 @@
 | `monster:MONS_DIAMOND_SAWBLADE` | current; exposure=ordinary; name=diamond sawblade→钻石锯刃; genus=MONS_DIAMOND_SAWBLADE; species=MONS_DIAMOND_SAWBLADE; data=crawl-ref/source/dat/mons/diamond-sawblade.yaml; desc=EN/ZH | keep |
 | `monster:MONS_PLATINUM_PARAGON` | current; exposure=ordinary; name=platinum paragon→白金典范; genus=MONS_GOLEM; species=MONS_PLATINUM_PARAGON; data=crawl-ref/source/dat/mons/platinum-paragon.yaml; desc=EN/ZH | retranslate: description corrected |
 | `monster:MONS_WALKING_ALEMBIC` | current; exposure=ordinary; name=walking alembic→行走的蒸馏器; genus=MONS_GOLEM; species=MONS_WALKING_ALEMBIC; data=crawl-ref/source/dat/mons/walking-alembic.yaml; desc=EN/ZH | keep |
-| `monster:MONS_MONARCH_BOMB` | current; exposure=ordinary; name=monarch bomb→君主炸弹; genus=MONS_MONARCH_BOMB; species=MONS_MONARCH_BOMB; data=crawl-ref/source/dat/mons/monarch-bomb.yaml; desc=EN/ZH | keep |
+| `monster:MONS_MONARCH_BOMB` | current; exposure=ordinary; name=monarch bomb→君主炸弹; genus=MONS_MONARCH_BOMB; species=MONS_MONARCH_BOMB; data=crawl-ref/source/dat/mons/monarch-bomb.yaml; desc=EN/ZH | retranslate: description corrected |
 | `monster:MONS_BOMBLET` | current; exposure=ordinary; name=bomblet→小型爆弹; genus=MONS_BOMBLET; species=MONS_BOMBLET; data=crawl-ref/source/dat/mons/bomblet.yaml; desc=EN/ZH | adjust: display name corrected |
 | `monster:MONS_SPLINTERFROST_BARRICADE` | current; exposure=ordinary; name=splinterfrost barricade→碎冰壁垒; genus=MONS_SPLINTERFROST_BARRICADE; species=MONS_SPLINTERFROST_BARRICADE; data=crawl-ref/source/dat/mons/splinterfrost-barricade.yaml; desc=EN/ZH | retranslate: description corrected |
 | `monster:MONS_SEISMOSAURUS` | current; exposure=ordinary; name=seismosaurus→地震龙; genus=MONS_GIANT_LIZARD; species=MONS_SEISMOSAURUS; data=crawl-ref/source/dat/mons/seismosaurus.yaml; desc=EN/ZH | keep |
@@ -828,6 +828,10 @@
 | `monster:MONS_BOREAS` | current; exposure=unique; name=Boreas→玻瑞阿斯; genus=MONS_CENTAUR; species=MONS_CENTAUR; data=crawl-ref/source/dat/mons/boreas.yaml; desc=EN/ZH | retranslate: name and description corrected |
 
 ## Full-content semantic review
+
+### 2026-12-11 P1-A13 专名同步
+
+`monster-body:monarch bomb` 的 `bomblets` 指君主炸弹在近战部署、也可在远处发射的 `MONS_BOMBLET`。现行正文统一为「它可以迅速用小型爆弹填满一片区域，当其创造者命令时，将引爆所有爆弹（以及它自己），造成毁灭性效果。」
 
 ### 2026-11-01 全正文与专用动态组续审
 前文813枚举卡为既有规范生产事实与历史差异分类；本节保存750个冻结正文/动态身份的逐项语义审查，不能把前文自动分类当作本节语义结论。

@@ -1080,7 +1080,7 @@ mimic reveal plural|%s are mimics!
 %1$s能在岩浆中行动。\n
 %%%%
 %1$s continues winding %2$s clockwork bee....
-%1$s继续给%2$s发条蜜蜂上弦……
+%1$s继续给%2$s发条蜂上弦……
 %%%%
 %1$s fails to defend %2$s.
 %1$s未能保护%2$s。
@@ -1092,13 +1092,13 @@ mimic reveal plural|%s are mimics!
 %1$s偷走了%2$d枚金币！
 %%%%
 %1$s stops winding %2$s clockwork bee.
-%1$s停止了给发条蜜蜂上弦。
+%1$s停止了给发条蜂上弦。
 %%%%
 %1$s vibrate%2$s crazily for a second.
 %1$s疯狂振动了一秒。
 %%%%
 %1$s wind%2$s %3$s clockwork bee back up and it locks its sights upon %4$s!
-%1$s给%3$s发条蜜蜂重新上紧了发条，它随即锁定了%4$s！
+%1$s给%3$s发条蜂重新上紧了发条，它随即锁定了%4$s！
 %%%%
 %d runes! That's enough to enter the realm of Zot.
 %d个符文！这足够进入佐特的领域了。
@@ -1353,7 +1353,7 @@ You grip the centipede bauble in your %s and it winds around your %s and fuses w
 %s舞到了空中！
 %%%%
 %s deploys a miniature bomb.
-%s部署了一个小型炸弹。
+%s部署了一个小型爆弹。
 %%%%
 %s disappears.
 %s消失了。
@@ -8603,7 +8603,7 @@ With a frightful flash, the power of Zot shatters your %s gem into ten thousand 
 伴随着可怕的闪光，佐特的力量将你的%s宝石粉碎成了无数碎片！
 %%%%
 With a metallic buzz, %s clockwork bee launches itself at %s.
-伴随着金属的嗡鸣声，%s发条蜜蜂向%s飞扑而去。
+伴随着金属的嗡鸣声，%s发条蜂向%s飞扑而去。
 %%%%
 With a soft hiss, the gate opens fully!
 随着一声轻柔的嘶嘶声，大门完全打开了！
@@ -8624,10 +8624,10 @@ within Yredelemnul's grip
 在伊莱德莱姆努尔的掌控之中
 %%%%
 Without a target and with nowhere to land, your clockwork bee falls apart in a shower of cogs and coils.
-没有目标且无处可落，你的发条蜜蜂在一阵齿轮和线圈的碎雨中散架了。
+没有目标且无处可落，你的发条蜂在一阵齿轮和线圈的碎雨中散架了。
 %%%%
 Without a target, your clockwork bee falls to the ground.
-没有目标，你的发条蜜蜂掉在了地上。
+没有目标，你的发条蜂掉在了地上。
 %%%%
 Without enough magic to sustain it, your %s dissipates.
 没有足够的法力维持，你的%s消散了。
@@ -11163,7 +11163,7 @@ You stop ascending the stairs.
 你停止了上楼。
 %%%%
 You stop assembling your clockwork bee.
-你停止了组装发条蜜蜂。
+你停止了组装发条蜂。
 %%%%
 You stop channelling waves of flame.
 你停止了火焰波的持续施放。
@@ -21019,7 +21019,7 @@ vent poison clouds
 释放毒雾
 %%%%
 deploy bomblets
-部署炸弹
+部署小型爆弹
 %%%%
 open air damage
 空袭伤害
@@ -32646,7 +32646,7 @@ verb|fire
  开始承受%s盟友的伤势。
 %%%%
  begins winding a clockwork bee!
- 开始给发条蜜蜂上弦！
+ 开始给发条蜂上弦！
 %%%%
  binds the souls of nearby monsters.
  束缚了附近怪物的灵魂。
@@ -48034,15 +48034,15 @@ Skeletorc
 %%%%
 
 %s clockwork bee locks onto %s.
-%s发条蜜蜂锁定了%s。
+%s发条蜂锁定了%s。
 %%%%
 
 Your clockwork bee winds down and falls to the ground.
-你的发条蜜蜂发条走完了，掉到了地上。
+你的发条蜂发条走完了，掉到了地上。
 %%%%
 
 The clockwork bee winds down and falls to the ground.
-发条蜜蜂发条走完了，掉到了地上。
+发条蜂发条走完了，掉到了地上。
 %%%%
 
 someone's

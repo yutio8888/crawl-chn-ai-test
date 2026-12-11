@@ -19,6 +19,21 @@
 |---|---|---|
 | `infuse magic (%d %s)` | 灌注（%d %s） | 使用护甲附魔名。灯灵以 HP 支付灌注费用，其他角色使用 MP。 |
 | `You continue winding your clockwork bee...` | 你继续给你的发条蜂上发条…… | P1-A13。施法进度消息与投送实体及 `Winding status` 详情统一用名。 |
+| `%1$s continues winding %2$s clockwork bee....` | %1$s继续给%2$s发条蜂上弦…… | 怪物后续上弦，保留施法者与所有格。 |
+| `%1$s stops winding %2$s clockwork bee.` | %1$s停止了给发条蜂上弦。 | 怪物中断上弦，沿用既有所有格处理。 |
+| `%1$s wind%2$s %3$s clockwork bee back up and it locks its sights upon %4$s!` | %1$s给%3$s发条蜂重新上紧了发条，它随即锁定了%4$s！ | 重新上弦后锁敌，保留位置参数。 |
+| `With a metallic buzz, %s clockwork bee launches itself at %s.` | 伴随着金属的嗡鸣声，%s发条蜂向%s飞扑而去。 | 保留拥有者、目标及嗡鸣。 |
+| `Without a target and with nowhere to land, your clockwork bee falls apart in a shower of cogs and coils.` | 没有目标且无处可落，你的发条蜂在一阵齿轮和线圈的碎雨中散架了。 | 保留散架的两个条件及结果。 |
+| `Without a target, your clockwork bee falls to the ground.` | 没有目标，你的发条蜂掉在了地上。 | 无目标时落地。 |
+| `You stop assembling your clockwork bee.` | 你停止了组装发条蜂。 | 保留源文的停止组装。 |
+| ` begins winding a clockwork bee!` |  开始给发条蜂上弦！ | 怪物开始上弦，模板保留前导空格。 |
+| `%s clockwork bee locks onto %s.` | %s发条蜂锁定了%s。 | 保留所有格与目标。 |
+| `Your clockwork bee winds down and falls to the ground.` | 你的发条蜂发条走完了，掉到了地上。 | 保留玩家归属、动力耗尽及落地。 |
+| `The clockwork bee winds down and falls to the ground.` | 发条蜂发条走完了，掉到了地上。 | 保留动力耗尽及落地。 |
+| `%s deploys a miniature bomb.` | %s部署了一个小型爆弹。 | 近战调用 `monarch_deploy_bomblet()` 生成 `MONS_BOMBLET` 后显示。 |
+| `deploy bomblets` | 部署小型爆弹 | 怪物攻击说明中的 `AF_BOMBLET` 指向同一部署实体。 |
+
+两条 `%s's clockwork bee ...` 旧所有格模板仍为历史审阅的暂缓项。现行的锁敌与停转调用使用上表模板。
 
 ## 修复与边界
 
