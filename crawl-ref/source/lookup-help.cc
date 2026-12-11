@@ -121,6 +121,7 @@ public:
 
     bool find_description(lookup_help_type lht, string &response) const;
     int describe(const string &key, bool exact_match = false) const;
+    MenuEntry* make_menu_entry(char letter, string &key) const;
 
 public:
     /// The letter pressed to choose this (e.g. 'M'). case insensitive
@@ -135,7 +136,6 @@ public:
     /// A set of optional functionality; see lookup_type for details
     lookup_type_flags flags;
 private:
-    MenuEntry* make_menu_entry(char letter, string &key) const;
     string key_to_menu_str(const string &key) const;
     vector<string> get_desc_keys(string regex) const;
 
@@ -520,28 +520,9 @@ static bool _ability_filter(string key, string /*body*/)
     return !string_matches_ability_name(key);
 }
 
-// Forward declaration: defined later in this file.
-static MenuEntry* _simple_menu_gen(char letter, const string &str,
-                                   string &key);
-
 static bool _status_filter(string key, string /*body*/)
 {
     return !strip_suffix(lowercase(key), " status");
-}
-
-// Override display text with T_()'d Chinese name (Issue 51 pattern).
-// The DB key is "<name> status"; extract <name> and T_()-wrap it
-// so the menu entry shows the translated name.
-static MenuEntry* _status_menu_gen(char letter, const string &str,
-                                   string &key)
-{
-    MenuEntry* me = _simple_menu_gen(letter, str, key);
-
-    string name = lowercase(key);
-    if (strip_suffix(name, " status"))
-        me->text = T_(name.c_str());
-
-    return me;
 }
 
 static bool _mutation_filter(string key, string /*body*/)
@@ -568,28 +549,6 @@ static bool _bane_filter(string key, string /*body*/)
 static bool _passive_filter(string key, string /*body*/)
 {
     return !strip_suffix(lowercase(key), " passive");
-}
-
-// Override display text with T_()'d Chinese name (Issue 51 pattern).
-// The DB key is "<name> passive"; extract <name> and T_()-wrap it
-// so the menu entry shows the translated name.
-static MenuEntry* _passive_menu_gen(char letter, const string &str,
-                                    string &key)
-{
-    MenuEntry* me = _simple_menu_gen(letter, str, key);
-
-    string name = lowercase(key);
-    if (strip_suffix(name, " passive"))
-        me->text = T_(name.c_str());
-
-    return me;
-}
-
-static MenuEntry* _ego_menu_gen(char letter, const string& str, string& key)
-{
-    MenuEntry* me = _simple_menu_gen(letter, str, key);
-    me->text = uppercase_first(ego_title_for_display(key));
-    return me;
 }
 
 static bool _weapon_ego_filter(string key, string /*body*/)
@@ -695,6 +654,13 @@ static MenuEntry* _simple_menu_gen(char letter, const string &str, string &key)
 {
     MenuEntry* me = new MenuEntry(str, MEL_ITEM, 1, letter);
     me->data = &key;
+    return me;
+}
+
+static MenuEntry* _ego_menu_gen(char letter, const string& str, string& key)
+{
+    MenuEntry* me = _simple_menu_gen(letter, str, key);
+    me->text = uppercase_first(ego_title_for_display(key));
     return me;
 }
 
@@ -1096,6 +1062,37 @@ MenuEntry* LookupType::make_menu_entry(char letter, string &key) const
     return menu_gen(letter, key_to_menu_str(key), key);
 }
 
+static string _status_lookup_title(const string &name)
+{
+    if (const char* exact = i18n_source_lookup_exact("status", name.c_str()))
+        return exact;
+
+    // A progress tier may share the base status's display name.
+    const size_t base_end = name.find_last_not_of('+');
+    if (base_end != string::npos && base_end + 1 < name.size())
+    {
+        const string base = name.substr(0, base_end + 1);
+        const string translated = C_("status", base.c_str());
+        if (translated != base)
+            return translated + name.substr(base_end + 1);
+    }
+
+    return C_("status", name.c_str());
+}
+
+static string _lookup_title(const string &key, const string &suffix)
+{
+    string title = key;
+    if (strip_suffix(title, suffix))
+    {
+        if (suffix == " status")
+            title = _status_lookup_title(title);
+        else if (suffix == " passive")
+            title = T_(title.c_str());
+    }
+    return uppercase_first(title);
+}
+
 /**
  * Turn a DB string into a nice menu title.
  *
@@ -1104,10 +1101,7 @@ MenuEntry* LookupType::make_menu_entry(char letter, string &key) const
  */
 string LookupType::key_to_menu_str(const string &key) const
 {
-    string str = uppercase_first(key);
-    // perhaps we should assert this?
-    strip_suffix(str, suffix());
-    return str;
+    return _lookup_title(key, suffix());
 }
 
 /**
@@ -1120,6 +1114,19 @@ int LookupType::describe(const string &key, bool exact_match) const
         = exact_match ? make_stringf(T_("This entry is an exact match for '%s'. To see non-exact matches, press space."), key.c_str())
         : "";
     return describer(key, suffix(), footer);
+}
+
+static describe_info _key_description(const string &key, const string &suffix,
+                                      const string &footer,
+                                      const string &extra_info,
+                                      const string &override_title)
+{
+    describe_info inf;
+    inf.quote = getQuoteString(key);
+    inf.body << getLongDescription(key) << extra_info;
+    inf.title = override_title.empty() ? _lookup_title(key, suffix) : override_title;
+    inf.footer = footer;
+    return inf;
 }
 
 /**
@@ -1136,21 +1143,8 @@ static int _describe_key(const string &key, const string &suffix,
                          const tile_def *tile = nullptr,
                          const string &override_title = "")
 {
-    describe_info inf;
-    inf.quote = getQuoteString(key);
-
-    const string desc = getLongDescription(key);
-
-    inf.body << desc << extra_info;
-    inf.title = [&]() -> string {
-        if (!override_title.empty())
-            return override_title;
-        string title = key;
-        strip_suffix(title, suffix);
-        return uppercase_first(title);
-    }();
-    inf.footer = footer;
-
+    const describe_info inf = _key_description(key, suffix, footer, extra_info,
+                                               override_title);
     return show_description(inf, tile);
 }
 
@@ -1617,10 +1611,10 @@ static const vector<LookupType> lookup_types = {
                nullptr, _get_cloud_keys, _cloud_menu_gen,
                _describe_cloud, lookup_type::db_suffix),
     LookupType('P', "passive", NC_("lookup type", "passive"), nullptr, _passive_filter,
-               nullptr, nullptr, _passive_menu_gen,
+               nullptr, nullptr, _simple_menu_gen,
                _describe_generic, lookup_type::db_suffix),
     LookupType('T', "status", NC_("lookup type", "status"), nullptr, _status_filter,
-               nullptr, nullptr, _status_menu_gen,
+               nullptr, nullptr, _simple_menu_gen,
                _describe_generic, lookup_type::db_suffix),
     LookupType('U', "mutation", NC_("lookup type", "mutation"), nullptr, _mutation_filter,
                nullptr, nullptr, _mut_menu_gen,
@@ -1728,6 +1722,17 @@ vector<string> lookup_help_matching_keys(lookup_help_type lht, const string &reg
     if (exact_match)
         *exact_match = _exact_lookup_match(lookup, regex);
     return lookup.matching_keys(regex);
+}
+
+describe_info lookup_help_text_entry_for_test(lookup_help_type lht, string key,
+                                              string &label)
+{
+    ASSERT(lht == LOOKUP_HELP_STATUS || lht == LOOKUP_HELP_PASSIVE);
+    const auto &lookup = lookup_types[lht];
+    const unique_ptr<MenuEntry> entry(lookup.make_menu_entry('a', key));
+    label = entry->text;
+    const string &selected_key = *static_cast<const string *>(entry->data);
+    return _key_description(selected_key, lookup.suffix(), "", "", "");
 }
 
 /**
