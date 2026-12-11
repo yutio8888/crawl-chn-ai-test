@@ -6,7 +6,7 @@ from pathlib import Path
 import glossary_query
 
 
-SAMPLE = """# Glossary
+SAMPLE = r"""# Glossary
 
 <!-- domain:core -->
 ## Core
@@ -23,6 +23,8 @@ SAMPLE = """# Glossary
 | EN | ZH |
 |----|----|
 | broad axe | 阔刃斧 |
+| Shock | 电击 | shield property |
+| `spell title\|Shock` | 电击术 | spell context key |
 
 ---
 
@@ -67,6 +69,27 @@ class GlossaryQueryTest(unittest.TestCase):
         self.assertTrue(any(term["source"] == "broad axe" for term in context["terms"]))
         self.assertIn("rules", context["guidance"])
         self.assertNotIn("spells", context["domains"])
+
+    def test_decodes_escaped_pipe_context_keys(self):
+        sections = glossary_query.parse_glossary(self.path)
+        by_source = {term.source: term for term in sections["items"].terms}
+        self.assertIn("Shock", by_source)
+        self.assertEqual(("电击",), by_source["Shock"].targets)
+        self.assertIn("spell title|Shock", by_source)
+        self.assertEqual(("电击术",), by_source["spell title|Shock"].targets)
+        self.assertIn("spell context key", by_source["spell title|Shock"].comment)
+
+        context = glossary_query.build_context(
+            self.path,
+            "",
+            [],
+            [],
+            ["spell title|Shock"],
+            20,
+            10_000,
+        )
+        matched = {term["source"]: term["targets"] for term in context["terms"]}
+        self.assertEqual(["电击术"], matched.get("spell title|Shock"))
 
 
 if __name__ == "__main__":
