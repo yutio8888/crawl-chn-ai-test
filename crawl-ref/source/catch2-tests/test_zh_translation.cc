@@ -12242,6 +12242,13 @@ TEST_CASE("Tier A status lights localize before adding countdowns",
     you.duration[DUR_PARAGON_ACTIVE] = 10;
     check_light(DUR_PARAGON_ACTIVE, "Protected", "Protected", "防护");
 
+    you.duration[DUR_PRIMORDIAL_NIGHTFALL] = 100;
+    CHECK(status_light_text(DUR_PRIMORDIAL_NIGHTFALL, false).tostring()
+          == (zh ? "夜幕降临" : "Nightfall"));
+    const auto nightfall = status_light_text(DUR_PRIMORDIAL_NIGHTFALL, true);
+    CHECK(nightfall.tostring() == (zh ? "夜幕" : "Nightfall"));
+    CHECK(nightfall.width() == (zh ? 4 : 9));
+
     you.attribute[ATTR_CHANNEL_DURATION] = 3;
     you.attribute[ATTR_CHANNELLED_SPELL] = SPELL_FLAME_WAVE;
     check_light(STATUS_CHANNELLING_SPELL, "Wave", "Wave++", "火焰波++");
@@ -12286,6 +12293,8 @@ TEST_CASE("Issue 237 simultaneous speed effects retain display and identity",
     unwinder restore_locale([&] { setlocale(LC_CTYPE, saved_locale.c_str()); });
     REQUIRE(ensure_utf8_ctype());
 #endif
+    CHECK(status_light_text(STATUS_SPEED, false).tostring()
+          == (language == lang_t::ZH ? "加速+减速" : "Fast+Slow"));
     CHECK(status_light_text(STATUS_SPEED, true).tostring()
           == (language == lang_t::ZH ? "速缓" : "Fast+Slow"));
 }

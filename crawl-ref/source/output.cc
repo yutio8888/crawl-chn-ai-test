@@ -1410,24 +1410,39 @@ formatted_string status_light_text(int status, bool top_bar)
     if (top_bar && Options.language == lang_t::ZH)
     {
         // Keep established one-character lights. Longer lights may have an
-        // explicit top-bar label. Otherwise keep the localized light, which
-        // can include a countdown or stack count in addition to the name.
-        if (inf.light_text == inf.db_key || strwidth(inf.light_text) > 2)
+        // explicit top-bar label.
+        const int light_width = strwidth(inf.light_text);
+        if (!inf.db_key.empty()
+            && (inf.light_text == inf.db_key || light_width > 2))
         {
-            if (!inf.db_key.empty())
+            const char* label =
+                i18n_source_lookup_exact("topbar status", inf.db_key.c_str());
+            if (label && *label)
             {
-                const char* label =
-                    i18n_source_lookup_exact("topbar status", inf.db_key.c_str());
-                if (label && *label)
+                return formatted_string(chop_string(label, 4, false),
+                                        inf.light_colour);
+            }
+            // Only shorten long localized base labels. Progress suffixes can
+            // be part of the light text or the lookup key itself (Fire++).
+            if (inf.db_key.back() != '+'
+                && (inf.light_text == inf.db_key
+                    || (light_width > 4
+                        && inf.light_text == C_("status", inf.db_key.c_str()))))
+            {
+                string topbar_text;
+                if (!inf.short_db_key.empty())
                 {
-                    return formatted_string(chop_string(label, 4, false),
+                    topbar_text = C_("status", inf.short_db_key.c_str());
+                    if (topbar_text == inf.short_db_key)
+                        topbar_text.clear();
+                }
+                if (topbar_text.empty())
+                    topbar_text = inf.short_text;
+                if (!topbar_text.empty())
+                {
+                    return formatted_string(chop_string(topbar_text, 4, false),
                                             inf.light_colour);
                 }
-            }
-            if (inf.light_text == inf.db_key && !inf.short_text.empty())
-            {
-                return formatted_string(chop_string(inf.short_text, 4, false),
-                                        inf.light_colour);
             }
         }
     }
