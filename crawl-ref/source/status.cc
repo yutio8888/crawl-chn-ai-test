@@ -610,10 +610,10 @@ bool fill_status_info(int status, status_info& inf)
     case STATUS_SERPENTS_LASH:
         if (you.attribute[ATTR_SERPENTS_LASH] > 0)
         {
+            const unsigned int remaining = you.attribute[ATTR_SERPENTS_LASH];
             inf.light_colour = WHITE;
-            inf.light_text
-               = make_stringf(T_("Lash (%u)"),
-                              you.attribute[ATTR_SERPENTS_LASH]);
+            inf.db_key = "Lash";
+            inf.light_text = make_stringf(C_("status", "Lash (%u)"), remaining);
             _set_short_status(inf, NC_("status", "serpent's lash"));
             inf.long_text = C_("status", "You are moving at supernatural speed.");
         }
@@ -1078,9 +1078,11 @@ bool fill_status_info(int status, status_info& inf)
         break;
 
     case DUR_ENKINDLED:
-        inf.light_text = make_stringf(T_("Enkindled (%d)"), you.props[ENKINDLE_CHARGES_KEY].get_int());
-        inf.db_key     = "Enkindled";
+    {
+        const int memories = you.props[ENKINDLE_CHARGES_KEY].get_int();
+        inf.light_text = make_stringf(C_("status", "Enkindled (%d)"), memories);
         break;
+    }
 
     case STATUS_SHROUD:
         if (you.has_mutation(MUT_SLIME_SHROUD)
