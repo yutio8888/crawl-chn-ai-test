@@ -13,6 +13,20 @@
 - 英文键中的 `\n` 为数据库表示；表内引文按纯文本转义。证据行号为冻结输入定位，函数名供修后定位。
 - 真实消费者回归：17用例、2876断言通过。实现域独立复核完成。全范围 code profile 的编译、smoke及运行阶段通过，但静态阶段发现缺少 Buggy descriptor! 译键；补键后的绑定增量 code profile 全部通过。未变 C++ 沿用原运行证据；适用 GitHub Actions CI已通过，随PR #224合入。
 
+## 2026-12-11 trunk B1 高危项复核
+
+| 译键或显示路径 | 现行译文与范围 |
+|---|---|
+| `harm`、`harm (+%d%% outgoing, +%d%% incoming)` | 双向增伤。概况逐项显示输出与承伤。 |
+| `Jinxbite`、`status/Jinx`、`status/jinxed` | 厄灵之咬、厄灵、厄灵环绕。召来、助攻及厄灵离开的消息同步。 |
+| `status/Ruin`、`Sign of Ruin` | 破灭、破灭印记。印记形成、消散及怪物标记同步。 |
+| `flag short/silencing`、`flag short/mute`、`flag short/unsilenced` | 沉默场、失声、免疫沉默。怪物详情同步。 |
+| `ophan` | 座天使。可见施法消息使用动态施法者名。 |
+| `Ostracise`、`status/Ostracised`、`become Ostracised` | 隔绝神恩、神恩隔绝、神恩隔绝。传送门确认提示同步，顶栏使用“失佑”。 |
+| `meek`、`mutation/meek` | 软弱。入的永久变异仍显示“懦弱”。 |
+
+- B1 独立复核补正（P0-05）。目标检查提示 `chance to call a sprite on attack: %d%%` 改为“攻击时唤来厄灵的几率：%d%%”，与厄灵之咬的命中消息用词一致。
+
 ## 2026-12-11 trunk A 档修订
 
 | SourceDB 键 | 当前译文 | 修订依据 |

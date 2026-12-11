@@ -1104,6 +1104,8 @@ Agent memory is not authoritative. Resolve current context from this file and
 - **Rationale**: 七项修正消除标题与现行实体映射的分裂；`Summon Holies`
   实际召出天使、智天使、德瓦或奥法等神圣生物，“圣灵”会误示为灵体或
   特定宗教概念。其余标题与召出的实体、群体、幻象或位面效果一致。
+- **B1 复核（D-C-132）**：上述例举中的“奥法”现称“座天使”。召唤神圣生物
+  的标题与涵盖范围沿用本裁决。
 - **Description corrections**: 按当前英文描述与实体词同步修正
   `Summon Horrible Things` 的过时智力机制、`Summon Mana Viper` 的
   量词歧义、`Summon Mortal Champion` 的机制遗漏，以及关联实体名和
@@ -2862,6 +2864,8 @@ Agent memory is not authoritative. Resolve current context from this file and
   其余 50 项保留或在无当前机制时暂沿用。
 - **2026-12-10 trunk A 档复核（P1-A13）**：`Diamond Sawblades` 的法术标题
   改为“钻石锯刃”，与该法术生成的锯刃同名。
+- **B1 单项复核（D-C-132）**：`Ostracise` 改为“隔绝神恩”，状态灯为
+  “神恩隔绝”。本批其余条目沿用各自复核结论。
 - **Rationale**: Ravenous Swarm 实际释放吸血蝙蝠，旧译“虫群”误示
   生物类别；“饥渴蝠群”同时恢复 ravenous 与 bats 的效果语义。
   已移除兼容标题没有当前实现，不作推测性改名。
@@ -5226,3 +5230,17 @@ R19–R21 的全文检索确认项按消费者处理：MP 的恢复、储量、�
 - **Affected files**: `crawl-ref/source/dat/i18n/zh/source.txt`、
   `crawl-ref/source/dat/descript/zh/status.txt`、`docs/glossary.md`、`docs/glossary.utf8`、
   `docs/decisions.md`、`docs/character-mechanics-review-results.md`。
+
+### D-C-132 — trunk 专名可理解性 B1 高危项
+
+- **Type**: C — Batch ruling
+- **Status**: active
+- **Date**: 2026-12-11
+- **P0-03**：围巾附魔完整名、紧凑名和神器属性统一使用“双向增伤”，表示伤害输出和承伤都会增加。SourceDB 的 `harm`／`Harm` 共用键用于这一效果。
+- **P0-05**：`Jinxbite` 为“厄灵之咬”，状态灯为“厄灵”，短状态为“厄灵环绕”。沿用详情说明的厄灵。与 Doom 机制的“厄运”区分。
+- **P0-06**：`Ruin` 状态灯为“破灭”，对应短状态、法术、神技、怪物标签与提示统一用“破灭印记”，修订 D-C-011 的旧名及其后续译法。马科列布的 `Destr` 遵循 D-C-070，显示“毁灭”与原有进度符号。
+- **P0-07**：怪物 `silencing` 为“沉默场”，长标签为“散发沉默场”。辛造成的永久 `mute` 为“失声”。
+- **P0-09**：怪物 `unsilenced` 为“免疫沉默”，长标签“不受沉默影响”中的机制是施法无需发声。
+- **P0-10**：`ophan` 为“座天使”，与天使、智天使、炽天使同系。怪物施法消息通过动态施法者槽获取显示名。
+- **P0-11**：`Ostracise` 为“隔绝神恩”，状态灯为“神恩隔绝”，四列顶栏使用“失佑”。神恩暂时受阻并随获得经验恢复。
+- **P0-12**：`meek` 为“软弱”，用于降低攻击命中与伤害的普通变异。入的永久献祭 `cowardly` 沿用“懦弱”。

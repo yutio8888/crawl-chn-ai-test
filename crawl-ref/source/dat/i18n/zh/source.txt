@@ -480,7 +480,7 @@ Kikubaaqudgha protects you from unholy torment.
 奇库巴库哈保护你免受不洁折磨。
 %%%%
 invoke the sign of ruin
-唤起毁灭印记
+唤起破灭印记
 %%%%
 Kikubaaqudgha will grant you forbidden knowledge or bloody your weapon with pain... once.
 奇库巴库哈将赐予你禁忌知识或为你的武器加持痛苦……一次。
@@ -2656,7 +2656,7 @@ A gate to Pandemonium opens briefly!
 一扇通往万魔殿的传送门短暂打开了！
 %%%%
 A giggling sprite jumps out, %s
-一个咯咯笑的小精灵跳了出来，%s
+一个咯咯笑的厄灵跳了出来，%s
 %%%%
 A great freezing vortex %s.
 一股巨大的冰封漩涡%s。
@@ -3481,7 +3481,7 @@ Casting: <w>%s</w> <lightgrey>(%s)</lightgrey>
  引发了一声惊雷巨响！
 %%%%
 chance to call a sprite on attack: %d%%
-攻击时召唤精灵几率：%d%%
+攻击时唤来厄灵的几率：%d%%
 %%%%
 chance to confuse on hit: %d%%
 击中时造成混乱的几率：%d%%
@@ -4502,7 +4502,7 @@ haloed
 被光环笼罩
 %%%%
 harm (+%d%% outgoing, +%d%% incoming)
-伤害（+%d%%输出，+%d%%受到）
+双向增伤（输出+%d%%，承伤+%d%%）
 %%%%
  has fought their way back out of the Abyss!
  从深渊中杀回来了！
@@ -6524,7 +6524,7 @@ Sif Muna
 西芙·穆娜
 %%%%
  sign of ruin fades away.
-毁灭印记消散了。
+破灭印记消散了。
 %%%%
 silence
 沉默
@@ -12073,7 +12073,7 @@ Shroud
 护罩
 %%%%
 Ostracised
-被排斥
+神恩隔绝
 %%%%
 Tesseract
 超立方体
@@ -15959,7 +15959,7 @@ hand cannon
 手炮
 %%%%
 harm
-伤害增幅
+双向增伤
 %%%%
 hat
 帽子
@@ -17447,7 +17447,7 @@ Kiss of Death
 死亡之吻
 %%%%
 Jinxbite
-厄运之咬
+厄灵之咬
 %%%%
 Sigil of Binding
 束缚符文
@@ -17648,7 +17648,7 @@ Warp Body
 扭曲身体
 %%%%
 Ostracise
-排斥
+隔绝神恩
 %%%%
 Mutagenic Gaze
 变异凝视
@@ -19390,7 +19390,7 @@ magic shield
 法力护盾
 %%%%
 meek
-懦弱
+软弱
 %%%%
 mertail
 人鱼尾
@@ -21132,8 +21132,8 @@ swift
 stilling wind
 静风
 %%%%
-silencing
-沉默
+flag short|silencing
+沉默场
 %%%%
 can howl
 可嚎叫
@@ -21169,10 +21169,10 @@ toxic auras
 毒性光环
 %%%%
 sign of ruin
-毁灭印记
+破灭印记
 %%%%
 signs of ruin
-毁灭印记
+破灭印记
 %%%%
 resistant
 抗性
@@ -21195,8 +21195,8 @@ incited
 flame-wreathed
 火焰环绕
 %%%%
-unsilenced
-未被沉默
+flag short|unsilenced
+免疫沉默
 %%%%
 doubled vigour
 活力加倍
@@ -21264,8 +21264,11 @@ fleeing
 dazed
 眩晕
 %%%%
-mute
-沉默
+flag short|mute
+失声
+%%%%
+flag long|mute
+失声
 %%%%
 frozen
 冻结
@@ -21492,8 +21495,8 @@ pursuing quickly
 stilling the winds
 使风静止
 %%%%
-radiating silence
-散发着沉默
+flag long|radiating silence
+散发沉默场
 %%%%
 ready to howl
 准备嚎叫
@@ -21520,7 +21523,7 @@ concentrated venom
 浓缩毒液
 %%%%
 marked with the sign of ruin
-被毁灭印记标记
+带有破灭印记
 %%%%
 unusually resistant
 异常有抗性
@@ -22243,7 +22246,7 @@ The ice encasing you melts away.
 包裹着你的冰融化了。
 %%%%
 The jinxing sprites lose interest in you.
-捣乱的精灵对你失去了兴趣。
+厄灵对你失去了兴趣。
 %%%%
 The regenerative ooze finishes dripping off of you.
 再生的软泥从你身上滴完了。
@@ -22252,7 +22255,7 @@ The sentinel's mark upon you fades away.
 你身上的哨兵印记消失了。
 %%%%
 The sign of ruin upon you fades.
-你身上的毁灭印记消退了。
+你身上的破灭印记消退了。
 %%%%
 You are no longer berserk.
 你不再狂暴了。
@@ -23830,7 +23833,7 @@ You feel more conspicuous.
 你感觉更加显眼了。
 %%%%
 The sprites lose interest in your situation.
-精灵对你的处境失去了兴趣。
+厄灵对你的处境失去了兴趣。
 %%%%
 You lose your grip on the chains of life and death.
 你失去了对生死之链的掌控。
@@ -24148,10 +24151,10 @@ The ground around you becomes liquefied!
 你周围的地面液化了！
 %%%%
 There is nobody nearby that the sprites are interested in.
-附近没有精灵感兴趣的目标。
+附近没有厄灵感兴趣的目标。
 %%%%
 You beckon %s vexing sprites to accompany your attacks.
-你召唤了%s缠人的精灵来辅助你的攻击。
+你唤来%s厄灵助你攻击。
 %%%%
 some
 一些
@@ -26384,10 +26387,10 @@ The sanctuary starts shrinking.
 庇护所开始缩小了。
 %%%%
 The sign of ruin forms upon %1$s!
-毁灭印记在%1$s身上显现！
+破灭印记在%1$s身上显现！
 %%%%
 The sign of ruin forms upon you!
-毁灭印记在你身上显现！
+破灭印记在你身上显现！
 %%%%
 The silence clears your mind.
 寂静净化了你的心灵。
@@ -26756,7 +26759,7 @@ The shadows grow bolder once more.
 阴影再次变得大胆。
 %%%%
 The sign of ruin enfeebles you when you suffer attacks.
-毁灭之印在你受到攻击时使你衰弱。
+你受到攻击时，破灭印记会使你衰弱。
 %%%%
 The vile energy swirling through your soul dissipates.
 在你灵魂中回旋的邪恶能量消散了。
@@ -26954,7 +26957,7 @@ You are surrounded by darkness.
 你被黑暗包围。
 %%%%
 You are surrounded by jinxing sprites.
-你被诅咒精灵包围着。
+厄灵环绕着你。
 %%%%
 You are teleporting projectiles at a target.
 你正在将弹射物传送至目标。
@@ -35088,7 +35091,7 @@ oklob sapling
 奥克罗布树苗
 %%%%
 ophan
-奥法
+座天使
 %%%%
 orange crystal statue
 橙色水晶雕像
@@ -40908,7 +40911,7 @@ status|Jelly
 果冻
 %%%%
 status|Jinx
-厄运
+厄灵
 %%%%
 status|Lash (%u)
 鞭击(%u)
@@ -40965,7 +40968,7 @@ status|Orb?
 宝珠?
 %%%%
 status|Ostracised
-被排斥
+神恩隔绝
 %%%%
 status|Pact
 契约
@@ -41034,7 +41037,7 @@ status|Rise
 升起
 %%%%
 status|Ruin
-毁灭
+破灭
 %%%%
 status|Sap
 枯竭
@@ -41409,7 +41412,7 @@ status|invisible
 隐形
 %%%%
 status|jinxed
-厄运缠身
+厄灵环绕
 %%%%
 status|lethally
 致命
@@ -41601,7 +41604,7 @@ status|shroud timeout
 黏液护罩破损
 %%%%
 status|sign of ruin
-毁灭印记
+破灭印记
 %%%%
 status|silenced
 沉默
@@ -41796,7 +41799,7 @@ acrobat
 杂技
 %%%%
 spell or ability title|Sign of Ruin
-毁灭印记
+破灭印记
 %%%%
 \nIf you bind an item with this ritual Ashenzari will enhance the following skills:\n
 \n若你通过此仪式束缚一件物品，艾申扎利将强化以下技能：\n
@@ -41956,6 +41959,9 @@ topbar status|Invis
 %%%%
 topbar status|Pois
 中毒
+%%%%
+topbar status|Ostracised
+失佑
 %%%%
  (here)
 （此处）
@@ -44716,6 +44722,9 @@ mutation|clumsy
 %%%%
 mutation|repulsion field
 排斥力场
+%%%%
+mutation|meek
+软弱
 %%%%
 mutation|dopey
 愚钝
@@ -48800,7 +48809,7 @@ You cannot harm %s.
 你无法伤害%s。
 %%%%
 A giggling sprite leaps out and plays with %s.
-一个咯咯笑的小精灵跳了出来，和%s玩耍。
+一个咯咯笑的厄灵跳出来捉弄%s。
 %%%%
 Mutagenic energy floods into you!
 诱变能量涌入你的体内！
@@ -53277,7 +53286,7 @@ The portal accepts the items and buzzes to life!
 传送门收下物品，嗡鸣着启动了！
 %%%%
 This portal proclaims the superiority of the material over the divine; entrants will become Ostracised and temporarily lose all standing with their god.\nEnter anyway?
-这座传送门宣扬物质凌驾于神明之上；进入者将被神祇排斥，暂时失去所有神眷。\n仍要进入吗？
+这座传送门宣扬物质凌驾于神明之上。进入者的神恩将被隔绝，暂时失去所有神眷。\n仍要进入吗？
 %%%%
 The portal is guarded from trespassers with a powerful curse. All who enter will suffer the %s for %s XL. Enter anyway?
 强大的诅咒守护着这座传送门，阻止外人闯入。所有进入者都将遭受%s，需再获得相当于%s级的经验值才能解除。仍要进入吗？
@@ -53316,7 +53325,7 @@ be buggy
 发生故障
 %%%%
 become Ostracised
-被神祇排斥
+神恩隔绝
 
 %%%%
 conjure a freezing cloud

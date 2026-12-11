@@ -358,6 +358,7 @@ Corrosive Bolt	腐蚀箭	domain=spells; source=EN/ZH; 备注=✅ 现行
 Corrupt	腐化	domain=spells; source=EN/ZH; 备注=✅
 Corrupt Body	腐化躯体	domain=spells; source=EN/ZH; 备注=⚠️ 已移除兼容；暂缓术语；恢复时复审
 Corrupting Pulse	腐化脉冲	domain=spells; source=EN/ZH; 备注=✅
+cowardly	懦弱	domain=mutations; source=EN/ZH; Scope / comment=MUT_COWARDICE，入的永久献祭；decision=D-C-132
 crab-form	蟹形态	domain=magic; source=EN/ZH; 依据 / 作用域=form 名称／伤害标签；fortress-crab:long_name；decision=D-C-098
 Crazy Yiuf	疯狂的尤夫	domain=unique-monsters; source=EN/ZH; Scope / comment=unique-monster; source=source.txt
 Crazy Yiuf title	开悟者疯狂的尤夫	domain=monster-titles; source=EN/ZH; Scope / comment=monster-title; source=database/zh/montitle.txt
@@ -573,6 +574,11 @@ Fire++	着火++	domain=status; source=EN/ZH; Scope / comment=着火强度状态�
 Fireball	火球	domain=spells; source=EN/ZH; 备注=✅；投掷会爆炸的火焰球
 FireExpos	火焰暴露	domain=items; source=EN/ZH; 依据 / 作用域=art-data.txt；火伤触发 exposed；decision=D-C-095
 FireWiz	火焰施法辅助	domain=items; source=EN/ZH; 依据 / 作用域=art-data.txt；提高火焰魔法成功率；decision=D-C-095
+flag long|mute	失声	domain=status; source=EN/ZH; Scope / comment=怪物详情；decision=D-C-132
+flag long|radiating silence	散发沉默场	domain=status; source=EN/ZH; Scope / comment=怪物详情；decision=D-C-132
+flag short|mute	失声	domain=status; source=EN/ZH; Scope / comment=辛使怪物永久失声；decision=D-C-132
+flag short|silencing	沉默场	domain=status; source=EN/ZH; Scope / comment=怪物主动产生的沉默场；decision=D-C-132
+flag short|unsilenced	免疫沉默	domain=status; source=EN/ZH; Scope / comment=怪物处于沉默场内仍可施法，长标签为“不受沉默影响”；decision=D-C-132
 flail	链枷	domain=items; source=EN/ZH; Scope / comment=weapon；武器名、物品与怪物说明统一；quotes.txt 文学引文中的“连枷”保留，因英文引文含 flail，故不设 reject= 扫描；decision=D-C-124
 Flame	火焰	domain=magic; source=EN/ZH; 状态=✅ 已确认（7 项现行；另有 3 项已移除兼容；复合标题允许“焰／烈焰”）
 Flame Tongue	火焰之舌	domain=spells; source=EN/ZH; 备注=⚠️ 已移除／TAG 34 兼容；暂缓术语；恢复时复审
@@ -704,6 +710,7 @@ gutter gulch	排污渠	domain=core; source=EN/ZH; 依据 / 作用域=Gulch 分�
 Hailstorm	冰雹风暴	domain=spells; source=EN/ZH; 备注=✅；环形冰雹避开紧邻施法者的目标
 Hana	哈娜	domain=core; source=EN/ZH; 依据 / 作用域=unrand lore proper name；与神器所有格统一；decision=D-C-095
 Hana's Scimitar	哈娜之弯刀	domain=items; source=EN/ZH; 依据 / 作用域=unrand.txt；雅拉弟子的所有格专名；decision=D-C-095
+harm	双向增伤	domain=items; source=EN/ZH; Scope / comment=围巾附魔完整名、紧凑 Harm 和神器属性共用；同时提高造成和承受的伤害；decision=D-C-132
 Harold	哈罗德	domain=unique-monsters; source=EN/ZH; Scope / comment=unique-monster; source=source.txt
 Harold title	饱经风霜的哈罗德	domain=monster-titles; source=EN/ZH; Scope / comment=monster-title; source=database/zh/montitle.txt
 Harpoon Shot	鱼叉射击	domain=spells; source=EN/ZH; 备注=✅；命中后将目标拉近或使其撞上障碍
@@ -823,7 +830,7 @@ Jessica title	见习女术师杰西卡	domain=monster-titles; source=EN/ZH; Scop
 jewellery	首饰	domain=items; source=EN/ZH; column3=戒指与项链的物品总类，包括商店分类、教程和装备提示；不替换jewel/gem、普通装饰物或护符trinket；decision=D-C-115；reject=珠宝／饰品
 jewellery full name|flight	飞行	domain=items; source=EN/ZH; Scope / comment=jewellery context key; decision=D-B-020
 Jiangshi	僵尸	domain=monsters; source=EN/ZH; Scope / comment=monster; source=source.txt; Chinese hopping-vampire name, distinguished from zombie → 丧尸
-Jinxbite	厄运之咬	domain=spells; source=EN/ZH; 备注=✅
+Jinxbite	厄灵之咬	domain=spells; source=EN/ZH; 备注=✅；decision=D-C-132
 Jiyva	吉瓦	domain=gods; source=EN/ZH; 类型=音译
 Jolt damage	放电伤害	domain=magic; source=EN/ZH; 依据 / 作用域=form 名称／伤害标签；eel-hands:special_damage_name；decision=D-C-098
 Jorgrun	约格伦	domain=unique-monsters; source=EN/ZH; Scope / comment=unique-monster; source=source.txt
@@ -924,6 +931,7 @@ Maxwell's Portable Piledriver	麦克斯韦之便携打桩机	domain=spells; sour
 mayhem	暴乱	domain=items; source=EN/ZH; Scope / comment=armour ego; decision=D-B-020
 Medusa	美杜莎	domain=magic; source=EN/ZH; 依据 / 作用域=form 名称／伤害标签；medusa:short_name；decision=D-C-098
 medusa-form	美杜莎形态	domain=magic; source=EN/ZH; 依据 / 作用域=form 名称／伤害标签；medusa:long_name；decision=D-C-098
+meek	软弱	domain=mutations; source=EN/ZH; Scope / comment=MUT_MEEK 普通负面变异，影响攻击伤害与命中；decision=D-C-132
 Melee	近战	domain=spells; source=EN/ZH; 备注=✅
 Menkaure	门卡拉	domain=unique-monsters; source=EN/ZH; Scope / comment=unique-monster; source=source.txt
 Menkaure title	门卡拉，尘土王子	domain=monster-titles; source=EN/ZH; Scope / comment=monster-title; source=database/zh/montitle.txt
@@ -985,6 +993,7 @@ mutagenic power	诱变力量	domain=status; source=EN/ZH; 依据 / 作用域=四
 mutagenic radiation	诱变辐射	domain=status; source=EN/ZH; 依据 / 作用域=仅用于英文明确写出 mutagenic radiation 的字面辐射；不作 Contamination 的机制名；保留 D-C-096 的诱变词根；裁决 [D-C-112]
 mutagenic serum	诱变血清	domain=status; source=EN/ZH; 依据 / 作用域=净化诱变催化器正文；沿用 features 既有译法；decision=D-C-096
 mutation	变异	domain=status; source=EN/ZH; 依据 / 作用域=游戏机制名词；药水、变异列表及记录；生物学引文保留突变；decision=D-C-114
+mutation|meek	软弱	domain=mutations; source=EN/ZH; Scope / comment=MUT_MEEK 显示键；decision=D-C-132
 mutters	咕哝道	domain=dialogue; source=EN/ZH; 适用角色=疯狂角色（Crazy Yiuf）
 Mystic	秘术师	domain=backgrounds; source=EN/ZH; 依据 / 作用域=background; mystic.yaml；元素法术与变形并用，不与学派名“神秘”混同；decision=D-C-095
 naga	纳迦	domain=species; source=EN/ZH; 裁决=[D-A-012]; 复合格式=纳迦 + 职业（纳迦法师、纳迦神射手）
@@ -1032,6 +1041,7 @@ old falchion	旧弯刃剑	domain=items; source=EN/ZH; Scope / comment=legacy wea
 Old serpent of hell breath	地狱古蛇吐息	domain=spells; source=EN/ZH; 备注=⚠️ 已移除／TAG 34 兼容；暂缓术语；恢复时复审
 Olgreb's Toxic Radiance	奥尔格雷布之毒辐射	domain=spells; source=EN/ZH; 备注=✅；持续毒害视线内所有生物
 oni	鬼	domain=species; source=EN/ZH; 裁决=D-C-095; 复合格式=0.34.1 已有的现行种族；本次不是 Ogre 改名，ogre → 食人魔继续用于怪物
+ophan	座天使	domain=monsters; source=EN/ZH; Scope / comment=神圣轮状怪物，与天使、智天使、炽天使同系；decision=D-C-132
 Orb of Destruction	毁灭法球	domain=spells; source=EN/ZH; 备注=✅；缓慢追踪、初生时伤害较低的纯毁灭魔力法球
 Orb of Electricity	电光球	domain=spells; source=EN/ZH; 备注=✅；命中时产生大型电能爆炸
 Orb of Zot	佐特宝珠 / 力量宝珠	domain=core; source=EN/ZH; 注意事项=两种译法均可
@@ -1040,7 +1050,7 @@ orc sorcerer	兽人术士	domain=monsters; source=EN/ZH; Scope / comment=monster
 orc wizard	兽人巫师	domain=monsters; source=EN/ZH; Scope / comment=monster; source=source.txt
 Orcataur	兽人马	domain=species; source=EN/ZH; 依据 / 作用域=gale-centaur.yaml 的 Beogh 称呼 orc_name；兽人与 -taur 的组合；不替换正式种族名；decision=D-C-098
 Orthopraxy	正行	domain=core; source=EN/ZH; 依据 / 作用域=rand_wpn.txt；正当宗教实践，区别 Orthodoxy 教义正统；decision=D-C-095
-Ostracise	排斥	domain=spells; source=EN/ZH; 备注=✅
+Ostracise	隔绝神恩	domain=spells; source=EN/ZH; 备注=✅；decision=D-C-132
 Ourie	凄冷的	domain=core; source=EN/ZH; 依据 / 作用域=randbook.txt；苏格兰语阴郁寒冷；decision=D-C-095
 out of phase	相位偏移	domain=status; source=EN/ZH; 依据 / 作用域=monstatus.txt；相位变换效果，区别单纯隐形；decision=D-C-095
 Ozocubu's Armour	奥佐库布之护甲	domain=spells; source=EN/ZH; 备注=✅；厚冰护体并提高护甲，移动后消失
@@ -1262,7 +1272,7 @@ Sif Muna	西芙·穆娜	domain=gods; source=EN/ZH; 类型=音译·U+00B7; 裁决
 Sigil of Binding	束缚符文	domain=spells; source=EN/ZH; 备注=✅
 Sigmund	西格蒙德	domain=unique-monsters; source=EN/ZH; Scope / comment=unique-monster; source=source.txt
 Sigmund title	可怕的西格蒙德	domain=monster-titles; source=EN/ZH; Scope / comment=monster-title; source=database/zh/montitle.txt
-Sign of Ruin	毁灭印记	domain=spells; source=EN/ZH; 备注=🆕
+Sign of Ruin	破灭印记	domain=spells; source=EN/ZH; 备注=🆕；decision=D-C-132
 Silence	沉默	domain=core; source=EN/ZH; 注意事项=禁止施法/阅读卷轴 | domain=spells; source=EN/ZH; 备注=🆕
 Silver Blast	白银冲击	domain=spells; source=EN/ZH; 备注=⚠️ 已移除兼容；暂缓术语；恢复时复审
 Singularity	奇点术	domain=spells; source=EN/ZH; 备注=⚠️ 已移除兼容；暂缓术语；恢复时复审
@@ -1367,10 +1377,16 @@ status|Barbs	尖刺	domain=status; source=EN/ZH; 依据 / 作用域=玩家状态
 status|Battleshape	战形	domain=status; source=EN/ZH; 依据 / 作用域=佐姆混沌战斗形态祝福状态灯短标签（2 字）；与 battlesphere 战斗法球同构词；完整词根见“战斗形态”；decision=D-C-109
 status|Blood	血甲	domain=status; source=EN/ZH; Scope / comment=defensive sanguine armour status; decision=D-D-005
 status|confused	混乱	domain=status; source=EN/ZH; 依据 / 作用域=玩家困惑状态的短标签（@ 行、标记、取消药水说明）；与灯标 `status|Conf`、长描述及怪物状态说明同根；不重命名固定法术名“困惑之触／困惑凝视”与感受消息；decision=D-C-108
+status|Destr	毁灭	domain=status; source=EN/ZH; Scope / comment=马科列布正面增益，保留 + 和 ++；decision=D-C-070/D-C-132
 status|Disguised	伪装	domain=status; source=EN/ZH; 依据 / 作用域=伪装状态灯；敌人无法察觉，攻击或施法会解除；短标签 `status|perfectly disguised` → 完美伪装；decision=D-C-109
 status|Eisegesis	曲解	domain=status; source=EN/ZH; 依据 / 作用域=佐姆混沌曲解祝福状态灯短标签（2 字）；与 Divine Exegesis 的“释经”相对；完整词根见“曲解经文”；decision=D-C-109
 status|Fugue	赋格	domain=status; source=EN/ZH; Scope / comment=DUR_FUGUE状态灯；decision=D-C-115；reject=神游
 status|Horr	惊骇	domain=status; source=EN/ZH; Scope / comment=DUR_HORROR状态灯；decision=D-C-115；reject=恐惧
+status|Jinx	厄灵	domain=status; source=EN/ZH; Scope / comment=厄灵之咬的正面状态灯；decision=D-C-132
+status|jinxed	厄灵环绕	domain=status; source=EN/ZH; Scope / comment=厄灵之咬的短状态说明；decision=D-C-132
+status|Ostracised	神恩隔绝	domain=status; source=EN/ZH; Scope / comment=暂时降低有效虔诚值；decision=D-C-132
+status|Ruin	破灭	domain=status; source=EN/ZH; Scope / comment=破灭印记的负面状态灯；decision=D-C-132
+status|sign of ruin	破灭印记	domain=status; source=EN/ZH; Scope / comment=破灭状态短说明；decision=D-C-132
 Staves	杖类	domain=skills; source=EN/ZH; Scope / comment=skill; source=source.txt; decision=D-C-001
 stealthy	善于潜行	domain=mutations; source=EN/ZH; 依据 / 作用域=form 伪变异／特征标签；hypnogecko:fakemuts；不声称是可遗传突变；decision=D-C-098
 Steam Ball	蒸汽球	domain=spells; source=EN/ZH; 备注=✅
@@ -1488,6 +1504,7 @@ Tiamat	提亚马特	domain=unique-monsters; source=EN/ZH; Scope / comment=unique
 Tiamat title	提亚马特，龙神的化身	domain=monster-titles; source=EN/ZH; Scope / comment=monster-title; source=database/zh/montitle.txt
 Tloc	传送	domain=magic; source=EN/ZH; 作用域=学派简称；法术列表；D-C-101
 Tomb of Doroklohe	多洛克洛之墓	domain=spells; source=EN/ZH; 备注=⚠️ 已移除兼容；暂缓术语；恢复时复审
+topbar status|Ostracised	失佑	domain=status; source=EN/ZH; Scope / comment=神恩隔绝的四列顶栏状态灯；decision=D-C-132
 Torment	折磨	domain=combat; source=EN/ZH; column3=按比例造成伤害
 torment immunity	折磨免疫	domain=mutations; source=EN/ZH; 依据 / 作用域=form 伪变异／特征标签；death:fakemuts, fungus:fakemuts, slaughter:fakemuts, tree:fakemuts, wisp:fakemuts；不声称是可遗传突变；decision=D-C-098
 torment resistance 1	折磨抗性1	domain=mutations; source=EN/ZH; 依据 / 作用域=form 伪变异／特征标签；bat-swarm:fakemuts, statue:fakemuts, vampire:fakemuts；不声称是可遗传突变；decision=D-C-098
