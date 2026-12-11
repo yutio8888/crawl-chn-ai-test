@@ -12261,7 +12261,7 @@ TEST_CASE("Tier A status lights localize before adding countdowns",
 
     you.duration[DUR_PRIMORDIAL_NIGHTFALL] = 100;
     CHECK(status_light_text(DUR_PRIMORDIAL_NIGHTFALL, false).tostring()
-          == (zh ? "夜幕降临" : "Nightfall"));
+          == (zh ? "原初夜幕" : "Nightfall"));
     const auto nightfall = status_light_text(DUR_PRIMORDIAL_NIGHTFALL, true);
     CHECK(nightfall.tostring() == (zh ? "夜幕" : "Nightfall"));
     CHECK(nightfall.width() == (zh ? 4 : 9));
@@ -14752,4 +14752,137 @@ TEST_CASE("0.35 remaining Chinese translation gaps stay fixed",
         else
             CHECK(msg == "The curse of the Prune grips you.");
     }
+}
+
+TEST_CASE("Tier B2b Ru costs and divine statuses use the current display names",
+          "[zh-translation][tier-b2b][status]")
+{
+#if defined(UNIX) && !defined(__ANDROID__)
+    const string saved_locale = setlocale(LC_CTYPE, nullptr);
+    unwinder restore_locale([&] { setlocale(LC_CTYPE, saved_locale.c_str()); });
+    REQUIRE(ensure_utf8_ctype());
+#endif
+    init_sac_index();
+    init_duration_index();
+    unwind_var<player> restore_player(you, player());
+    you.species = SP_HUMAN;
+
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    const bool zh = language == lang_t::ZH;
+    TranslationFixture translation(language, zh ? "zh" : nullptr);
+    CHECK(make_cost_description(ABIL_RU_SACRIFICE_NIMBLENESS)
+          == (zh ? "灵巧" : "Nimbleness"));
+    CHECK(make_cost_description(ABIL_RU_SACRIFICE_ARTIFICE)
+          == (zh ? "器物" : "Artifice"));
+
+    you.duration[DUR_DIVINE_STAMINA] = 100;
+    you.duration[DUR_FINESSE] = 100;
+    you.duration[DUR_SLIMIFY] = 200;
+    you.duration[DUR_PRIMORDIAL_NIGHTFALL] = 200;
+    you.duration[DUR_CACOPHONY] = 100;
+    you.duration[DUR_ENKINDLED] = 100;
+    you.attribute[ATTR_SERPENTS_LASH] = 2;
+    you.props[ENKINDLE_CHARGES_KEY] = 5;
+
+    const struct
+    {
+        int status;
+        const char *key;
+        const char *light_en;
+        const char *light_zh;
+        const char *compact_zh;
+        const char *short_en;
+        const char *short_zh;
+    } statuses[] = {
+        {DUR_DIVINE_STAMINA, "Vit", "Vit", "活力", "活力", "vitalised", "活力祝福"},
+        {DUR_FINESSE, "Finesse", "Finesse", "神速", "神速", "finesse-ful", "攻击神速"},
+        {DUR_SLIMIFY, "Slime", "Slime", "黏液化", "黏液",
+         "slimy", "黏液化"},
+        {STATUS_SERPENTS_LASH, "Lash", "Lash (2)", "疾闪(2)", "闪2",
+         "serpent's lash", "灵蛇疾闪"},
+        {DUR_CACOPHONY, "Cacophony", "Cacophony", "喧嚣", "喧嚣",
+         "making a cacophony", "喧嚣"},
+        {DUR_ENKINDLED, "Enkindled", "Enkindled (5)", "燃魂(5)", "魂5",
+         "Enkindled", "燃魂"},
+        {DUR_PRIMORDIAL_NIGHTFALL, "Nightfall", "Nightfall", "原初夜幕", "夜幕",
+         "Nightfall", "原初夜幕"},
+    };
+    for (const auto& row : statuses)
+    {
+        CAPTURE(row.key, zh);
+        status_info info;
+        REQUIRE(fill_status_info(row.status, info));
+        CHECK(info.db_key == row.key);
+        CHECK(info.short_text == (zh ? row.short_zh : row.short_en));
+        CHECK(status_light_text(row.status, false).tostring()
+              == (zh ? row.light_zh : row.light_en));
+        const string topbar = status_light_text(row.status, true).tostring();
+        CHECK(topbar == (zh ? row.compact_zh : row.light_en));
+        if (zh)
+            CHECK(strwidth(topbar) <= 4);
+        const string body = getLongDescription(string(row.key) + " status");
+        REQUIRE_FALSE(body.empty());
+        CHECK(status_light_description(info) == trimmed_string(body)
+              + (info.is_expiring ? T_(" (expiring)") : ""));
+    }
+    you.attribute[ATTR_SERPENTS_LASH] = 1;
+    CHECK(status_light_text(STATUS_SERPENTS_LASH, true).tostring()
+          == (zh ? "闪1" : "Lash (1)"));
+    you.props[ENKINDLE_CHARGES_KEY] = 4;
+    CHECK(status_light_text(DUR_ENKINDLED, true).tostring()
+          == (zh ? "魂4" : "Enkindled (4)"));
+
+    CHECK(string(C_("status", "Fast")) == (zh ? "加速" : "Fast"));
+    CHECK(string(C_("status", "Swift")) == (zh ? "迅捷" : "Swift"));
+}
+
+TEST_CASE("Tier B2b divine titles and long names render in both languages",
+          "[zh-translation][tier-b2b][god]")
+{
+    unwind_var<player> restore_player(you, player());
+    you.species = SP_HUMAN;
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    const bool zh = language == lang_t::ZH;
+    TranslationFixture translation(language, zh ? "zh" : nullptr);
+    const struct
+    {
+        god_type god;
+        int piety;
+        const char *en;
+        const char *zh;
+        const char *current_zh;
+        const char *former_zh;
+    } titles[] = {
+        {GOD_MAKHLEB, piety_breakpoint(2), "Fiendish", "邪魔之徒",
+         "你是邪魔之徒", "曾是马科列布的邪魔之徒。"},
+        {GOD_MAKHLEB, piety_breakpoint(4), "Pandemonic", "万魔殿行者",
+         "你是万魔殿行者", "曾是马科列布的万魔殿行者。"},
+        {GOD_FEDHAS, piety_breakpoint(2), "Fruitful", "丰饶者",
+         "你是丰饶者", "曾是费德哈的丰饶者。"},
+        {GOD_CHEIBRIADOS, piety_breakpoint(3), "Epochal", "跨纪元者",
+         "你是跨纪元者", "曾是切布理亚多的跨纪元者。"},
+        {GOD_JIYVA, 1, "Squelcher", "黏湿行者",
+         "你是黏湿行者", "曾是吉瓦的黏湿行者。"},
+        {GOD_HEPLIAKLQANA, 0, "Damnatio Memoriae", "记忆被抹除者",
+         "你是记忆被抹除者", "曾是惠普利亚卡纳的记忆被抹除者。"},
+    };
+    for (const auto& row : titles)
+    {
+        CAPTURE(row.en, zh);
+        const string title = god_title(row.god, SP_HUMAN, row.piety);
+        const string god = god_name(row.god);
+        CHECK(title == (zh ? row.zh : row.en));
+        CHECK(make_stringf(T_("You are %s"), title.c_str())
+              == (zh ? row.current_zh : "You are " + string(row.en)));
+        CHECK(make_stringf_p(C_("score religion", "Was %1$s of %2$s%3$s"),
+                             title.c_str(), god.c_str(), T_("."))
+              == (zh ? row.former_zh : "Was " + string(row.en) + " of " + god + "."));
+    }
+
+    CHECK(god_name(GOD_FEDHAS, true) == (zh ? "费德哈·马达什" : "Fedhas Madash"));
+
+    CHECK(death_source_display_name("Fedhas Madash")
+          == (zh ? "费德哈·马达什" : "Fedhas Madash"));
+    CHECK(string(_god_name_en(GOD_FEDHAS)) == "Fedhas");
+    CHECK(string(_god_name_en(GOD_XOM)) == "Xom");
 }

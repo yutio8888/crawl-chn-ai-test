@@ -5272,3 +5272,32 @@ R19–R21 的全文检索确认项按消费者处理：MP 的恢复、储量、�
 | P1-W06 | CLOUD_ELECTRICITY 为“电火花”，说明其轨迹无害。云雾与其他火花各自使用对应的显示键，Lua 的 `dgn.cloud_at` 和 TextDB 查找使用英文名称 `sparks`。 |
 
 法术帮助支持按当前语言的法术名检索，选中条目使用规范英文 TextDB 键，列表及详情使用当前语言标题。
+
+### D-C-134 — 专名可理解性 B2b 神祇、称号与主动能力
+
+- **Type**: C — Batch ruling
+- **Status**: active
+- **Date**: 2026-12-11
+- **Scope**: 同时适用于 `chn-trunk` 与 `chn-0.35-base`，涵盖 P1-G01 至 P1-G16。下表以 trunk 基线 `45f1603170` 的生产身份核定，历史审阅结论仍对应原冻结版本。
+
+| 项目 | 裁决与机制依据 |
+|---|---|
+| P1-G01 | **延缓时间**（Bend Time）判定相邻且能移动的怪物是否减速，判定取决于怪物生命骰及以祈神技能计算的威力。**时间扭曲**（Temporal Distortion）使玩家短暂缺席，让怪物、云雾等继续行动数回合。两能力各用自己的显示名（`god-abil.cc` 的 `cheibriados_time_bend`、`cheibriados_temporal_distortion`）。 |
+| P1-G02 | **活力祝福**（Vitalisation）暂时提高并维持力量、智力、敏捷，提供对中毒、混乱、石化、疾病和瘴气的保护；不恢复生命或法力。状态灯简为“活力”，短状态、施加、保护和结束消息使用“活力祝福”（`god-abil.cc` 的 `zin_vitalisation`、`zin_remove_divine_stamina`，`player.cc` 的耐力判定）。 |
+| P1-G03 | **疾速战技**（Finesse）将攻击间隔减半，计算时抵消加速对攻击间隔的贡献，狂暴会结束它。状态灯为“神速”，短状态为“攻击神速”。保留 Heroism“战斗技巧”、Fast“加速”、Swift“迅捷”（`player-act.cc` 的攻击延迟和狂暴处理、`duration-data.h`）。 |
+| P1-G04 | **怠慢惩戒**（Slouch）伤害视野内移动比玩家快的有效怪物，按移动速度差计伤。排除固定不动、无法行动、投射物及未混乱的沉睡怪物；对可能受伤的友方仍触发攻击确认（`god-abil.cc` 的 `is_slouchable`、`slouch_damage`、`cheibriados_slouch`）。 |
+| P1-G05 | **跳脱时间**（Step From Time）使玩家暂时离开时间流，模拟地牢与怪物行动，部分附近清醒且能移动的敌人会被移出视线。清醒且能移动的敌人有概率再入睡，概率随祈神提高；玩家返回时先于视线内怪物行动（`god-abil.cc` 的 `cheibriados_time_step`）。 |
+| P1-G06 | **元素大军**（Elemental Force）仅处理附近由玩家产生、且类型适用的云雾。成功生成短暂的友方元素生物后才移除对应的云雾；祈神技能影响一次召唤数量的上限（`god-abil.cc` 的 `find_elemental_targets`、`qazlal_elemental_force`）。 |
+| P1-G07 | **抽牌堆**（Draw Stack）消费已排定顺序的牌堆的下一张牌，常规 deck 仍叫“牌组”。菜单、能力详情、牌堆概览及神祇说明使用同一组术语（`decks.cc` 的 `deck_display_name`、`deck_draw`，`ability.cc` 的 `_nemelex_desc`）。 |
+| P1-G08 | **献祭灵巧**（Sacrifice Nimbleness）废除闪避技能，敏捷属性不变；不能训练护甲时，献祭价值更高。**献祭器物**（Sacrifice Artifice）废除魔力释放技能和依赖它的魔法器物激发，保留延伸攻击武器、变形护符、通天塔雕像，并减弱法杖近战效果。消耗列去掉统一的“献祭”前缀后为“灵巧”和“器物”（`sacrifice-data.h`、`ability.cc` 的 `make_cost_description`）。 |
+| P1-G09 | **激发潜能**（Draw Out Power）按虔诚恢复生命和法力，挣脱捕网、蛛网和缠绕，解除混乱、减速、正在石化及恐惧／迷惑，施加力竭和衰竭代价（`god-abil.cc` 的 `ru_draw_out_power`，`ability.cc` 的使用条件及费用）。 |
+| P1-G10 | **移形换位**（Transference）让指定生物或玩家与先祖换位；取得相应恩赐后，衰竭判定发生在先祖抵达处的相邻位置，排除无法危害的对象及 `is_firewood()` 对象。**理想重塑**（Idealise）治疗先祖并暂时提高防御、近战伤害和施法能力，治疗量及持续时间随祈神提高（`god-abil.cc` 的 `hepliaklqana_transference`、`hepliaklqana_idealise`，`monster.cc`、`melee-attack.cc` 的 `ENCH_IDEALISED` 加成）。 |
+| P1-G11 | **黏液化**（Slimify）先把黏液裹在武器或双拳上，下一次合格的直接近战命中时消耗状态，以尝试转化代替伤害。目标须为有实体的自然生物或亡灵，排除黏液生物与触手及其节段；地形必须能容纳转化后的生物。战斗状态、渐进黏液化状态和击败笔记共用“黏液化”，Oozemancy 保留“软泥术”，遵循 D-A-029（`melee-attack.cc`、`mon-poly.cc`）。 |
+| P1-G12 | **灵蛇疾闪**（Serpent's Lash）使接下来的两次普通移动不耗时，蹬墙跳耗两次用量，剩一次时只省一半耗时。疾闪触发的武术攻击增伤且必中。状态灯“疾闪(%u)”、帮助标题“疾闪”，紧凑栏用“闪%u”保留次数（`god-passive.cc` 的 `wu_jian_trigger_serpents_lash`、`god-abil.cc`、`melee-attack.cc`）。 |
+| P1-G13 | **喧嚣袭敌**（Cacophony）使骚灵附身的护甲自主攻击、可能施加眩晕、衰竭或混乱，玩家不分担护甲伤害且可向护甲所在位置穿射。状态灯、短状态为“喧嚣”。护甲耗尽、状态届满或离开区域都会结束效果。**燃魂**（Enkindle）使符合条件的伤害法术免法力与施法负重惩罚，提高成功率、威力并强化法术爪。每次成功施放符合条件的法术消耗一份记忆，记忆耗尽或持续期届满时结束并清除剩余记忆。状态灯为“燃魂(%d)”，紧凑栏为“魂%d”，短状态为“燃魂”；与 D-C-133 的“燃忆追思”及普通燃烧各用自己的译名（`ability.cc`、`player-reacts.cc`、`spl-cast.cc`、`spl-util.cc`、`timed-effects.cc`）。 |
+| P1-G14 | **屠戮化身**（Vessel of Slaughter）是狂热者印记所授能力，发动时变为“屠戮形态”，触发天谴爆炸并按发动时损失的生命比例提高伤害；屠戮形态结束后才进入血肉熔炉。**原初夜幕**（Primordial Nightfall）使视野半径降至零后逐步恢复，并在期间提高潜行下限；零视野阶段最长约五回合，祈神延长总持续时间。沿用 D-C-087 的“原初”（`god-abil.cc`、`transform.cc`、`player.cc`）。 |
+| P1-G15 | `divine_title` 的 Fiendish、Pandemonic、Fruitful、Epochal、Squelcher 分别用“邪魔之徒”“万魔殿行者”“丰饶者”“跨纪元者”“黏湿行者”，可直接用于身份称谓。Damnatio Memoriae 为惠普利亚卡纳零虔诚称号“记忆被抹除者”，沿用 D-C-104 的被动称谓语义，独立于神祇长名“被遗忘者惠普利亚卡纳”。 |
+| P1-G16 | **费德哈·马达什**（Fedhas Madash）用于长名、祭坛和神罚来源显示。**混沌古神佐姆**（Xom the Elder Chaos God）用于佐姆的对应加权长名变体。TextDB 继续按英文神祇键查找，佐姆各变体的顺序和权重维持原值（`religion.cc` 的 `god_name`、`database.cc`、`godname.txt`）。 |
+
+`?/A` 和 `?/T` 可按显示名检索并保留英文详情键。`?/G` 保留神祇列表与快捷键，
+支持通过菜单搜索命令按名称进入神祇详情。紧凑栏的“闪”和“魂”保留动态计数。

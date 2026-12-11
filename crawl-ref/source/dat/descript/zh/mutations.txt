@@ -866,7 +866,7 @@ Mark of the Celebrant mutation
 %%%%
 Mark of the Fanatic mutation
 
-赋予你杀戮化身能力，允许你在短时间内变身为一个强大的恶魔化身，
+赋予你屠戮化身能力，允许你在短时间内变身为一个强大的恶魔化身，
 大幅提升攻击和防御，代价是之后被拖入血肉熔炉并被迫为自由而战。
 %%%%
 Mark of the Legion mutation

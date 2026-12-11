@@ -17,6 +17,8 @@ string god_title(god_type which_god, species_type which_species, int piety);
 // Owning EN/current-display pairs from the finite divine title table.
 std::vector<std::pair<std::string, std::string>>
     god_title_translation_pairs(species_type species);
+struct describe_info;
+describe_info get_god_description(god_type which_god);
 void describe_god(god_type which_god);
 bool describe_god_with_join(god_type which_god);
 

@@ -278,6 +278,8 @@ namespace
                 else
                     prompt += T_("(CTRL-S to sort by name)");
             }
+            if (is_set(MF_ALLOW_FILTER))
+                prompt += menu_keyhelp_cmd(CMD_MENU_SEARCH) + string(T_(" search"));
             set_title(new MenuEntry(prompt, MEL_TITLE));
         }
 
@@ -320,6 +322,14 @@ namespace
     };
 }
 
+static ability_type _ability_from_lookup_key(string key)
+{
+    strip_suffix(key, " ability");
+    return ability_by_name(key);
+}
+
+static string _lookup_title(const string &key, const string &suffix);
+
 static spell_type _spell_from_lookup_key(string name)
 {
     if (!strip_suffix(name, " spell"))
@@ -353,14 +363,24 @@ vector<string> LookupType::get_desc_keys(string regex) const
     {
         key_matches = getLongDescKeysByRegex(regex, filter_forbid);
         body_matches = getLongDescBodiesByRegex(regex, filter_forbid);
-        if (type == "spell" && Options.language != lang_t::EN)
+        if (Options.language != lang_t::EN
+            && (type == "spell" || type == "ability" || type == "status"))
         {
             const text_pattern title_pattern(regex, true);
-            for (const string &key : getLongDescKeysByRegex(" spell$", filter_forbid))
-            {
-                const spell_type spell = _spell_from_lookup_key(key);
-                if (spell != SPELL_NO_SPELL && title_pattern.matches(spell_title(spell)))
+            for (const string &key : getLongDescKeysByRegex(suffix() + "$",
+                                                           filter_forbid))
+                if (title_pattern.matches(_lookup_title(key, suffix())))
                     key_matches.push_back(key);
+        }
+
+        // Draw Stack shares Nemelex's dynamic Draw description.
+        if (type == "ability")
+        {
+            const text_pattern title_pattern(regex, true);
+            if (title_pattern.matches(ability_name(ABIL_NEMELEX_DRAW_STACK, true))
+                || title_pattern.matches(ability_name(ABIL_NEMELEX_DRAW_STACK)))
+            {
+                key_matches.emplace_back("draw stack ability");
             }
         }
     }
@@ -615,21 +635,6 @@ static void _recap_item_keys(vector<string> &keys)
     }
 }
 
-/**
- * Fixup ability names. (Correcting capitalization, mainly.)
- *
- * @param[in,out] keys      A lowercased list of ability names.
- */
-static void _recap_ability_keys(vector<string> &keys)
-{
-    for (auto &key : keys)
-    {
-        strip_suffix(key, " ability");
-        // get the real name
-        key = make_stringf(T_("%s ability"), ability_name(ability_by_name(key)).c_str());
-    }
-}
-
 static void _recap_feat_keys(vector<string> &keys)
 {
     for (unsigned int i = 0, size = keys.size(); i < size; i++)
@@ -784,7 +789,7 @@ static MenuEntry* _ability_menu_gen(char letter, const string &str, string &key)
 {
     MenuEntry* me = _simple_menu_gen(letter, str, key);
 
-    const ability_type ability = ability_by_name(str);
+    const ability_type ability = _ability_from_lookup_key(key);
     if (ability != ABIL_NON_ABILITY)
         me->add_tile(tile_def(tileidx_ability(ability)));
 
@@ -1006,8 +1011,8 @@ static string _mons_desc_key(monster_type type)
 void LookupType::display_keys(vector<string> &key_list) const
 {
     DescMenu desc_menu(MF_SINGLESELECT | MF_ANYPRINTABLE | MF_ALLOW_FORMATTING
-                | MF_USE_TWO_COLUMNS | MF_ARROWS_SELECT | MF_INIT_HOVER,
-            toggleable_sort());
+                | MF_USE_TWO_COLUMNS | MF_ARROWS_SELECT | MF_INIT_HOVER
+                | (type == "god" ? MF_ALLOW_FILTER : 0), toggleable_sort());
     desc_menu.set_tag("description");
 
     // XXX: ugh
@@ -1051,7 +1056,11 @@ void LookupType::display_keys(vector<string> &key_list) const
 
     while (true)
     {
-        desc_menu.show();
+        const auto selected = desc_menu.show();
+        // Regex selection returns the matching entry from Menu::show().
+        if (type == "god" && !selected.empty())
+            describe(*static_cast<const string *>(selected.front()->data));
+
         if (toggleable_sort() && desc_menu.getkey() == CONTROL('S'))
             desc_menu.toggle_sorting();
         else
@@ -1095,7 +1104,19 @@ static string _lookup_title(const string &key, const string &suffix)
     string title = key;
     if (strip_suffix(title, suffix))
     {
-        if (suffix == " status")
+        if (suffix == " spell")
+        {
+            const spell_type spell = _spell_from_lookup_key(key);
+            if (spell != SPELL_NO_SPELL)
+                return spell_title(spell);
+        }
+        else if (suffix == " ability")
+        {
+            const ability_type ability = _ability_from_lookup_key(key);
+            if (ability != ABIL_NON_ABILITY)
+                return ability_name(ability);
+        }
+        else if (suffix == " status")
             title = _status_lookup_title(title);
         else if (suffix == " passive")
             title = T_(title.c_str());
@@ -1253,16 +1274,10 @@ static int _describe_skill(const string &key, const string &suffix,
     return 0;
 }
 
-static int _describe_ability(const string &key, const string &suffix,
+static int _describe_ability(const string &key, const string &/*suffix*/,
                              string /*footer*/)
 {
-    string abil_name = key;
-    if (!strip_suffix(abil_name, suffix))
-        abil_name = key.substr(0, key.size() - suffix.size());
-    ability_type abil = ability_by_name(abil_name.c_str());
-    if (abil == ABIL_NON_ABILITY)
-        abil = ability_by_name(key.c_str());
-    describe_ability(abil);
+    describe_ability(_ability_from_lookup_key(key));
     return 0;
 }
 
@@ -1601,7 +1616,7 @@ static const vector<LookupType> lookup_types = {
     LookupType('K', "skill", NC_("lookup type", "skill"), nullptr, nullptr,
                nullptr, _get_skill_keys, _skill_menu_gen,
                _describe_skill, lookup_type::none),
-    LookupType('A', "ability", NC_("lookup type", "ability"), _recap_ability_keys, _ability_filter,
+    LookupType('A', "ability", NC_("lookup type", "ability"), nullptr, _ability_filter,
                nullptr, nullptr, _ability_menu_gen,
                _describe_ability, lookup_type::db_suffix),
     LookupType('C', "card", NC_("lookup type", "card"), nullptr, nullptr,
@@ -1741,13 +1756,18 @@ describe_info lookup_help_text_entry_for_test(lookup_help_type lht, string key,
                                               string *selected_key)
 {
     ASSERT(lht == LOOKUP_HELP_STATUS || lht == LOOKUP_HELP_PASSIVE
-           || lht == LOOKUP_HELP_SPELL || lht == LOOKUP_HELP_CLOUD);
+           || lht == LOOKUP_HELP_SPELL || lht == LOOKUP_HELP_CLOUD
+           || lht == LOOKUP_HELP_ABILITY || lht == LOOKUP_HELP_GOD);
     const auto &lookup = lookup_types[lht];
     const unique_ptr<MenuEntry> entry(lookup.make_menu_entry('a', key));
     label = entry->text;
     const string &description_key = *static_cast<const string *>(entry->data);
     if (selected_key)
         *selected_key = description_key;
+    if (lht == LOOKUP_HELP_ABILITY)
+        return get_ability_description(_ability_from_lookup_key(description_key));
+    if (lht == LOOKUP_HELP_GOD)
+        return get_god_description(str_to_god(description_key));
     if (lht == LOOKUP_HELP_SPELL)
     {
         describe_info inf;

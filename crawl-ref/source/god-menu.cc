@@ -9,6 +9,7 @@
 #include "god-menu.h"
 
 #include "colour.h"
+#include "i18n.h"
 #include "libutil.h"
 #include "religion.h"
 #include "terrain.h"
@@ -39,6 +40,15 @@ GodMenuEntry::GodMenuEntry(god_type god_, bool long_name) :
         const tileidx_t idx = tileidx_feature_base(feat);
         add_tile(tile_def(pick_dngn_tile(idx, ui_random(INT_MAX))));
     }
+}
+
+string GodMenuEntry::get_filter_text() const
+{
+    // Xom's detail title is weighted. Keep searches for the Elder title
+    // independent of which name the next visit happens to draw.
+    const string long_name = god == GOD_XOM ? T_("Xom the Elder Chaos God")
+                                            : god_name(god, true);
+    return text + "\n" + _god_name_en(god) + "\n" + long_name;
 }
 
 string GodMenuEntry::_get_text_preface() const
