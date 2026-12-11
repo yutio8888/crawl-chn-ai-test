@@ -41,6 +41,7 @@
 #include "bane-data.h"       // bane_data English translation keys
 #include "cloud.h"           // cloud_name_to_type, cloud_type_name
 #include "cloud-type.h"
+#include "colour.h"
 #include "branch.h"          // branch_by_shortname, branches
 #include "branch-type.h"     // NUM_BRANCHES
 #include "religion.h"        // str_to_god, god_name
@@ -1457,9 +1458,10 @@ TEST_CASE("Tier B2-a spell lookup keeps English keys and localized titles",
         spell_type spell;
         const char* en;
         const char* zh;
+        const char* partial = nullptr;
     } spells[] = {
         {SPELL_SAP_MAGIC, "Sap Magic", "法术阻滞"},
-        {SPELL_STUNNING_BURST, "Stunning Burst", "麻痹电爆"},
+        {SPELL_STUNNING_BURST, "Stunning Burst", "麻痹电爆", "电爆"},
         {SPELL_SHOCK, "Shock", "电击术"},
         {SPELL_MINDBURST, "Mindburst", "心智爆裂"},
         {SPELL_GLOOM, "Gloom", "阴霾"},
@@ -1467,26 +1469,93 @@ TEST_CASE("Tier B2-a spell lookup keeps English keys and localized titles",
         {SPELL_VEX, "Vex", "烦乱"},
         {SPELL_PYRRHIC_RECOLLECTION, "Pyrrhic Recollection", "燃忆追思"},
         {SPELL_IGNITION, "Ignition", "燃爆"},
-        {SPELL_FULSOME_FUSILLADE, "Fulsome Fusillade", "试剂倾射"},
+        {SPELL_FULSOME_FUSILLADE, "Fulsome Fusillade", "试剂倾射", "倾射"},
     };
     for (const auto& entry : spells)
     {
         CAPTURE(entry.en, zh);
-        const string name = lowercase_string(entry.en);
-        const string key = name + " spell";
-        const auto keys = lookup_help_matching_keys(LOOKUP_HELP_SPELL, name);
-        REQUIRE(std::find(keys.begin(), keys.end(), key) != keys.end());
+        const string key = lowercase_string(entry.en) + " spell";
         CHECK(string(spell_english_name(entry.spell)) == entry.en);
         CHECK(spell_by_name(entry.en) == entry.spell);
         CHECK(string(spell_title(entry.spell)) == (zh ? entry.zh : entry.en));
 
-        string label;
-        const auto info = lookup_help_text_entry_for_test(LOOKUP_HELP_SPELL, key, label);
-        CHECK(label == (zh ? entry.zh : entry.en));
-        CHECK(info.title == label);
         const string body = getLongDescription(key);
         REQUIRE_FALSE(body.empty());
-        CHECK(info.body.str().find(body) != string::npos);
+
+        vector<string> queries = {entry.en};
+        if (zh)
+        {
+            queries.emplace_back(entry.zh);
+            if (entry.partial)
+                queries.emplace_back(entry.partial);
+        }
+        for (const string &query : queries)
+        {
+            CAPTURE(query);
+            const auto keys = lookup_help_matching_keys(LOOKUP_HELP_SPELL, query);
+            const auto found = std::find(keys.begin(), keys.end(), key);
+            REQUIRE(found != keys.end());
+
+            string label, selected_key;
+            const auto info = lookup_help_text_entry_for_test(LOOKUP_HELP_SPELL,
+                                                              *found, label,
+                                                              &selected_key);
+            CHECK(selected_key == key);
+            CHECK(label == (zh ? entry.zh : entry.en));
+            CHECK(info.title == label);
+            CHECK(info.body.str().find(body) != string::npos);
+        }
+    }
+}
+
+TEST_CASE("zh-help: cloud help keeps English keys and localizes selected titles",
+          "[zh-help][tier-b2a][menu-display]")
+{
+    if (str_to_colour("magic", -1, false, true) != ETC_MAGIC)
+        init_element_colours();
+    rng::subgenerator scoped_rng(0x20261211ULL, 0x434c4f5544ULL);
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    const bool zh = language == lang_t::ZH;
+    TranslationFixture translation(language, zh ? "zh" : nullptr);
+
+    const struct
+    {
+        const char* en;
+        const char* zh;
+        const char* en_body;
+        const char* zh_body;
+    } clouds[] = {
+        {"Sparks", "电火花", "A trail of electric sparks.",
+         "一串电火花形成的轨迹"},
+#if TAG_MAJOR_VERSION == 34
+        {"Gloom", "阴霾", "This cloud appeared in earlier versions of Crawl.",
+         "这种云雾曾出现在早期版本中。"},
+#endif
+    };
+    CHECK(lookup_help_type_shortcut(LOOKUP_HELP_CLOUD) == 'L');
+    const auto keys = lookup_help_matching_keys(LOOKUP_HELP_CLOUD, "");
+    for (const auto& entry : clouds)
+    {
+        const string name = lowercase_string(entry.en);
+        const string key = name + " cloud";
+        CAPTURE(key, zh);
+        const auto found = std::find(keys.begin(), keys.end(), key);
+        REQUIRE(found != keys.end());
+
+        string label, selected_key;
+        const auto info = lookup_help_text_entry_for_test(LOOKUP_HELP_CLOUD,
+                                                          *found, label,
+                                                          &selected_key);
+        CHECK(selected_key == key);
+        CHECK(label == (zh ? entry.zh : name));
+        CHECK(info.title == (zh ? entry.zh : entry.en));
+        const string body = getLongDescription(key);
+        const string expected = zh ? entry.zh_body : entry.en_body;
+        CHECK(info.body.str().find(expected) == 0);
+        if (name == "gloom")
+            CHECK(body.empty());
+        else
+            CHECK(body.find(expected) == 0);
     }
 }
 

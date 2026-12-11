@@ -11122,7 +11122,7 @@ TEST_CASE("source rereview: complete note sentences retain event fields across l
                 "得到了" + god + "的赦免",
                 "收到了" + god + "的神赐 (gift-name)",
                 "被source-name麻痹了2.5回合",
-                "因source-name而恼怒了7回合",
+                "因source-name而陷入烦乱，持续7回合",
                 "给自己烙上了mark-name",
                 "获得了gem-name（距时限尚余1回合）",
                 "获得了gem-name（距时限尚余3回合）",
@@ -12888,12 +12888,12 @@ TEST_CASE("zh: dynamic verbs are localized without shadowing spell names",
     CHECK(string(C_("attack verb", "constrict"))
           == (zh ? "缠住" : "constrict"));
 
-    // The capitalized spell/ability names stay distinct.
+    // The capitalized spell, ability and property names stay distinct.
     CHECK(string(T_("Touch")) == (zh ? "接触" : "Touch"));
     CHECK(string(T_("Constrict")) == (zh ? "束缚" : "Constrict"));
     CHECK(string(T_("Envenom")) == (zh ? "淬毒" : "Envenom"));
     CHECK(string(T_("Freeze")) == (zh ? "冰冻" : "Freeze"));
-    CHECK(string(T_("Shock")) == (zh ? "电击术" : "Shock"));
+    CHECK(string(T_("Shock")) == (zh ? "电击" : "Shock"));
     CHECK(string(T_("Jump")) == (zh ? "跳跃" : "Jump"));
 
     // Constriction escape verbs use their own context, avoiding the
@@ -13507,6 +13507,10 @@ TEST_CASE_METHOD(ZhTranslationFixture,
         CHECK(display != string(T_("XOM: ")) + text);
         const string body = display.substr(string(T_("XOM: ")).size());
         CHECK(body.find_first_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ") == string::npos);
+        if (text == "chaos laced + vexed 1 monster")
+            CHECK(body == "以混沌缠绕了1只怪物，使其陷入烦乱");
+        if (text == "chaos laced + vexed 2 monsters")
+            CHECK(body == "以混沌缠绕了2只怪物，使其陷入烦乱");
         CHECK(loaded.name == text);
         {
             const ScopedLangEn english;
@@ -13999,15 +14003,40 @@ TEST_CASE("Tier B2-a status lights, short states and descriptions agree",
         you.duration[entry.duration] = 0;
     }
 
+    const struct
+    {
+        int gain_aut;
+        const char* key;
+        const char* light;
+        const char* short_en;
+        const char* short_zh;
+        const char* body_en;
+        const char* body_zh;
+    } rev_tiers[] = {
+        {1, "Rev", "暖机", "revving", "暖机中",
+         "You're starting to limber up.", "你开始暖机了"},
+        {16, "Rev+", "暖机+", "revving", "暖机中",
+         "You're limbering up.", "你正在暖机"},
+        {50, "Rev*", "暖机*", "revved", "暖机完毕",
+         "You're limbered up.", "你已暖机完毕"},
+    };
     status_info info;
-    you.rev_up(1);
-    REQUIRE(fill_status_info(STATUS_REV, info));
-    CHECK(info.short_text == (zh ? "暖机中" : "revving"));
-    CHECK(status_light_text(STATUS_REV, true).tostring() == (zh ? "暖机" : "Rev"));
-    you.rev_up(50);
-    REQUIRE(fill_status_info(STATUS_REV, info));
-    CHECK(info.short_text == (zh ? "暖机完毕" : "revved"));
-    CHECK(status_light_text(STATUS_REV, true).tostring() == (zh ? "暖机*" : "Rev*"));
+    for (const auto& tier : rev_tiers)
+    {
+        CAPTURE(tier.key, zh);
+        you.rev_up(tier.gain_aut);
+        REQUIRE(fill_status_info(STATUS_REV, info));
+        CHECK(info.db_key == tier.key);
+        CHECK(info.short_text == (zh ? tier.short_zh : tier.short_en));
+        for (bool topbar : {false, true})
+        {
+            CHECK(status_light_text(STATUS_REV, topbar).tostring()
+                  == (zh ? tier.light : tier.key));
+        }
+        const string detail = status_light_description(info);
+        CHECK(detail.find(zh ? tier.body_zh : tier.body_en) == 0);
+        CHECK(detail == trimmed_string(getLongDescription(string(tier.key) + " status")));
+    }
     you.duration[DUR_HASTE] = 100;
     REQUIRE(fill_status_info(STATUS_SPEED, info));
     CHECK(info.short_text == (zh ? "加速中" : "hasted"));
@@ -14038,6 +14067,34 @@ TEST_CASE("Tier B2-a status lights, short states and descriptions agree",
     you.duration[DUR_SALVO] = 100;
     you.props[SALVO_KEY] = 2;
     CHECK(status_light_text(DUR_SALVO, true).tostring() == (zh ? "齐射（2）" : "Salvo (2)"));
+}
+
+TEST_CASE("Tier B2-a Storm Queen's Shield separates its property from the Shock spell",
+          "[zh-translation][tier-b2a][artefact-description]")
+{
+    init_properties();
+    init_spell_descs();
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    const bool zh = language == lang_t::ZH;
+    TranslationFixture translation(language, zh ? "zh" : nullptr);
+
+    unique_item_status_guard restore_unique(UNRAND_STORM_QUEEN);
+    item_def shield;
+    shield.quantity = 1;
+    REQUIRE(make_item_unrandart(shield, UNRAND_STORM_QUEEN));
+    shield.flags |= ISFLAG_IDENTIFIED;
+    REQUIRE(shield.is_identified());
+
+    const string inscription = artefact_inscription(shield);
+    const string detail = get_item_description(shield);
+    CHECK(inscription.find(zh ? "电击" : "shock") != string::npos);
+    CHECK(detail.find(zh ? "\n电击:" : "\nShock:") != string::npos);
+    if (zh)
+    {
+        CHECK(inscription.find("电击术") == string::npos);
+        CHECK(detail.find("电击术:") == string::npos);
+    }
+    CHECK(string(spell_title(SPELL_SHOCK)) == (zh ? "电击术" : "Shock"));
 }
 
 TEST_CASE("Tier B2-a wand, terrain and cloud displays use their English lookup identities",

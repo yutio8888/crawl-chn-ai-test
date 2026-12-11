@@ -1378,7 +1378,7 @@ static void _describe_rev(status_info& inf)
         case 2:
             inf.light_colour = LIGHTBLUE;
             inf.light_text   = C_("status", "Rev+");
-            inf.db_key       = "Rev";
+            inf.db_key       = "Rev+";
             _set_short_status(inf, NC_("status", "revving"));
             inf.long_text    = C_("status", "You're limbering up.");
             return;
@@ -1386,7 +1386,7 @@ static void _describe_rev(status_info& inf)
         case 3:
             inf.light_colour = WHITE;
             inf.light_text   = C_("status", "Rev*");
-            inf.db_key       = "Rev";
+            inf.db_key       = "Rev*";
             _set_short_status(inf, NC_("status", "revved"));
             inf.long_text    = C_("status", "You're fully limbered up.");
             return;

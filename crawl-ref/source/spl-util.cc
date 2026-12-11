@@ -234,7 +234,7 @@ static const map<spell_type, const char*> spell_english_names = {
     { SPELL_IRON_SHOT, "Iron Shot" },
     { SPELL_BOMBARD, "Bombard" },
     { SPELL_STONE_ARROW, "Stone Arrow" },
-    { SPELL_SHOCK, "Shock" },
+    { SPELL_SHOCK, NC_("spell title", "Shock") },
     { SPELL_SWIFTNESS, "Swiftness" },
     { SPELL_DEBUGGING_RAY, "Debugging Ray" },
     { SPELL_AGONISING_TOUCH, "Agonising Touch" },
@@ -1113,6 +1113,7 @@ const char *spell_title(spell_type spell)
         return C_("spell or ability title", title);
     switch (spell)
     {
+    case SPELL_SHOCK:
     case SPELL_STING:
     case SPELL_METAL_SPLINTERS:
     case SPELL_IOOD:

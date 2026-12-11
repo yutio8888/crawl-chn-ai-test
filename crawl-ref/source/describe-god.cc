@@ -391,12 +391,13 @@ static const map<monster_type, vector<ancestor_upgrade> > ancestor_data =
     },
 };
 
-/// Translate ancestor upgrade name to Chinese (via T_()).
-static const char* _zh_ancestor_upgrade(const char* en)
+/// Translate the upgrade's display name.
+static const char* _zh_ancestor_upgrade(const string& en)
 {
-    if (!en || !en[0])
-        return en;
-    return T_(en);
+    // The unqualified "Shock" is an artefact property.
+    if (en == spell_english_name(SPELL_SHOCK))
+        return spell_title(SPELL_SHOCK);
+    return T_(en.c_str());
 }
 
 /// Build & return a table of Hep's upgrades for your chosen ancestor type.
@@ -416,12 +417,12 @@ static string _describe_ancestor_upgrades()
         desc = T_("Ancestor Upgrades:\n\n<white>XL              Upgrade\n</white>");
         for (auto &entry : *upgrades)
         {
-            const char* name = _zh_ancestor_upgrade(entry.second.c_str());
+            const string name = _zh_ancestor_upgrade(entry.second);
             desc += make_stringf("%s%2d              %s%s\n",
                                  you.experience_level < entry.first
                                      ? "<darkgrey>" : "",
                                  entry.first,
-                                 name,
+                                 name.c_str(),
                                  you.experience_level < entry.first
                                      ? "</darkgrey>" : "");
         }

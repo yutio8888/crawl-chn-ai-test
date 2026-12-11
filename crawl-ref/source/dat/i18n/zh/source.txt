@@ -15617,6 +15617,9 @@ Increased hit points
 提升生命值
 %%%%
 Shock
+电击
+%%%%
+spell title|Shock
 电击术
 %%%%
 Deflect Missiles
@@ -42681,7 +42684,7 @@ invoked
 ……在睡眠状态下%1$s
 %%%%
 ... while vexed%1$s
-……在恼怒状态下%1$s
+……在烦乱状态下%1$s
 %%%%
 %s (L%d %s)
 %1$s（%2$d级，%3$s）
@@ -43999,6 +44002,9 @@ If this monster is a "program bug", then it's recommended that you save your gam
 %%%%
 \nClouds of this kind an adventurer makes will vanish %s once outside their sight.\n
 \n冒险者制造的这类云团一旦离开其视野%s就会消散。\n
+%%%%
+This cloud appeared in earlier versions of Crawl.
+这种云雾曾出现在早期版本中。
 %%%%
 <white>The lance glows brightly as it skewers %s. You feel that it has reached its full power.</white>
 <white>骑枪刺穿%s时发出耀眼的光芒。你感到它已达到了力量的巅峰。</white>
@@ -50213,7 +50219,7 @@ Paralysed by %s for %.2g turns
 被%s麻痹了%.2g回合
 %%%%
 Vexed by %s for %d turns
-因%s而恼怒了%d回合
+因%s而陷入烦乱，持续%d回合
 %%%%
 Offered knowledge of %s by Vehumet.
 获得了维胡梅特传授的%s法术知识。
@@ -54816,10 +54822,10 @@ warped sight and space for %d monsters
 扭曲了%d只怪物的视野与空间
 %%%%
 chaos laced + vexed %d monster
-以混沌缠绕并激怒了%d只怪物
+以混沌缠绕了%d只怪物，使其陷入烦乱
 %%%%
 chaos laced + vexed %d monsters
-以混沌缠绕并激怒了%d只怪物
+以混沌缠绕了%d只怪物，使其陷入烦乱
 %%%%
 blessing of guardians: %d %s
 守卫之祝福：%d只%s

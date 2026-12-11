@@ -18731,8 +18731,8 @@ S03：盟友命令首列统一为第15显示列（前缀14格），s/f统一为�
 | 项目 | 现行键与译名 | 直接消费者 |
 |---|---|---|
 | P1-S01 | Sap Magic → 法术阻滞，`status\|Sap` → 阻滞，`status\|magic-sapped`、`magic-sapped` → 施法受阻 | 施加、加重、阻止后续施法及消散文案，怪物检视，解除药水，状态灯、顶栏和帮助。 |
-| P1-S02 | Stunning Burst → 麻痹电爆 | 法术与射线名称，怪物发射一股电流的消息。 |
-| P1-S03 | Shock → 电击术 | 气元素使背景、法术列表和详情、先祖元素师升级。 |
+| P1-S02 | Stunning Burst → 麻痹电爆 | 法术标题及命中消息使用专名，发射消息写“一股电流”，实际触发麻痹时另有状态通知。 |
+| P1-S03 | `spell title\|Shock` → 电击术，`Shock` → 电击 | 法术列表和详情、先祖元素师升级使用法术语境，气元素使背景使用同一法术名，风暴女王之盾属性标题使用裸键。 |
 | P1-S04 | Mindburst → 心智爆裂 | 法术、魔杖与伤害类型。 |
 | P1-S05 | Gloom → 阴霾，thick gloom → 浓重阴霾 | 法术、云名及怪物被阴霾笼罩消息。 |
 | P1-S06 | Hellfire Court → 地狱火宫廷 | 法术和阿斯摩蒂斯权杖效果名称。 |
@@ -18740,9 +18740,11 @@ S03：盟友命令首列统一为第15显示列（前缀14格），s/f统一为�
 | P1-S08 | Pyrrhic Recollection → 燃忆追思，`flag short\|ablaze` → 燃忆，`flag long\|ablaze with memories` → 燃忆施法 | 无名氏法术和怪物检视，实际点燃记忆的消息仍显示获得的法术。 |
 | P1-S09 | Ignition → 燃爆 | 法术标题，爆炸射线按原意显示为火球。 |
 | P1-S10 | Fulsome Fusillade → 试剂倾射，`status\|Fusillade` → 倾射，`status\|raining reagents` → 正在倾射试剂 | 状态、法力不足、施放及结束消息。 |
-| P1-W01 | `status\|revving` → 暖机中，`status\|revved` → 暖机完毕，RevGuard → 暖机护卫 | 三档状态说明和顶栏，护甲及施法法力消耗说明。 |
+| P1-W01 | `status\|revving` → 暖机中，`status\|revved` → 暖机完毕，RevGuard → 暖机护卫 | 三档状态灯分别查找 `Rev status`、`Rev+ status`、`Rev* status`，共享暖机显示词根。暖机护卫说明保留护甲及施法法力消耗机制。 |
 | P1-W02 | `status\|fire susceptible` → 无法抗火，`status\|fire vulnerable` → 火焰易伤 | 两种火抗机制说明，`topbar status` 分别显示 rF0 和 rF-。 |
 | P1-W03 | `status\|Phobia (-%d)` → 幽闭(-%d)，`status\|Phobia` → 幽闭 | 状态灯与顶栏保留数值，帮助使用无数值标题。 |
-| P1-W04 | `status\|enshackling` → 镣铐领域 | 持续状态短名、长说明及帮助。 |
+| P1-W04 | `status\|enshackling` → 镣铐领域 | 持续状态短名、长说明及帮助。锁链伤害领域内的敌人，吸取可吸命目标的生命时为玩家回复生命。 |
 | P1-W05 | flagged portal → 挂旗传送门 | 堡垒入口地形显示和检查。 |
 | P1-W06 | sparks → 电火花 | 电火花云雾显示与检查，Lua 和 TextDB 名称保持英文。 |
+
+P1-S07 补记：`Vexed by %s for %d turns`（玩家笔记）、`... while vexed%1$s`（死亡回顾）、`chaos laced + vexed %d monster`／`chaos laced + vexed %d monsters`（希姆日志）现统一使用“烦乱”，保留英文身份和各自的格式占位符。

@@ -4691,13 +4691,13 @@ S47：Blinkbolt spell 正文使用“闪电”并明确“闪电的终点”，�
 
 | 项目 | 英文身份 | 旧名 → 现行名 | 生产证据 |
 |---|---|---|---|
-| P1-S01 | `SPELL_SAP_MAGIC` | 削弱魔法 → 法术阻滞 | `DUR_SAP_MAGIC` 允许本次法术完成，再短暂禁止后续施法。 |
+| P1-S01 | `SPELL_SAP_MAGIC` | 削弱魔法 → 法术阻滞 | 玩家施法后触发 `DUR_NO_CAST`，短暂无法再施法。怪物施放巫师法术后获得 `ENCH_ANTIMAGIC`，后续受反魔法影响的法术有概率失败。 |
 | P1-S02 | `SPELL_STUNNING_BURST` | 眩晕爆发 → 麻痹电爆 | `ZAP_STUNNING_BURST` 的电击可引起短暂麻痹。 |
 | P1-S03 | `SPELL_SHOCK` | 震击 → 电击术 | 气元素使起手法术，弹射电击束无视一半护甲。 |
 | P1-S04 | `SPELL_MINDBURST` | 心智爆发 → 心智爆裂 | 法术与魔杖共用词根，心灵攻击使受害者的心智爆裂。 |
 | P1-S05 | `SPELL_GLOOM` | 阴郁 → 阴霾 | 阴霾吞没光亮，波及生物可能短暂失明。 |
 | P1-S06 | `SPELL_HELLFIRE_COURT` | 地狱火法庭 → 地狱火宫廷 | 法术与阿斯摩蒂斯权杖的同名效果召唤火焰和天谴恶魔。 |
 | P1-S07 | `SPELL_VEX` | 激怒 → 烦乱 | 迫使目标攻击相邻位置，包括空格和盟友。 |
-| P1-S08 | `SPELL_PYRRHIC_RECOLLECTION` | 惨胜回忆 → 燃忆追思 | 无名氏点燃记忆、疗伤并暂时获得法术，仍属描述专用虚拟法术。 |
+| P1-S08 | `SPELL_PYRRHIC_RECOLLECTION` | 惨胜回忆 → 燃忆追思 | 描述专用虚拟法术。无名氏点燃记忆、疗伤并暂时获得法术。`_recollections` 包含一段记忆授予两种法术的组合。 |
 | P1-S09 | `SPELL_IGNITION` | 点火 → 燃爆 | 在施法者周围的敌人身上引爆火球。 |
 | P1-S10 | `SPELL_FULSOME_FUSILLADE` | 猛烈连射 → 试剂倾射 | 连续数回合投下易爆炼金试剂。 |
