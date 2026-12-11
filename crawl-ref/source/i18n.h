@@ -13,6 +13,8 @@
 // Falls back to the English key if no translation is found.
 
 const char* i18n_source_lookup(const char* ctx, const char* en);
+// Returns a borrowed translation for ctx|en, or nullptr on a miss.
+const char* i18n_source_lookup_exact(const char* ctx, const char* en);
 void i18n_cache_clear();
 
 inline const char* T_(const char* en) {

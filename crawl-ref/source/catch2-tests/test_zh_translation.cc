@@ -117,6 +117,7 @@
 #include "unwind.h"
 #include "xom.h"
 #include "viewgeom.h"
+#include "zot.h"
 
 #include <cstring>
 #include <cstdlib>
@@ -211,7 +212,7 @@ TEST_CASE_METHOD(ZhTranslationFixture,
         you.form = transformation::jelly;
         CHECK(get_form()->flesh_equivalent == "jelly");
         CHECK(get_form()->short_name == "Jelly");
-        CHECK(get_form()->get_short_name() == (language == lang_t::ZH ? "凝胶" : "Jelly"));
+        CHECK(get_form()->get_short_name() == (language == lang_t::ZH ? "果冻" : "Jelly"));
         if (language == lang_t::ZH)
             CHECK(get_form()->get_short_name() != T_("Jelly"));
 
@@ -2239,7 +2240,7 @@ TEST_CASE_METHOD(ZhTranslationFixture,
     REQUIRE(std::string(brand_type_name(SPWPN_DRAINING, false)) == "汲取");
     REQUIRE(std::string(brand_type_name(SPWPN_DRAINING, true)) == "汲取");
     REQUIRE(std::string(brand_type_adj(SPWPN_DRAINING)) == "汲取");
-    REQUIRE(std::string(T_("drain")) == "吸血");
+    REQUIRE(std::string(T_("drain")) == "汲取");
     REQUIRE(std::string(T_("draining")) == "负能量");
 
     init_spell_descs();
@@ -2262,6 +2263,93 @@ TEST_CASE_METHOD(EnTranslationFixture,
     book.flags |= ISFLAG_IDENTIFIED;
 
     REQUIRE(book.name(DESC_PLAIN) == "book of Necromancy");
+}
+
+TEST_CASE("Tier A armour egos use suffixes on compact names",
+          "[zh-translation][tier-a][item-name]")
+{
+    init_properties();
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    TranslationFixture translation(language, language == lang_t::ZH ? "zh" : nullptr);
+    const bool zh = language == lang_t::ZH;
+
+    item_def armour;
+    armour.base_type = OBJ_ARMOUR;
+    armour.sub_type = ARM_LEATHER_ARMOUR;
+    armour.quantity = 1;
+    armour.flags |= ISFLAG_IDENTIFIED;
+    armour.brand = SPARM_FIRE_RESISTANCE;
+    CHECK(armour.name(DESC_PLAIN) == (zh ? "+0 火焰抗性之皮甲"
+                                        : "+0 leather armour of fire resistance"));
+    CHECK(armour.name(DESC_PLAIN, true) == (zh ? "+0 皮甲 {火抗+}"
+                                              : "+0 leather armour {rF+}"));
+
+    armour.brand = SPARM_RESISTANCE;
+    CHECK(armour.name(DESC_PLAIN, true) == (zh ? "+0 皮甲 {冰抗+ 火抗+}"
+                                              : "+0 leather armour {rC+ rF+}"));
+    armour.brand = SPARM_RAGE;
+    CHECK(armour.name(DESC_PLAIN, true) == (zh ? "+0 皮甲 {*狂怒}"
+                                              : "+0 leather armour {*Rage}"));
+    armour.brand = SPARM_NORMAL;
+    CHECK(armour.name(DESC_PLAIN, true) == (zh ? "+0 皮甲" : "+0 leather armour"));
+}
+
+TEST_CASE_METHOD(ZhTranslationFixture, "Tier A weapon brands use their display contexts",
+                 "[zh-translation][tier-a][item-name]")
+{
+    const struct
+    {
+        brand_type brand;
+        const char* verbose;
+        const char* terse;
+        const char* adjective;
+    } cases[] = {
+        {SPWPN_FLAMING,       "烈焰",     "烈焰", "烈焰"},
+        {SPWPN_FREEZING,      "寒霜",     "寒霜", "寒霜"},
+        {SPWPN_HOLY_WRATH,    "神圣惩戒", "圣光", "圣光"},
+        {SPWPN_ELECTROCUTION, "电击",     "电击", "雷电"},
+        {SPWPN_SPEED,         "疾速",     "疾速", "疾速"},
+        {SPWPN_ACID,          "酸蚀",     "酸蚀", "酸蚀"},
+        {SPWPN_WEAKNESS,      "弱化",     "弱化", "弱化"},
+    };
+    for (const auto& entry : cases)
+    {
+        CAPTURE(entry.brand);
+        CHECK(string(brand_type_name(entry.brand, false)) == entry.verbose);
+        CHECK(string(brand_type_name(entry.brand, true)) == entry.terse);
+        CHECK(string(brand_type_adj(entry.brand)) == entry.adjective);
+        const string en_verbose = brand_type_name_en(entry.brand, false);
+        const string en_terse = brand_type_name_en(entry.brand, true);
+        ScopedLangEn english;
+        CHECK(string(brand_type_name(entry.brand, false)) == en_verbose);
+        CHECK(string(brand_type_name(entry.brand, true)) == en_terse);
+    }
+    CHECK(string(T_("flame")) == "火焰");
+    CHECK(string(T_("freeze")) == "冰冻");
+    CHECK(string(T_("fast")) == "快速");
+    CHECK(string(T_("weak")) == "虚弱");
+}
+
+TEST_CASE_METHOD(ZhTranslationFixture, "Tier A labels render through item, god, and mutation displays",
+                 "[zh-translation][tier-a]")
+{
+    init_properties();
+    item_def ring;
+    ring.base_type = OBJ_JEWELLERY;
+    ring.sub_type = RING_WIZARDRY;
+    ring.quantity = 1;
+    ring.flags |= ISFLAG_IDENTIFIED;
+    CHECK(ring.name(DESC_PLAIN) == "施法辅助戒指");
+    ring.sub_type = AMU_MANA_REGENERATION;
+    CHECK(ring.name(DESC_PLAIN, true).find("法力再生") != string::npos);
+
+    unwind_var<player> restore_player(you);
+    you = player();
+    CHECK(god_title(GOD_FEDHAS, SP_HUMAN, 0) == "行走的肥料");
+    CHECK(god_title(GOD_DITHMENOS, SP_HUMAN, piety_breakpoint(4)) == "行走的午夜");
+    CHECK(god_title(GOD_CHEIBRIADOS, SP_HUMAN, piety_breakpoint(5)) == "人类永世者");
+    CHECK(string(mutation_name(MUT_POISON_RESISTANCE)) == "毒素抗性");
+    CHECK(string(T_("poison resistance")) == "抗毒");
 }
 
 TEST_CASE_METHOD(ZhTranslationFixture,
@@ -12078,6 +12166,115 @@ TEST_CASE("divine rereview: real deck summaries use bare categories and locale s
     CHECK(displayed_category);
 }
 
+TEST_CASE("Tier A status lights localize before adding countdowns",
+          "[zh-translation][tier-a][status][topbar-status]")
+{
+#if defined(UNIX) && !defined(__ANDROID__)
+    const string saved_locale = setlocale(LC_CTYPE, nullptr);
+    unwinder restore_locale([&] { setlocale(LC_CTYPE, saved_locale.c_str()); });
+    REQUIRE(ensure_utf8_ctype());
+#endif
+    init_properties();
+    init_duration_index();
+    init_monsters();
+    unwind_var<player> restore_player(you);
+    unwind_var<game_type> game(crawl_state.type, GAME_TYPE_NORMAL);
+    you = player();
+    you.species = SP_HUMAN;
+    you.where_are_you = BRANCH_DUNGEON;
+    scoped_monspeak_world world;
+    monster* paragon = world.place(MONS_PLATINUM_PARAGON);
+    REQUIRE(paragon);
+    paragon->summoner = you.mid;
+    paragon->mark_summoned(SPELL_PLATINUM_PARAGON, 0, false, false);
+
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    TranslationFixture translation(language, language == lang_t::ZH ? "zh" : nullptr);
+    const bool zh = language == lang_t::ZH;
+    const auto check_light = [zh](int status, const char* key,
+                                  const char* en, const char* translated)
+    {
+        status_info info;
+        REQUIRE(fill_status_info(status, info));
+        CAPTURE(status, key);
+        CHECK(info.db_key == key);
+        CHECK(info.light_text == (zh ? translated : en));
+        CHECK(status_light_text(status, false).tostring() == (zh ? translated : en));
+        CHECK(status_light_text(status, true).tostring() == (zh ? translated : en));
+        return info;
+    };
+
+    you.duration[DUR_STICKY_FLAME] = 10;
+    you.props[STICKY_FLAME_POWER_KEY] = 7;
+    // A previous fallback-enabled lookup must not populate the exact lookup.
+    CHECK(string(i18n_source_lookup("topbar status", "Fire"))
+          == (zh ? "火焰" : "Fire"));
+    check_light(DUR_STICKY_FLAME, "Fire", "Fire", "着火");
+    you.props[STICKY_FLAME_POWER_KEY] = 8;
+    check_light(DUR_STICKY_FLAME, "Fire+", "Fire+", "着火+");
+    you.props[STICKY_FLAME_POWER_KEY] = 13;
+    check_light(DUR_STICKY_FLAME, "Fire++", "Fire++", "着火++");
+
+    you.duration[DUR_GROWING_DESTRUCTION] = 100;
+    you.props[MAKHLEB_ATROCITY_STACKS_KEY] = 1;
+    check_light(DUR_GROWING_DESTRUCTION, "Destr", "Destr", "毁灭");
+    you.props[MAKHLEB_ATROCITY_STACKS_KEY] = 2;
+    check_light(DUR_GROWING_DESTRUCTION, "Destr", "Destr+", "毁灭+");
+    you.props[MAKHLEB_ATROCITY_STACKS_KEY] = 3;
+    check_light(DUR_GROWING_DESTRUCTION, "Destr", "Destr++", "毁灭++");
+
+    you.duration[DUR_HASTE] = 100;
+    const auto fast = check_light(STATUS_SPEED, "Fast", "Fast", "加速");
+    CHECK(fast.short_db_key == "hasted");
+    CHECK(fast.short_text == (zh ? "加速中" : "hasted"));
+    you.duration[DUR_HASTE] = 10;
+    const auto expiring = check_light(STATUS_SPEED, "Fast", "Fast", "加速");
+    CHECK(expiring.is_expiring);
+    CHECK(expiring.short_db_key == "hasted (expiring)");
+    CHECK(expiring.short_text == string(zh ? "加速中" : "hasted") + T_(" (expiring)"));
+
+    you.attribute[ATTR_HELD] = 1;
+    const auto held = check_light(STATUS_NET, "Held", "Held", "受困");
+    CHECK(held.short_db_key == "held");
+    CHECK(held.short_text == (zh ? "受困" : "held"));
+    CHECK(held.long_text == (zh ? "你被蛛网缠住了。" : "You are stuck in a web."));
+
+    you.duration[DUR_PARAGON_ACTIVE] = 10;
+    check_light(DUR_PARAGON_ACTIVE, "Protected", "Protected", "防护");
+
+    you.duration[DUR_PRIMORDIAL_NIGHTFALL] = 100;
+    CHECK(status_light_text(DUR_PRIMORDIAL_NIGHTFALL, false).tostring()
+          == (zh ? "夜幕降临" : "Nightfall"));
+    const auto nightfall = status_light_text(DUR_PRIMORDIAL_NIGHTFALL, true);
+    CHECK(nightfall.tostring() == (zh ? "夜幕" : "Nightfall"));
+    CHECK(nightfall.width() == (zh ? 4 : 9));
+
+    you.attribute[ATTR_CHANNEL_DURATION] = 3;
+    you.attribute[ATTR_CHANNELLED_SPELL] = SPELL_FLAME_WAVE;
+    check_light(STATUS_CHANNELLING_SPELL, "Wave", "Wave++", "火焰波++");
+    CHECK(string(i18n_source_lookup("topbar status", "Wave"))
+          == (zh ? "波" : "Wave"));
+    you.attribute[ATTR_CHANNELLED_SPELL] = SPELL_SEARING_RAY;
+    check_light(STATUS_CHANNELLING_SPELL, "Ray", "Ray++", "射线++");
+    you.attribute[ATTR_CHANNELLED_SPELL] = SPELL_CLOCKWORK_BEE;
+    check_light(STATUS_CHANNELLING_SPELL, "Winding", "Winding..", "上弦..");
+
+    you.duration[DUR_FORTRESS_BLAST_TIMER] = 20;
+    const auto blast = check_light(DUR_FORTRESS_BLAST_TIMER, "Blast", "Blast..", "冲击..");
+    CHECK(blast.short_db_key == "fortress blast");
+    CHECK(blast.short_text == (zh ? "堡垒冲击" : "fortress blast"));
+    CHECK(blast.long_text == (zh ? "正在准备堡垒冲击。" : "Preparing a Fortress Blast."));
+
+    you.spells[0] = SPELL_GRAVE_CLAW;
+    you.props[GRAVE_CLAW_CHARGES_KEY] = 0;
+    check_light(STATUS_GRAVE_CLAW_UNAVAILABLE, "-GClaw", "-GClaw", "-墓爪");
+
+    set_turns_until_zot(80);
+    const auto zot = check_light(STATUS_ZOT, "Zot", "Zot (80)", "佐特（80）");
+    CHECK(zot.short_db_key == "bezotted");
+    CHECK(zot.short_text == (zh ? "佐特逼近" : "bezotted"));
+}
+
 TEST_CASE("Issue 237 simultaneous speed effects retain display and identity",
           "[zh-translation][issue237]")
 {
@@ -12091,6 +12288,54 @@ TEST_CASE("Issue 237 simultaneous speed effects retain display and identity",
     REQUIRE(fill_status_info(STATUS_SPEED, info));
     CHECK(info.db_key == "Fast+Slow");
     CHECK(info.light_text == (language == lang_t::ZH ? "加速+减速" : "Fast+Slow"));
+#if defined(UNIX) && !defined(__ANDROID__)
+    const string saved_locale = setlocale(LC_CTYPE, nullptr);
+    unwinder restore_locale([&] { setlocale(LC_CTYPE, saved_locale.c_str()); });
+    REQUIRE(ensure_utf8_ctype());
+#endif
+    CHECK(status_light_text(STATUS_SPEED, false).tostring()
+          == (language == lang_t::ZH ? "加速+减速" : "Fast+Slow"));
+    CHECK(status_light_text(STATUS_SPEED, true).tostring()
+          == (language == lang_t::ZH ? "速缓" : "Fast+Slow"));
+}
+
+TEST_CASE("Lua unarmed ego names are canonical in both display languages",
+          "[zh-translation][tier-a][lua-unarmed-ego]")
+{
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    TranslationFixture display(language, language == lang_t::ZH ? "zh" : nullptr);
+    unwind_var<transformation> restore_form(you.form);
+    const struct
+    {
+        transformation form;
+        const char* full;
+        const char* terse;
+    } cases[] = {
+        {transformation::jelly, "acid", "acid"},
+        {transformation::storm, "electrocution", "elec"},
+        {transformation::none, nullptr, nullptr},
+    };
+    lua_State* ls = clua.state();
+    for (const auto& entry : cases)
+    {
+        you.form = entry.form;
+        CAPTURE(language, entry.form);
+        lua_stack_cleaner restore_stack(ls);
+        REQUIRE(clua.execstring("return you.unarmed_ego(), you.unarmed_ego(true), "
+                                "you.unarmed_ego(false)", "unarmed-ego", 3) == 0);
+        const char* expected[] = {entry.full, entry.terse, entry.full};
+        for (int i = 0; i < 3; ++i)
+        {
+            const int index = i - 3;
+            if (expected[i])
+            {
+                REQUIRE(lua_type(ls, index) == LUA_TSTRING);
+                CHECK(string(lua_tostring(ls, index)) == expected[i]);
+            }
+            else
+                CHECK(lua_isnil(ls, index));
+        }
+    }
 }
 
 TEST_CASE("Issue 237 compact item properties preserve resistance levels",
@@ -12323,7 +12568,7 @@ TEST_CASE("playtest: Maxwell's coupling charge light keeps raw frames and transl
             if (step < 4)
                 CHECK(seen.size() == static_cast<size_t>(step) + 1);
 
-            // The shared status tail applies C_("status", ...) to that key.
+            // Each frame uses its raw key for both lookups.
             CHECK(info.light_text == C_("status", info.db_key.c_str()));
             CHECK(info.light_text.back() == info.db_key.back());
             if (zh)
@@ -13969,7 +14214,7 @@ TEST_CASE_METHOD(ZhTranslationFixture, "Xom status lights resolve descriptions a
         const char* key;
         string rainbow;
     } cases[] = {
-        {XOM_BLESSING_CLEAVE, "Cleave+", "<red>顺<yellow>劈<lightmagenta>+<white>火"},
+        {XOM_BLESSING_CLEAVE, "Cleave+", "<red>顺<yellow>劈<lightmagenta>+<white>烈"},
         {XOM_BLESSING_CHAOS_EISEGESIS, "Eisegesis", "<red>曲<cyan>解"},
         {XOM_BLESSING_GUARDIAN, "Guardian", "<red>守<cyan>卫"},
         {XOM_BLESSING_SPELLSTRIDE, "Spellstride", "<red>法<yellow>术<cyan>阔<lightmagenta>步"},

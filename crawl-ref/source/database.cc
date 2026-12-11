@@ -2714,7 +2714,8 @@ static string i18n_unescape_value(const string &s)
 // string. Returned const char* values are borrowed until the next cache clear;
 // callers that retain a value must copy it into an owning string.
 
-static map<string, const char*> i18n_index;
+// Exact lookups must not reuse a cached unqualified or English fallback.
+static map<pair<string, bool>, const char*> i18n_index;
 static deque<string> i18n_storage;
 
 void i18n_cache_clear()
@@ -2723,18 +2724,18 @@ void i18n_cache_clear()
     i18n_storage.clear();
 }
 
-const char* i18n_source_lookup(const char* ctx, const char* en)
+static const char* _i18n_source_lookup(const char* ctx, const char* en,
+                                      bool exact)
 {
     if (Options.language == lang_t::EN || !en || !en[0])
-        return en;
+        return exact ? nullptr : en;
 
     string lookup_key = (ctx && ctx[0])
         ? make_stringf("%s|%s", ctx, en)
         : string(en);
-    lookup_key = i18n_escape_key(lookup_key);
-    string en_key = i18n_escape_key(en);
+    const auto cache_key = make_pair(i18n_escape_key(lookup_key), exact);
 
-    auto it = i18n_index.find(lookup_key);
+    auto it = i18n_index.find(cache_key);
     if (it != i18n_index.end())
         return it->second;    // pointer into deque — guaranteed stable
 
@@ -2754,13 +2755,16 @@ const char* i18n_source_lookup(const char* ctx, const char* en)
             return !zh.empty();
         };
 
-        if (ctx && ctx[0])
-            have_translation = fetch_translation(lookup_key);
+        have_translation = fetch_translation(cache_key.first);
 
-        // Fall back to unqualified key only when the qualified key is missing,
-        // not when it is explicitly present with an empty translation.
-        if (!have_translation)
-            have_translation = fetch_translation(en_key);
+        if (!have_translation && !exact && ctx && ctx[0])
+            have_translation = fetch_translation(i18n_escape_key(en));
+    }
+
+    if (!have_translation && exact)
+    {
+        i18n_index[cache_key] = nullptr;
+        return nullptr;
     }
 
     // Final fallback: return English original.
@@ -2785,8 +2789,18 @@ const char* i18n_source_lookup(const char* ctx, const char* en)
     // returned pointers. Do not persist this borrowed pointer across a clear.
     i18n_storage.push_back(zh);
     const char* ptr = i18n_storage.back().c_str();
-    i18n_index[lookup_key] = ptr;
+    i18n_index[cache_key] = ptr;
     return ptr;
+}
+
+const char* i18n_source_lookup(const char* ctx, const char* en)
+{
+    return _i18n_source_lookup(ctx, en, false);
+}
+
+const char* i18n_source_lookup_exact(const char* ctx, const char* en)
+{
+    return _i18n_source_lookup(ctx, en, true);
 }
 
 // T_() — inline in i18n.h calls i18n_source_lookup(nullptr, en)
