@@ -9,8 +9,10 @@
 #include "god-menu.h"
 
 #include "colour.h"
-#include "i18n.h"
+#include "database.h"
+#include "lang-en-guard.h"
 #include "libutil.h"
+#include "options.h"
 #include "religion.h"
 #include "terrain.h"
 #include "tilepick.h"
@@ -42,13 +44,36 @@ GodMenuEntry::GodMenuEntry(god_type god_, bool long_name) :
     }
 }
 
-string GodMenuEntry::get_filter_text() const
+bool GodMenuEntry::matches_filter(const text_pattern &pattern) const
 {
-    // Xom's detail title is weighted. Keep searches for the Elder title
-    // independent of which name the next visit happens to draw.
-    const string long_name = god == GOD_XOM ? T_("Xom the Elder Chaos God")
-                                            : god_name(god, true);
-    return text + "\n" + _god_name_en(god) + "\n" + long_name;
+    const string english = _god_name_en(god);
+    if (pattern.matches(text) || pattern.matches(english)
+        || pattern.matches(god_name(god)))
+    {
+        return true;
+    }
+
+    // Jiyva's full name uses the current player's generated second name.
+    if (god == GOD_JIYVA)
+    {
+        if (pattern.matches(god_name(god, true)))
+            return true;
+        ScopedLangEn en;
+        return pattern.matches(god_name(god, true));
+    }
+
+    // Include every weighted variant without rolling for a name.
+    const string key = english + " lastname";
+    for (const string &name : getMiscStringVariants(key, true))
+        if (pattern.matches(name))
+            return true;
+    if (Options.language != lang_t::EN)
+    {
+        for (const string &name : getMiscStringVariants(key, false))
+            if (pattern.matches(name))
+                return true;
+    }
+    return false;
 }
 
 string GodMenuEntry::_get_text_preface() const

@@ -11035,7 +11035,7 @@ You see nothing there to target.
 你在那里看不到任何目标。
 %%%%
 You send your armour flying and begin to make an unholy cacophony!
-你驱使护甲飞出，在一片喧嚣中袭向敌人！
+你驱使护甲飞出，四周顿时响起一阵骇人的喧嚣！
 %%%%
 You sense a hostile presence.
 你感知到了一个敌对的存在。
@@ -26471,7 +26471,7 @@ Your body shudders with the violent release of wild energies!
 你的身体因狂野能量的猛烈释放而剧烈颤抖！
 %%%%
 Your flames quiet as the last of your memories are burnt away.
-最后一份记忆燃尽，燃魂的火焰平息了。
+记忆已燃尽，燃魂的火焰平息了。
 %%%%
 Your vengeful prayer will end if you leave here. Continue?
 如果你离开这里，你的复仇祈祷将会终止。继续吗？
@@ -26864,7 +26864,7 @@ You are losing your grip on the fallen.
 你对亡者的掌控正在减弱。
 %%%%
 You are making an unholy racket with your haunted armour.
-你附身的护甲正在喧嚣中袭敌。
+你附身的护甲正闹出骇人的声响。
 %%%%
 You are more vulnerable to fire.
 你更容易受到火焰伤害。
@@ -41685,7 +41685,7 @@ status|Recruit
 招募
 %%%%
 status|Slimifying
-黏液化
+黏液化中
 %%%%
 status|Vengeance
 复仇
@@ -41947,6 +41947,9 @@ topbar status|Fast+Slow
 %%%%
 topbar status|Slow
 减速
+%%%%
+topbar status|Slimifying
+液化
 %%%%
 topbar status|Fly
 飞行
@@ -55364,7 +55367,7 @@ status|You are divinely vitalised.
 你受到了活力祝福。
 %%%%
 status|You are making an unholy racket with your haunted armour.
-你附身的护甲正在喧嚣中袭敌。
+你附身的护甲正闹出骇人的声响。
 %%%%
 status|Your flames burn bright with remembrance.
 你的燃魂之火因追忆而明亮。
