@@ -39,6 +39,7 @@
 #include "mon-tentacle.h"
 #include "mutation.h"
 #include "output.h"
+#include "pattern.h"
 #include "prompt.h"
 #include "religion.h"
 #include "rltiles/tiledef-main.h"
@@ -319,6 +320,13 @@ namespace
     };
 }
 
+static spell_type _spell_from_lookup_key(string name)
+{
+    if (!strip_suffix(name, " spell"))
+        return SPELL_NO_SPELL;
+    return spell_by_name(name);
+}
+
 vector<string> LookupType::get_desc_keys(string regex) const
 {
     vector<string> key_matches, body_matches;
@@ -345,6 +353,16 @@ vector<string> LookupType::get_desc_keys(string regex) const
     {
         key_matches = getLongDescKeysByRegex(regex, filter_forbid);
         body_matches = getLongDescBodiesByRegex(regex, filter_forbid);
+        if (type == "spell" && Options.language != lang_t::EN)
+        {
+            const text_pattern title_pattern(regex, true);
+            for (const string &key : getLongDescKeysByRegex(" spell$", filter_forbid))
+            {
+                const spell_type spell = _spell_from_lookup_key(key);
+                if (spell != SPELL_NO_SPELL && title_pattern.matches(spell_title(spell)))
+                    key_matches.push_back(key);
+            }
+        }
     }
 
     // Merge all types of matches, discarding duplicates.
@@ -448,7 +466,12 @@ static vector<string> _get_cloud_keys()
     for (int i = CLOUD_NONE + 1; i < NUM_CLOUD_TYPES; i++)
     {
         const cloud_type cloud = static_cast<cloud_type>(i);
-        if (!cloud_is_removed(cloud))
+        bool show = !cloud_is_removed(cloud);
+#if TAG_MAJOR_VERSION == 34
+        // Retain help for the legacy gloom cloud.
+        show = show || cloud == CLOUD_GLOOM;
+#endif
+        if (show)
             names.push_back(cloud_type_name_en(cloud) + " cloud");
     }
 
@@ -483,10 +506,7 @@ static bool _monster_filter(string key, string /*body*/)
 
 static bool _spell_filter(string key, string /*body*/)
 {
-    if (!strip_suffix(key, " spell"))
-        return true;
-
-    spell_type spell = spell_by_name(key);
+    const spell_type spell = _spell_from_lookup_key(key);
 
     if (spell == SPELL_NO_SPELL)
         return true;
@@ -593,12 +613,6 @@ static void _recap_item_keys(vector<string> &keys)
         if (unrand_idx)
             keys[i] = get_unrand_entry(unrand_idx)->name; // fix capitalization
     }
-}
-
-static spell_type _spell_from_lookup_key(string name)
-{
-    strip_suffix(name, " spell");
-    return spell_by_name(name);
 }
 
 /**
@@ -839,6 +853,15 @@ static MenuEntry* _branch_menu_gen(char letter, const string &str, string &key)
     return me;
 }
 
+static cloud_type _cloud_from_lookup_key(string key)
+{
+    ASSERT(ends_with(key, " cloud"));
+    strip_suffix(key, " cloud");
+    const cloud_type cloud = cloud_name_to_type(key);
+    ASSERT(cloud != CLOUD_NONE);
+    return cloud;
+}
+
 /**
  * Generate a ?/L menu entry. (ref. _simple_menu_gen()).
  */
@@ -846,9 +869,7 @@ static MenuEntry* _cloud_menu_gen(char letter, const string &str, string &key)
 {
     MenuEntry* me = _simple_menu_gen(letter, str, key);
 
-    const string cloud_name = lowercase_string(str);
-    const cloud_type cloud = cloud_name_to_type(cloud_name);
-    ASSERT(cloud != NUM_CLOUD_TYPES);
+    const cloud_type cloud = _cloud_from_lookup_key(key);
     me->text = cloud_type_name(cloud);
 
     cloud_struct fake_cloud;
@@ -1271,6 +1292,16 @@ static int _describe_card(const string &key, const string &suffix,
 #endif
 }
 
+static describe_info _cloud_description(const string &key, const string &suffix,
+                                        const string &footer, cloud_type cloud)
+{
+    const string extra = cloud_is_removed(cloud)
+        ? T_("This cloud appeared in earlier versions of Crawl.")
+        : extra_cloud_info(cloud);
+    return _key_description(key, suffix, footer, extra,
+                            uppercase_first(cloud_type_name(cloud)));
+}
+
 /**
  * Describe the cloud with the given name.
  *
@@ -1282,19 +1313,16 @@ static int _describe_card(const string &key, const string &suffix,
 static int _describe_cloud(const string &key, const string &suffix,
                            string footer)
 {
-    string cloud_name = key;
-    if (!strip_suffix(cloud_name, suffix))
-        cloud_name = key.substr(0, key.size() - suffix.size());
-    const cloud_type cloud = cloud_name_to_type(cloud_name);
-    ASSERT(cloud != NUM_CLOUD_TYPES);
+    const cloud_type cloud = _cloud_from_lookup_key(key);
+    const describe_info info = _cloud_description(key, suffix, footer, cloud);
 #ifdef USE_TILE
     cloud_info fake_cloud_info;
     fake_cloud_info.type = cloud;
     const tileidx_t idx = tileidx_cloud(fake_cloud_info);
     tile_def tile = tile_def(idx);
-    return _describe_key(key, suffix, footer, extra_cloud_info(cloud), &tile);
+    return show_description(info, &tile);
 #else
-    return _describe_key(key, suffix, footer, extra_cloud_info(cloud));
+    return show_description(info);
 #endif
 }
 
@@ -1709,21 +1737,29 @@ vector<string> lookup_help_matching_keys(lookup_help_type lht, const string &reg
 }
 
 describe_info lookup_help_text_entry_for_test(lookup_help_type lht, string key,
-                                              string &label)
+                                              string &label,
+                                              string *selected_key)
 {
     ASSERT(lht == LOOKUP_HELP_STATUS || lht == LOOKUP_HELP_PASSIVE
-           || lht == LOOKUP_HELP_SPELL);
+           || lht == LOOKUP_HELP_SPELL || lht == LOOKUP_HELP_CLOUD);
     const auto &lookup = lookup_types[lht];
     const unique_ptr<MenuEntry> entry(lookup.make_menu_entry('a', key));
     label = entry->text;
-    const string &selected_key = *static_cast<const string *>(entry->data);
+    const string &description_key = *static_cast<const string *>(entry->data);
+    if (selected_key)
+        *selected_key = description_key;
     if (lht == LOOKUP_HELP_SPELL)
     {
         describe_info inf;
-        get_spell_desc(_spell_from_lookup_key(selected_key), inf);
+        get_spell_desc(_spell_from_lookup_key(description_key), inf);
         return inf;
     }
-    return _key_description(selected_key, lookup.suffix(), "", "", "");
+    if (lht == LOOKUP_HELP_CLOUD)
+    {
+        return _cloud_description(description_key, lookup.suffix(), "",
+                                  _cloud_from_lookup_key(description_key));
+    }
+    return _key_description(description_key, lookup.suffix(), "", "", "");
 }
 
 /**

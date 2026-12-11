@@ -1213,7 +1213,7 @@ Salvo	齐射	domain=items; source=EN/ZH; 依据 / 作用域=art-data.txt / statu
 Sanctuary	庇护所	domain=abilities; source=EN/ZH; Scope / comment=ability; source=ability.txt
 Sandblast	沙爆	domain=spells; source=EN/ZH; 备注=📝
 sanguine talisman	血色护符	domain=items; source=EN/ZH; Scope / comment=talisman; decision=D-B-018
-Sap Magic	法术阻滞	domain=spells; source=EN/ZH; 备注=✅；施法后暂时封锁后续施法；decision=D-C-133
+Sap Magic	法术阻滞	domain=spells; source=EN/ZH; 备注=✅；玩家施法后短暂无法再施法，怪物施放巫师法术后受到反魔法影响；decision=D-C-133
 Sargol	萨格尔	domain=gods; source=EN/ZH; 类型=盐之荒原神灵；既有两写法一致化，非新命名; 裁决=[D-C-118]
 says	说 / 说道	domain=dialogue; source=EN/ZH; 适用角色=通用
 Scarab	甲虫	domain=magic; source=EN/ZH; 依据 / 作用域=form 名称／伤害标签；sun-scarab:short_name；decision=D-C-098
@@ -1265,7 +1265,7 @@ Sheza	谢扎	domain=gods; source=EN/ZH; 类型=盐之荒原神灵；与谢扎之
 Sheza's Dance	谢扎之舞	domain=spells; source=EN/ZH; 备注=✅；从各处召来并活化武器
 shield	盾牌	domain=combat; source=EN/ZH
 Shields	盾牌	domain=skills; source=EN/ZH; Scope / comment=skill; source=source.txt; decision=D-C-001
-Shock	电击术	domain=spells; source=EN/ZH; 备注=✅；法术标题及直接引用，武器品牌沿用电击；decision=D-C-133
+Shock	电击	domain=items; source=EN/ZH; 依据 / 作用域=风暴女王之盾属性标题的裸键，与神器短铭同译；法术名见 `spell title|Shock`；decision=D-C-133
 ShootingStar	流星	domain=items; source=EN/ZH; 依据 / 作用域=art-data.txt；命中／击退产生 shooting star；非装备伤害形容词；decision=D-C-095
 Short Blades	短刃	domain=skills; source=EN/ZH; Scope / comment=skill; source=source.txt; decision=D-C-001
 shortbow	短弓	domain=items; source=EN/ZH; 依据 / 作用域=基础武器名；catalog、hints、Hunter 与 tutorial 一致；decision=D-C-096
@@ -1344,6 +1344,7 @@ spell school|Air	空气系	domain=magic; source=EN/ZH
 spell school|Earth	大地系	domain=magic; source=EN/ZH
 spell school|Fire	火焰系	domain=magic; source=EN/ZH
 spell school|Ice	寒冰系	domain=magic; source=EN/ZH
+spell title|Shock	电击术	domain=spells; source=EN/ZH; 备注=✅；Shock 法术标题及直接引用；decision=D-C-133
 Spellcasting	施法能力	domain=skills; source=EN/ZH; Scope / comment=skill; source=source.txt; decision=D-C-001
 spellpower	法术威力	domain=core; source=EN/ZH; 注意事项=**绝不**译为"法力"——法力 = MP
 Spellspark Servitor	法术火花仆从	domain=spells; source=EN/ZH; 备注=✅

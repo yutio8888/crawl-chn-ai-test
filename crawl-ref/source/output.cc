@@ -1423,8 +1423,9 @@ formatted_string status_light_text(int status, bool top_bar)
                                         inf.light_colour);
             }
             // Only shorten long localized base labels. Progress suffixes can
-            // be part of the light text or the lookup key itself (Fire++).
+            // be part of the light text or the lookup key (Fire++, Rev*).
             if (inf.db_key.back() != '+'
+                && inf.db_key.back() != '*'
                 && (inf.light_text == inf.db_key
                     || (light_width > 4
                         && inf.light_text == C_("status", inf.db_key.c_str()))))

@@ -601,6 +601,7 @@
 | RageSunder | 怒裂 | art-data.txt；连击积蓄的强化劈砍；显示铭文／特效标签，内部属性不改名；decision=D-C-095 |
 | Salvo | 齐射 | art-data.txt / status.txt；附带攻击其他目标的连续射击效果；decision=D-C-095 |
 | RevGuard | 暖机护卫 | 护甲加成随暖机提升；decision=D-C-133 |
+| Shock | 电击 | 风暴女王之盾属性标题的裸键，与神器短铭同译；法术名见 `spell title\|Shock`；decision=D-C-133 |
 | TrickPois | 诡毒 | art-data.txt；施加负面状态附带中毒；decision=D-C-095 |
 | IceDoom | 寒冰厄运 | art-data.txt；寒冷伤害累积 doom，复用厄运；decision=D-C-095 |
 | FireExpos | 火焰暴露 | art-data.txt；火伤触发 exposed；decision=D-C-095 |
@@ -2129,7 +2130,7 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | Roll | 翻滚 | ✅ |
 | Sacrifice | 献祭 | ⚠️ 已移除兼容；暂缓术语；恢复时复审 |
 | Sandblast | 沙爆 | 📝 |
-| Sap Magic | 法术阻滞 | ✅；施法后暂时封锁后续施法；decision=D-C-133 |
+| Sap Magic | 法术阻滞 | ✅；玩家施法后短暂无法再施法，怪物施放巫师法术后受到反魔法影响；decision=D-C-133 |
 | Scattershot | 散射术 | ⚠️ 已移除兼容；暂缓术语；恢复时复审 |
 | Scorch | 烧焦 | ✅ |
 | Sculpt Simulacrum | 塑造拟像 | ✅ |
@@ -2140,7 +2141,7 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | Seracfall | 冰塔崩塌 | ✅ |
 | Shaft Self | 自掘竖井 | ✅ 现行能力；同名法术仍为 TAG 34 兼容记录 |
 | Shatter | 粉碎 | ✅ |
-| Shock | 电击术 | ✅；法术标题及直接引用，武器品牌沿用电击；decision=D-C-133 |
+| `spell title\|Shock` | 电击术 | ✅；Shock 法术标题及直接引用；decision=D-C-133 |
 | Shred | 撕裂 | ✅ |
 | Shroud of Golubria | 戈卢布里亚之幕 | ⚠️ 已移除兼容；暂缓术语；恢复时复审 |
 | Sigil of Binding | 束缚符文 | ✅ |

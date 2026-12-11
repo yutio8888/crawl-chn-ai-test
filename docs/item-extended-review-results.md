@@ -6249,3 +6249,4 @@ Issue #147 F2: the eight additions/replacements in frozen Chinese `c55cf7f7a5` a
 - `wand of mindburst` 的完整显示名为“心智爆裂魔杖”，正文沿用“心智爆裂”。
 - 阿斯摩蒂斯权杖的 `Hellfire Court` 效果标题为“地狱火宫廷”，仍召唤火焰和天谴恶魔。
 - `RevGuard` 显示为“暖机护卫”，相关护甲与法力消耗说明同步使用“暖机”。
+- 风暴女王之盾的短铭与已鉴定详情属性标题均为“电击”，详情使用裸键 `Shock`。
