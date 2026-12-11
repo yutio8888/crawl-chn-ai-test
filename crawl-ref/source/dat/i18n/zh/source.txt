@@ -8809,7 +8809,7 @@ You are already lashing out.
 你已经发动灵蛇疾闪了。
 %%%%
 You are already making a cacophony!
-你的护甲正在喧嚣袭敌！
+你的护甲仍在喧闹！
 %%%%
 You are already unleashing the legions of chaos!
 你已经在释放混沌军团了！
@@ -9220,7 +9220,7 @@ You can now %s.
 你现在可以%s了。
 %%%%
 You can now deal lightning-fast blows.
-你的攻击变得快如闪电。
+你现在可以施展快如闪电的攻击。
 %%%%
 You can see no monster there to duel!
 你在那里看不到可以决斗的怪物！
@@ -18454,7 +18454,7 @@ You feel %s sick.
 你感觉%s不适。
 %%%%
 Your divine stamina protects you from miasma!
-你的活力祝福保护你免受瘴气！
+你的活力祝福挡住了瘴气的附加效果！
 %%%%
 You dive into the water, extinguishing the flames!
 你浸入水中，火焰熄灭了！

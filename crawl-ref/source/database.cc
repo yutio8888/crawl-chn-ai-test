@@ -2254,7 +2254,7 @@ static string _query_database(TextDB &db, string key, bool canonicalise_key,
     }
 
     // Query the DB.
-    datum result;
+    datum result{};
 
     if (db.translation && !untranslated)
         result = _database_fetch(db.translation->get(), key);
