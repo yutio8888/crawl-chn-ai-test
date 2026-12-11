@@ -161,7 +161,6 @@ int formatted_scroller::show()
         // done = !process_key(m_lastch);
         if (m_contents_dirty)
         {
-            m_contents_dirty = false;
             text->set_text(contents);
 #ifdef USE_TILE_WEB
             tiles.json_open_object();
@@ -170,6 +169,7 @@ int formatted_scroller::show()
             tiles.json_write_string("highlight", highlight);
             tiles.ui_state_change("formatted-scroller", 0);
 #endif
+            m_contents_dirty = false;
         }
         if (m_scroll_dirty)
         {
