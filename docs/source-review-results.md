@@ -18753,9 +18753,9 @@ P1-S07 补记：`Vexed by %s for %d turns`（玩家笔记）、`... while vexed%
 
 | 项目 | 现行显示依据 |
 |---|---|
-| P1-G01～G05 | `religion.cc` 神祇能力行、`god-abil.cc` 发动和返回提示、`player-act.cc` 狂暴提前结束消息。Slouch 的能力名、无有效目标确认、攻击友方确认的动作标签采用“怠慢惩戒”。 |
+| P1-G01～G05 | `religion.cc` 神祇能力行、`god-abil.cc` 发动和返回提示、`player-act.cc` 狂暴提前结束消息。Slouch 的能力名、无有效目标确认、攻击友方确认的动作标签采用“怠慢惩戒”。活力祝福的瘴气保护提示为“你的活力祝福挡住了瘴气的附加效果！”，疾速战技首次发动提示为“你现在可以施展快如闪电的攻击。” |
 | P1-G06～G10 | 元素召唤消息写明凝成元素盟友，普通元素之力的共用措辞仍用于卡兹拉尔神罚。牌堆相关动态参数使用“牌堆”。激发潜能的限制与恢复消息、移形换位和理想重塑的发动消息均已核对。 |
-| P1-G11～G14 | `status.cc` 与 `output.cc` 分别显示“黏液化”及“黏液化中”，击败笔记继续由 `KILL_SLIMIFIED` 映射。解除药水按既有可解除属性列出短状态。喧嚣袭敌发动和状态消息描述护甲的声响，燃魂消散消息同时适用于耗尽记忆与到期清除余量。恩赐变形标签仍称屠戮形态。 |
+| P1-G11～G14 | `status.cc` 与 `output.cc` 分别显示“黏液化”及“黏液化中”，击败笔记继续由 `KILL_SLIMIFIED` 映射。解除药水按既有可解除属性列出短状态。喧嚣袭敌发动和状态消息描述护甲的声响，再次发动时显示“你的护甲仍在喧闹！”。燃魂消散消息同时适用于耗尽记忆与到期清除余量。恩赐变形标签仍称屠戮形态。 |
 | P1-G15～G16 | 称号由 `describe-god.cc` 的槽位提供，六条具体称号均进入 OmegaT 导出，并由 `player_title()` 验证角色显示。墓志铭消费显示值，死亡记录按英文身份保存与查询。费德哈神罚归因沿 `notes.cc`／`hiscores.cc` 解析规范来源文本。 |
 
 ## 第四批 B2b 现行神祇与能力用词
@@ -18767,8 +18767,8 @@ D-C-134 记录了每个项目的 C++ 机制依据。此处记录现行用词及�
 | P1-G01 | `ABIL_CHEIBRIADOS_TIME_BEND`、`ABIL_CHEIBRIADOS_DISTORTION` | 延缓时间尝试使相邻的非固定怪物减速。时间扭曲保留。 |
 | P1-G02 | `ABIL_ZIN_VITALISATION` | 活力祝福可防常规混乱与瘴气附加效果，强制混乱与瘴气云直接伤害仍生效。 |
 | P1-G03 | `ABIL_OKAWARU_FINESSE` | 疾速战技将常规武器和徒手攻击间隔减半，固定攻速武器除外。 |
-| P1-G04 | `ABIL_CHEIBRIADOS_SLOUCH` | 怠慢惩戒排除麻痹和完全石化的怪物，移速达标的眩晕怪物仍可受伤。 |
-| P1-G05 | `ABIL_CHEIBRIADOS_TIME_STEP` | 跳脱时间期间玩家自身不经历这段时间，再入睡限于符合条件且原本能入睡的怪物。 |
+| P1-G04 | `ABIL_CHEIBRIADOS_SLOUCH` | 怠慢惩戒排除麻痹、被辛震慑、完全石化及隔透明墙可见的怪物，移速达标的眩晕怪物仍可受伤。 |
+| P1-G05 | `ABIL_CHEIBRIADOS_TIME_STEP` | 跳脱时间期间玩家自身不经历这段时间，再入睡限于符合条件且原本能入睡的怪物。返回时的行动优先权不涵盖隔透明墙可见的怪物。 |
 | P1-G06 | `ABIL_QAZLAL_ELEMENTAL_FORCE` | 元素大军使用信徒自己产生的部分云雾。 |
 | P1-G07 | `ABIL_NEMELEX_DRAW_STACK` | 抽牌堆从已排好顺序的牌堆抽牌，查看帮助时按现有存档属性只读显示。 |
 | P1-G08 | `ABIL_RU_SACRIFICE_NIMBLENESS`、`ABIL_RU_SACRIFICE_ARTIFICE` | 改为献祭灵巧、献祭器物。 |
@@ -18776,8 +18776,8 @@ D-C-134 记录了每个项目的 C++ 机制依据。此处记录现行用词及�
 | P1-G10 | `ABIL_HEPLIAKLQANA_TRANSFERENCE`、`ABIL_HEPLIAKLQANA_IDEALISE` | 移形换位使指定生物穿越记忆领域并与先祖换位，可选自己。理想重塑保留。 |
 | P1-G11 | `ABIL_JIYVA_SLIMIFY` | 黏液化仅由直接近战命中触发，转化受地形限制，并保留原本友好怪物的阵营。 |
 | P1-G12 | `ABIL_WU_JIAN_SERPENTS_LASH` | 灵蛇疾闪剩一次时蹬墙跳仍需半时，武术攻击增伤且无法闪避，盾牌仍可格挡。 |
-| P1-G13 | `ABIL_CACOPHONY`、`ABIL_ENKINDLE` | 喧嚣袭敌的噪音消息也适用于无敌人时，燃魂只强化符合条件的伤害法术。 |
-| P1-G14 | `ABIL_MAKHLEB_VESSEL_OF_SLAUGHTER`、`ABIL_DITHMENOS_PRIMORDIAL_NIGHTFALL` | 屠戮化身保留。原初夜幕期间提高潜行下限。 |
+| P1-G13 | `ABIL_CACOPHONY`、`ABIL_ENKINDLE` | 喧嚣袭敌的噪音消息也适用于无敌人时，状态正文将攻击限定在附近有敌人时。燃魂只强化符合条件的伤害法术。 |
+| P1-G14 | `ABIL_MAKHLEB_VESSEL_OF_SLAUGHTER`、`ABIL_DITHMENOS_PRIMORDIAL_NIGHTFALL` | 屠戮化身保留。原初夜幕期间提高潜行下限，狂暴或已献祭潜行时潜行仍为零。 |
 | P1-G15 | `title:GOD_MAKHLEB:4`、`title:GOD_MAKHLEB:6`、`title:GOD_FEDHAS:4`、`title:GOD_CHEIBRIADOS:5`、`title:GOD_JIYVA:1`、`title:GOD_HEPLIAKLQANA:0` | 分别改为邪魔之徒、万魔殿行者、丰饶者、跨纪元者、黏湿行者、记忆被抹除者。 |
 | P1-G16 | `fedhas lastname`、`xom lastname` 的 Elder Chaos God 变体 | 改为费德哈·马达什、混沌古神佐姆。费德哈祭坛与死亡归因采用新长名，佐姆保留各变体的权重。 |
 
@@ -18794,7 +18794,7 @@ D-C-134 的能力正文与状态说明已对照生产机制复核。变更名称
 | `ability_description:sacrifice nimbleness ability`、`ability_description:sacrifice artifice ability` | 禁用闪避及魔力释放技能的条件写清，消耗列显示“灵巧”和“器物”。 |
 | `duration:DUR_SLIMIFY`、`duration:DUR_SLIMIFYING`、`slime status`、`slimifying status` | 武器“黏液化”（紧凑栏“黏液”），玩家自身转化“黏液化中”（紧凑栏“液化”）。 |
 | `status:STATUS_SERPENTS_LASH`、`lash status` | “疾闪(%u)”与“闪%u”都保留剩余次数。详情使用 `Lash`，明确蹬墙跳半时条件与盾牌格挡例外。 |
-| `duration:DUR_CACOPHONY`、`cacophony status` | 状态灯和短状态“喧嚣”，长状态描述声响，正文说明附身护甲的独立攻击及伤害承担。 |
+| `duration:DUR_CACOPHONY`、`cacophony status` | 状态灯和短状态“喧嚣”，长状态描述声响，正文说明附近有敌人时附身护甲才发动攻击，并保留自主行动、伤害承担、穿射和负面状态说明。 |
 | `duration:DUR_ENKINDLED`、`enkindled status`、`memories status` | “燃魂(%d)”与“魂%d”保留剩余记忆量，短状态为“燃魂”。记忆通过成功施放符合条件的法术消耗，状态结束时清除余量。 |
 | `mutation:MUT_MAKHLEB_MARK_FANATIC`、`ability_description:vessel of slaughter ability` | 印记授予屠戮化身，屠戮形态结束后触发血肉熔炉。 |
 | `duration:DUR_PRIMORDIAL_NIGHTFALL`、`nightfall status` | 原初夜幕从零视野逐步恢复，四列紧凑栏用“夜幕”。 |
