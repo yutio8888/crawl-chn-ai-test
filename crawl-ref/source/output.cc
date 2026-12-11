@@ -57,9 +57,6 @@
 #include "transform.h"
 #include "viewchar.h"
 #include "view.h"
-#ifdef USE_TILE_LOCAL
-#include "windowmanager.h"
-#endif
 #include "xom.h"
 
 
@@ -2839,9 +2836,9 @@ static string _status_mut_rune_list(int sw);
 
 static void _append_overview_screen_item(column_composer& cols,
                                          vector<char>& equip_chars,
-                                         int sw,
+                                         int item_width,
                                          const item_def& item,
-                                         bool melded)
+                                         bool melded, bool wrap_items)
 {
     const string prefix = item_prefix(item);
     const int prefcol = menu_colour(item.name(DESC_INVENTORY), prefix, "resists", false);
@@ -2853,23 +2850,30 @@ static void _append_overview_screen_item(column_composer& cols,
     const int item_idx = item.link;
     const char equip_char = index_to_letter(item_idx);
 
-    const int item_width = max(20, sw - 25);
     string full_text = string(melded ? T_("melded ") : "")
                        + item.name(DESC_PLAIN, true);
-    string joined;
+    if (!wrap_items)
+    {
+        // Export one physical line per item, even for Lua inscriptions.
+        replace(full_text.begin(), full_text.end(), '\n', ' ');
+        replace(full_text.begin(), full_text.end(), '\r', ' ');
+        full_text = chop_string(full_text, item_width, false);
+    }
+
+    string joined = make_stringf("<w>%c</w> - ", equip_char);
     do
     {
-        const string line = replace_all(
-            wordwrap_line(full_text, item_width, false, false), "<", "<<");
-        if (joined.empty())
-            joined = make_stringf("<w>%c</w> - ", equip_char);
-        else
-            joined += "\n    ";
+        const string part = wrap_items
+                            ? wordwrap_line(full_text, item_width, false, false)
+                            : full_text;
+        const string line = replace_all(part, "<", "<<");
         // The column composer parses each line independently.
         joined += make_stringf("<%s>%s</%s>", colname.c_str(), line.c_str(),
                               colname.c_str());
+        if (wrap_items && !full_text.empty())
+            joined += "\n    ";
     }
-    while (!full_text.empty());
+    while (wrap_items && !full_text.empty());
     equip_chars.push_back(equip_char);
 
     cols.add_formatted(1, joined, false);
@@ -2878,12 +2882,8 @@ static void _append_overview_screen_item(column_composer& cols,
 // helper for print_overview_screen
 static void _print_overview_screen_equip(column_composer& cols,
                                          vector<char>& equip_chars,
-                                         int sw)
+                                         int item_width, bool wrap_items)
 {
-    sw = min(max(sw, 79), 640);
-    if (Options.show_resist_percent)
-        sw -= 3;
-
     for (equipment_slot slot : slot_order)
     {
         // Skip slots the player doesn't have any of
@@ -2923,14 +2923,15 @@ static void _print_overview_screen_equip(column_composer& cols,
 
             const item_def& item = equipped[i].get_item();
             const bool melded    = equipped[i].melded;
-            _append_overview_screen_item(cols, equip_chars, sw, item, melded);
+            _append_overview_screen_item(cols, equip_chars, item_width, item,
+                                         melded, wrap_items);
         }
     }
 
     if (item_def* item = you.active_talisman())
     {
-        _append_overview_screen_item(cols, equip_chars, sw, *item,
-                                     you.form != you.default_form);
+        _append_overview_screen_item(cols, equip_chars, item_width, *item,
+                                     you.form != you.default_form, wrap_items);
     }
 }
 
@@ -3326,10 +3327,11 @@ static string _resist_composer(const char * name, int spacing, int value,
 }
 
 vector<formatted_string> get_overview_resistances(
-    vector<char> &equip_chars, int sw)
+    vector<char> &equip_chars, int sw, bool wrap_items)
 {
     // Two columns.
-    column_composer cols(2, Options.show_resist_percent ? 25 : 22);
+    const int equip_col = Options.show_resist_percent ? 25 : 22;
+    column_composer cols(2, equip_col);
 
     // Leave room for the full negative-energy label in Chinese.
     const int cwidth = max(8, strwidth(T_("rNeg")));
@@ -3385,9 +3387,21 @@ vector<formatted_string> get_overview_resistances(
     cols.add_formatted(0, out, false);
 
     // Second column.
-    _print_overview_screen_equip(cols, equip_chars, sw);
+    // The equipment column starts at equip_col - 1 and uses a four-cell key.
+    const int item_width = max(2, sw - equip_col - 3);
+    _print_overview_screen_equip(cols, equip_chars, item_width, wrap_items);
 
     return cols.formatted_lines();
+}
+
+static int _overview_screen_cols(int available_width)
+{
+#ifdef USE_TILE_LOCAL
+    const int char_width = max(1, static_cast<int>(tiles.get_crt_font()->char_width()));
+    return min(max(available_width / char_width, 2), 110);
+#else
+    return min(max(available_width, 2), 120);
+#endif
 }
 
 class overview_popup : public formatted_scroller
@@ -3399,9 +3413,88 @@ public:
         if (tiles.is_using_small_layout())
             m_flags &= ~FS_PREWRAPPED_TEXT;
 #endif
+        set_more();
+        set_tag("resists");
+#ifdef USE_TILE_LOCAL
+        // The desktop layout has its actual text width on first allocation.
+        // Android's small layout uses a reflowable reading font at 80 columns.
+        if (!(m_flags & FS_PREWRAPPED_TEXT))
+            rebuild(80);
+#else
+        // Supply initial content for the WebTiles layout message as well.
+        rebuild(_overview_screen_cols(get_number_of_cols()));
+#endif
     }
-    vector<char> equip_chars;
+
 private:
+    class overview_layout : public ui::Popup
+    {
+    public:
+        overview_layout(shared_ptr<ui::Widget> child, overview_popup &overview,
+                        ui::Text &text)
+            : ui::Popup(std::move(child)), m_overview(overview), m_text(text)
+        {
+        }
+
+        void _allocate_region() override
+        {
+            const int cols = _overview_screen_cols(get_max_child_size().width);
+            if (cols != m_overview.m_cols)
+            {
+                m_overview.rebuild(cols);
+                m_text.set_text(m_overview.contents);
+                m_overview.m_contents_dirty = false;
+            }
+            // The existing Scroller retains its offset and clamps it against
+            // the new content height during allocation.
+            ui::Popup::_allocate_region();
+        }
+
+    private:
+        overview_popup &m_overview;
+        ui::Text &m_text;
+    };
+
+    shared_ptr<ui::Popup> make_popup(shared_ptr<ui::Widget> child,
+                                    ui::Text &text) override
+    {
+        if (!(m_flags & FS_PREWRAPPED_TEXT))
+            return formatted_scroller::make_popup(std::move(child), text);
+#ifndef USE_TILE_LOCAL
+        // Console Text already wraps at its allocation. Let the previous
+        // composition shrink so it cannot impose a popup minimum width.
+        text.set_wrap_text(true);
+#endif
+        return make_shared<overview_layout>(std::move(child), *this, text);
+    }
+
+    void rebuild(int cols)
+    {
+        m_cols = cols;
+        contents.clear();
+        equip_chars.clear();
+        add_text(_overview_screen_title(cols));
+        for (const formatted_string &line : _get_overview_stats())
+            add_formatted_string(line, true);
+        add_text("\n");
+        for (const formatted_string &line
+                : get_overview_resistances(equip_chars, cols, true))
+        {
+            add_formatted_string(line, true);
+        }
+        add_text("\n");
+        add_text(_status_mut_rune_list(cols));
+
+        if (m_flags & FS_PREWRAPPED_TEXT)
+        {
+            // Also fit the header and fixed-width stat columns when the
+            // viewport is narrower than their natural width.
+            string text = contents.to_colour_string(LIGHTGREY);
+            linebreak_string(text, cols, false);
+            contents = formatted_string::parse_string(text);
+        }
+    }
+
     maybe_bool process_key(int ch) override
     {
         if (find(equip_chars.begin(), equip_chars.end(), ch) != equip_chars.end())
@@ -3410,44 +3503,15 @@ private:
             return describe_item(item);
         }
         return formatted_scroller::process_key(ch);
-    };
-};
+    }
 
-static int _overview_screen_cols()
-{
-#ifdef USE_TILE_LOCAL
-    if (!wm || tiles.is_using_small_layout() || !tiles.get_crt_font())
-        return 80;
-    // Reserve room for the popup's margins and border.
-    const int char_width = max(1, static_cast<int>(tiles.get_crt_font()->char_width()));
-    return min(max((wm->screen_width() - 164) / char_width, 80), 110);
-#else
-    return min(max(get_number_of_cols(), 80), 120);
-#endif
-}
+    int m_cols = 0;
+    vector<char> equip_chars;
+};
 
 void print_overview_screen()
 {
-    const int num_cols = _overview_screen_cols();
     overview_popup overview;
-
-    overview.set_more();
-    overview.set_tag("resists");
-
-    overview.add_text(_overview_screen_title(num_cols));
-
-    for (const formatted_string &bline : _get_overview_stats())
-        overview.add_formatted_string(bline, true);
-    overview.add_text("\n");
-
-    for (const formatted_string &line
-            : get_overview_resistances(overview.equip_chars, num_cols))
-    {
-        overview.add_formatted_string(line, true);
-    }
-
-    overview.add_text("\n");
-    overview.add_text(_status_mut_rune_list(num_cols));
     overview.show();
 }
 
@@ -3465,7 +3529,7 @@ string dump_overview_screen()
 
     vector<char> equip_chars;
     for (const formatted_string &bline
-            : get_overview_resistances(equip_chars, 640))
+            : get_overview_resistances(equip_chars, 640, false))
     {
         text += bline;
         text += "\n";

@@ -78,6 +78,7 @@
 #include "stringutil.h"
 #include "test_zh_fixture.h"
 #include "transform.h"
+#include "ui.h"
 #include "unwind.h"
 #include "xom.h"
 
@@ -5626,7 +5627,7 @@ TEST_CASE("overview preserves long Chinese randarts and bound jewellery at 80 co
     REQUIRE(ends_with(amulet, "} （已束缚）"));
 
     vector<char> hotkeys;
-    const auto lines = get_overview_resistances(hotkeys, 80);
+    const auto lines = get_overview_resistances(hotkeys, 80, true);
     CHECK(hotkeys == vector<char>{'a', 'b'});
     for (const auto &line : lines)
         CHECK(line.width() <= 80);
@@ -5663,7 +5664,7 @@ TEST_CASE("overview wraps unspaced CJK safely and displays literal inscription t
     equip_overview_item(1, SLOT_AMULET, OBJ_JEWELLERY, AMU_REFLECTION, "短名", 0);
 
     vector<char> hotkeys;
-    const auto lines = get_overview_resistances(hotkeys, 80);
+    const auto lines = get_overview_resistances(hotkeys, 80, true);
     const size_t first = overview_item_row(lines, 'a');
     const size_t second = overview_item_row(lines, 'b');
     REQUIRE(second > first + 2);
@@ -5696,7 +5697,7 @@ TEST_CASE("overview gives wide terminals more space and preserves bilingual morg
     REQUIRE(split_string(" ", artefact_inscription(you.inv[0])).size() == 7);
 
     vector<char> hotkeys;
-    const auto narrow = get_overview_resistances(hotkeys, 80);
+    const auto narrow = get_overview_resistances(hotkeys, 80, true);
     const size_t start = overview_item_row(narrow, 'a');
     const size_t next = overview_item_row(narrow, 'b');
     REQUIRE(next > start + 1);
@@ -5704,7 +5705,7 @@ TEST_CASE("overview gives wide terminals more space and preserves bilingual morg
     CHECK(ends_with(narrow[next].tostring(), "b - " + short_name));
 
     hotkeys.clear();
-    const auto wide = get_overview_resistances(hotkeys, 110);
+    const auto wide = get_overview_resistances(hotkeys, 110, true);
     const size_t wide_start = overview_item_row(wide, 'a');
     const size_t wide_next = overview_item_row(wide, 'b');
     CHECK(wide_next == wide_start + 1);
@@ -5716,3 +5717,197 @@ TEST_CASE("overview gives wide terminals more space and preserves bilingual morg
     CHECK(morgue.find("a - " + long_name + "\n"
                      + wide[wide_next].tostring() + "\n") != string::npos);
 }
+
+TEST_CASE("morgue truncates an over-budget Lua inscription on the equipment row",
+          "[zh-translation][overview-wrap]")
+{
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    TranslationFixture translation(language, language == lang_t::ZH ? "zh" : nullptr);
+    overview_world world;
+    const bool percent = GENERATE(false, true);
+    unwind_var<bool> show_percent(Options.show_resist_percent, percent);
+    equip_overview_item(0, SLOT_BODY_ARMOUR, OBJ_ARMOUR, ARM_ROBE, "Stars", 0, true);
+    equip_overview_item(1, SLOT_AMULET, OBJ_JEWELLERY, AMU_REFLECTION, "Echo", 0);
+    REQUIRE(clua.execstring(
+        "assert(items.inslot(0).inscribe(string.rep('x', 700), false))",
+        "overview morgue", 0) == 0);
+    REQUIRE(you.inv[0].inscription.size() == 700);
+
+    const int width = 640 - (percent ? 3 : 0) - 25;
+    const string melded_name = string(T_("melded ")) + you.inv[0].name(DESC_PLAIN, true);
+    REQUIRE(strwidth(melded_name) > width);
+    const string morgue = dump_overview_screen();
+    const auto rows = split_string("\n", morgue, false);
+    const string first = "a - " + chop_string(melded_name, width, false);
+    const string second = "b - " + you.inv[1].name(DESC_PLAIN, true);
+    const auto row = find_if(rows.begin(), rows.end(), [&](const string &line) {
+        return ends_with(line, first);
+    });
+    REQUIRE(row != rows.end());
+    REQUIRE(next(row) != rows.end());
+    CHECK(ends_with(*next(row), second));
+    CHECK(morgue.find(string(700, 'x')) == string::npos);
+}
+
+#if defined(UNIX) && !defined(USE_TILE)
+namespace
+{
+// Observe the actual modal after layout and before it handles the test key.
+class popup_probe : public ui::Widget
+{
+public:
+    explicit popup_probe(function<bool(const ui::KeyEvent &)> inspect)
+        : m_inspect(std::move(inspect))
+    {
+        expand_h = expand_v = true;
+    }
+
+    void _render() override {}
+
+    void _allocate_region() override
+    {
+        if (m_installed)
+            return;
+        auto popup = ui::top_layout();
+        REQUIRE(dynamic_pointer_cast<ui::Popup>(popup));
+        popup->on_hotkey_event(m_inspect);
+        m_installed = true;
+    }
+
+private:
+    function<bool(const ui::KeyEvent &)> m_inspect;
+    bool m_installed = false;
+};
+
+shared_ptr<ui::Box> popup_contents()
+{
+    const auto popup = dynamic_pointer_cast<ui::Popup>(ui::top_layout());
+    REQUIRE(popup);
+    auto box = dynamic_pointer_cast<ui::Box>(popup->get_child());
+    REQUIRE(box);
+    return box;
+}
+}
+
+TEST_CASE("an open overview reflows from 120 to 80 and 79 columns",
+          "[zh-translation][overview-wrap]")
+{
+    const pid_t child = fork();
+    REQUIRE(child >= 0);
+    if (child != 0)
+    {
+        int status = 0;
+        REQUIRE(waitpid(child, &status, 0) == child);
+        REQUIRE(WIFEXITED(status));
+        REQUIRE(WEXITSTATUS(status) == 0);
+        return;
+    }
+
+    unwinder fail_child([]() { fflush(nullptr); _exit(1); });
+    enter_headless_mode();
+    ZhTranslationFixture translation;
+    overview_world world;
+    crawl_view.init_geometry();
+    unwind_var<bool> show_percent(Options.show_resist_percent, true);
+    equip_overview_item(0, SLOT_BODY_ARMOUR, OBJ_ARMOUR, ARM_ROBE, "Stars", 0);
+    you.inv[0].inscription = string(2000, 'x');
+
+    int width = 120;
+    int visits = 0;
+    ui::push_layout(make_shared<popup_probe>([&](const ui::KeyEvent &event) {
+        if (event.key() != '1')
+            return false;
+        ++visits;
+        const auto scroller = dynamic_pointer_cast<ui::Scroller>(
+            popup_contents()->get_child(0));
+        REQUIRE(scroller);
+        const auto text = dynamic_pointer_cast<ui::Text>(scroller->get_child());
+        REQUIRE(text);
+        const string plain = text->get_text().tostring();
+        REQUIRE(count(plain.begin(), plain.end(), 'x') == 2000);
+        REQUIRE(scroller->get_scroll() == (width == 120 ? 0 : 1));
+        int longest = 0;
+        for (const string &row : split_string("\n", plain, false))
+            longest = max(longest, strwidth(row));
+        REQUIRE(longest >= width - 1);
+        REQUIRE(longest <= width);
+        if (width > 79)
+        {
+            width = width == 120 ? 80 : 79;
+            ui::resize(width, 24);
+        }
+        return true;
+    }));
+    ui::resize(width, 24);
+    for (int key : vector<int>{'1', CK_DOWN, '1', '1', CK_ENTER})
+        macro_sendkeys_end_add_expanded(key);
+    print_overview_screen();
+    REQUIRE(visits == 3);
+    ui::pop_layout();
+    fflush(nullptr);
+    _exit(0);
+}
+
+TEST_CASE("the item title leaves a scrollable description at 80 by 24",
+          "[zh-translation][item-title-wrap]")
+{
+    const int inscription_size = GENERATE(80, 2000);
+    const pid_t child = fork();
+    REQUIRE(child >= 0);
+    if (child != 0)
+    {
+        int status = 0;
+        REQUIRE(waitpid(child, &status, 0) == child);
+        REQUIRE(WIFEXITED(status));
+        REQUIRE(WEXITSTATUS(status) == 0);
+        return;
+    }
+
+    unwinder fail_child([]() { fflush(nullptr); _exit(1); });
+    enter_headless_mode();
+    ZhTranslationFixture translation;
+    overview_world world;
+    crawl_view.init_geometry();
+    equip_overview_item(0, SLOT_BODY_ARMOUR, OBJ_ARMOUR, ARM_ROBE, "Stars", 8);
+    const string lua = make_stringf(
+        "assert(items.inslot(0).inscribe(string.rep('x', %d), false))",
+        inscription_size);
+    REQUIRE(clua.execstring(lua.c_str(), "item description title", 0) == 0);
+
+    int visits = 0;
+    ui::push_layout(make_shared<popup_probe>([&](const ui::KeyEvent &event) {
+        if (event.key() != '1')
+            return false;
+        const auto box = popup_contents();
+        const auto scroller = dynamic_pointer_cast<ui::Scroller>(box->get_child(1));
+        REQUIRE(scroller);
+        const auto title_box = dynamic_pointer_cast<ui::Box>(box->get_child(0));
+        REQUIRE(title_box);
+        const auto title = dynamic_pointer_cast<ui::Text>(title_box->get_child(0));
+        REQUIRE(title);
+        vector<formatted_string> title_lines;
+        formatted_string::parse_string_to_multiple(title->get_text().to_colour_string(),
+                                                   title_lines, 80);
+        REQUIRE(title_lines.size() > 1);
+        if (inscription_size == 80)
+            REQUIRE(title->get_region().height == static_cast<int>(title_lines.size()));
+        else
+            REQUIRE(title->get_region().height == 3);
+        REQUIRE(scroller->get_region().height >= 19);
+        REQUIRE(scroller->get_scroll() == visits);
+        ++visits;
+        return true;
+    }));
+    ui::resize(80, 24);
+    for (int key : vector<int>{'1', CK_DOWN, '1', CK_ENTER})
+        macro_sendkeys_end_add_expanded(key);
+    describe_item_popup(you.inv[0], [](string &description) {
+        for (int i = 0; i < 24; ++i)
+            description += "\nVisible description text";
+    });
+    REQUIRE(visits == 2);
+    ui::pop_layout();
+    fflush(nullptr);
+    _exit(0);
+}
+#endif

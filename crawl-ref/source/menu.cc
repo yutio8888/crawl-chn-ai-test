@@ -682,10 +682,7 @@ SizeReq UIMenu::_get_preferred_size(Direction dim, int prosp_width)
 #else
     UNUSED(prosp_width);
     if (!dim)
-    {
-        do_layout(INT_MAX, m_num_columns, true);
-        return {0, max(80, m_nat_column_width * m_num_columns)};
-    }
+        return {0, 80};
     else
         return {1, max({1, (int)m_menu->items.size(), m_shown_height})};
 #endif
