@@ -12910,7 +12910,7 @@ TEST_CASE("zh: dynamic verbs are localized without shadowing spell names",
     CHECK(string(T_("Constrict")) == (zh ? "束缚" : "Constrict"));
     CHECK(string(T_("Envenom")) == (zh ? "淬毒" : "Envenom"));
     CHECK(string(T_("Freeze")) == (zh ? "冰冻" : "Freeze"));
-    CHECK(string(T_("Shock")) == (zh ? "震击" : "Shock"));
+    CHECK(string(T_("Shock")) == (zh ? "电击术" : "Shock"));
     CHECK(string(T_("Jump")) == (zh ? "跳跃" : "Jump"));
 
     // Constriction escape verbs use their own context, avoiding the
@@ -13909,8 +13909,8 @@ TEST_CASE("Tier B1 spells and player status lights keep distinct meanings",
     CHECK(info.short_text == (zh ? "破灭印记" : "sign of ruin"));
 }
 
-TEST_CASE("Tier B1 monster silence flags distinguish three effects",
-          "[zh-translation][tier-b1][monster-status]")
+TEST_CASE("Tier B1 and B2-a monster flags distinguish their effects",
+          "[zh-translation][tier-b1][tier-b2a][monster-status]")
 {
     init_monsters();
     unwind_var<game_type> game(crawl_state.type, GAME_TYPE_NORMAL);
@@ -13930,6 +13930,10 @@ TEST_CASE("Tier B1 monster silence flags distinguish three effects",
         {MB_MUTE, "mute", "mute", "失声", "失声"},
         {MB_SILENCE_IMMUNE, "unsilenced", "unaffected by silence",
          "免疫沉默", "不受沉默影响"},
+        {MB_SAP_MAGIC, "magic-sapped", "magic-sapped", "施法受阻", "施法受阻"},
+        {MB_VEXED, "vexed", "lashing out in frustration", "烦乱", "狂躁乱击"},
+        {MB_PYRRHIC_RECOLLECTION, "ablaze", "ablaze with memories", "燃忆", "燃忆施法"},
+        {MB_BURNING, "burning", "covered in liquid flames", "燃烧中", "被液体火焰覆盖"},
     };
     for (const auto& flag : flags)
     {
@@ -13950,6 +13954,155 @@ TEST_CASE("Tier B1 monster silence flags distinguish three effects",
             CHECK(pane == string(" (") + (zh ? flag.short_zh : flag.short_en) + ")");
         }
     }
+}
+
+TEST_CASE("Tier B2-a status lights, short states and descriptions agree",
+          "[zh-translation][tier-b2a][status][topbar-status]")
+{
+#if defined(UNIX) && !defined(__ANDROID__)
+    const string saved_locale = setlocale(LC_CTYPE, nullptr);
+    unwinder restore_locale([&] { setlocale(LC_CTYPE, saved_locale.c_str()); });
+    REQUIRE(ensure_utf8_ctype());
+#endif
+    init_mut_index();
+    init_duration_index();
+    unwind_var<player> restore_player(you, player());
+    you.species = SP_COGLIN;
+    you.mutation[MUT_WARMUP_STRIKES] = 1;
+    you.hp = you.hp_max = 50;
+    you.magic_points = you.max_magic_points = 10;
+    you.equipment.update();
+
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    const bool zh = language == lang_t::ZH;
+    TranslationFixture translation(language, zh ? "zh" : nullptr);
+
+    const struct
+    {
+        duration_type duration;
+        const char* key;
+        const char* light;
+        const char* short_key;
+        const char* short_zh;
+        const char* body_zh;
+    } durations[] = {
+        {DUR_SAP_MAGIC, "Sap", "阻滞", "magic-sapped", "施法受阻", "法术阻滞"},
+        {DUR_FUSILLADE, "Fusillade", "倾射", "raining reagents", "正在倾射试剂", "倾射"},
+        {DUR_FATHOMLESS_SHACKLES, "Shackles", "镣铐", "enshackling", "镣铐领域", "镣铐领域"},
+        {DUR_VEXED, "Vexed", "烦乱", "vexed", "烦乱", "心神烦乱"},
+    };
+    for (const auto& entry : durations)
+    {
+        CAPTURE(entry.key);
+        you.duration[entry.duration] = 100;
+        status_info info;
+        REQUIRE(fill_status_info(entry.duration, info));
+        CHECK(info.db_key == entry.key);
+        CHECK(info.short_db_key == entry.short_key);
+        const char* short_en = entry.duration == DUR_VEXED ? entry.key : entry.short_key;
+        CHECK(info.short_text == (zh ? entry.short_zh : short_en));
+        for (bool topbar : {false, true})
+        {
+            CHECK(status_light_text(entry.duration, topbar).tostring()
+                  == (zh ? entry.light : entry.key));
+        }
+        const string detail = status_light_description(info);
+        if (zh)
+            CHECK(detail.find(entry.body_zh) != string::npos);
+        else
+            CHECK(detail == trimmed_string(getLongDescription(string(entry.key) + " status")));
+        if (entry.duration == DUR_SAP_MAGIC)
+            CHECK(describe_player_cancellation().find(info.short_text) != string::npos);
+        you.duration[entry.duration] = 0;
+    }
+
+    status_info info;
+    you.rev_up(1);
+    REQUIRE(fill_status_info(STATUS_REV, info));
+    CHECK(info.short_text == (zh ? "暖机中" : "revving"));
+    CHECK(status_light_text(STATUS_REV, true).tostring() == (zh ? "暖机" : "Rev"));
+    you.rev_up(50);
+    REQUIRE(fill_status_info(STATUS_REV, info));
+    CHECK(info.short_text == (zh ? "暖机完毕" : "revved"));
+    CHECK(status_light_text(STATUS_REV, true).tostring() == (zh ? "暖机*" : "Rev*"));
+    you.duration[DUR_HASTE] = 100;
+    REQUIRE(fill_status_info(STATUS_SPEED, info));
+    CHECK(info.short_text == (zh ? "加速中" : "hasted"));
+
+    you.penance[GOD_IGNIS] = 1;
+    REQUIRE(fill_status_info(STATUS_RF_ZERO, info));
+    CHECK(info.short_text == (zh ? "无法抗火" : "fire susceptible"));
+    CHECK(status_light_text(STATUS_RF_ZERO, true).tostring() == "rF0");
+    CHECK(status_light_description(info).find(zh ? "无法抵抗火焰" : "prevents you")
+          != string::npos);
+    you.duration[DUR_FIRE_VULN] = 100;
+    REQUIRE(fill_status_info(DUR_FIRE_VULN, info));
+    CHECK(info.short_text == (zh ? "火焰易伤" : "fire vulnerable"));
+    CHECK(status_light_text(DUR_FIRE_VULN, true).tostring() == "rF-");
+
+    you.banes[BANE_CLAUSTROPHOBIA] = 1;
+    you.props[CLAUSTROPHOBIA_KEY] = 2;
+    REQUIRE(fill_status_info(STATUS_CLAUSTROPHOBIA, info));
+    CHECK(info.db_key == "Phobia");
+    for (bool topbar : {false, true})
+    {
+        CHECK(status_light_text(STATUS_CLAUSTROPHOBIA, topbar).tostring()
+              == (zh ? "幽闭(-2)" : "Phobia (-2)"));
+    }
+    CHECK(status_light_description(info).find(zh ? "周围的墙壁" : "number of walls")
+          != string::npos);
+
+    you.duration[DUR_SALVO] = 100;
+    you.props[SALVO_KEY] = 2;
+    CHECK(status_light_text(DUR_SALVO, true).tostring() == (zh ? "齐射（2）" : "Salvo (2)"));
+}
+
+TEST_CASE("Tier B2-a wand, terrain and cloud displays use their English lookup identities",
+          "[zh-translation][tier-b2a][items][world-rereview]")
+{
+    init_monsters();
+    init_properties();
+    init_feat_desc_cache();
+    init_spell_descs();
+    init_dungeon_lua();
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    const bool zh = language == lang_t::ZH;
+    TranslationFixture translation(language, zh ? "zh" : nullptr);
+    unwind_var<player> restore_player(you, player());
+    you.species = SP_HUMAN;
+    scoped_monspeak_world world;
+
+    item_def wand;
+    wand.base_type = OBJ_WANDS;
+    wand.sub_type = WAND_MINDBURST;
+    wand.flags = ISFLAG_IDENTIFIED;
+    wand.quantity = 1;
+    CHECK(wand.name(DESC_PLAIN, false) == (zh ? "心智爆裂魔杖" : "wand of mindburst"));
+    CHECK(get_item_description(wand).find(zh ? "心智爆裂" : "blows their mind") != string::npos);
+
+    const coord_def portal(20, 21);
+    unwind_var<map_cell> restore_portal(env.map_knowledge(portal));
+    env.grid(portal) = DNGN_ENTER_BAILEY;
+    env.map_knowledge(portal).set_feature(DNGN_ENTER_BAILEY);
+    describe_info feature;
+    get_feature_desc(portal, feature, false);
+    CHECK(feature.title.find(zh ? "挂旗传送门" : "flagged portal") != string::npos);
+    CHECK(feature.body.str().find(zh ? "挂旗传送门" : "leading to a bailey") != string::npos);
+    CHECK(feat_by_desc("flagged portal") == DNGN_ENTER_BAILEY);
+
+    const coord_def sparks(20, 22);
+    unwind_var<map<coord_def, cloud_struct>> restore_clouds(env.cloud, {});
+    REQUIRE(place_cloud(CLOUD_ELECTRICITY, sparks, 10, nullptr));
+    REQUIRE(cloud_at(sparks) != nullptr);
+    CHECK(cloud_at(sparks)->cloud_name(true) == (zh ? "电火花" : "sparks"));
+    CHECK(cloud_name_to_type("sparks") == CLOUD_ELECTRICITY);
+    const string inspected_cloud = get_cloud_desc(CLOUD_ELECTRICITY);
+    CHECK(inspected_cloud.find(zh ? "一团电火花" : "A cloud of sparks") != string::npos);
+    CHECK(inspected_cloud.find(zh ? "没有危害" : "harmless") != string::npos);
+    const int result = dlua.execstring("assert(dgn.cloud_at(20, 22) == 'sparks')",
+                                      "Tier B2-a canonical cloud name");
+    INFO(dlua.error);
+    CHECK(result == 0);
 }
 
 TEST_CASE("Tier B1 ophan and mutation displays preserve their English identities",
