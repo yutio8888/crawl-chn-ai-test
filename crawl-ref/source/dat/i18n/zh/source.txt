@@ -3481,7 +3481,7 @@ Casting: <w>%s</w> <lightgrey>(%s)</lightgrey>
  引发了一声惊雷巨响！
 %%%%
 chance to call a sprite on attack: %d%%
-攻击时召唤精灵几率：%d%%
+攻击时唤来厄灵的几率：%d%%
 %%%%
 chance to confuse on hit: %d%%
 击中时造成混乱的几率：%d%%

@@ -25,6 +25,8 @@
 | `Ostracise`、`status/Ostracised`、`become Ostracised` | 隔绝神恩、神恩隔绝、神恩隔绝。传送门确认提示同步，顶栏使用“失佑”。 |
 | `meek`、`mutation/meek` | 软弱。入的永久变异仍显示“懦弱”。 |
 
+- B1 独立复核补正（P0-05）。目标检查提示 `chance to call a sprite on attack: %d%%` 改为“攻击时唤来厄灵的几率：%d%%”，与厄灵之咬的命中消息用词一致。
+
 ## 2026-12-11 trunk A 档修订
 
 | SourceDB 键 | 当前译文 | 修订依据 |

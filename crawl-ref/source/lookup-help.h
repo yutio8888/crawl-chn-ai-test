@@ -13,6 +13,8 @@
 
 using std::string;
 
+struct describe_info;
+
 void keyhelp_query_descriptions(command_type where_from=CMD_NO_CMD);
 
 string lookup_help_type_name(lookup_help_type lht);
@@ -21,3 +23,7 @@ std::vector<string> lookup_help_matching_keys(lookup_help_type lht,
                                             bool *exact_match = nullptr);
 char lookup_help_type_shortcut(lookup_help_type lht);
 bool find_description_of_type(lookup_help_type lht);
+
+// Build a status/passive menu row and the description of its selected key.
+describe_info lookup_help_text_entry_for_test(lookup_help_type lht, string key,
+                                              string &label);
