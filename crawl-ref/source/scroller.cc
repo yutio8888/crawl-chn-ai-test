@@ -77,6 +77,12 @@ void formatted_scroller::scroll_to_end()
     m_scroll_dirty = true;
 }
 
+shared_ptr<ui::Popup> formatted_scroller::make_popup(shared_ptr<Widget> child,
+                                                    Text &)
+{
+    return make_shared<ui::Popup>(std::move(child));
+}
+
 int formatted_scroller::show()
 {
 #ifdef __ANDROID__
@@ -145,7 +151,7 @@ int formatted_scroller::show()
         vbox->add_child(std::move(more));
     }
 
-    auto popup = make_shared<ui::Popup>(vbox);
+    auto popup = make_popup(vbox, *text);
 
     m_contents_dirty = false;
     bool done = false;
