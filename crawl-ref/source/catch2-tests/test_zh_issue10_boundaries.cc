@@ -5737,7 +5737,7 @@ TEST_CASE("morgue truncates an over-budget Lua inscription on the equipment row"
     const string melded_name = string(T_("melded ")) + you.inv[0].name(DESC_PLAIN, true);
     REQUIRE(strwidth(melded_name) > width);
     const string morgue = dump_overview_screen();
-    const auto rows = split_string("\n", morgue, false);
+    const auto rows = split_string("\n", morgue, false, true);
     const string first = "a - " + chop_string(melded_name, width, false);
     const string second = "b - " + you.inv[1].name(DESC_PLAIN, true);
     const auto row = find_if(rows.begin(), rows.end(), [&](const string &line) {

@@ -3394,6 +3394,7 @@ vector<formatted_string> get_overview_resistances(
     return cols.formatted_lines();
 }
 
+#ifndef USE_TILE_WEB
 static int _overview_screen_cols(int available_width)
 {
 #ifdef USE_TILE_LOCAL
@@ -3403,6 +3404,7 @@ static int _overview_screen_cols(int available_width)
     return min(max(available_width, 2), 120);
 #endif
 }
+#endif
 
 class overview_popup : public formatted_scroller
 {
@@ -3415,18 +3417,21 @@ public:
 #endif
         set_more();
         set_tag("resists");
-#ifdef USE_TILE_LOCAL
+#if defined(USE_TILE_WEB)
+        // The browser wraps the 80-column composition to its own viewport.
+        rebuild(80);
+#elif defined(USE_TILE_LOCAL)
         // The desktop layout has its actual text width on first allocation.
         // Android's small layout uses a reflowable reading font at 80 columns.
         if (!(m_flags & FS_PREWRAPPED_TEXT))
             rebuild(80);
 #else
-        // Supply initial content for the WebTiles layout message as well.
         rebuild(_overview_screen_cols(get_number_of_cols()));
 #endif
     }
 
 private:
+#ifndef USE_TILE_WEB
     class overview_layout : public ui::Popup
     {
     public:
@@ -3454,18 +3459,22 @@ private:
         overview_popup &m_overview;
         ui::Text &m_text;
     };
+#endif
 
     shared_ptr<ui::Popup> make_popup(shared_ptr<ui::Widget> child,
                                     ui::Text &text) override
     {
         if (!(m_flags & FS_PREWRAPPED_TEXT))
             return formatted_scroller::make_popup(std::move(child), text);
-#ifndef USE_TILE_LOCAL
-        // Console Text already wraps at its allocation. Let the previous
-        // composition shrink so it cannot impose a popup minimum width.
+
+        // Let the column composition shrink to the available width. Tiles
+        // glyphs can also be wider in pixels than their terminal cell widths.
         text.set_wrap_text(true);
-#endif
+#ifdef USE_TILE_WEB
+        return formatted_scroller::make_popup(std::move(child), text);
+#else
         return make_shared<overview_layout>(std::move(child), *this, text);
+#endif
     }
 
     void rebuild(int cols)
