@@ -953,7 +953,7 @@ static int dgn_cloud_at(lua_State *ls)
         return 0;
 
     if (cloud_struct* cloud = cloud_at(c))
-        lua_pushstring(ls, cloud->cloud_name(true).c_str());
+        lua_pushstring(ls, cloud_type_name_en(cloud->type).c_str());
     else
         lua_pushstring(ls, "none");
 

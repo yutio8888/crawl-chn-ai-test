@@ -309,6 +309,8 @@
 | fiery dragon vein | 火龙脉 | feature-data.h；同系列；decision=D-C-095 |
 | icy dragon vein | 冰龙脉 | feature-data.h；同系列；decision=D-C-095 |
 | assortment of trash | 杂乱垃圾 | features.txt；垃圾装饰地形新描述标题，非掉落物品；decision=D-C-095 |
+| flagged portal | 挂旗传送门 | 堡垒入口地形名与说明；decision=D-C-133 |
+| sparks | 电火花 | CLOUD_ELECTRICITY 的无害电火花轨迹，普通火花按语境翻译；decision=D-C-133 |
 | Descent | 下行 | trunk ALPHA 可见模式名；向地牢深处推进的游戏模式，英文配置身份不变；decision=D-C-095 |
 
 ### 机制与地点补登记（B0-2）
@@ -468,6 +470,7 @@
 | scroll | 卷轴 |
 | potion | 药水 |
 | wand | 魔杖 |
+| wand of mindburst | 心智爆裂魔杖 | 与 Mindburst 法术共用词根；decision=D-C-133 |
 | jewellery | 首饰 | 戒指与项链的物品总类，包括商店分类、教程和装备提示；不替换jewel/gem、普通装饰物或护符trinket；decision=D-C-115；reject=珠宝／饰品 |
 | artefact | 神器 |
 | brand | 铭印 |
@@ -597,6 +600,8 @@
 | ghost crab claws | 幽灵螃蟹爪 | art-data.txt / unrand.txt；复用 ghost crab 实体，保留 claws 意象；decision=D-C-095 |
 | RageSunder | 怒裂 | art-data.txt；连击积蓄的强化劈砍；显示铭文／特效标签，内部属性不改名；decision=D-C-095 |
 | Salvo | 齐射 | art-data.txt / status.txt；附带攻击其他目标的连续射击效果；decision=D-C-095 |
+| RevGuard | 暖机护卫 | 护甲加成随暖机提升；decision=D-C-133 |
+| Shock | 电击 | 风暴女王之盾属性标题的裸键，与神器短铭同译；法术名见 `spell title\|Shock`；decision=D-C-133 |
 | TrickPois | 诡毒 | art-data.txt；施加负面状态附带中毒；decision=D-C-095 |
 | IceDoom | 寒冰厄运 | art-data.txt；寒冷伤害累积 doom，复用厄运；decision=D-C-095 |
 | FireExpos | 火焰暴露 | art-data.txt；火伤触发 exposed；decision=D-C-095 |
@@ -885,6 +890,23 @@
 | `flag short\|mute` | 失声 | 辛使怪物永久失声；decision=D-C-132 |
 | `flag long\|mute` | 失声 | 怪物详情；decision=D-C-132 |
 | `flag short\|unsilenced` | 免疫沉默 | 怪物处于沉默场内仍可施法，长标签为“不受沉默影响”；decision=D-C-132 |
+| `status\|Sap` | 阻滞 | 法术阻滞状态灯与帮助标题；decision=D-C-133 |
+| `status\|magic-sapped` | 施法受阻 | 法术阻滞短状态及解除药水提示；decision=D-C-133 |
+| magic-sapped | 施法受阻 | 怪物受法术阻滞的长短标签；decision=D-C-133 |
+| `status\|Fusillade` | 倾射 | 试剂倾射状态灯与帮助标题；decision=D-C-133 |
+| `status\|raining reagents` | 正在倾射试剂 | 试剂倾射短状态；decision=D-C-133 |
+| `flag short\|vexed` | 烦乱 | 怪物短标签；decision=D-C-133 |
+| `flag long\|lashing out in frustration` | 狂躁乱击 | 怪物检视标签；decision=D-C-133 |
+| `status\|Vexed` | 烦乱 | 玩家烦乱状态；decision=D-C-133 |
+| `flag short\|ablaze` | 燃忆 | 无名氏点燃记忆的怪物短标签；decision=D-C-133 |
+| `flag long\|ablaze with memories` | 燃忆施法 | 无名氏点燃记忆的怪物检视标签；decision=D-C-133 |
+| `status\|revving` | 暖机中 | 齿轮地精正在暖机，沿用状态灯暖机词根；decision=D-C-133 |
+| `status\|revved` | 暖机完毕 | 齿轮地精完成暖机；decision=D-C-133 |
+| `status\|fire susceptible` | 无法抗火 | 伊格尼斯神罚，紧凑栏显示 rF0；decision=D-C-133 |
+| `status\|fire vulnerable` | 火焰易伤 | 火焰承伤增加，紧凑栏显示 rF-；decision=D-C-133 |
+| `status\|Phobia` | 幽闭 | 幽闭恐惧的状态帮助标题；decision=D-C-133 |
+| `status\|Phobia (-%d)` | 幽闭(-%d) | 幽闭恐惧的 HUD 惩罚，保留数值；decision=D-C-133 |
+| `status\|enshackling` | 镣铐领域 | 主动维持伊莱德莱姆努尔的镣铐，状态灯为镣铐；decision=D-C-133 |
 | Fugue | 赋格 | DUR_FUGUE，含状态、持续与结束消息；法术仍为亡灵赋格；damned/fallen灵魂限定不混并；book of decay的普通神游叙述保留；decision=D-C-115 |
 | `status\|Fugue` | 赋格 | DUR_FUGUE状态灯；decision=D-C-115；reject=神游 |
 | Your fugue has ended. | 你的赋格结束了。 | DUR_FUGUE专用结束键；不涉及普通神游；decision=D-C-115；reject=神游 |
@@ -1987,12 +2009,12 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | Fugue of the Fallen | 亡灵赋格 | ✅ |
 | Fulminant Prism | 爆裂棱镜 | ✅ |
 | Fulsome Distillation | 精华蒸馏 | ⚠️ 已移除兼容；暂缓术语；恢复时复审 |
-| Fulsome Fusillade | 猛烈连射 | ✅ |
+| Fulsome Fusillade | 试剂倾射 | ✅；召唤并持续倾射炼金试剂；decision=D-C-133 |
 | Funeral Dirge | 葬礼哀歌 | ✅ |
 | Ghostly Fireball | 幽灵火球 | ✅；负能量爆炸使范围内活物衰竭 |
 | Ghostly Sacrifice | 幽灵献祭 | ✅；吞噬友方并产生使活物衰竭的负能量爆发 |
 | Glaciate | 冰封 | 🆕；锥形寒冰冲击会冰封并减速目标 |
-| Gloom | 阴郁 | ✅ |
+| Gloom | 阴霾 | ✅；法术与同一阴霾意象的消息、云雾；decision=D-C-133 |
 | Goad Beasts | 激怒野兽 | ⚠️ 已移除兼容；暂缓术语；恢复时复审 |
 | Grand Avatar | 大化身 | ⚠️ 已移除兼容；暂缓术语；恢复时复审 |
 | Grasping Roots | 抓握根须 | ✅ |
@@ -2005,7 +2027,7 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | Haste Plants | 加速植物 | ⚠️ 已移除兼容；暂缓术语；恢复时复审 |
 | Haunt | 鬼魂缠身 | ✅ |
 | Heal Other | 治愈他人 | ✅；治疗附近一个盟友 |
-| Hellfire Court | 地狱火法庭 | ✅ |
+| Hellfire Court | 地狱火宫廷 | ✅；召唤火焰与天谴恶魔，神器同名效果沿用；decision=D-C-133 |
 | Hellfire Mortar | 地狱火迫击炮 | ✅ |
 | Hoarfrost Bullet | 白霜弹 | ✅；火炮发射的冰霜碎片，命中后施加脆霜减速 |
 | Hoarfrost Cannonade | 白霜炮击 | ✅；塑造两座自耗式远程冰霜火炮 |
@@ -2019,7 +2041,7 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | Hurl Torchlight | 投掷火炬之光 | ✅；暗影火炬光伤害并强化友方亡灵 |
 | Iceblast | 冰爆 | ✅；冰块撞击后爆炸，一半伤害无视寒冷抗性 |
 | Ignite Poison | 点燃毒素 | ✅ |
-| Ignition | 点火 | ✅ |
+| Ignition | 燃爆 | ✅；在施法者周围的敌人身上引爆火球；decision=D-C-133 |
 | Ill Omen | 凶兆 | ✅ |
 | Infernal Servant | 地狱仆从 | ✅ |
 | Infestation | 虫群侵扰 | ✅ |
@@ -2060,7 +2082,7 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | Metal Splinters | 金属碎片 | ✅ |
 | Might | 强壮 | ✅；法术显示标题，区别于状态/机制域 `Might → 强效` |
 | Might Other | 强壮他人 | ✅；对附近友方施加同类近战伤害增益 |
-| Mindburst | 心智爆发 | ✅ |
+| Mindburst | 心智爆裂 | ✅；法术与魔杖名称共用词根；decision=D-C-133 |
 | Minor Healing | 小型治疗 | ✅；治疗施法者身体所受的少量伤害 |
 | Mislead | 误导术 | ⚠️ 已移除兼容；暂缓术语；恢复时复审 |
 | Momentum Strike | 动量打击 | ✅；借用未来移动能量攻击并令施法者短时无法移动 |
@@ -2091,7 +2113,7 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | Prayer of Brilliance | 聪慧祈祷 | ✅ |
 | Primal Wave | 原初浪潮 | 🆕；召出激流击退目标并留下短时浅水 |
 | Pyroclastic Surge | 火山碎屑涌 | ✅ |
-| Pyrrhic Recollection | 惨胜回忆 | ✅ |
+| Pyrrhic Recollection | 燃忆追思 | ✅；无名氏点燃记忆施法；decision=D-C-133 |
 | Random Effects | 随机效果 | ⚠️ 已移除兼容；暂缓术语；恢复时复审 |
 | Ravenous Swarm | 饥渴蝠群 | 🆕；吸血蝙蝠群啃咬非亡灵并最终使其入睡 |
 | Rearrange the Pieces | 重新布局 | ⚠️ 已移除兼容；暂缓术语；恢复时复审 |
@@ -2108,7 +2130,7 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | Roll | 翻滚 | ✅ |
 | Sacrifice | 献祭 | ⚠️ 已移除兼容；暂缓术语；恢复时复审 |
 | Sandblast | 沙爆 | 📝 |
-| Sap Magic | 削弱魔法 | ✅ |
+| Sap Magic | 法术阻滞 | ✅；玩家施法后短暂无法再施法，怪物施放巫师法术后受到反魔法影响；decision=D-C-133 |
 | Scattershot | 散射术 | ⚠️ 已移除兼容；暂缓术语；恢复时复审 |
 | Scorch | 烧焦 | ✅ |
 | Sculpt Simulacrum | 塑造拟像 | ✅ |
@@ -2119,7 +2141,7 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | Seracfall | 冰塔崩塌 | ✅ |
 | Shaft Self | 自掘竖井 | ✅ 现行能力；同名法术仍为 TAG 34 兼容记录 |
 | Shatter | 粉碎 | ✅ |
-| Shock | 震击 | ✅ |
+| `spell title\|Shock` | 电击术 | ✅；Shock 法术标题及直接引用；decision=D-C-133 |
 | Shred | 撕裂 | ✅ |
 | Shroud of Golubria | 戈卢布里亚之幕 | ⚠️ 已移除兼容；暂缓术语；恢复时复审 |
 | Sigil of Binding | 束缚符文 | ✅ |
@@ -2156,7 +2178,7 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | Stoneskin | 石肤术 | ⚠️ 已移除兼容；暂缓术语；恢复时复审 |
 | Striking | 打击术 | ⚠️ 已移除兼容；暂缓术语；恢复时复审 |
 | Strip Willpower | 剥离意志力 | ✅ |
-| Stunning Burst | 眩晕爆发 | ✅ |
+| Stunning Burst | 麻痹电爆 | ✅；电击可引起短暂麻痹；decision=D-C-133 |
 | Sublimation of Blood | 血液升华 | ✅ |
 | Sunray | 阳光射线 | ⚠️ 已移除兼容；暂缓术语；恢复时复审 |
 | Sure Blade | 精准之刃 | ⚠️ 已移除兼容；暂缓术语；恢复时复审 |
@@ -2179,7 +2201,7 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | Upheaval | 剧变 | ✅ |
 | Vampiric Draining | 吸血术 | ✅ |
 | Vanquished Vanguard | 败军先锋 | 📝 |
-| Vex | 激怒 | ✅ |
+| Vex | 烦乱 | ✅；强迫目标攻击相邻位置；decision=D-C-133 |
 | Virulence | 毒性 | ✅ |
 | Vitrify | 玻璃化 | ✅ |
 | Volatile Blastmotes | 不稳定爆尘 | ✅ |

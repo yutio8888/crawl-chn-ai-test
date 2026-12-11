@@ -1775,7 +1775,7 @@ barrage of energy
 %s灼热射线被打断了。
 %%%%
 %s seems less certain of %s magic.
-%s似乎对%s魔力不那么自信了。
+%s似乎已不能自如地调动%s魔法。
 %%%%
 %s seems to be corroded for longer.
 %s似乎被腐蚀得更久了。
@@ -4825,7 +4825,7 @@ is lit by a halo
 被光环照亮
 %%%%
  is no longer being sapped.
-的魔法不再被削弱。
+的施法不再受阻。
 %%%%
  is no longer berserk.
 不再狂暴。
@@ -8983,7 +8983,7 @@ You are too terrified to wall jump!
 你太惊恐了，无法蹬墙跳！
 %%%%
 You are unable to access your magic!
-你无法调动你的魔法！
+你暂时无法施法！
 %%%%
 You are unable to make a sound!
 你无法发出声音！
@@ -9706,7 +9706,7 @@ You conjure a globe of magical energy.
 你召唤出一个由魔法能量构成的法球。
 %%%%
 You conjure up an array of volatile reagents!
-你召唤出一组不稳定试剂！
+你召唤出一批不稳定的试剂，准备倾射而出！
 %%%%
 You consecrate your suffering and invoke the rites of blood!
 你献祭了自己的痛苦并举行了血之仪式！
@@ -10738,7 +10738,7 @@ You lock target on %s and prepare to deploy your bee.
 你锁定了%s并准备部署你的蜜蜂。
 %%%%
 You lose access to your magic!
-你无法再调动你的魔法！
+法术阻滞使你暂时无法施法！
 %%%%
 The residue of your spell condenses into glimmer.
 你的法术残余凝聚成微光。
@@ -11685,7 +11685,7 @@ Your magical essence is drained by the effort!
 这番努力损耗了你的魔法精华！
 %%%%
 Your magical reserves are too exhausted to conjure more reagents.
-你的法力储备太枯竭，无法召唤更多试剂。
+你的法力不足，无法召唤更多试剂继续倾射。
 %%%%
 Your maw growls hungrily at the sight of %s, but you resist your urges.
 你的吞噬之口在看到%s时饥饿地咆哮起来，但你抵抗住了冲动。
@@ -11781,7 +11781,7 @@ Your projectile teleports!
 你的投射物被传送了！
 %%%%
 Your rain of reagents ends.
-你的试剂之雨结束了。
+你的试剂倾射结束了。
 %%%%
 Your recitation is interrupted.
 你的吟诵被打断了。
@@ -15617,7 +15617,10 @@ Increased hit points
 提升生命值
 %%%%
 Shock
-震击
+电击
+%%%%
+spell title|Shock
+电击术
 %%%%
 Deflect Missiles
 偏转飞弹
@@ -16727,7 +16730,7 @@ Curse of Agony
 痛苦诅咒
 %%%%
 Mindburst
-心智爆发
+心智爆裂
 %%%%
 Death Channel
 死亡通道
@@ -16994,7 +16997,7 @@ Mesmerise
 迷魂
 %%%%
 Hellfire Court
-地狱火法庭
+地狱火宫廷
 %%%%
 Petrifying Cloud
 石化云
@@ -17024,7 +17027,7 @@ Malmutate
 恶性变异
 %%%%
 Gloom
-阴郁
+阴霾
 %%%%
 Beckoning Gale
 招引之风
@@ -17114,7 +17117,7 @@ Call of Chaos
 混沌呼唤
 %%%%
 Sap Magic
-削弱魔法
+法术阻滞
 %%%%
 Major Destruction
 强力毁灭
@@ -17315,7 +17318,7 @@ Poisonous Vapours
 毒气
 %%%%
 Ignition
-点火
+燃爆
 %%%%
 Borgnjor's Vile Clutch
 博格尼尔之邪恶抓握
@@ -17399,7 +17402,7 @@ Pyroclastic Surge
 火山碎屑涌
 %%%%
 Stunning Burst
-眩晕爆发
+麻痹电爆
 %%%%
 Corrupt
 腐化
@@ -17504,7 +17507,7 @@ Magnavolt
 磁暴
 %%%%
 Fulsome Fusillade
-猛烈连射
+试剂倾射
 %%%%
 Rimeblight
 霜疫
@@ -17615,7 +17618,7 @@ Magma Barrage
 岩浆弹幕
 %%%%
 Vex
-激怒
+烦乱
 %%%%
 Ravenous Swarm
 饥渴蝠群
@@ -17654,7 +17657,7 @@ nonexistent spell
 不存在的法术
 %%%%
 Pyrrhic Recollection
-惨胜回忆
+燃忆追思
 %%%%
 Planar Overlay
 位面叠加
@@ -18562,7 +18565,7 @@ Your clear mind protects you.
 你清醒的心智保护了你。
 %%%%
 You are overwhelmed with despair!
-你被沮丧感淹没了！
+你被绝望压得心神烦乱！
 %%%%
 Your divine stamina protects you from sickness!
 你的神圣耐力保护你免受疾病！
@@ -21325,7 +21328,7 @@ very drained
 重度衰竭
 %%%%
 magic-sapped
-魔力枯竭
+施法受阻
 %%%%
 coronas
 光晕
@@ -21411,11 +21414,11 @@ untethered
 chaos-laced
 混沌编织
 %%%%
-vexed
-恼怒
+flag short|vexed
+烦乱
 %%%%
-ablaze
-燃烧
+flag short|ablaze
+燃忆
 %%%%
 bee
 蜜蜂
@@ -21681,11 +21684,11 @@ untethered in space
 interlaced with chaos
 被混沌编织
 %%%%
-lashing out in frustration
-因沮丧而乱打
+flag long|lashing out in frustration
+狂躁乱击
 %%%%
-ablaze with memories
-因回忆而燃烧
+flag long|ablaze with memories
+燃忆施法
 %%%%
 winding a clockwork bee
 正在给发条蜂上发条
@@ -22327,7 +22330,7 @@ You finish digesting your meal.
 你消化完了你的食物。
 %%%%
 You regain access to your magic.
-你恢复了使用魔法的能力。
+你又能施法了。
 %%%%
 You step away from death's doorway.
 你从死亡之门前退开了。
@@ -22366,7 +22369,7 @@ Your infernal gateway subsides.
 你的地狱之门消退了。
 %%%%
 Your magic seems less tainted.
-你的魔法似乎不那么污浊了。
+你感觉施法受到的阻滞减轻了。
 %%%%
 Your noxious spew wanes.
 你喷射有毒污泥的势头减弱了。
@@ -23065,7 +23068,7 @@ explore horizon
 探索边界
 %%%%
 flagged portal
-旗标传送门
+挂旗传送门
 %%%%
 fountain of blood
 鲜血喷泉
@@ -26546,7 +26549,7 @@ Barbed spikes are embedded in your body.
 倒刺尖刺嵌在了你的身体里。
 %%%%
 Casting spells may cause you to lose access to your magic.
-施法可能导致你失去使用魔法的能力。
+施法可能使你暂时无法再施法。
 %%%%
 Even fiends shall kneel before you now.
 即使是恶魔现在也会在你面前下跪。
@@ -26810,7 +26813,7 @@ You are channelling the dead.
 你正在引导死者。
 %%%%
 You are channelling the inexorable grasp of Yredelemnul.
-你正在引导伊莱德莱姆努尔的无情掌控。
+你正在引导伊莱德莱姆努尔无可挣脱的掌控，维持镣铐领域。
 %%%%
 You are chanting a vengeful prayer.
 你正在吟唱复仇祷文。
@@ -26999,7 +27002,7 @@ You are unable to speak a word of chaos.
 你无法说出混沌之语。
 %%%%
 You are unleashing a barrage of alchemical reagents.
-你正在释放一连串炼金试剂。
+你正在向敌人倾射炼金试剂。
 %%%%
 You are untethered in space.
 你在空间中不受束缚。
@@ -30213,7 +30216,7 @@ You are unable to create a polar vortex.
 你无法创造极地漩涡。
 %%%%
 You are vexed.
-你恼怒不已。
+你心神烦乱。
 %%%%
 You feel very devious.
 你感到十分狡诈。
@@ -30546,7 +30549,7 @@ RegenMP+
 法力再生+
 %%%%
 RevGuard
-热机护卫
+暖机护卫
 %%%%
 Ring+
 戒指+
@@ -37147,9 +37150,6 @@ No level %d spells?!?!?!
 Parsing error in key sequence '%s'
 按键序列'%s'解析错误
 %%%%
-Phobia (-%d)
-恐惧症（-%d）
-%%%%
 Pick up %s? ((y)es/(n)o/(a)ll/(m)enu/*?g,/q)
 拾取%s？是（y）/否（n）/全部（a）/菜单（m、*、?、g、,）/取消（q、Esc）
 %%%%
@@ -38949,7 +38949,7 @@ spreading flames
 蔓延火焰
 %%%%
 thick gloom
-浓厚幽暗
+浓重阴霾
 %%%%
 thin mist
 薄雾
@@ -39003,7 +39003,7 @@ smouldering embers
 阴燃余烬
 %%%%
 sparks
-火花
+电火花
 %%%%
 sparse dust
 稀疏尘埃
@@ -40866,7 +40866,7 @@ status|Fungus
 真菌
 %%%%
 status|Fusillade
-齐射
+倾射
 %%%%
 status|Gem (%d)
 宝石(%d)
@@ -40976,8 +40976,11 @@ status|Peek
 status|Petr
 石化中
 %%%%
+status|Phobia
+幽闭
+%%%%
 status|Phobia (-%d)
-恐惧(-%d)
+幽闭(-%d)
 %%%%
 status|Pig
 猪形
@@ -41034,7 +41037,7 @@ status|Ruin
 破灭
 %%%%
 status|Sap
-枯竭
+阻滞
 %%%%
 status|Scarab
 甲虫
@@ -41139,7 +41142,7 @@ status|Vertigo
 头晕
 %%%%
 status|Vexed
-恼怒
+烦乱
 %%%%
 status|Vit
 活力
@@ -41211,13 +41214,13 @@ status|You cannot resist fire.
 你无法抵抗火焰。
 %%%%
 status|You're fully limbered up.
-你已完全热身。
+你已暖机完毕。
 %%%%
 status|You're limbering up.
-你正在热身。
+你正在暖机。
 %%%%
 status|You're starting to limber up.
-你开始热身。
+你开始暖机。
 %%%%
 status|Your actions are hasted.
 你的行动被加速了。
@@ -41325,7 +41328,7 @@ status|enlightened
 启迪
 %%%%
 status|enshackling
-束缚中
+镣铐领域
 %%%%
 status|especially stealthy
 极度潜行
@@ -41340,7 +41343,7 @@ status|finesse-ful
 精准
 %%%%
 status|fire susceptible
-火焰易伤
+无法抗火
 %%%%
 status|fire vulnerable
 火焰易伤
@@ -41424,7 +41427,7 @@ status|lost %s
 迷失%s
 %%%%
 status|magic-sapped
-魔力枯竭
+施法受阻
 %%%%
 status|making a cacophony
 制造杂音
@@ -41562,7 +41565,7 @@ status|radiating poison
 辐射毒素
 %%%%
 status|raining reagents
-倾泻试剂
+正在倾射试剂
 %%%%
 status|reciting
 吟诵中
@@ -41574,10 +41577,10 @@ status|resistant
 抗性
 %%%%
 status|revved
-运转中
+暖机完毕
 %%%%
 status|revving
-加速中
+暖机中
 %%%%
 status|rising
 上升中
@@ -41956,6 +41959,12 @@ topbar status|Pois
 %%%%
 topbar status|Ostracised
 失佑
+%%%%
+topbar status|rF0
+rF0
+%%%%
+topbar status|rF-
+rF-
 %%%%
  (here)
 （此处）
@@ -42675,7 +42684,7 @@ invoked
 ……在睡眠状态下%1$s
 %%%%
 ... while vexed%1$s
-……在恼怒状态下%1$s
+……在烦乱状态下%1$s
 %%%%
 %s (L%d %s)
 %1$s（%2$d级，%3$s）
@@ -43914,10 +43923,10 @@ Both you and the monster are silenced, so you likely won't hear anything.
 你和怪物都处于沉默状态，所以你很可能听不到任何动静。
 %%%%
 Your spells cost less MP as you Rev up. Whenever you cast a spell, you make a melee attack against a random enemy in range.
-你的法术消耗法力随热机等级增加而减少。每当你施法时，你会对范围内的随机敌人进行一次近战攻击。
+你的法术消耗的法力随暖机程度提高而减少。每当你施法时，你会对范围内的随机敌人进行一次近战攻击。
 %%%%
 Your AC increases as you Rev (up to +5) and while fully Revved, your attacks may disarm enemies.
-你的护甲等级会随着热机而增加（最多 +5），完全热机时你的攻击可能缴械敌人。
+你的护甲等级会随着暖机而增加（最多 +5），暖机完毕时你的攻击可能缴械敌人。
 %%%%
 It sometimes fires a blinding ray at enemies whose attacks you dodge.
 它有时会向那些攻击被你闪避的敌人发射致盲光线。
@@ -43993,6 +44002,9 @@ If this monster is a "program bug", then it's recommended that you save your gam
 %%%%
 \nClouds of this kind an adventurer makes will vanish %s once outside their sight.\n
 \n冒险者制造的这类云团一旦离开其视野%s就会消散。\n
+%%%%
+This cloud appeared in earlier versions of Crawl.
+这种云雾曾出现在早期版本中。
 %%%%
 <white>The lance glows brightly as it skewers %s. You feel that it has reached its full power.</white>
 <white>骑枪刺穿%s时发出耀眼的光芒。你感到它已达到了力量的巅峰。</white>
@@ -50207,7 +50219,7 @@ Paralysed by %s for %.2g turns
 被%s麻痹了%.2g回合
 %%%%
 Vexed by %s for %d turns
-因%s而恼怒了%d回合
+因%s而陷入烦乱，持续%d回合
 %%%%
 Offered knowledge of %s by Vehumet.
 获得了维胡梅特传授的%s法术知识。
@@ -50615,10 +50627,10 @@ You feel firmly anchored in space.
 你感觉自己被牢牢地锚定在空间中。
 %%%%
 Your magic feels more tainted.
-你感觉自己的魔法受到了更严重的污染。
+你感觉施法受到的阻滞加重了。
 %%%%
 Your magic feels tainted.
-你感觉自己的魔法受到了污染。
+你感觉施法受阻了。
 %%%%
 %1$s blocks the %2$s with %3$s %4$s... and reflects it back!
 %1$s用%3$s%4$s挡住了%2$s……并将其反射了回去！
@@ -54810,10 +54822,10 @@ warped sight and space for %d monsters
 扭曲了%d只怪物的视野与空间
 %%%%
 chaos laced + vexed %d monster
-以混沌缠绕并激怒了%d只怪物
+以混沌缠绕了%d只怪物，使其陷入烦乱
 %%%%
 chaos laced + vexed %d monsters
-以混沌缠绕并激怒了%d只怪物
+以混沌缠绕了%d只怪物，使其陷入烦乱
 %%%%
 blessing of guardians: %d %s
 守卫之祝福：%d只%s

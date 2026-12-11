@@ -160,7 +160,7 @@ bool SpellRegion::update_alt_text(string &alt)
     const spell_type spell = (spell_type) idx;
     describe_info inf;
     get_spell_desc(spell, inf);
-    alt = process_description(inf);
+    alt = process_description(inf, false);
     return true;
 }
 int SpellRegion::get_max_slots()

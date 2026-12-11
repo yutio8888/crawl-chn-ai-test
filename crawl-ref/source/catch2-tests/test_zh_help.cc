@@ -41,6 +41,7 @@
 #include "bane-data.h"       // bane_data English translation keys
 #include "cloud.h"           // cloud_name_to_type, cloud_type_name
 #include "cloud-type.h"
+#include "colour.h"
 #include "branch.h"          // branch_by_shortname, branches
 #include "branch-type.h"     // NUM_BRANCHES
 #include "religion.h"        // str_to_god, god_name
@@ -1395,6 +1396,14 @@ TEST_CASE("zh-help: status and passive rows agree with their selected titles",
     } entries[] = {
         {LOOKUP_HELP_STATUS, "Jinx", "厄灵"},
         {LOOKUP_HELP_STATUS, "Ruin", "破灭"},
+        {LOOKUP_HELP_STATUS, "Sap", "阻滞"},
+        {LOOKUP_HELP_STATUS, "Fusillade", "倾射"},
+        {LOOKUP_HELP_STATUS, "Rev", "暖机"},
+        {LOOKUP_HELP_STATUS, "Rev+", "暖机+"},
+        {LOOKUP_HELP_STATUS, "Rev*", "暖机*"},
+        {LOOKUP_HELP_STATUS, "Phobia", "幽闭"},
+        {LOOKUP_HELP_STATUS, "Shackles", "镣铐"},
+        {LOOKUP_HELP_STATUS, "Vexed", "烦乱"},
         {LOOKUP_HELP_STATUS, "Ostracised", "神恩隔绝"},
         {LOOKUP_HELP_STATUS, "Destr", "毁灭"},
         {LOOKUP_HELP_STATUS, "Destr+", "毁灭+"},
@@ -1432,6 +1441,121 @@ TEST_CASE("zh-help: status and passive rows agree with their selected titles",
             REQUIRE_FALSE(info.body.str().empty());
             CHECK(info.body.str() == getLongDescription(canonical_key));
         }
+    }
+}
+
+TEST_CASE("Tier B2-a spell lookup keeps English keys and localized titles",
+          "[zh-help][tier-b2a][menu-display]")
+{
+    init_spell_descs();
+    init_spell_name_cache();
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    const bool zh = language == lang_t::ZH;
+    TranslationFixture translation(language, zh ? "zh" : nullptr);
+
+    const struct
+    {
+        spell_type spell;
+        const char* en;
+        const char* zh;
+        const char* partial = nullptr;
+    } spells[] = {
+        {SPELL_SAP_MAGIC, "Sap Magic", "法术阻滞"},
+        {SPELL_STUNNING_BURST, "Stunning Burst", "麻痹电爆", "电爆"},
+        {SPELL_SHOCK, "Shock", "电击术"},
+        {SPELL_MINDBURST, "Mindburst", "心智爆裂"},
+        {SPELL_GLOOM, "Gloom", "阴霾"},
+        {SPELL_HELLFIRE_COURT, "Hellfire Court", "地狱火宫廷"},
+        {SPELL_VEX, "Vex", "烦乱"},
+        {SPELL_PYRRHIC_RECOLLECTION, "Pyrrhic Recollection", "燃忆追思"},
+        {SPELL_IGNITION, "Ignition", "燃爆"},
+        {SPELL_FULSOME_FUSILLADE, "Fulsome Fusillade", "试剂倾射", "倾射"},
+    };
+    for (const auto& entry : spells)
+    {
+        CAPTURE(entry.en, zh);
+        const string key = lowercase_string(entry.en) + " spell";
+        CHECK(string(spell_english_name(entry.spell)) == entry.en);
+        CHECK(spell_by_name(entry.en) == entry.spell);
+        CHECK(string(spell_title(entry.spell)) == (zh ? entry.zh : entry.en));
+
+        const string body = getLongDescription(key);
+        REQUIRE_FALSE(body.empty());
+
+        vector<string> queries = {entry.en};
+        if (zh)
+        {
+            queries.emplace_back(entry.zh);
+            if (entry.partial)
+                queries.emplace_back(entry.partial);
+        }
+        for (const string &query : queries)
+        {
+            CAPTURE(query);
+            const auto keys = lookup_help_matching_keys(LOOKUP_HELP_SPELL, query);
+            const auto found = std::find(keys.begin(), keys.end(), key);
+            REQUIRE(found != keys.end());
+
+            string label, selected_key;
+            const auto info = lookup_help_text_entry_for_test(LOOKUP_HELP_SPELL,
+                                                              *found, label,
+                                                              &selected_key);
+            CHECK(selected_key == key);
+            CHECK(label == (zh ? entry.zh : entry.en));
+            CHECK(info.title == label);
+            CHECK(info.body.str().find(body) != string::npos);
+        }
+    }
+}
+
+TEST_CASE("zh-help: cloud help keeps English keys and localizes selected titles",
+          "[zh-help][tier-b2a][menu-display]")
+{
+    if (str_to_colour("magic", -1, false, true) != ETC_MAGIC)
+        init_element_colours();
+    rng::subgenerator scoped_rng(0x20261211ULL, 0x434c4f5544ULL);
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    const bool zh = language == lang_t::ZH;
+    TranslationFixture translation(language, zh ? "zh" : nullptr);
+
+    const struct
+    {
+        const char* en;
+        const char* zh;
+        const char* en_body;
+        const char* zh_body;
+    } clouds[] = {
+        {"Sparks", "电火花", "A trail of electric sparks.",
+         "一串电火花形成的轨迹"},
+#if TAG_MAJOR_VERSION == 34
+        {"Gloom", "阴霾", "This cloud appeared in earlier versions of Crawl.",
+         "这种云雾曾出现在早期版本中。"},
+#endif
+    };
+    CHECK(lookup_help_type_shortcut(LOOKUP_HELP_CLOUD) == 'L');
+    const auto keys = lookup_help_matching_keys(LOOKUP_HELP_CLOUD, "");
+    for (const auto& entry : clouds)
+    {
+        const string name = lowercase_string(entry.en);
+        const string key = name + " cloud";
+        CAPTURE(key, zh);
+        const auto found = std::find(keys.begin(), keys.end(), key);
+        REQUIRE(found != keys.end());
+
+        string label, selected_key;
+        const auto info = lookup_help_text_entry_for_test(LOOKUP_HELP_CLOUD,
+                                                          *found, label,
+                                                          &selected_key);
+        CHECK(selected_key == key);
+        CHECK(label == (zh ? entry.zh : name));
+        CHECK(info.title == (zh ? entry.zh : entry.en));
+        const string body = getLongDescription(key);
+        const string expected = zh ? entry.zh_body : entry.en_body;
+        CHECK(info.body.str().find(expected) == 0);
+        if (name == "gloom")
+            CHECK(body.empty());
+        else
+            CHECK(body.find(expected) == 0);
     }
 }
 
@@ -1619,9 +1743,8 @@ TEST_CASE_METHOD(ZhTranslationFixture,
     REQUIRE(NUM_LOOKUP_HELP_TYPES == sizeof(english) / sizeof(*english));
     REQUIRE(NUM_LOOKUP_HELP_TYPES == sizeof(chinese) / sizeof(*chinese));
     const auto check_english_queries = [] {
-        // Spell recapping deliberately localizes the returned menu text.
         const auto keys = lookup_help_matching_keys(LOOKUP_HELP_SPELL, "magic dart");
-        const string expected = make_stringf(T_("%s spell"), spell_title(SPELL_MAGIC_DART));
+        const string expected = "magic dart spell";
         CHECK(std::find(keys.begin(), keys.end(), expected) != keys.end());
         CHECK_FALSE(getLongDescription("magic dart spell").empty());
         bool exact = false;
@@ -1645,13 +1768,10 @@ TEST_CASE_METHOD(ZhTranslationFixture,
             CHECK(lookup_help_type_name(lht) == english[i]);
             auto en_keys = lookup_help_matching_keys(lht, ".+");
             std::sort(en_keys.begin(), en_keys.end());
-            // These three recap functions already produce localized display
+            // These two recap functions already produce localized display
             // values. Other query lists retain their canonical English keys.
-            if (lht != LOOKUP_HELP_SPELL && lht != LOOKUP_HELP_ABILITY
-                && lht != LOOKUP_HELP_FEATURE)
-            {
+            if (lht != LOOKUP_HELP_ABILITY && lht != LOOKUP_HELP_FEATURE)
                 CHECK(en_keys == zh_keys);
-            }
             else
                 CHECK(en_keys.size() == zh_keys.size());
         }

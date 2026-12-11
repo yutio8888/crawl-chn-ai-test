@@ -1,7 +1,7 @@
 %%%%
 ablaze with memories monstatus
 
-这个生物暂时获得了施放特定法术的能力。
+这个生物燃烧记忆，暂时获得了施放特定法术的能力。
 一旦受到足够伤害，它将再次失去这些能力。
 %%%%
 about to teleport monstatus
@@ -289,7 +289,7 @@ interlaced with chaos monstatus
 %%%%
 lashing out in frustration monstatus
 
-这个生物被魔法激怒了，每回合被迫攻击一个随机的相邻位置，而不是执行其他动作。
+这个生物受到魔法影响，心神烦乱，每回合被迫攻击一个随机的相邻位置，而不是执行其他动作。
 它更可能攻击有生物的位置而非空格，但会同样毫不犹豫地攻击自己的盟友和敌人。
 %%%%
 lightly drained monstatus
@@ -309,8 +309,8 @@ magic disrupted monstatus
 %%%%
 magic-sapped monstatus
 
-这个生物动用魔法的能力受到了污染。每当它施放法术时，其魔法会被严重打断，
-使其后续施放的法术很可能失败。
+这个生物受到了法术阻滞。每次施法后，它调动魔法的能力都会受到严重干扰，
+再施法时很可能失败。
 %%%%
 marked with the sign of ruin monstatus
 

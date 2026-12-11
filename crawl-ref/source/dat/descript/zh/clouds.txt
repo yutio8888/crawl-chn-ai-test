@@ -167,7 +167,7 @@ blastmotes cloud
 %%%%
 sparks cloud
 
-一道电火花。虽能烘托气氛，却并无危害。
+一串电火花形成的轨迹，只是环境效果，没有危害。
 %%%%
 alcoholic mist cloud
 

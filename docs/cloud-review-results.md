@@ -257,3 +257,10 @@
 覆盖：{"closed_cloud_findings": 10, "conclusions": {"adjust": 25, "defer terminology": 4, "keep": 61}, "current_count": 90, "extra": [], "glossary_sha256": "8a36accf4fc362bf8f103d84ba5d5e6639615274e94d38b16a2d2afe0b0c04cf", "identity_migration": {"cloud_description:frost cloud": "cloud_description:faint frost cloud"}, "missing": [], "reviewed_count": 90}
 
 运行与合并状态由当前批次验证记录提供，本节不预先宣称运行通过。
+
+## 第三批 B2-a 现行云雾显示
+
+| 项目 | 身份与查找键 | 现行显示及说明 |
+|---|---|---|
+| P1-W06 | `CLOUD_ELECTRICITY`，`sparks` / `sparks cloud` | `?/L` 列表和详情均显示“电火花”，说明保留无害轨迹，`dgn.cloud_at` 返回英文名称。 |
+| P1-S05 | `CLOUD_GLOOM`，`gloom` / `thick gloom` | 阴霾 / 浓重阴霾，与同名法术及被阴霾笼罩的消息同根。`?/L` 收录旧版兼容云雾，列表和详情均显示“阴霾”。`gloom cloud` 是由英文云名生成的选中键，英文和中文 TextDB 均无对应正文，详情显示本地化的兼容说明。 |

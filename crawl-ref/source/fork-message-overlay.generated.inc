@@ -7493,7 +7493,7 @@ const catalog_source &generated_monspell_catalog()
                         { {"actor", "actor_ref"}, {"target", "resolved_target"} },
                         { "actor", "target" },
                     {
-                      { sensory_mode::PLAIN, "", false, false, { {"en", "AT", "${actor} fires a burst of electricity at ${target}."}, {"en", "NEXT_TO", "${actor} fires a burst of electricity next to ${target}."}, {"en", "PAST", "${actor} fires a burst of electricity past ${target}."}, {"zh", "AT", "${actor}向${target}射出一阵电流。"}, {"zh", "NEXT_TO", "${actor}朝${target}旁边射出一阵电流。"}, {"zh", "PAST", "${actor}射出一阵电流，从${target}旁边掠过。"} } },
+                      { sensory_mode::PLAIN, "", false, false, { {"en", "AT", "${actor} fires a burst of electricity at ${target}."}, {"en", "NEXT_TO", "${actor} fires a burst of electricity next to ${target}."}, {"en", "PAST", "${actor} fires a burst of electricity past ${target}."}, {"zh", "AT", "${actor}向${target}射出一股电流。"}, {"zh", "NEXT_TO", "${actor}朝${target}旁边射出一股电流。"}, {"zh", "PAST", "${actor}射出一股电流，从${target}旁边掠过。"} } },
                     },
                         {},
                         {  },
