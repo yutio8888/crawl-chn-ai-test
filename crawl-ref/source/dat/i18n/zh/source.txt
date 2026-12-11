@@ -8797,7 +8797,7 @@ You are already a vessel of slaughter!
 你已经是屠戮化身了！
 %%%%
 You are already burning your memories away!
-你的记忆已经在燃烧了！
+你已经在燃耗自己的记忆了！
 %%%%
 You are already engulfed in a heavenly storm!
 你已经被天堂风暴吞没了！
@@ -18460,7 +18460,7 @@ You feel %s sick.
 你感觉%s不适。
 %%%%
 Your divine stamina protects you from miasma!
-你的活力祝福保护你免受瘴气！
+活力祝福让你免受瘴气侵害！
 %%%%
 You dive into the water, extinguishing the flames!
 你浸入水中，火焰熄灭了！
@@ -21535,7 +21535,7 @@ slightly transparent
 略显透明
 %%%%
 sheltered from injuries
-受到庇护
+受到伤害庇护
 %%%%
 incited by Gozag
 被哥萨戈煽动
