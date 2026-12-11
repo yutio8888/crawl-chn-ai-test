@@ -1137,7 +1137,7 @@ Landbreaker natural cast
 %%%%
 Launch Bomblet cast
 
-@The_monster@发射了一枚炸弹。
+@The_monster@发射了一枚小型爆弹。
 %%%%
 Lee's Rapid Deconstruction screaming refraction cast
 

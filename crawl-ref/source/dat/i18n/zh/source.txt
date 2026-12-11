@@ -4690,7 +4690,7 @@ indomitable (%d)
 刚毅（%d）
 %%%%
 infuse magic (%d %s)
-法力灌注（%d %s）
+灌注（%d %s）
 %%%%
 Innate Abilities, Weirdness & Mutations
 先天能力、怪异特征与变异
@@ -9748,7 +9748,7 @@ You continue untransforming.
 你继续解除变形。
 %%%%
 You continue winding your clockwork bee...
-你继续给你的发条蜜蜂上发条……
+你继续给你的发条蜂上发条……
 %%%%
 You convulse!
 你抽搐了！
