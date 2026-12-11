@@ -4212,6 +4212,10 @@ Issue #147 F2: the eight additions/replacements in frozen Chinese `c55cf7f7a5` a
 
 ## Full-content semantic review
 
+### 2026-12-11 P0-03 双向增伤
+
+`name:armour_ego:SPARM_HARM` 现行完整名和紧凑名均为“双向增伤”。`body:egos:harm (harm) armour ego` 与神器铭文同步，描述仍说明造成和承受的伤害都会增加。
+
 ### 2026-11-01 五族正文、生产名称与直接动态说明续审
 前文 v3 卡片为其既有生产边界的规范记录，本节保存本轮新审的逐项语义证据；前文自动生成的 keep 不代表本节全审结论。规范卡片的机器校验只覆盖前文，不能据此声称本节语义或身份集合已通过。
 冻结审查基线 `2059990ecc7c87d868afe899859e032f81c19878`；本批实施基线 `e5413f25ab`。冻结清单内容 SHA-256 `2a0045f1979883c71676e75d1d65856f327b243e45e40afec242da66c05afae7`，清单文件 SHA-256 `a42f154159fdc50e577518644a19de2d53462e61a007e50473cc4f5df70d5b0f`，原始逐卡审查 SHA-256 `e10187d842bd606bc891fcc52d55b334dbbfe3b3eef2d4f246dd68eadaa43c57`。最终术语 SHA-256 `02dced6890bd280bb3d38992968a740c167f8a10c33e9edf0bf0b9eb71c5a96c`。

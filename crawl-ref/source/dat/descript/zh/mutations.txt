@@ -1096,7 +1096,7 @@ maw attack mutation
 %%%%
 meek mutation
 
-你的所有攻击都会变弱，伤害降低，命中率也会略微下降。
+软弱会降低你所有攻击的伤害，并略微降低命中率。
 这个变异每升一级，负面效果都会加重。
 %%%%
 mnemnophage mutation

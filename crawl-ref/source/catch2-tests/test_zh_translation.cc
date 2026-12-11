@@ -2161,11 +2161,11 @@ TEST_CASE_METHOD(ZhTranslationFixture,
     REQUIRE(std::string(spell_title(SPELL_STING)) == "毒刺");
     REQUIRE(std::string(spell_title(SPELL_METAL_SPLINTERS)) == "金属碎片");
     REQUIRE(std::string(spell_title(SPELL_IOOD)) == "毁灭法球");
-    REQUIRE(std::string(spell_title(SPELL_SIGN_OF_RUIN)) == "毁灭印记");
+    REQUIRE(std::string(spell_title(SPELL_SIGN_OF_RUIN)) == "破灭印记");
     REQUIRE(std::string(spell_title(SPELL_SUMMON_UNDEAD)) == "召唤亡灵");
-    REQUIRE(ability_name(ABIL_KIKU_SIGN_OF_RUIN) == "毁灭印记");
+    REQUIRE(ability_name(ABIL_KIKU_SIGN_OF_RUIN) == "破灭印记");
     // The status display remains a separately qualified lowercase lookup.
-    REQUIRE(std::string(C_("status", "sign of ruin")) == "毁灭印记");
+    REQUIRE(std::string(C_("status", "sign of ruin")) == "破灭印记");
     REQUIRE(species::name(SP_POLTERGEIST) == "骚灵");
 }
 
@@ -13796,6 +13796,165 @@ TEST_CASE("Torpor snail display variants share the approved name and English ide
         CHECK(pane.find(name) != string::npos);
         CHECK(pane.find("休眠蜗牛") == string::npos);
     }
+}
+
+TEST_CASE("Tier B1 Harm uses the same name on armour and artefacts",
+          "[zh-translation][tier-b1][item-name]")
+{
+    init_properties();
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    TranslationFixture translation(language, language == lang_t::ZH ? "zh" : nullptr);
+    const bool zh = language == lang_t::ZH;
+
+    item_def scarf;
+    scarf.base_type = OBJ_ARMOUR;
+    scarf.sub_type = ARM_SCARF;
+    scarf.quantity = 1;
+    scarf.flags |= ISFLAG_IDENTIFIED;
+    scarf.brand = SPARM_HARM;
+    CHECK(scarf.name(DESC_PLAIN) == (zh ? "双向增伤之围巾" : "scarf of harm"));
+    CHECK(scarf.name(DESC_PLAIN, true) == (zh ? "围巾 {双向增伤}" : "scarf {Harm}"));
+    CHECK(string(special_armour_type_name_en(SPARM_HARM, false)) == "harm");
+    CHECK(string(special_armour_type_name_en(SPARM_HARM, true)) == "Harm");
+
+    item_def robe;
+    robe.base_type = OBJ_ARMOUR;
+    robe.sub_type = ARM_ROBE;
+    robe.quantity = 1;
+    robe.rnd = 1;
+    robe.pos = coord_def(-1, -1);
+    REQUIRE(make_item_randart(robe, true));
+    for (int prop = 0; prop < ART_PROPERTIES; ++prop)
+        artefact_set_property(robe, static_cast<artefact_prop_type>(prop), 0);
+    artefact_set_property(robe, ARTP_HARM, 1);
+    robe.flags |= ISFLAG_IDENTIFIED;
+    CHECK(artefact_inscription(robe) == (zh ? "双向增伤" : "Harm"));
+}
+
+TEST_CASE("Tier B1 spells and player status lights keep distinct meanings",
+          "[zh-translation][tier-b1][status][topbar-status]")
+{
+#if defined(UNIX) && !defined(__ANDROID__)
+    const string saved_locale = setlocale(LC_CTYPE, nullptr);
+    unwinder restore_locale([&] { setlocale(LC_CTYPE, saved_locale.c_str()); });
+    REQUIRE(ensure_utf8_ctype());
+#endif
+    init_duration_index();
+    init_spell_descs();
+    unwind_var<player> restore_player(you);
+    you = player();
+    you.religion = GOD_MAKHLEB;
+    you.duration[DUR_JINXBITE] = 100;
+    you.duration[DUR_SIGN_OF_RUIN] = 100;
+    you.duration[DUR_GROWING_DESTRUCTION] = 100;
+    you.props[MAKHLEB_ATROCITY_STACKS_KEY] = 1;
+    you.attribute[ATTR_OSTRACISM] = 100;
+
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    TranslationFixture translation(language, language == lang_t::ZH ? "zh" : nullptr);
+    const bool zh = language == lang_t::ZH;
+    CHECK(string(spell_title(SPELL_JINXBITE)) == (zh ? "厄灵之咬" : "Jinxbite"));
+    CHECK(string(spell_title(SPELL_OSTRACISE)) == (zh ? "隔绝神恩" : "Ostracise"));
+    CHECK(string(spell_title(SPELL_SIGN_OF_RUIN))
+          == (zh ? "破灭印记" : "Sign of Ruin"));
+    CHECK(string(spell_english_name(SPELL_JINXBITE)) == "Jinxbite");
+    CHECK(string(spell_english_name(SPELL_OSTRACISE)) == "Ostracise");
+
+    const struct
+    {
+        int status;
+        const char* key;
+        const char* light;
+        const char* topbar;
+    } lights[] = {
+        {DUR_JINXBITE, "Jinx", "厄灵", "厄灵"},
+        {DUR_GROWING_DESTRUCTION, "Destr", "毁灭", "毁灭"},
+        {DUR_SIGN_OF_RUIN, "Ruin", "破灭", "破灭"},
+        {STATUS_OSTRACISM, "Ostracised", "神恩隔绝", "失佑"},
+    };
+    for (const auto& light : lights)
+    {
+        CAPTURE(light.status);
+        status_info info;
+        REQUIRE(fill_status_info(light.status, info));
+        CHECK(info.db_key == light.key);
+        CHECK(status_light_text(light.status, false).tostring()
+              == (zh ? light.light : light.key));
+        const auto topbar = status_light_text(light.status, true);
+        CHECK(topbar.tostring() == (zh ? light.topbar : light.key));
+        if (zh)
+            CHECK(topbar.width() == 4);
+    }
+    status_info info;
+    REQUIRE(fill_status_info(DUR_JINXBITE, info));
+    CHECK(info.short_text == (zh ? "厄灵环绕" : "jinxed"));
+    REQUIRE(fill_status_info(DUR_SIGN_OF_RUIN, info));
+    CHECK(info.short_text == (zh ? "破灭印记" : "sign of ruin"));
+}
+
+TEST_CASE("Tier B1 monster silence flags distinguish three effects",
+          "[zh-translation][tier-b1][monster-status]")
+{
+    init_monsters();
+    unwind_var<game_type> game(crawl_state.type, GAME_TYPE_NORMAL);
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    TranslationFixture translation(language, language == lang_t::ZH ? "zh" : nullptr);
+    const bool zh = language == lang_t::ZH;
+
+    const struct
+    {
+        monster_info_flags flag;
+        const char* short_en;
+        const char* long_en;
+        const char* short_zh;
+        const char* long_zh;
+    } flags[] = {
+        {MB_SILENCING, "silencing", "radiating silence", "沉默场", "散发沉默场"},
+        {MB_MUTE, "mute", "mute", "失声", "失声"},
+        {MB_SILENCE_IMMUNE, "unsilenced", "unaffected by silence",
+         "免疫沉默", "不受沉默影响"},
+    };
+    for (const auto& flag : flags)
+    {
+        CAPTURE(flag.flag);
+        monster_info info(MONS_HOUND);
+        info.mb.reset();
+        info.mb.set(flag.flag);
+        const auto descriptors = get_monster_status_descriptors(info);
+        REQUIRE(descriptors.size() == 1);
+        CHECK(descriptors.front().key == string(flag.long_en) + " monstatus");
+        CHECK(descriptors.front().description == (zh ? flag.long_zh : flag.long_en));
+        CHECK_FALSE(get_monster_status_descriptions(info).tostring().empty());
+        const vector<monster_info> monsters{info, info};
+        for (const int count : {1, 2})
+        {
+            string pane;
+            mons_conditions_string(pane, monsters, 0, count, false);
+            CHECK(pane == string(" (") + (zh ? flag.short_zh : flag.short_en) + ")");
+        }
+    }
+}
+
+TEST_CASE("Tier B1 ophan and mutation displays preserve their English identities",
+          "[zh-translation][tier-b1]")
+{
+    init_monsters();
+    init_mut_index();
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    TranslationFixture translation(language, language == lang_t::ZH ? "zh" : nullptr);
+    const bool zh = language == lang_t::ZH;
+
+    const monster_info info(MONS_OPHAN);
+    CHECK(info.db_name() == "ophan");
+    CHECK(mons_type_name(MONS_OPHAN, DESC_PLAIN) == (zh ? "座天使" : "ophan"));
+    CHECK(info.common_name(DESC_A) == (zh ? "座天使" : "an ophan"));
+    CHECK(info.common_name(DESC_THE) == (zh ? "座天使" : "the ophan"));
+    CHECK(info.pluralised_name() == (zh ? "座天使" : "ophanim"));
+
+    CHECK(string(mutation_name(MUT_MEEK)) == (zh ? "软弱" : "meek"));
+    CHECK(string(mutation_name(MUT_COWARDICE)) == (zh ? "懦弱" : "cowardly"));
+    CHECK(string(mutation_name_en(MUT_MEEK)) == "meek");
+    CHECK(string(mutation_name_en(MUT_COWARDICE)) == "cowardly");
 }
 
 TEST_CASE("Mannequin kill names localize the complete modifier template",

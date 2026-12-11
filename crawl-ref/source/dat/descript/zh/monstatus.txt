@@ -314,7 +314,7 @@ magic-sapped monstatus
 %%%%
 marked with the sign of ruin monstatus
 
-这个生物被诅咒为注定的衰败与毁灭。每当其受到近战攻击伤害时，
+破灭印记使这个生物注定衰败崩解。每当其受到近战攻击伤害时，
 将陷入重度衰竭，并且被减速、虚弱或致盲。
 %%%%
 mesmerising monstatus
@@ -345,7 +345,7 @@ more vulnerable to poison monstatus
 %%%%
 mute monstatus
 
-这个生物被辛的力量永久地沉默了。这将阻止该生物发出的一切噪音，
+辛的力量使这个生物永久失声。这将阻止该生物发出的一切噪音，
 包括大多数生物施法所需的发声。
 %%%%
 not watching you monstatus
@@ -393,7 +393,7 @@ poisoned monstatus
 %%%%
 radiating silence monstatus
 
-这个生物被一圈不自然的沉默力场环绕，力场内消除所有噪音，
+这个生物散发着一圈不自然的沉默场，场内一切声音都会消失，
 阻止许多生物（包括你）阅读卷轴、施法或祈求神助所需的发声。
 
 如果此效果是由法术引起的，力场范围会随时间缩小。
@@ -604,7 +604,7 @@ unable to translocate monstatus
 %%%%
 unaffected by silence monstatus
 
-尽管被不自然的沉默力场吞没，这个生物的魔法不需要发声，因此不受影响。
+这个生物的魔法无需发声，即使身处不自然的沉默场中也能施法。
 %%%%
 unrewarding monstatus
 
