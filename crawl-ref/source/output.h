@@ -46,4 +46,7 @@ vector<string> player_passive_effects();
 
 void print_overview_screen();
 
+vector<formatted_string> get_overview_resistances(vector<char> &equip_chars,
+                                                  int sw);
+
 string dump_overview_screen();

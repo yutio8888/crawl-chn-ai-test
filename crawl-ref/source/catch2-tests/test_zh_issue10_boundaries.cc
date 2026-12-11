@@ -5482,3 +5482,237 @@ TEST_CASE("sync regression: gnoll distributed training stops after the last skil
     CHECK(you.training[SK_FIGHTING] == 0);
     CHECK(you.skill_points_available < 5000);
 }
+
+namespace
+{
+struct overview_world : issue10_world
+{
+#if defined(UNIX) && !defined(__ANDROID__)
+    const string saved_locale = setlocale(LC_CTYPE, nullptr);
+    unwinder restore_locale{[this] { setlocale(LC_CTYPE, saved_locale.c_str()); }};
+#endif
+
+    overview_world()
+    {
+#if defined(UNIX) && !defined(__ANDROID__)
+        REQUIRE(ensure_utf8_ctype());
+#endif
+        you.base_stats.init(10);
+        you.experience_level = 1;
+        init_duration_index();
+    }
+};
+
+const artefact_prop_type overview_affixes[] = {
+    ARTP_HARM, ARTP_RAMPAGING, ARTP_ACROBAT, ARTP_CLARITY,
+    ARTP_MANA_REGENERATION, ARTP_RCORR, ARTP_SEE_INVISIBLE, ARTP_REGENERATION,
+};
+
+void equip_overview_item(int index, equipment_slot slot, object_class_type base,
+                         int subtype, const string &name, int affix_count,
+                         bool melded = false)
+{
+    item_def &item = you.inv[index];
+    item.base_type = base;
+    item.sub_type = subtype;
+    item.quantity = 1;
+    item.link = index;
+    item.flags = ISFLAG_IDENTIFIED | ISFLAG_RANDART;
+    set_artefact_name(item, name);
+    CrawlVector &props = item.props[ARTEFACT_PROPS_KEY].new_vector(SV_SHORT);
+    props.resize(ART_PROPERTIES);
+    props.set_max_size(ART_PROPERTIES);
+    for (vec_size i = 0; i < ART_PROPERTIES; ++i)
+        props[i].get_short() = 0;
+    for (int i = 0; i < affix_count; ++i)
+        artefact_set_property(item, overview_affixes[i], 1);
+    you.equipment.items.emplace_back(index, slot, melded, false, false);
+    you.equipment.update();
+    // Keep the equipment rows contiguous so any extra row is a continuation.
+    you.equipment.num_slots.init(0);
+    for (const auto &entry : you.equipment.items)
+        ++you.equipment.num_slots[entry.slot];
+}
+
+void check_overview_utf8(const string &text)
+{
+    string round_trip;
+    const char *p = text.c_str();
+    char32_t c;
+    while (const int bytes = utf8towc(&c, p))
+    {
+        char encoded[4];
+        round_trip.append(encoded, wctoutf8(encoded, c));
+        p += bytes;
+    }
+    CHECK(round_trip == text);
+}
+
+// Reassemble the equipment text, ignoring the spaces consumed by word wrapping.
+// The resistance column can contain CJK, so translate column 29 to a byte offset.
+string overview_item_text(const vector<formatted_string> &lines, size_t first,
+                          size_t last, char hotkey, int colour = LIGHTGREY)
+{
+    REQUIRE(first < last);
+    REQUIRE(last <= lines.size());
+    string result;
+    for (size_t i = first; i < last; ++i)
+    {
+        const auto &line = lines[i];
+        const string text = line.tostring();
+        CAPTURE(i, text);
+        check_overview_utf8(text);
+        const formatted_string left = line.chop(28);
+        REQUIRE(left.width() == 28);
+        const string prefix = left.tostring();
+        CHECK(ends_with(prefix, i == first ? string(1, hotkey) + " - " : "    "));
+        const string body = text.substr(prefix.size());
+        REQUIRE_FALSE(body.empty());
+        CHECK(body.front() != ' ');
+        CHECK(body.find("</") == string::npos);
+        CHECK(body.find("ERROR") == string::npos);
+        size_t offset = 0;
+        int foreground = LIGHTGREY;
+        for (const auto &op : line.ops)
+        {
+            if (op.type == FSOP_COLOUR)
+                foreground = op.colour;
+            else if (op.type == FSOP_TEXT)
+            {
+                offset += op.text.size();
+                if (offset > prefix.size())
+                    CHECK(foreground == colour);
+            }
+        }
+        result += replace_all(body, " ", "");
+    }
+    return result;
+}
+
+size_t overview_item_row(const vector<formatted_string> &lines, char hotkey)
+{
+    const string prefix = string(1, hotkey) + " - ";
+    for (size_t i = 0; i < lines.size(); ++i)
+    {
+        if (ends_with(lines[i].chop(28).tostring(), prefix))
+            return i;
+    }
+    FAIL("Equipment hotkey is missing from column 25");
+    return lines.size();
+}
+}
+
+TEST_CASE("overview preserves long Chinese randarts and bound jewellery at 80 columns",
+          "[zh-translation][overview-wrap]")
+{
+    ZhTranslationFixture language;
+    overview_world world;
+    unwind_var<bool> show_percent(Options.show_resist_percent, true);
+    unwind_var<vector<colour_mapping>> colours(
+        Options.menu_colour_mappings, {colour_mapping("resists:lightgreen:.*")});
+    you.religion = GOD_ASHENZARI;
+    equip_overview_item(0, SLOT_BODY_ARMOUR, OBJ_ARMOUR, ARM_PLATE_ARMOUR,
+                        "流过夜幕的星河与徘徊在极地冰原上的漫长暮光", 8);
+    equip_overview_item(1, SLOT_AMULET, OBJ_JEWELLERY, AMU_REFLECTION,
+                        "在遥远群山深处回响不息的钟声与沉入深海的倒影", 8, true);
+    you.inv[1].flags |= ISFLAG_CURSED;
+
+    const string armour = you.inv[0].name(DESC_PLAIN, true);
+    const string amulet = you.inv[1].name(DESC_PLAIN, true);
+    REQUIRE(strwidth(armour) > 90);
+    REQUIRE(strwidth(amulet) > 90);
+    REQUIRE(split_string(" ", artefact_inscription(you.inv[0])).size() == 8);
+    REQUIRE(ends_with(armour, "}"));
+    REQUIRE(ends_with(amulet, "} （已束缚）"));
+
+    vector<char> hotkeys;
+    const auto lines = get_overview_resistances(hotkeys, 80);
+    CHECK(hotkeys == vector<char>{'a', 'b'});
+    for (const auto &line : lines)
+        CHECK(line.width() <= 80);
+
+    const size_t first = overview_item_row(lines, 'a');
+    const size_t second = overview_item_row(lines, 'b');
+    REQUIRE(second > first + 1);
+    CHECK(overview_item_text(lines, first, second, 'a', LIGHTGREEN)
+          == replace_all(armour, " ", ""));
+
+    const string melded = string(T_("melded ")) + amulet;
+    size_t end = second;
+    const string expected = replace_all(melded, " ", "");
+    while (end < lines.size() && lines[end].width() > 28)
+        ++end;
+    REQUIRE(end > second + 1);
+    CHECK(overview_item_text(lines, second, end, 'b', DARKGREY) == expected);
+    CHECK(lines[second].tostring().find("b - 融入") != string::npos);
+    CHECK(lines[second].width() >= 78);
+}
+
+TEST_CASE("overview wraps unspaced CJK safely and displays literal inscription tags",
+          "[zh-translation][overview-wrap]")
+{
+    ZhTranslationFixture language;
+    overview_world world;
+    unwind_var<bool> show_percent(Options.show_resist_percent, true);
+    unwind_var<vector<colour_mapping>> colours(Options.menu_colour_mappings, {});
+    string name;
+    for (int i = 0; i < 40; ++i)
+        name += "长名";
+    equip_overview_item(0, SLOT_BODY_ARMOUR, OBJ_ARMOUR, ARM_ROBE, name, 0);
+    you.inv[0].inscription = "<foo>";
+    equip_overview_item(1, SLOT_AMULET, OBJ_JEWELLERY, AMU_REFLECTION, "短名", 0);
+
+    vector<char> hotkeys;
+    const auto lines = get_overview_resistances(hotkeys, 80);
+    const size_t first = overview_item_row(lines, 'a');
+    const size_t second = overview_item_row(lines, 'b');
+    REQUIRE(second > first + 2);
+    for (const auto &line : lines)
+        CHECK(line.width() <= 80);
+    const string rendered = overview_item_text(lines, first, second, 'a');
+    CHECK(rendered.find("<foo>") != string::npos);
+    CHECK(rendered == replace_all(you.inv[0].name(DESC_PLAIN, true), " ", ""));
+}
+
+TEST_CASE("overview gives wide terminals more space and preserves bilingual morgue lines",
+          "[zh-translation][overview-wrap]")
+{
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    TranslationFixture translation(language, language == lang_t::ZH ? "zh" : nullptr);
+    overview_world world;
+    unwind_var<bool> show_percent(Options.show_resist_percent, true);
+    unwind_var<maybe_bool> show_gift(Options.show_god_gift, true);
+    unwind_var<vector<colour_mapping>> colours(Options.menu_colour_mappings, {});
+    equip_overview_item(0, SLOT_BODY_ARMOUR, OBJ_ARMOUR, ARM_PLATE_ARMOUR,
+                        language == lang_t::ZH ? "流过群山的星光" : "Falling Stars", 7);
+    equip_overview_item(1, SLOT_AMULET, OBJ_JEWELLERY, AMU_REFLECTION,
+                        "Echo", 0);
+    you.inv[0].orig_monnum = -GOD_OKAWARU;
+    const string long_name = you.inv[0].name(DESC_PLAIN, true);
+    const string short_name = you.inv[1].name(DESC_PLAIN, true);
+    REQUIRE(strwidth(long_name) > 52);
+    REQUIRE(strwidth(long_name) <= 82);
+    REQUIRE(strwidth(short_name) <= 52);
+    REQUIRE(split_string(" ", artefact_inscription(you.inv[0])).size() == 7);
+
+    vector<char> hotkeys;
+    const auto narrow = get_overview_resistances(hotkeys, 80);
+    const size_t start = overview_item_row(narrow, 'a');
+    const size_t next = overview_item_row(narrow, 'b');
+    REQUIRE(next > start + 1);
+    CHECK(overview_item_text(narrow, start, next, 'a') == replace_all(long_name, " ", ""));
+    CHECK(ends_with(narrow[next].tostring(), "b - " + short_name));
+
+    hotkeys.clear();
+    const auto wide = get_overview_resistances(hotkeys, 110);
+    const size_t wide_start = overview_item_row(wide, 'a');
+    const size_t wide_next = overview_item_row(wide, 'b');
+    CHECK(wide_next == wide_start + 1);
+    CHECK(ends_with(wide[wide_start].tostring(), "a - " + long_name));
+    for (const auto &line : wide)
+        CHECK(line.width() <= 110);
+
+    const string morgue = dump_overview_screen();
+    CHECK(morgue.find("a - " + long_name + "\n"
+                     + wide[wide_next].tostring() + "\n") != string::npos);
+}

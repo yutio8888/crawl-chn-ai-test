@@ -4622,6 +4622,7 @@ command_type describe_item_popup(const item_def &item,
 #endif
 
     auto title = make_shared<Text>(name);
+    title->set_wrap_text(true);
     title->set_margin_for_sdl(0, 0, 0, 10);
     title_hbox->add_child(std::move(title));
 
