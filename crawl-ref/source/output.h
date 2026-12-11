@@ -5,6 +5,7 @@
 
 #pragma once
 
+class formatted_string;
 struct item_def;
 
 #ifdef DGL_SIMPLE_MESSAGING
@@ -21,6 +22,7 @@ void print_stats_level();
 void draw_border();
 
 int wielded_weapon_colour(const item_def &weapon);
+formatted_string status_light_text(int status, bool top_bar);
 
 #ifndef USE_TILE_LOCAL
 void smallterm_warning();

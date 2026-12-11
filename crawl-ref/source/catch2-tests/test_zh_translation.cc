@@ -12167,8 +12167,13 @@ TEST_CASE("divine rereview: real deck summaries use bare categories and locale s
 }
 
 TEST_CASE("Tier A status lights localize before adding countdowns",
-          "[zh-translation][tier-a][status]")
+          "[zh-translation][tier-a][status][topbar-status]")
 {
+#if defined(UNIX) && !defined(__ANDROID__)
+    const string saved_locale = setlocale(LC_CTYPE, nullptr);
+    unwinder restore_locale([&] { setlocale(LC_CTYPE, saved_locale.c_str()); });
+    REQUIRE(ensure_utf8_ctype());
+#endif
     init_properties();
     init_duration_index();
     init_monsters();
@@ -12194,11 +12199,16 @@ TEST_CASE("Tier A status lights localize before adding countdowns",
         CAPTURE(status, key);
         CHECK(info.db_key == key);
         CHECK(info.light_text == (zh ? translated : en));
+        CHECK(status_light_text(status, false).tostring() == (zh ? translated : en));
+        CHECK(status_light_text(status, true).tostring() == (zh ? translated : en));
         return info;
     };
 
     you.duration[DUR_STICKY_FLAME] = 10;
     you.props[STICKY_FLAME_POWER_KEY] = 7;
+    // A previous fallback-enabled lookup must not populate the exact lookup.
+    CHECK(string(i18n_source_lookup("topbar status", "Fire"))
+          == (zh ? "火焰" : "Fire"));
     check_light(DUR_STICKY_FLAME, "Fire", "Fire", "着火");
     you.props[STICKY_FLAME_POWER_KEY] = 8;
     check_light(DUR_STICKY_FLAME, "Fire+", "Fire+", "着火+");
@@ -12235,6 +12245,10 @@ TEST_CASE("Tier A status lights localize before adding countdowns",
     you.attribute[ATTR_CHANNEL_DURATION] = 3;
     you.attribute[ATTR_CHANNELLED_SPELL] = SPELL_FLAME_WAVE;
     check_light(STATUS_CHANNELLING_SPELL, "Wave", "Wave++", "火焰波++");
+    CHECK(string(i18n_source_lookup("topbar status", "Wave"))
+          == (zh ? "波" : "Wave"));
+    you.attribute[ATTR_CHANNELLED_SPELL] = SPELL_SEARING_RAY;
+    check_light(STATUS_CHANNELLING_SPELL, "Ray", "Ray++", "射线++");
     you.attribute[ATTR_CHANNELLED_SPELL] = SPELL_CLOCKWORK_BEE;
     check_light(STATUS_CHANNELLING_SPELL, "Winding", "Winding..", "上弦..");
 
@@ -12267,6 +12281,52 @@ TEST_CASE("Issue 237 simultaneous speed effects retain display and identity",
     REQUIRE(fill_status_info(STATUS_SPEED, info));
     CHECK(info.db_key == "Fast+Slow");
     CHECK(info.light_text == (language == lang_t::ZH ? "加速+减速" : "Fast+Slow"));
+#if defined(UNIX) && !defined(__ANDROID__)
+    const string saved_locale = setlocale(LC_CTYPE, nullptr);
+    unwinder restore_locale([&] { setlocale(LC_CTYPE, saved_locale.c_str()); });
+    REQUIRE(ensure_utf8_ctype());
+#endif
+    CHECK(status_light_text(STATUS_SPEED, true).tostring()
+          == (language == lang_t::ZH ? "速缓" : "Fast+Slow"));
+}
+
+TEST_CASE("Lua unarmed ego names are canonical in both display languages",
+          "[zh-translation][tier-a][lua-unarmed-ego]")
+{
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    TranslationFixture display(language, language == lang_t::ZH ? "zh" : nullptr);
+    unwind_var<transformation> restore_form(you.form);
+    const struct
+    {
+        transformation form;
+        const char* full;
+        const char* terse;
+    } cases[] = {
+        {transformation::jelly, "acid", "acid"},
+        {transformation::storm, "electrocution", "elec"},
+        {transformation::none, nullptr, nullptr},
+    };
+    lua_State* ls = clua.state();
+    for (const auto& entry : cases)
+    {
+        you.form = entry.form;
+        CAPTURE(language, entry.form);
+        lua_stack_cleaner restore_stack(ls);
+        REQUIRE(clua.execstring("return you.unarmed_ego(), you.unarmed_ego(true), "
+                                "you.unarmed_ego(false)", "unarmed-ego", 3) == 0);
+        const char* expected[] = {entry.full, entry.terse, entry.full};
+        for (int i = 0; i < 3; ++i)
+        {
+            const int index = i - 3;
+            if (expected[i])
+            {
+                REQUIRE(lua_type(ls, index) == LUA_TSTRING);
+                CHECK(string(lua_tostring(ls, index)) == expected[i]);
+            }
+            else
+                CHECK(lua_isnil(ls, index));
+        }
+    }
 }
 
 TEST_CASE("Issue 237 compact item properties preserve resistance levels",

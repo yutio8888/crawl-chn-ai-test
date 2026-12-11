@@ -1132,7 +1132,7 @@ Werewolf status
 %%%%
 Winding status
 
-你正在上紧你的发条蜜蜂。在完全上紧发条之前它无法攻击目标。
+你正在上紧你的发条蜂。在完全上紧发条之前它无法攻击目标。
 %%%%
 Winding. status
 

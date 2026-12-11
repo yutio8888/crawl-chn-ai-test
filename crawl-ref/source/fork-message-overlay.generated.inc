@@ -4767,7 +4767,7 @@ const catalog_source &generated_monspell_catalog()
                         { {"actor", "actor_ref"} },
                         { "actor" },
                     {
-                      { sensory_mode::PLAIN, "", false, false, { {"en", "NONE", "${actor} launches a bomblet."}, {"zh", "NONE", "${actor}发射一枚小型炸弹。"} } },
+                      { sensory_mode::PLAIN, "", false, false, { {"en", "NONE", "${actor} launches a bomblet."}, {"zh", "NONE", "${actor}发射一枚小型爆弹。"} } },
                     },
                         {},
                         {  },

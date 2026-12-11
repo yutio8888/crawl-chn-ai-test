@@ -1580,7 +1580,7 @@ def unrand_rows(db, source_db, base_db, base_source_db, review_base):
         "hana's scimitar", "ice dragon arcanist's scales",
         'lance "wyrmbane"',  # D-B-023: approved lance terminology.
         'morningstar "eos"',
-        'pair of quick blades "gyre" and "gimble"',  # D-C-120: name order.
+        'pair of quick blades "gyre" and "gimble"',  # P1-A12: name order.
         "partisan of prune", "staff of five virtues",
         "stagehand's sword", "swamp witch's dragon scales", "sword of cerebov",
     }
@@ -1591,7 +1591,6 @@ def unrand_rows(db, source_db, base_db, base_source_db, review_base):
         )
     adjust_names = {
         "partisan of prune", 'morningstar "eos"', 'lance "wyrmbane"',
-        'pair of quick blades "gyre" and "gimble"',
     }
 
     rows = []
