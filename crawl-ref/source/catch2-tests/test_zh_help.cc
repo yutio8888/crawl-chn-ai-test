@@ -46,6 +46,8 @@
 #include "branch-type.h"     // NUM_BRANCHES
 #include "religion.h"        // str_to_god, god_name
 #include "god-type.h"        // GOD_NO_GOD, NUM_GODS
+#include "god-menu.h"
+#include "god-abil.h"
 #include "mon-util.h"        // get_monster_by_name, init_monsters
 #include "monster-type.h"
 #include "item-name.h"       // item_kind_by_name
@@ -59,6 +61,8 @@
 #include "stringutil.h"      // strip_suffix
 #include "positional_format.h" // make_stringf_p
 #include "unicode.h"         // utf8towc
+#include "pattern.h"
+#include "random.h"
 #include "options.h"         // Options.language
 #include "lang-t.h"          // lang_t
 #include "lookup-help.h"     // lookup_help_type_name, NUM_LOOKUP_HELP_TYPES
@@ -1768,9 +1772,9 @@ TEST_CASE_METHOD(ZhTranslationFixture,
             CHECK(lookup_help_type_name(lht) == english[i]);
             auto en_keys = lookup_help_matching_keys(lht, ".+");
             std::sort(en_keys.begin(), en_keys.end());
-            // These two recap functions already produce localized display
+            // The feature recap can produce localized display
             // values. Other query lists retain their canonical English keys.
-            if (lht != LOOKUP_HELP_ABILITY && lht != LOOKUP_HELP_FEATURE)
+            if (lht != LOOKUP_HELP_FEATURE)
                 CHECK(en_keys == zh_keys);
             else
                 CHECK(en_keys.size() == zh_keys.size());
@@ -1993,5 +1997,191 @@ TEST_CASE("WebTiles: zero-stat status keeps an English key and current display l
             else
                 CHECK(info.short_text != info.short_db_key);
         }
+    }
+}
+
+TEST_CASE("Tier B2b ability lookup resolves localized labels to English identities",
+          "[zh-help][tier-b2b][ability]")
+{
+    init_mut_index();
+    init_sac_index();
+    unwind_var<player> restore_player(you, player());
+    you.species = SP_HUMAN;
+
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    const bool zh = language == lang_t::ZH;
+    TranslationFixture translation(language, zh ? "zh" : nullptr);
+    const struct
+    {
+        ability_type ability;
+        const char *en;
+        const char *zh;
+    } abilities[] = {
+        {ABIL_CHEIBRIADOS_TIME_BEND, "Bend Time", "延缓时间"},
+        {ABIL_CHEIBRIADOS_DISTORTION, "Temporal Distortion", "时间扭曲"},
+        {ABIL_ZIN_VITALISATION, "Vitalisation", "活力祝福"},
+        {ABIL_OKAWARU_FINESSE, "Finesse", "疾速战技"},
+        {ABIL_CHEIBRIADOS_SLOUCH, "Slouch", "怠慢惩戒"},
+        {ABIL_CHEIBRIADOS_TIME_STEP, "Step From Time", "跳脱时间"},
+        {ABIL_QAZLAL_ELEMENTAL_FORCE, "Elemental Force", "元素大军"},
+        {ABIL_NEMELEX_DRAW_STACK, "Draw Stack", "抽牌堆"},
+        {ABIL_RU_SACRIFICE_NIMBLENESS, "Sacrifice Nimbleness", "献祭灵巧"},
+        {ABIL_RU_SACRIFICE_ARTIFICE, "Sacrifice Artifice", "献祭器物"},
+        {ABIL_RU_DRAW_OUT_POWER, "Draw Out Power", "激发潜能"},
+        {ABIL_HEPLIAKLQANA_TRANSFERENCE, "Transference", "移形换位"},
+        {ABIL_HEPLIAKLQANA_IDEALISE, "Idealise", "理想重塑"},
+        {ABIL_JIYVA_SLIMIFY, "Slimify", "黏液化"},
+        {ABIL_WU_JIAN_SERPENTS_LASH, "Serpent's Lash", "灵蛇疾闪"},
+        {ABIL_CACOPHONY, "Cacophony", "喧嚣袭敌"},
+        {ABIL_ENKINDLE, "Enkindle", "燃魂"},
+        {ABIL_MAKHLEB_VESSEL_OF_SLAUGHTER, "Vessel of Slaughter", "屠戮化身"},
+        {ABIL_DITHMENOS_PRIMORDIAL_NIGHTFALL, "Primordial Nightfall", "原初夜幕"},
+        {ABIL_SPIDER_JUMP, "Jump", "跳跃"},
+        {ABIL_WU_JIAN_WALLJUMP, "Wall Jump", "蹬墙跳"},
+    };
+    for (const auto& row : abilities)
+    {
+        CAPTURE(row.en, zh);
+        CHECK(ability_name(row.ability, true) == row.en);
+        const string display = zh ? row.zh : row.en;
+        CHECK(ability_name(row.ability) == display);
+        const string key = lowercase_string(row.en) + " ability";
+        for (const string &query : {string(row.en), display})
+        {
+            const auto keys = lookup_help_matching_keys(LOOKUP_HELP_ABILITY,
+                                                        "^" + query + "$");
+            // English keys include the suffix, so also exercise a plain query.
+            const auto matches = lookup_help_matching_keys(LOOKUP_HELP_ABILITY, query);
+            CHECK(count(matches.begin(), matches.end(), key) == 1);
+            if (zh && query == display)
+                CHECK(count(keys.begin(), keys.end(), key) == 1);
+        }
+        string label, selected;
+        if (row.ability == ABIL_NEMELEX_DRAW_STACK)
+            REQUIRE_FALSE(you.props.exists(NEMELEX_STACK_KEY));
+        const auto info = lookup_help_text_entry_for_test(LOOKUP_HELP_ABILITY, key,
+                                                         label, &selected);
+        CHECK(selected == key);
+        CHECK(label == display);
+        CHECK(info.title == label);
+        if (row.ability == ABIL_NEMELEX_DRAW_STACK)
+        {
+            CHECK_FALSE(you.props.exists(NEMELEX_STACK_KEY));
+            CHECK(info.body.str().find(zh ? "牌堆" : "stacked deck") != string::npos);
+        }
+        else
+        {
+            const string body = getLongDescription(key);
+            REQUIRE_FALSE(body.empty());
+            CHECK(info.body.str().find(body) != string::npos);
+        }
+    }
+    if (zh)
+    {
+        CHECK(lookup_help_matching_keys(LOOKUP_HELP_ABILITY, "^蹬墙跳$")
+              == vector<string>{"wall jump ability"});
+    }
+}
+
+TEST_CASE("Tier B2b status and god lookup preserve TextDB keys",
+          "[zh-help][tier-b2b][menu-display]")
+{
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    const bool zh = language == lang_t::ZH;
+    TranslationFixture translation(language, zh ? "zh" : nullptr);
+    for (const auto& row : {
+            pair<const char*, const char*>{"Finesse", "神速"},
+            {"Lash", "疾闪"}, {"Cacophony", "喧嚣"}, {"Enkindled", "燃魂"},
+            {"Slime", "黏液化"}, {"Slimifying", "黏液化中"}, {"Nightfall", "原初夜幕"}})
+    {
+        CAPTURE(row.first, zh);
+        const string key = lowercase_string(row.first) + " status";
+        const string display = zh ? row.second : row.first;
+        const auto matches = lookup_help_matching_keys(LOOKUP_HELP_STATUS, display);
+        REQUIRE(count(matches.begin(), matches.end(), key) == 1);
+
+        string label, selected;
+        const auto info = lookup_help_text_entry_for_test(LOOKUP_HELP_STATUS, key,
+                                                         label, &selected);
+        CHECK(selected == key);
+        CHECK(label == display);
+        CHECK(info.title == label);
+        REQUIRE_FALSE(info.body.str().empty());
+        CHECK(info.body.str() == getLongDescription(key));
+        if (zh && key == "slime status")
+            CHECK(info.body.str().find("武器或双拳") != string::npos);
+        if (zh && key == "slimifying status")
+            CHECK(info.body.str().find("身体正慢慢黏液化") != string::npos);
+    }
+
+    const auto keys = lookup_help_matching_keys(LOOKUP_HELP_GOD, "");
+    for (const auto& row : {pair<god_type, const char*>{GOD_FEDHAS, "费德哈·马达什"},
+                            {GOD_XOM, "混沌古神佐姆"}})
+    {
+        const string key = _god_name_en(row.first);
+        REQUIRE(count(keys.begin(), keys.end(), key) == 1);
+        const string expected = zh ? row.second
+                                : row.first == GOD_FEDHAS ? "Fedhas Madash"
+                                                          : "Xom the Elder Chaos God";
+        // Xom has several weighted display names. Use a fixed RNG stream
+        // and visit the production details until the Elder variant is drawn.
+        rng::subgenerator title_rng(0x584F4DULL, 0x5449544C45ULL);
+        string label, selected;
+        auto info = lookup_help_text_entry_for_test(LOOKUP_HELP_GOD, key,
+                                                   label, &selected);
+        if (row.first == GOD_XOM)
+        {
+            for (int i = 0; i < 2048 && info.title != expected; ++i)
+            {
+                info = lookup_help_text_entry_for_test(LOOKUP_HELP_GOD, key,
+                                                       label, &selected);
+            }
+        }
+        CHECK(selected == key);
+        CHECK(label == god_name(row.first));
+        CHECK(info.title == expected);
+        const GodMenuEntry entry(row.first);
+        CHECK(entry.matches_filter(text_pattern(expected, true)));
+        REQUIRE_FALSE(info.body.str().empty());
+        CHECK(info.body.str() == getLongDescription(key));
+    }
+}
+
+TEST_CASE_METHOD(ZhTranslationFixture,
+                 "Tier B2b god menu filters each English and Chinese name",
+                 "[zh-help][tier-b2b][god]")
+{
+    struct GodLookupMenu : Menu
+    {
+        GodLookupMenu() : Menu(MF_SINGLESELECT | MF_ALLOW_FILTER) {}
+        using Menu::filter_with_regex;
+    };
+
+    const struct
+    {
+        const char *query;
+        god_type expected;
+    } searches[] = {
+        {"^Fedhas$", GOD_FEDHAS},
+        {"^费德哈$", GOD_FEDHAS},
+        {"Madash", GOD_FEDHAS},
+        {"Fedhas Madash", GOD_FEDHAS},
+        {"^费德哈·马达什$", GOD_FEDHAS},
+        {"Elder Chaos God", GOD_XOM},
+        {"^Xom the Tricky$", GOD_XOM},
+        {"^混沌古神佐姆$", GOD_XOM},
+    };
+    for (const auto &search : searches)
+    {
+        CAPTURE(search.query);
+        GodLookupMenu menu;
+        menu.add_entry(new GodMenuEntry(GOD_FEDHAS));
+        menu.add_entry(new GodMenuEntry(GOD_XOM));
+        menu.update_menu();
+        CHECK_FALSE(menu.filter_with_regex(search.query));
+        const auto selected = menu.selected_entries();
+        REQUIRE(selected.size() == 1);
+        CHECK(static_cast<const GodMenuEntry *>(selected.front())->god
+              == search.expected);
     }
 }

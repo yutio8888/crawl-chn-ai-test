@@ -22,6 +22,7 @@
 | Lugonu | 卢格努 | 音译 | — |
 | Beogh | 比欧弗 | 音译 | — |
 | Fedhas | 费德哈 | 音译 | — |
+| Fedhas Madash | 费德哈·马达什 | 神祇长名及祭坛、神罚归因 | D-C-134 |
 | Cheibriados | 切布理亚多 | 音译 | — |
 | Ashenzari | 艾申扎利 | 音译 | — |
 | Dithmenos | 迪斯姆诺 | 音译 | — |
@@ -39,6 +40,7 @@
 | the Wu Jian Council | 无间门派 | 实体／派别长名（门派=sect） | — |
 | The Council | 无间门派 | 无间门派共同说话者简称，与长名一致 | [D-C-111] |
 | Xom | 佐姆 | 音译 | — |
+| Xom the Elder Chaos God | 混沌古神佐姆 | 神祇长名的加权变体 | D-C-134 |
 | Zot | 佐特 | 音译 | — |
 | Jiyva | 吉瓦 | 音译 | — |
 | Kikubaaqudgha | 奇库巴库哈 | 音译 | [D-A-003] |
@@ -69,6 +71,15 @@
 | -之主 后缀 | 战争之主（Okawaru）、学识之主（Sif Muna）、混沌之主（Xom） |
 | -之神 后缀 | 复仇之神 |
 | 自由形式 | 伊格尼斯（Ignis）、无间门派（Wu Jian） |
+
+| EN | ZH | Scope / comment |
+|----|----|----------------|
+| Fiendish | 邪魔之徒 | 马科列布的信徒称号；decision=D-C-134 |
+| Pandemonic | 万魔殿行者 | 马科列布的信徒称号；decision=D-C-134 |
+| Fruitful | 丰饶者 | 费德哈的信徒称号；decision=D-C-134 |
+| Epochal | 跨纪元者 | 切布理亚多的信徒称号；decision=D-C-134 |
+| Squelcher | 黏湿行者 | 吉瓦的信徒称号；decision=D-C-134 |
+| Damnatio Memoriae | 记忆被抹除者 | 惠普利亚卡纳的零虔诚称号，承受抹除；decision=D-C-134 |
 
 ---
 
@@ -860,6 +871,22 @@
 | EN | ZH | Scope / comment |
 |----|----|----------------|
 | Haste | 加速 | status; source=status.txt |
+| `status\|Finesse` | 神速 | 奥卡瓦鲁的攻击速度状态灯及帮助标题；decision=D-C-134 |
+| `status\|finesse-ful` | 攻击神速 | 奥卡瓦鲁的攻击速度短状态；decision=D-C-134 |
+| `status\|vitalised` | 活力祝福 | 辛的短状态；状态灯用“活力”；decision=D-C-134 |
+| `status\|Slime` | 黏液化 | 吉瓦的武器裹黏液状态及帮助标题；玩家自身转化的 Slimifying 为“黏液化中”，紧凑栏分别用“黏液”和“液化”；decision=D-C-134 |
+| `status\|slimy` | 黏液化 | 吉瓦武器裹黏液的短状态；decision=D-C-134 |
+| `status\|Lash` | 疾闪 | 灵蛇疾闪帮助标题，不带剩余次数；decision=D-C-134 |
+| `status\|Lash (%u)` | 疾闪(%u) | 灵蛇疾闪状态灯，带剩余次数；decision=D-C-134 |
+| `status\|serpent's lash` | 灵蛇疾闪 | 灵蛇疾闪短状态；decision=D-C-134 |
+| `topbar status\|Lash (%u)` | 闪%u | 四列紧凑顶栏，保留次数；decision=D-C-134 |
+| `status\|Cacophony` | 喧嚣 | 骚灵的状态灯与帮助标题；decision=D-C-134 |
+| `status\|making a cacophony` | 喧嚣 | 骚灵的短状态；decision=D-C-134 |
+| `status\|Enkindled` | 燃魂 | 归来者的短状态与帮助标题；decision=D-C-134 |
+| `status\|Enkindled (%d)` | 燃魂(%d) | 归来者的状态灯，带剩余记忆量；decision=D-C-134 |
+| `topbar status\|Enkindled (%d)` | 魂%d | 四列紧凑顶栏，保留剩余记忆量；decision=D-C-134 |
+| `status\|Nightfall` | 原初夜幕 | 迪斯姆诺的状态灯、短状态及帮助标题；decision=D-C-134 |
+| `topbar status\|Nightfall` | 夜幕 | 四列紧凑顶栏；decision=D-C-134 |
 | Invisibility | 隐形 | status; source=status.txt |
 | Might | 强效 | status; source=status.txt |
 | Repel Missiles | 排斥飞弹 | spell and status; source=source.txt; decision=D-A-047 |
@@ -1048,7 +1075,26 @@
 | Heal Wounds | 治疗创伤 | ability; source=ability.txt |
 | Dig | 挖掘 | ability; source=ability.txt |
 | Recite | 吟诵 | ability; source=ability.txt |
-| Vitalisation | 活力再生 | ability; source=ability.txt |
+| Bend Time | 延缓时间 | 切布理亚多的邻近减速能力；decision=D-C-134 |
+| Temporal Distortion | 时间扭曲 | 切布理亚多让怪物经历额外时间流逝的能力；decision=D-C-134 |
+| Vitalisation | 活力祝福 | 辛的暂时属性提升与保护能力；decision=D-C-134 |
+| Finesse | 疾速战技 | 奥卡瓦鲁的攻击速度能力；常规武器攻击间隔减半，固定攻速武器除外；能力菜单的 Heroism 为“英勇气概”；decision=D-C-134 |
+| Slouch | 怠慢惩戒 | 切布理亚多对移动更快怪物的伤害能力；decision=D-C-134 |
+| Step From Time | 跳脱时间 | 切布理亚多暂时离开时间流的能力；decision=D-C-134 |
+| Elemental Force | 元素大军 | 卡兹拉尔的信徒将自己产生的部分云雾化为元素盟友的能力；decision=D-C-134 |
+| Draw Stack | 抽牌堆 | 尼姆雷斯按预设顺序抽取牌堆的下一张牌；decision=D-C-134 |
+| stacked deck | 牌堆 | 尼姆雷斯已排好顺序的牌；常规 deck 仍称“牌组”；decision=D-C-134 |
+| Sacrifice Nimbleness | 献祭灵巧 | 入的闪避技能献祭，消耗列为“灵巧”；decision=D-C-134 |
+| Sacrifice Artifice | 献祭器物 | 入的激发器物及魔力释放技能献祭，消耗列为“器物”；decision=D-C-134 |
+| Draw Out Power | 激发潜能 | 入的恢复与解除控制能力；decision=D-C-134 |
+| Transference | 移形换位 | 惠普利亚卡纳让先祖与目标换位的能力；decision=D-C-134 |
+| Idealise | 理想重塑 | 惠普利亚卡纳治疗并短暂强化先祖的能力与效果；decision=D-C-134 |
+| Slimify | 黏液化 | 吉瓦的近战转化能力；decision=D-C-134 |
+| Serpent's Lash | 灵蛇疾闪 | 无间门派的瞬时移动与武术强化能力；decision=D-C-134 |
+| Cacophony | 喧嚣袭敌 | 骚灵让附身护甲自主攻击的能力；decision=D-C-134 |
+| Enkindle | 燃魂 | 归来者以记忆强化伤害法术的能力；decision=D-C-134 |
+| Vessel of Slaughter | 屠戮化身 | 马科列布狂热者印记的变身能力；对应“屠戮形态”；decision=D-C-134 |
+| Primordial Nightfall | 原初夜幕 | 迪斯姆诺逐步恢复视野的暗夜能力；原初沿用 D-C-087；decision=D-C-134 |
 | Imprison | 监禁 | ability; source=ability.txt |
 | Sanctuary | 庇护所 | ability; source=ability.txt |
 

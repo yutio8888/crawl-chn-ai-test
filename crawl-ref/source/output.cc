@@ -1409,6 +1409,22 @@ formatted_string status_light_text(int status, bool top_bar)
 
     if (top_bar && Options.language == lang_t::ZH)
     {
+        // Preserve the count in these four-column labels.
+        if (status == STATUS_SERPENTS_LASH)
+        {
+            const unsigned int remaining = you.attribute[ATTR_SERPENTS_LASH];
+            return formatted_string(
+                make_stringf(C_("topbar status", "Lash (%u)"), remaining),
+                inf.light_colour);
+        }
+        if (status == DUR_ENKINDLED)
+        {
+            const int memories = you.props[ENKINDLE_CHARGES_KEY].get_int();
+            return formatted_string(
+                make_stringf(C_("topbar status", "Enkindled (%d)"), memories),
+                inf.light_colour);
+        }
+
         // Keep established one-character lights. Longer lights may have an
         // explicit top-bar label.
         const int light_width = strwidth(inf.light_text);

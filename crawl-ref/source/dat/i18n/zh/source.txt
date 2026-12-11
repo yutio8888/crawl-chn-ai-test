@@ -414,7 +414,7 @@ recite Zin's Axioms of Law
 吟诵辛的律法公理
 %%%%
 call upon Zin for vitalisation
-呼唤辛赋予活力
+呼唤辛赐予活力祝福
 %%%%
 call upon Zin to imprison the lawless
 呼唤辛囚禁不法之徒
@@ -771,7 +771,7 @@ Cheibriados slows the effects of poison on you.
 切布理亚多减缓毒素对你的影响。
 %%%%
 bend time to slow others
-扭曲时间以减缓他人
+延缓时间，使其他生物减速
 %%%%
 warp the flow of time around you
 扭曲周围的时间流动
@@ -780,7 +780,7 @@ inflict damage on those overly hasty
 对那些过于急躁的人造成伤害
 %%%%
 step out of the flow of time
-脱离时间流动
+跳脱时间流
 %%%%
 Ashenzari warns you of distant threats and treasures.\nAshenzari shows you where magical portals lie.
 艾申扎利警告你远方的威胁和宝藏。\n艾申扎利向你展示魔法传送门的位置。
@@ -1682,7 +1682,7 @@ The %s
 %s
 %%%%
 stacked deck
-叠放牌组
+牌堆
 %%%%
 escape
 逃脱
@@ -2758,7 +2758,7 @@ A tentacle reaches out from the kraken!
 一条触手从克拉肯体内伸出！
 %%%%
 A thick mucus forms on %s.
-%s上覆盖了一层厚厚的粘液。
+%s上覆盖了一层厚厚的黏液。
 %%%%
 A tiny devil pulls itself out of the air.
 一个微小的恶魔从虚空中钻了出来。
@@ -3057,7 +3057,7 @@ As expected.
 果然如此。
 %%%%
 As the last of your armour is driven back to you, your cacophony ends.
-随着最后一件护甲被击回你身边，你的杂音平息了。
+最后一件护甲被击回你身边，喧嚣随之平息。
 %%%%
 As you %s the %s, it %s.
 当你%s%s时，它%s。
@@ -4463,7 +4463,7 @@ Granted powers:
 神授能力：
 %%%%
  grants %s healing and protection!
- 赐予了%s治疗和保护！
+ 为%s施加理想重塑，治疗并保护了对方！
 %%%%
  grants you a gift!
 赐予了你一份礼物！
@@ -4475,7 +4475,7 @@ Granted powers:
 赐予了你虫子！
 %%%%
  grants you divine stamina.
- 赐予你神圣的耐力。
+ 赐予你活力祝福。
 %%%%
  grants you forbidden knowledge!
  赐予你禁忌的知识！
@@ -7251,7 +7251,7 @@ The buzzing within you returns to its normal rhythm.
 你体内的嗡嗡声恢复了正常的节奏。
 %%%%
 The cacophony subsides as you leave the area.
-你离开该区域时，杂音平息了。
+你离开该区域时，喧嚣平息了。
 %%%%
 You have escaped!
 你逃出去了！
@@ -7374,7 +7374,7 @@ The flames covering %s go out.
  剧烈地燃烧！
 %%%%
 The flow of time bends around you.
-时间的流动在你周围弯曲了。
+你弯折了周围的时间流。
 %%%%
 The forest abruptly stops moving.
 森林突然停止了移动。
@@ -7815,7 +7815,7 @@ The winds around you start to calm down.
 你周围的风开始平息了。
 %%%%
 The world around you is engulfed in lightless night!
-你周围的世界被无光的黑夜吞没！
+原初夜幕降临，四周被无光的黑夜吞没！
 %%%%
 The world leaves you behind!
 世界将你抛弃在身后！
@@ -8794,10 +8794,10 @@ You are a%s %s %s.
 你是一个%s%s%s。
 %%%%
 You are already a vessel of slaughter!
-你已经是杀戮之器了！
+你已经是屠戮化身了！
 %%%%
 You are already burning your memories away!
-你已经在燃烧你的记忆了！
+你已经在燃魂，正在消耗记忆！
 %%%%
 You are already engulfed in a heavenly storm!
 你已经被天堂风暴吞没了！
@@ -8809,10 +8809,10 @@ You are already invoking Yredulemnul's grip!
 你已经在施展伊莱德莱姆努尔之握了！
 %%%%
 You are already lashing out.
-你已经发动蛇之鞭笞了。
+你已经发动灵蛇疾闪了。
 %%%%
 You are already making a cacophony!
-你已经在制造杂音了！
+你的护甲仍在喧闹！
 %%%%
 You are already unleashing the legions of chaos!
 你已经在释放混沌军团了！
@@ -8935,7 +8935,7 @@ You are ready to perform a blood rite again.
 你准备好再次执行血之仪式了。
 %%%%
 You are restored by drawing out deep reserves of power within.
-你汲取体内深藏的力量，恢复了元气。
+你激发内在的潜能，恢复了元气。
 %%%%
 You are shrouded in an aura of darkness!
 你被黑暗光环笼罩！
@@ -8971,7 +8971,7 @@ You are too depleted to draw on your %s recklessly!
 你的%s不足，不能再肆意消耗了！
 %%%%
 You are too exhausted to lash out.
-你已力竭，无法发动蛇之鞭笞。
+你已力竭，无法发动灵蛇疾闪。
 %%%%
 You are too frail to live.
 你太脆弱了，无法生存。
@@ -9211,7 +9211,7 @@ You can bribe the following branches of the dungeon:\n
 你可以贿赂以下地下城分支区域：\n
 %%%%
 You can feel time thicken for a moment.
-你能感觉到时间在一瞬间变稠了。
+你感到时间流瞬间变得黏滞。
 %%%%
 You can no longer %s %s!
 你不能再%s%s了！
@@ -9223,7 +9223,7 @@ You can now %s.
 你现在可以%s了。
 %%%%
 You can now deal lightning-fast blows.
-你现在可以施展闪电般的快速攻击了。
+你现在可以施展快如闪电的攻击。
 %%%%
 You can see no monster there to duel!
 你在那里看不到可以决斗的怪物！
@@ -9391,7 +9391,7 @@ You can't repeat the repeat command!
 你不能重复执行重复命令！
 %%%%
 You can't see any clouds you can empower.
-你看不到任何可以强化的云雾。
+你看不到可以化为元素生物的云雾。
 %%%%
 You can't see any hostile targets in range.
 你看不到范围内有任何敌对目标。
@@ -10780,7 +10780,7 @@ You must recover your energy before scattering into bats again.
 你必须恢复能量才能再次化为蝙蝠群。
 %%%%
 You must recover your energy before unleashing another cacophony.
-你必须恢复能量才能再次释放杂音。
+你必须恢复能量才能再次发动喧嚣袭敌。
 %%%%
 You must stoke the torch's fire more first.
 你必须先给火炬添加更多燃料。
@@ -10993,7 +10993,7 @@ You retract your mandibles.
 你收回了大颚。
 %%%%
 You return to the normal flow of time.
-你回到了正常的时间流动中。
+你回到了正常的时间流中。
 %%%%
 You reveal a symbol of torment!
 你亮出了折磨之符！
@@ -11041,7 +11041,7 @@ You see nothing there to target.
 你在那里看不到任何目标。
 %%%%
 You send your armour flying and begin to make an unholy cacophony!
-你把护甲抛飞，开始制造亵渎的杂音！
+你驱使护甲飞出，四周顿时响起一阵骇人的喧嚣！
 %%%%
 You sense a hostile presence.
 你感知到了一个敌对的存在。
@@ -11151,7 +11151,7 @@ You anchor yourself in place and focus your resilience into a mighty blast.
 你将自己固定原地，将韧性凝聚成一股强大的冲击。
 %%%%
 You step out of the flow of time.
-你踏出了时间流动之外。
+你脱离了时间流。
 %%%%
 You stomp with the beat, sending a shockwave through the revellers around you!
 你随着节拍跺脚，向周围的狂欢者发出冲击波！
@@ -11523,7 +11523,7 @@ Your bribe of %s has been exhausted.
 你对%s的贿赂已经耗尽了。
 %%%%
 Your cacophony subsides and your armour settles down once more.
-你的杂音平息，护甲也再次安定下来。
+喧嚣平息了，你的护甲也安静下来。
 %%%%
 Your can't wear that!
 你无法穿戴那个！
@@ -11580,10 +11580,10 @@ Your divine shield is renewed.
 你的神圣护盾恢复了。
 %%%%
 Your divine stamina has worn off.
-你的神圣耐力消退了。
+你的活力祝福消退了。
 %%%%
 Your divine stamina protects you from poison!
-你的神圣耐力保护了你免受毒素伤害！
+你的活力祝福保护了你免受毒素伤害！
 %%%%
 Your divine vigour has faded away.
 你的神圣活力消退了。
@@ -11607,13 +11607,13 @@ Your familiar is too far away to imbue with magic.
 你的使魔太远了，无法为其注入魔力。
 %%%%
 Your finesse ends abruptly.
-你的精妙打击突然结束了。
+你的疾速战技突然结束了。
 %%%%
 Your fire resistance burns away!
 你的火焰抗性被烧尽了！
 %%%%
 Your flames flare with remembrance!
-你的火焰因回忆而燃烧！
+你的记忆燃起烈焰，燃魂开始了！
 %%%%
 Your form twists in death.
 你的形态在死亡时扭曲变形。
@@ -11733,7 +11733,7 @@ Your movement is slowed on this liquid ground.
 在液化地面上你的移动减缓了。
 %%%%
 Your muscles tense, ready for explosive movement...
-你的肌肉紧绷，准备进行爆发性移动……
+你的肌肉紧绷，准备施展灵蛇疾闪……
 %%%%
 Your mutated metabolism churns, savouring the %s.
 你变异的新陈代谢翻腾着，品味着%s。
@@ -11859,7 +11859,7 @@ Your summoned allies are dismissed!
 你召唤的盟友被遣散了！
 %%%%
 Your supernatural speed expires.
-你的超自然速度消退。
+你的灵蛇疾闪结束了。
 %%%%
 Your surroundings flicker for a moment.
 你周围的环境闪烁了一下。
@@ -13127,10 +13127,10 @@ There isn't enough space to grow briars here.
 这里没有足够的空间生长荆棘。
 %%%%
 You're too exhausted to draw out your power.
-你已力竭，无法引出力量。
+你已力竭，无法激发潜能。
 %%%%
 You have no need to draw out power.
-你无需引出力量。
+你现在无需激发潜能。
 %%%%
 You're too exhausted to power leap.
 你已力竭，无法进行强力跳跃。
@@ -13282,7 +13282,7 @@ long
 长
 %%%%
 \n stacked deck: 
-\n 堆叠牌组：
+\n 牌堆：
 %%%%
 very greatly 
 
@@ -15098,13 +15098,13 @@ Fanfare of Bloodshed
 杀戮赞歌
 %%%%
 Fiendish
-恶魔般的
+邪魔之徒
 %%%%
 Demolition @Genus@
 破坏@Genus@
 %%%%
 Pandemonic
-万魔殿的
+万魔殿行者
 %%%%
 Champion of Chaos
 混沌斗士
@@ -15269,7 +15269,7 @@ Scum
 浮渣
 %%%%
 Squelcher
-踩踏者
+黏湿行者
 %%%%
 god title|Ooze
 软泥
@@ -15296,7 +15296,7 @@ Cultivator
 栽培者
 %%%%
 Fruitful
-肥沃的
+丰饶者
 %%%%
 Photosynthesist
 光合作用者
@@ -15323,7 +15323,7 @@ Contemplative
 沉思者
 %%%%
 Epochal
-划时代的
+跨纪元者
 %%%%
 Timeless
 永恒者
@@ -15518,7 +15518,7 @@ Rhythm of Life and Death
 生死之韵律
 %%%%
 Damnatio Memoriae
-记忆抹除者
+记忆被抹除者
 %%%%
 Hazy
 朦胧者
@@ -18454,13 +18454,13 @@ You feel briefly confused.
 你感到短暂的困惑。
 %%%%
 Your divine stamina protects you from confusion!
-你的神圣耐力保护你免受混乱影响！
+你的活力祝福保护你免受混乱影响！
 %%%%
 You feel %s sick.
 你感觉%s不适。
 %%%%
 Your divine stamina protects you from miasma!
-你的神圣耐力保护你免受瘴气！
+你的活力祝福挡住了瘴气的附加效果！
 %%%%
 You dive into the water, extinguishing the flames!
 你浸入水中，火焰熄灭了！
@@ -18559,7 +18559,7 @@ You suddenly lose the ability to move!
 你突然失去了移动能力！
 %%%%
 Your divine stamina protects you from petrification!
-你的神圣耐力保护你免受石化！
+你的活力祝福保护你免受石化！
 %%%%
 You are slowing down.
 你正在减速。
@@ -18574,7 +18574,7 @@ You are overwhelmed with despair!
 你被绝望压得心神烦乱！
 %%%%
 Your divine stamina protects you from sickness!
-你的神圣耐力保护你免受疾病！
+你的活力祝福保护你免受疾病！
 %%%%
 You feel sick.
 你感到不适。
@@ -21352,7 +21352,7 @@ pain bonded
 痛苦链接
 %%%%
 idealised
-理想化
+理想重塑
 %%%%
 ally target
 盟友目标
@@ -22363,7 +22363,7 @@ Your fear fades away.
 你的恐惧消退了。
 %%%%
 Your flames start to waver.
-你的火焰开始摇曳。
+燃魂的火焰开始摇曳。
 %%%%
 Your hearing returns.
 你的听力恢复了。
@@ -22933,7 +22933,7 @@ You feel less protected from physical attacks.
 你感到物理防护减弱了。
 %%%%
 You feel less slimy.
-你感到不那么黏滑了。
+你身上的黏液消退了。
 %%%%
 Your bloodlust subsides.
 你的嗜血欲望消退了。
@@ -25945,7 +25945,7 @@ Makhleb calls their payment due...
 马科列布索要了应付的代价……
 %%%%
 vessel of slaughter (+%d%% damage done)
-杀戮之器（伤害+%d%%）
+屠戮化身（伤害+%d%%）
 %%%%
 Your body was made of elemental water.
 你的身体当时由元素之水构成。
@@ -26411,7 +26411,7 @@ There are no visible enemies. Unleash your apocalypse anyway?
 没有可见的敌人。仍然释放你的天启吗？
 %%%%
 There's no one hasty visible. Invoke Slouch anyway?
-没有可见的生物会受到影响。仍发动懒散步伐吗？
+没有可见的生物会受到影响。仍发动怠慢惩戒吗？
 %%%%
 There's no open space to fill with poison.
 没有可填充毒气的空地。
@@ -26477,7 +26477,7 @@ Your body shudders with the violent release of wild energies!
 你的身体因狂野能量的猛烈释放而剧烈颤抖！
 %%%%
 Your flames quiet as the last of your memories are burnt away.
-随着最后的记忆被燃尽，你的火焰平息了。
+记忆已燃尽，燃魂的火焰平息了。
 %%%%
 Your vengeful prayer will end if you leave here. Continue?
 如果你离开这里，你的复仇祈祷将会终止。继续吗？
@@ -26840,13 +26840,13 @@ You are covered in terrible wounds.
 你身负可怕的创伤。
 %%%%
 You are divinely vitalised.
-你被神圣力量注入了活力。
+你受到了活力祝福。
 %%%%
 You are enlightened. (Will+)
 你处于启迪状态。（意志+）
 %%%%
 You are enveloped in primordial darkness.
-你被原初黑暗包围了。
+你被原初夜幕笼罩。
 %%%%
 You are especially stealthy.
 你特别善于潜行。
@@ -26870,7 +26870,7 @@ You are losing your grip on the fallen.
 你对亡者的掌控正在减弱。
 %%%%
 You are making an unholy racket with your haunted armour.
-你附身的护甲正在发出不洁的喧嚣。
+你附身的护甲正闹出骇人的声响。
 %%%%
 You are more vulnerable to fire.
 你更容易受到火焰伤害。
@@ -27434,7 +27434,7 @@ You feel quick.
 你感到敏捷。
 %%%%
 You feel ready to unleash a true cacophony.
-你感到已准备好释放真正的杂音。
+你感到已经可以发动喧嚣袭敌。
 %%%%
 You feel rebellious.
 你感到叛逆。
@@ -27905,7 +27905,7 @@ Your fingernails shrink to normal size.
 你的指甲缩回了正常大小。
 %%%%
 Your flames burn bright with remembrance.
-你的火焰因追忆而燃烧得更加明亮。
+你的燃魂之火因追忆而明亮。
 %%%%
 Your flames grow less ravenous.
 你的火焰变得不那么贪婪了。
@@ -28916,7 +28916,7 @@ greatly
 极大地
 %%%%
 This spell is empowered while you are enkindled.\n
-此法术在点燃状态下得到强化。\n
+此法术在燃魂期间得到强化。\n
 %%%%
 \nYou cannot cast this spell: %s\n
 \n你无法施放此法术：%s\n
@@ -29063,7 +29063,7 @@ If you transformed using this talisman:
   [%c] - %d 金币 -
 %%%%
 \n stacked deck:
-\n 已堆叠牌组：
+\n 牌堆：
 %%%%
 \nTitle -
 \n称号  -
@@ -32508,7 +32508,7 @@ Aphotic Marionette
 无光傀儡
 %%%%
 Primordial Nightfall
-原始夜幕
+原初夜幕
 %%%%
 Ancestor Life: Elementalist
 先祖生涯：元素师
@@ -32841,7 +32841,7 @@ A cloud of
 一团
 %%%%
 A stacked deck
-一副已排好顺序的牌组
+排好顺序的牌堆
 %%%%
 Additional devices of the same type 
 同类型的额外装置
@@ -33399,7 +33399,7 @@ Heroism
 英勇气概
 %%%%
 Finesse
-战斗技巧
+疾速战技
 %%%%
 Apocalypse
 启示录
@@ -33414,13 +33414,13 @@ Heavenly Storm
 天堂风暴
 %%%%
 Slouch
-懒散步伐
+怠慢惩戒
 %%%%
 Grand Finale
 华丽终曲
 %%%%
 Idealise
-理想化
+理想重塑
 %%%%
 Imprison
 监禁
@@ -33432,7 +33432,7 @@ Power Leap
 强力跳跃
 %%%%
 Serpent's Lash
-蛇之鞭笞
+灵蛇疾闪
 %%%%
 Shatter the Chains
 打碎枷锁
@@ -33441,19 +33441,19 @@ Temporal Distortion
 时间扭曲
 %%%%
 Transference
-移转
+移形换位
 %%%%
 Vessel of Slaughter
-杀戮容器
+屠戮化身
 %%%%
 Vitalisation
-活力再生
+活力祝福
 %%%%
 Wall Jump
 蹬墙跳
 %%%%
 Bend Time
-扭曲时间
+延缓时间
 %%%%
 Banish
 放逐
@@ -33474,7 +33474,7 @@ Recall Undead Harvest
 召回亡灵随从
 %%%%
 Elemental Force
-元素之力
+元素大军
 %%%%
 Oozemancy
 软泥术
@@ -33516,7 +33516,7 @@ Draw Summoning
 抽召唤
 %%%%
 Draw Stack
-抽牌组
+抽牌堆
 %%%%
 Stack Five
 堆五张
@@ -33525,10 +33525,10 @@ Triple Draw
 三连抽
 %%%%
 Cacophony
-杂音
+喧嚣袭敌
 %%%%
 Enkindle
-点燃
+燃魂
 %%%%
 Bat Swarm
 蝙蝠群
@@ -33564,7 +33564,7 @@ Breathe Rust
 喷吐铁锈
 %%%%
 Draw Out Power
-抽取力量
+激发潜能
 %%%%
 Wall of Briars
 荆棘之墙
@@ -33654,7 +33654,7 @@ Sacrifice Arcana
 献祭奥秘
 %%%%
 Sacrifice Artifice
-献祭技巧
+献祭器物
 %%%%
 Sacrifice Courage
 献祭勇气
@@ -33681,7 +33681,7 @@ Sacrifice Love
 献祭爱
 %%%%
 Sacrifice Nimbleness
-献祭敏捷
+献祭灵巧
 %%%%
 Sacrifice Purity
 献祭纯净
@@ -33714,10 +33714,10 @@ Clear terrain to floor
 清除地形为地板
 %%%%
 Slimify
-软泥化
+黏液化
 %%%%
 Step From Time
-时间步
+跳脱时间
 %%%%
 Summon Divine Warrior
 召唤神圣战士
@@ -37115,7 +37115,7 @@ Current %s for %s: %s
 %2$s的当前%1$s：%3$s
 %%%%
 Enkindled (%d)
-点燃（%d）
+燃魂(%d)
 %%%%
 Fugue (%s%u%s)
 赋格（%s%u%s）
@@ -37139,7 +37139,7 @@ Input trigger key to edit or create a %s:
 输入触发键以编辑或创建%s：
 %%%%
 Lash (%u)
-鞭击（%u）
+疾闪(%u)
 %%%%
 MPRegen (%d)
 法力再生（%d）
@@ -40719,7 +40719,7 @@ status|Bullseye
 靶心
 %%%%
 status|Cacophony
-杂音
+喧嚣
 %%%%
 status|Catalyst
 催化
@@ -40803,10 +40803,10 @@ status|Engorged
 饱食
 %%%%
 status|Enkindled
-点燃
+燃魂
 %%%%
 status|Enkindled (%d)
-点燃(%d)
+燃魂(%d)
 %%%%
 status|Escape!
 逃脱!
@@ -40827,7 +40827,7 @@ status|Fear
 恐惧
 %%%%
 status|Finesse
-精准
+神速
 %%%%
 status|Fire
 着火
@@ -40914,7 +40914,7 @@ status|Jinx
 厄灵
 %%%%
 status|Lash (%u)
-鞭击(%u)
+疾闪(%u)
 %%%%
 status|Lava
 熔岩
@@ -40953,7 +40953,7 @@ status|Missing status description.
 缺失状态描述。
 %%%%
 status|Nightfall
-夜幕降临
+原初夜幕
 %%%%
 status|Ooze
 软泥
@@ -41079,7 +41079,7 @@ status|Slay +%d
 杀戮+%d
 %%%%
 status|Slime
-黏液
+黏液化
 %%%%
 status|Slow
 减速
@@ -41199,7 +41199,7 @@ status|You are horrified!
 你感到惊骇！
 %%%%
 status|You are moving at supernatural speed.
-你以超自然速度移动。
+你正以灵蛇般的速度疾闪。
 %%%%
 status|You are regenerating.
 你正在恢复生命。
@@ -41346,7 +41346,7 @@ status|extremely horrified
 极度惊骇
 %%%%
 status|finesse-ful
-精准
+攻击神速
 %%%%
 status|fire susceptible
 无法抗火
@@ -41436,7 +41436,7 @@ status|magic-sapped
 施法受阻
 %%%%
 status|making a cacophony
-制造杂音
+喧嚣
 %%%%
 status|marked
 被标记
@@ -41598,7 +41598,7 @@ status|seriously
 严重
 %%%%
 status|serpent's lash
-蛇之鞭
+灵蛇疾闪
 %%%%
 status|short of breath
 喘息中
@@ -41613,7 +41613,7 @@ status|silenced
 沉默
 %%%%
 status|slimy
-黏滑
+黏液化
 %%%%
 status|slimy shroud
 黏液护罩
@@ -41670,7 +41670,7 @@ status|vertiginous
 头晕
 %%%%
 status|vitalised
-生命活力
+活力祝福
 %%%%
 status|weak-willed
 意志薄弱
@@ -41691,7 +41691,7 @@ status|Recruit
 招募
 %%%%
 status|Slimifying
-黏液化
+黏液化中
 %%%%
 status|Vengeance
 复仇
@@ -41953,6 +41953,9 @@ topbar status|Fast+Slow
 %%%%
 topbar status|Slow
 减速
+%%%%
+topbar status|Slimifying
+液化
 %%%%
 topbar status|Fly
 飞行
@@ -50810,7 +50813,7 @@ Do you wish to donate about half of your money?
 你希望捐献约一半的金钱吗？
 %%%%
 Clouds around you coalesce and take form!
-你周围的云雾凝聚成形！
+你周围的云雾凝聚成了元素盟友！
 %%%%
  doubts %s magic when faced with ultimate truth!
 面对终极真相，开始怀疑%s魔法！
@@ -50822,10 +50825,10 @@ Clouds around you coalesce and take form!
 被真相的重负压得缓慢了！
 %%%%
 %s swap places with %s!
-%s与%s交换了位置！
+%s施展移形换位，与%s交换了位置！
 %%%%
 %s swaps places with %s!
-%s与%s交换了位置！
+%s与%s在移形换位中交换了位置！
 %%%%
  (press <w>%1$c</w> on the <w>%2$s</w>bility menu to recruit an apostle)
 （在能力菜单（<w>%2$s</w>）中按<w>%1$c</w>招募使徒）
@@ -53584,7 +53587,7 @@ attack prompt action|release a tremorstone
 
 %%%%
 attack prompt action|Slouch
-施展懒散步伐
+施展怠慢惩戒
 
 %%%%
 attack prompt action|unravel
@@ -54711,7 +54714,7 @@ Lugonu's corruption
 卢格努的腐化
 %%%%
 Fedhas Madash
-费德哈·莽动
+费德哈·马达什
 %%%%
 the will of Dithmenos
 迪斯姆诺的意志
@@ -55353,3 +55356,30 @@ fossilised glass eye
 %%%%
 glittering crystal
 闪光水晶
+%%%%
+status|Lash
+疾闪
+%%%%
+topbar status|Lash (%u)
+闪%u
+%%%%
+topbar status|Enkindled (%d)
+魂%d
+%%%%
+status|You are divinely vitalised.
+你受到了活力祝福。
+%%%%
+status|You are making an unholy racket with your haunted armour.
+你附身的护甲正闹出骇人的声响。
+%%%%
+status|Your flames burn bright with remembrance.
+你的燃魂之火因追忆而明亮。
+%%%%
+status|You are enveloped in primordial darkness.
+你被原初夜幕笼罩。
+%%%%
+Xom the Elder Chaos God
+混沌古神佐姆
+%%%%
+topbar status|Nightfall
+夜幕

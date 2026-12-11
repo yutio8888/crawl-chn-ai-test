@@ -9,7 +9,10 @@
 #include "god-menu.h"
 
 #include "colour.h"
+#include "database.h"
+#include "lang-en-guard.h"
 #include "libutil.h"
+#include "options.h"
 #include "religion.h"
 #include "terrain.h"
 #include "tilepick.h"
@@ -39,6 +42,38 @@ GodMenuEntry::GodMenuEntry(god_type god_, bool long_name) :
         const tileidx_t idx = tileidx_feature_base(feat);
         add_tile(tile_def(pick_dngn_tile(idx, ui_random(INT_MAX))));
     }
+}
+
+bool GodMenuEntry::matches_filter(const text_pattern &pattern) const
+{
+    const string english = _god_name_en(god);
+    if (pattern.matches(text) || pattern.matches(english)
+        || pattern.matches(god_name(god)))
+    {
+        return true;
+    }
+
+    // Jiyva's full name uses the current player's generated second name.
+    if (god == GOD_JIYVA)
+    {
+        if (pattern.matches(god_name(god, true)))
+            return true;
+        ScopedLangEn en;
+        return pattern.matches(god_name(god, true));
+    }
+
+    // Include every weighted variant without rolling for a name.
+    const string key = english + " lastname";
+    for (const string &name : getMiscStringVariants(key, true))
+        if (pattern.matches(name))
+            return true;
+    if (Options.language != lang_t::EN)
+    {
+        for (const string &name : getMiscStringVariants(key, false))
+            if (pattern.matches(name))
+                return true;
+    }
+    return false;
 }
 
 string GodMenuEntry::_get_text_preface() const

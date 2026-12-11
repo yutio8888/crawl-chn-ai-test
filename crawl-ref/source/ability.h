@@ -91,7 +91,7 @@ bool is_card_ability(ability_type abil);
 bool player_has_ability(ability_type abil, bool include_unusable = false);
 vector<talent> your_talents(bool include_unusable = false,
                             bool ignore_piety = false);
-bool string_matches_ability_name(const string& key);
+ability_type ability_by_english_name(const string &key);
 ability_type ability_by_name(const string &name);
 string print_abilities();
 ability_type fixup_ability(ability_type ability);

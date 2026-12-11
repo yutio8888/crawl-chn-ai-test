@@ -51,6 +51,8 @@ string getRandMonNameString(const string &montype);
 string getRandNameString(const string &itemtype, const string &suffix = "");
 string getHelpString(const string &topic);
 string getMiscString(const string &misc, const string &suffix = "");
+// Enumerate text variants for names without choosing or running embedded Lua.
+vector<string> getMiscStringVariants(const string &key, bool untranslated);
 
 // A narrow, language-neutral locator for one fully expanded MiscDB choice.
 // Selection consumes the same game RNG calls as getMiscString();
@@ -509,13 +511,13 @@ canonical_speakdb_dump dump_localized_speakdb_typed(const string &language);
 
 // MiscDB phase-0 dumps: the same production-parser re-read applied to the
 // "misc" TextDB family (miscname/godname/montitle/decorlines/monname/
-// colourname/graffiti/gizmo).  The dump schema is shared with the SpeakDB
+// colourname/graffiti/gizmo). The dump schema is shared with the SpeakDB
 // dump; only database_name and source_directory differ.
 canonical_speakdb_dump dump_canonical_english_miscdb_typed();
 canonical_speakdb_dump dump_localized_miscdb_typed(const string &language);
 
 // ShoutDB phase-0 dumps: the same production-parser re-read applied to the
-// "shout" TextDB family (shout.txt/insult.txt).  The dump schema is shared
+// "shout" TextDB family (shout.txt/insult.txt). The dump schema is shared
 // with the SpeakDB/MiscDB dumps; only database_name and source_directory
 // differ.
 canonical_speakdb_dump dump_canonical_english_shoutdb_typed();

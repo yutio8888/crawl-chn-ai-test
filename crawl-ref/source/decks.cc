@@ -269,7 +269,12 @@ static const deck_archetype _cards_in_deck(deck_type deck)
 
 const string stack_contents()
 {
-    const auto& stack = you.props[NEMELEX_STACK_KEY].get_vector();
+    const auto &props = you.props;
+    const auto stack_prop = props.find(NEMELEX_STACK_KEY);
+    if (stack_prop == props.end())
+        return "";
+
+    const auto &stack = stack_prop->second.get_vector();
 
     string output = "";
     output += comma_separated_fn(

@@ -68,6 +68,32 @@ class ItemGlossaryContextTest(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0, result.stdout)
             self.assertIn("unescaped pipe", result.stdout)
 
+    def test_exporter_includes_god_titles_and_excludes_naming_patterns(self) -> None:
+        glossary = """\
+<!-- domain:god-titles -->
+| 模式 | 示例 |
+|------|------|
+| -者 后缀 | 堕落者 |
+
+| EN | ZH |
+|----|----|
+| Fiendish | 邪魔之徒 |
+"""
+        with tempfile.TemporaryDirectory() as temp_dir:
+            source = Path(temp_dir) / "glossary.md"
+            output = Path(temp_dir) / "glossary.utf8"
+            source.write_text(glossary, encoding="utf-8")
+
+            result = self.run_script(
+                str(EXPORTER), "--source", str(source), "--output", str(output)
+            )
+
+            self.assertEqual(result.returncode, 0, result.stdout)
+            self.assertEqual(
+                output.read_text(encoding="utf-8"),
+                "Fiendish\t邪魔之徒\tdomain=god-titles; source=EN/ZH\n",
+            )
+
     def test_item_checker_accepts_decoded_context_key(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             glossary = Path(temp_dir) / "glossary.md"
