@@ -202,7 +202,7 @@ guile (Guile) armour ego
 %%%%
 harm (Harm) armour ego
 
-它会增加你造成和受到的伤害。
+双向增伤会同时提高你造成和承受的伤害。
 %%%%
 hurling (Hurl) armour ego
 
