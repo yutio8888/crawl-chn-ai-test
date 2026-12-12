@@ -681,7 +681,7 @@ static vector<string> _randart_propnames(const item_def& item,
     }
 
     if (is_unrandom_artefact(item) && entry && entry->inscrip != nullptr)
-        propnames.push_back(T_(entry->inscrip));
+        propnames.push_back(C_("unrand inscription", entry->inscrip));
 
     for (const artefact_prop_type &prop : artprop_annotation_order)
     {
@@ -918,7 +918,8 @@ static string _format_dbrand(string dbrand)
             ASSERT(brand.size() == 2);
             const string &desc = brand[1];
             // Pad by display width, without truncating a long brand name.
-            const string name = string(T_(brand[0].c_str())) + ": ";
+            const string name =
+                string(C_("unrand inscription", brand[0].c_str())) + ": ";
             const string pre = chop_string(name,
                 max(MAX_ARTP_NAME_LEN + 1, strwidth(name)));
             out.push_back(_format_prop_desc(pre, T_(desc.c_str())));

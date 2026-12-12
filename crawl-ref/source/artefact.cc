@@ -1774,6 +1774,14 @@ string get_artefact_base_name(const item_def &item, bool terse)
     return base_name;
 }
 
+const char *unrand_name_for_display(int unrand_index)
+{
+    const char *name = get_unrand_entry(unrand_index)->name;
+    if (unrand_index == UNRAND_FORCE_LANCE || unrand_index == UNRAND_SINGING_SWORD)
+        return C_("unrand name", name);
+    return T_(name);
+}
+
 string get_artefact_name(const item_def &item, bool force_known)
 {
     ASSERT(is_artefact(item));
@@ -1782,10 +1790,19 @@ string get_artefact_name(const item_def &item, bool force_known)
     {
         // print artefact's real name, if that's set
         if (item.props.exists(ARTEFACT_NAME_KEY))
-            return item.props[ARTEFACT_NAME_KEY].get_string();
+        {
+            const string &name = item.props[ARTEFACT_NAME_KEY].get_string();
+            if (is_unrandom_artefact(item, UNRAND_SINGING_SWORD)
+                && (name == "Singing Sword" || name == "Sulking Sword"
+                    || name == "Screaming Sword"))
+            {
+                return C_("unrand name", name.c_str());
+            }
+            return name;
+        }
         // other unrands don't use cached names
         if (is_unrandom_artefact(item))
-            return T_(_seekunrandart(item)->name);
+            return unrand_name_for_display(item.unrand_idx);
         return make_artefact_name(item, false);
     }
     // Keep the stored appearance language-neutral for save compatibility;
@@ -1795,7 +1812,11 @@ string get_artefact_name(const item_def &item, bool force_known)
         appearance = item.props[ARTEFACT_APPEAR_KEY].get_string();
     else
         appearance = make_artefact_name(item, true);
-    return is_unrandom_artefact(item) ? T_(appearance.c_str()) : appearance;
+    if (!is_unrandom_artefact(item))
+        return appearance;
+    if (appearance == get_unrand_name_en(item))
+        return unrand_name_for_display(item.unrand_idx);
+    return T_(appearance.c_str());
 }
 
 const char *get_unrand_name_en(const item_def &item)

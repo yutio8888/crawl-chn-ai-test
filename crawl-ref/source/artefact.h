@@ -101,6 +101,7 @@ void set_unique_item_status(const item_def& item,
 string get_artefact_base_name(const item_def &item, bool terse = false);
 string get_artefact_name(const item_def &item, bool force_known = false);
 const char *get_unrand_name_en(const item_def &item);
+const char *unrand_name_for_display(int unrand_index);
 string get_gizmo_name(const item_def &item);
 
 void set_artefact_name(item_def &item, const string &name);

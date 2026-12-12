@@ -786,7 +786,7 @@ _common_speaking_no_tension_
 %%%%
 _rare_speaking_no_tension_
 
-@The_weapon@说：“嗨！我是歌唱之剑！”
+@The_weapon@说：“嗨！我是歌咏之剑！”
 
 @The_weapon@吟唱道：“我是金质的，尖锐的，并用血祝过圣。”
 
@@ -1467,7 +1467,7 @@ w:1
 
 # 异见人士，《冲出康普顿》
 w:1
-@The_weapon@唱道：“冲出佐特领域，一个叫歌唱之剑的疯狂放血者。”
+@The_weapon@唱道：“冲出佐特领域，一个叫歌咏之剑的疯狂放血者。”
 
 # 小妖精乐队，《挖出来》
 @The_weapon@唱道：“挖出来，你可以挖出来……”
