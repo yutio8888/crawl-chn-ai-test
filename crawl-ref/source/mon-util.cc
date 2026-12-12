@@ -6189,15 +6189,16 @@ const char* zh_monster_name(const string& en)
     if (Options.language == lang_t::EN)
         return nullptr;
 
-    // Try T_() source.txt lookup first (enables incremental migration)
-    const char* t_result = T_(en.c_str());
+    // The case-insensitive catalogue also contains background names such
+    // as Shapeshifter. Prefer the monster context, then the shared key.
+    const char* t_result = C_("monster", en.c_str());
     if (strcmp(t_result, en.c_str()) != 0)
         return t_result;
 
     // Fall back to internal static map
     static const map<string, const char*> zh_names = {
     // All entries migrated to dat/i18n/zh/source.txt (Issue 32 Phase 2).
-    // T_() lookup in source.txt now handles all monster name translations.
+    // The source.txt lookup now handles all monster name translations.
     // Keep this map as a safety-net fallback for any entries missed during migration.
 };
     auto it = zh_names.find(en);

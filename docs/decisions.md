@@ -5363,3 +5363,43 @@ trunk 的后续正文复核沿用 D-C-131 至 D-C-134 的定稿译名，描述�
 物品名由 `item-name.cc` 组合，概况、铭文与详情沿用同一词根。神技与确认提示经
 `ability.cc`、`god-abil.cc` 显示，Slouch 的目标规则见 `is_slouchable` 和 `slouch_damage`。
 法术名和状态分别经 `spell_title`、`fill_status_info` 与怪物标记表显示，帮助检索仍以英文键加载正文。
+
+### D-C-137 — 专名可理解性收官批 B2-d，角色机制与怪物称谓
+
+- **Type**: C — Batch ruling
+- **Status**: active
+- **Date**: 2026-12-12
+- **Scope**: 领域四的角色机制、技能头衔、变异和灾祸，以及领域六的怪物名、独特怪物称号和怪物状态。维护者定稿，Gemini 4 Carbon 实施前语感复核。
+
+双线基线为 `chn-trunk: 330d7f2b1c` / `chn-0.35-base: 8a7008b121`。同一显示语境采用下列定稿，本次实施和验证限 trunk，0.35 另行移植。保留历史审阅终态与原审理由。
+
+| 组别 | 英文与现行译法 | 适用范围 |
+|---|---|---|
+| P1-C01 | Destroyer → 摧毁者，Devastator → 毁灭者 | 咒法五阶依次为咒法师、摧毁者、毁灭者、破灭者、湮灭者。 |
+| P1-C02 | disrupted magic → 施法受扰，subdued magic → 魔法受抑 | 区分施法受干扰与魔法威力受抑。 |
+| P1-C03 | MP-powered wands → 法力强化魔杖 | 点明消耗法力带来的强化。 |
+| P1-C04 | bedevilling → 魔魅妖术 | 恶魔裔加强妖术的变异。 |
+| P1-C05 | forlorn → 神缘断绝，initially attractive → 初见牵引 | 分别指不能信神和牵引新见到的生物。 |
+| P1-C06 | deformed body → 畸形躯体 | A 屏 “Armour fits poorly on your strangely shaped body.” 对应“护甲在你形状怪异的身体上不合身。” |
+| P1-C07 | `mutation\|clarity` → 心智清明，corrupting presence → 腐化气场，inviolate magic → 不破魔法 | 裸键 clarity 仍为“清晰”，保留 TAG 34 项链语境。气场同步到变异说明和消息。 |
+| P1-C08 | trickster → 诡术者，`mutation\|acrobatic` → 轻灵身法 | 骚灵 `trickster (+%.1f AC)` 的裸键和状态键均用“诡术”，保留各自的护甲格式。`status\|acrobatic` 仍为“身手敏捷”。 |
+| P1-C09 | `mutation\|talons` → 足爪 | `foot\|talons` 仍为“利爪”。 |
+| P1-C10 | Warding → 护敌结界 | “Enemies you encounter may be immune to damage from range.” 的受益方是敌人。`bane_name` 套用 `Bane of %s`，显示“护敌结界之灾”。 |
+| P1-C11 | Firebug → 玩火者，Merry @Genus@ → 绿林@Genus@，Chief of Staff → 执杖宗师，Crack Shot → 神准射手，Magician → 魔法师，Fetichist 保留拜物者，Evocator → 御器师，Carver → 斩削者，Slicer → 割裂者，Zephyrmancer → 疾风术士 | 与 P1-C01 同用 `skill title` 语境，先查头衔再替换 `@Genus@`，共享裸键不变。 |
+| P1-M01 | shadowghast → 暗影怨灵 | 涂鸦中与 shadow 并举时沿用。 |
+| P1-M02 | sixfirhy → 西克斯菲 | 名称和随机书名均用音译，避免暗示有六翼。 |
+| P1-M03 | sleepcap → 催眠菌 | 孢子使猎物沉睡。 |
+| P1-M04 | slymdra → 史莱姆多头蛇 | 保留合成词的两层意象。 |
+| P1-M05 | spark wasp → 电弧黄蜂 | 怪物全名。 |
+| P1-M06 | wyrmhole → 虫洞蠕龙 | 保留虫洞与蠕龙双关。 |
+| P1-M07 | oni incarcerator → 鬼族狱卒 | 标明族属与身份。 |
+| P1-M08 | `monster\|shapeshifter` → 变形怪，背景 Shapeshifter 保留变形人 | SourceDB 折叠大小写，怪物名按语境优先查询。击杀后缀、发光变形怪及 protean progenitor 正文同步。职业组 Metamorph 仍为“变形者”。 |
+| P1-M09 | erythrospite → 猩红怨血，juggernaut → 破阵巨人，bog body → 沼泽古尸 | spiteful blood 第二级仍同时产生两个猩红怨血。涂鸦保留患者的双关。 |
+| P1-M10 | faun → 半羊人，cognitogaunt → 噬智枯尸，ancient zyme → 远古疫瘤，ancient champion → 远古斗士，antique champion → 古董斗士，Blorkula the Orcula → 吸血兽人布洛库拉，deep elf zephyrmancer → 精灵疾风法师 | satyr 正文同步“半羊人”。两种斗士分名，疾风与空气系头衔同根。 |
+| P1-M11 | Roxanne, Geomancer Emeritus → 罗克珊，名誉大地术士，Mlioglotl, the Unformed Horror → 姆利奥格洛特尔，未成形的恐怖 | 仅更新 montitle 对应称号，独立人名不变。 |
+| P1-M12 | `flag short\|clouds` → 云雾环，anguished → 哀痛，anointable → 可招募，chaos-laced → 混沌浸染，interlaced with chaos → 受混沌浸染 | 环绕怪物的云雾使用短标。梦晶项链 “You dream of clouds” 仍取裸键“云朵”。哀痛和混沌浸染在同机制正文、消息中沿用。 |
+| P1-M13 | gnoll bouda → 豺狼人女巫 | C 档按维护者定稿。 |
+
+`mutation_name` 和怪物状态分别沿用 `mutation`、`flag short` / `flag long` 查询。
+`?/M`、`?/U`、`?/N` 允许中文显示名和英文键检索，返回英文描述键。
+`?/B` 保留分支列表，职业背景由 `get_job_by_name` 识别中英文名，旧存档别名不变。

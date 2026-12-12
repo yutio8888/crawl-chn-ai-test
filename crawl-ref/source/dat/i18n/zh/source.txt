@@ -1919,7 +1919,7 @@ barrage of energy
 %s被撕裂了，%s从它的位置长了出来。
 %%%%
 %s the attacks of %s are laced with chaos!
-%s%s的攻击被注入了混沌！
+%s%s的攻击受到了混沌浸染！
 %%%%
 %s thirsts for the lives of mortals!
 %s渴求凡人的生命！
@@ -4864,7 +4864,7 @@ The roots constricting %s sink back into the ground.
 束缚%s的根须沉回了地下。
 %%%%
  is no longer laced with chaos.
-不再被混沌缠绕。
+不再受混沌浸染。
 %%%%
  is no longer liquefying the ground.
 不再液化地面。
@@ -19105,7 +19105,7 @@ HP casting
 生命施法
 %%%%
 MP-powered wands
-魔杖消耗法力
+法力强化魔杖
 %%%%
 Mark of Annihilation
 湮灭印记
@@ -19183,7 +19183,7 @@ beak
 喙
 %%%%
 bedevilling
-纠缠
+魔魅妖术
 %%%%
 big brain
 大型大脑
@@ -19213,13 +19213,13 @@ contamination susceptible
 易受污染
 %%%%
 corrupting presence
-腐败存在
+腐化气场
 %%%%
 cowardly
 懦弱
 %%%%
 deformed body
-变形身体
+畸形躯体
 %%%%
 demonic guardian
 恶魔守护者
@@ -19240,7 +19240,7 @@ devour on kill
 击杀吞噬
 %%%%
 disrupted magic
-干扰魔法
+施法受扰
 %%%%
 distributed training
 分散训练
@@ -19303,7 +19303,7 @@ float
 漂浮
 %%%%
 forlorn
-凄凉
+神缘断绝
 %%%%
 formless
 无形
@@ -19375,7 +19375,7 @@ inhibited regeneration
 再生抑制
 %%%%
 initially attractive
-初始吸引力
+初见牵引
 %%%%
 innate caster
 天生施法者
@@ -19384,7 +19384,7 @@ inexperienced
 经验不足
 %%%%
 inviolate magic
-不可侵犯魔法
+不破魔法
 %%%%
 iridescent scales
 虹彩鳞片
@@ -19630,7 +19630,7 @@ sturdy frame
 健壮体格
 %%%%
 subdued magic
-压制魔法
+魔法受抑
 %%%%
 teleportitis
 传送症
@@ -19666,7 +19666,7 @@ treasure sense
 宝物感知
 %%%%
 trickster
-戏法者
+诡术者
 %%%%
 unskilled
 资质欠佳
@@ -19759,7 +19759,7 @@ Armour fits poorly on your pseudopods.
 护甲在你的伪足上不合身。
 %%%%
 Armour fits poorly on your strangely shaped body.
-护甲在你变形奇怪的身体上不合身。
+护甲在你形状怪异的身体上不合身。
 %%%%
 Foes burned or shocked in your presence are regularly outlined in light.
 在你面前被烧伤或电击的敌人经常会被光线勾勒出来。
@@ -20830,10 +20830,10 @@ Your pliable body absorbs attacks. (AC +2, EV +2)
 你柔韧的身体吸收攻击。（护甲值+2，闪避+2）
 %%%%
 Your presence sometimes corrodes or deforms those you injure.
-你的存在有时会腐蚀或变形你伤害的人。
+你的气场有时会使你伤到的目标受到腐蚀或发生变形。
 %%%%
 Your presence sometimes corrodes those you injure.
-你的存在有时会腐蚀你伤害的人。
+你的气场有时会腐蚀你伤到的目标。
 %%%%
 Your rate of healing slows.
 你的恢复速度变慢。
@@ -21382,7 +21382,7 @@ magic disrupted
 魔力中断
 %%%%
 anguished
-痛苦
+哀痛
 %%%%
 reflecting
 反射中
@@ -21409,7 +21409,7 @@ divinely empowered
 神力强化
 %%%%
 anointable
-可受膏
+可招募
 %%%%
 target of vengeance
 复仇目标
@@ -21439,7 +21439,10 @@ untethered
 空间游离
 %%%%
 chaos-laced
-混沌编织
+混沌浸染
+%%%%
+flag short|clouds
+云雾环
 %%%%
 flag short|vexed
 躁乱
@@ -21709,7 +21712,7 @@ untethered in space
 空间游离
 %%%%
 interlaced with chaos
-被混沌编织
+受混沌浸染
 %%%%
 flag long|lashing out in frustration
 狂躁乱击
@@ -21829,7 +21832,7 @@ eggplant
 %d.%02d/回合%s\n
 %%%%
 sleepcap
-眠帽
+催眠菌
 %%%%
 \n\nit affects your ac (%+d).
 \n\n它影响你的护甲(%+d)。
@@ -22453,13 +22456,13 @@ alderking
 桤木王
 %%%%
 ancient zyme
-古酶
+远古疫瘤
 %%%%
 animated tree
 活化树
 %%%%
 antique champion
-古代斗士
+古董斗士
 %%%%
 apocalypse crab
 天启螃蟹
@@ -22501,7 +22504,7 @@ caustic sporangium
 腐蚀孢子囊
 %%%%
 cognitogaunt
-智性鬼
+噬智枯尸
 %%%%
 colossal amoeba
 巨型变形虫
@@ -22552,7 +22555,7 @@ elemental wellspring
 元素泉源
 %%%%
 erythrospite
-猩红魔
+猩红怨血
 %%%%
 fenstrider witch
 沼行女巫
@@ -22708,7 +22711,7 @@ oni
 鬼
 %%%%
 oni incarcerator
-监禁鬼
+鬼族狱卒
 %%%%
 peacekeeper
 维和者
@@ -22771,7 +22774,7 @@ shadow demon
 暗影恶魔
 %%%%
 shadowghast
-暗影食尸鬼
+暗影怨灵
 %%%%
 silent spectre
 沉默幽灵
@@ -22789,7 +22792,7 @@ skyshark
 天鲨
 %%%%
 slymdra
-斯莱姆德拉
+史莱姆多头蛇
 %%%%
 small abomination
 小型畸变体
@@ -22912,7 +22915,7 @@ wretched star
 厄运之星
 %%%%
 wyrmhole
-虫洞
+虫洞蠕龙
 %%%%
 zykzyl
 泽科齐尔
@@ -27890,7 +27893,7 @@ Your control of surrounding life forces weakens.
 你对周围生命力的控制减弱了。
 %%%%
 Your corrupting presence intensifies.
-你的腐败存在变得更加强烈。
+你的腐化气场变得更加强烈。
 %%%%
 Your demonic guardian is gone.
 你的恶魔守护者消失了。
@@ -33894,7 +33897,7 @@ Bai Suzhen
 白素贞
 %%%%
 Blorkula the Orcula
-兽人布洛库拉
+吸血兽人布洛库拉
 %%%%
 Boris
 鲍里斯
@@ -34227,7 +34230,7 @@ ancient bear
 远古熊
 %%%%
 ancient champion
-远古冠军
+远古斗士
 %%%%
 ancient lich
 远古巫妖
@@ -34323,7 +34326,7 @@ blue devil
 蓝魔鬼
 %%%%
 bog body
-沼泽之躯
+沼泽古尸
 %%%%
 boggart
 博加特
@@ -34518,7 +34521,7 @@ deep elf summoner
 精灵召唤师
 %%%%
 deep elf zephyrmancer
-精灵和风法师
+精灵疾风法师
 %%%%
 deep troll
 深地巨魔
@@ -34683,7 +34686,7 @@ eye of draining
 衰竭之眼
 %%%%
 faun
-牧神
+半羊人
 %%%%
 felid
 猫
@@ -34778,6 +34781,9 @@ giant slug
 glowing orange brain
 发光的橙色大脑
 %%%%
+monster|shapeshifter
+变形怪
+%%%%
 glowing shapeshifter
 发光变形怪
 %%%%
@@ -34785,7 +34791,7 @@ gnoll
 豺狼人
 %%%%
 gnoll bouda
-豺狼人布达
+豺狼人女巫
 %%%%
 gnoll sergeant
 豺狼人军士
@@ -34947,7 +34953,7 @@ jellyfish
 水母
 %%%%
 juggernaut
-巨像
+破阵巨人
 %%%%
 jumping spider
 跳跃蜘蛛
@@ -35364,7 +35370,7 @@ silver star
 银色之星
 %%%%
 sixfirhy
-六翼魔
+西克斯菲
 %%%%
 slave
 奴隶
@@ -35394,7 +35400,7 @@ soul wisp
 灵魂微光
 %%%%
 spark wasp
-火花蜂
+电弧黄蜂
 %%%%
 spatial vortex
 空间漩涡
@@ -36881,7 +36887,7 @@ Stack %s
 和相邻的构装体
 %%%%
  is wracked by anguish%s
- 被痛苦折磨%s
+ 饱受哀痛折磨%s
 %%%%
  prevents a mutation which would have shattered %s.
  阻止了一次本会将%s击碎的变异。
@@ -37367,7 +37373,7 @@ ties %s tail in a knot.
 把%s尾巴打了个结。
 %%%%
 trickster (+%.1f AC)
-欺诈者（AC +%.1f）
+诡术（AC +%.1f）
 %%%%
 uppercase %c
 大写%c
@@ -37403,7 +37409,7 @@ weapon of %s
 （%d-%d伤害）
 %%%%
  (%sshapeshifter)
-（%s变形者）
+（%s变形怪）
 %%%%
  ([<w>-</w>] %s)
 （[<w>-</w>] %s）
@@ -37466,7 +37472,7 @@ Detonate Monarch Bomb
 震颤着，魔力涌过%s%s
 %%%%
  warns you: %s is a foul%s shapeshifter.
-警告你：%s是邪恶%s的变形者。
+警告你：%s是邪恶%s的变形怪。
 %%%%
 %-14s Skill %4.1f Aptitude %c%d
 %-14s 技能 %4.1f 资质 %c%d
@@ -38489,7 +38495,7 @@ obsoleteness
 （但背光可见）
 %%%%
  (glowing shapeshifter)
-（发光变形者）
+（发光变形怪）
 %%%%
  (illusionary)
 （幻影）
@@ -38498,7 +38504,7 @@ obsoleteness
 （完好）
 %%%%
  (shapeshifter)
-（变形者）
+（变形怪）
 %%%%
  HPs
  HP
@@ -40314,7 +40320,7 @@ Enemies you spot sometimes become touched by paradox.
 你发现的敌人有时会受到悖论影响。
 %%%%
 Warding
-结界
+护敌结界
 %%%%
 Enemies you encounter may be immune to damage from range.
 你遇到的敌人可能免疫远程伤害。
@@ -44747,6 +44753,15 @@ Your shaggy fur will keep you warm. (AC + 3, rC+)
 You feel space start to knot itself around you.
 你感到周围的空间开始纠结在一起。
 %%%%
+mutation|clarity
+心智清明
+%%%%
+mutation|acrobatic
+轻灵身法
+%%%%
+mutation|talons
+足爪
+%%%%
 mutation|acidic bite
 酸性撕咬
 %%%%
@@ -48860,7 +48875,7 @@ Your body decomposes!
 %s失明了，在空间中再无定所！
 %%%%
 %s interlaced with infuriating chaos!
-%s被令人恼怒的混沌之力缠绕！
+%s受到了令人恼怒的混沌之力浸染！
 %%%%
 Health:
 生命:
@@ -49323,6 +49338,39 @@ Your normal health regeneration is inhibited while you are aware of nearby threa
 %%%%
 Your normal health regeneration is no longer inhibited by this mutation.
 此变异不再抑制你的常规生命值再生。
+%%%%
+skill title|Destroyer
+摧毁者
+%%%%
+skill title|Devastator
+毁灭者
+%%%%
+skill title|Firebug
+玩火者
+%%%%
+skill title|Merry @Genus@
+绿林@Genus@
+%%%%
+skill title|Chief of Staff
+执杖宗师
+%%%%
+skill title|Crack Shot
+神准射手
+%%%%
+skill title|Magician
+魔法师
+%%%%
+skill title|Evocator
+御器师
+%%%%
+skill title|Carver
+斩削者
+%%%%
+skill title|Slicer
+割裂者
+%%%%
+skill title|Zephyrmancer
+疾风术士
 %%%%
 skill title|Vexing
 扰人者
@@ -51320,7 +51368,7 @@ Xom enchantment predicate|starts radiating toxic energy
 开始散发有毒能量
 %%%%
 Xom enchantment predicate|becomes interlaced with chaos
-被混沌之力缠绕了
+受到了混沌浸染
 %%%%
 Xom enchantment predicate|becomes damage-immune at range
 获得了对非相邻来源伤害的免疫
@@ -53683,7 +53731,7 @@ the entropic weave
 
 %%%%
 Your corrupting presence
-你的腐化存在
+你的腐化气场
 
 %%%%
 a flying bit
@@ -54858,10 +54906,10 @@ warped sight and space for %d monsters
 扭曲了%d只怪物的视野与空间
 %%%%
 chaos laced + vexed %d monster
-以混沌缠绕了%d只怪物，使其陷入躁乱
+以混沌浸染了%d只怪物，使其陷入躁乱
 %%%%
 chaos laced + vexed %d monsters
-以混沌缠绕了%d只怪物，使其陷入躁乱
+以混沌浸染了%d只怪物，使其陷入躁乱
 %%%%
 blessing of guardians: %d %s
 守卫之祝福：%d只%s
