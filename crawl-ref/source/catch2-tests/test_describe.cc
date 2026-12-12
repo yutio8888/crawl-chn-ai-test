@@ -345,7 +345,7 @@ TEST_CASE("MP mutation display names follow the resource term without changing i
         {MUT_HIGH_MAGIC, "high MP", "高法力"},
         {MUT_LOW_MAGIC, "low MP", "低法力"},
         {MUT_MANA_LINK, "magic link", "法力链接"},
-        {MUT_MP_WANDS, "MP-powered wands", "魔杖消耗法力"},
+        {MUT_MP_WANDS, "MP-powered wands", "法力强化魔杖"},
     };
     for (lang_t language : {lang_t::EN, lang_t::ZH})
     {

@@ -214,6 +214,12 @@ static monster_type _mon_by_name(string name)
     return _is_soh(name) ? _soh_type(name) : get_monster_by_name(name);
 }
 
+static string _monster_menu_name(monster_type type)
+{
+    return mons_species(type) == MONS_SERPENT_OF_HELL ? _soh_name(type)
+                                                     : mons_type_name(type, DESC_PLAIN);
+}
+
 static bool _compare_mon_names(MenuEntry *entry_a, MenuEntry* entry_b)
 {
     monster_info* a = static_cast<monster_info* >(entry_a->data);
@@ -399,14 +405,30 @@ vector<string> LookupType::get_desc_keys(string regex) const
                 key_matches.push_back(empty_amulet_key);
         }
         else if (Options.language != lang_t::EN
-                 && (type == "spell" || type == "ability" || type == "status"
+                 && (type == "monster" || type == "mutation" || type == "bane"
+                     || type == "spell" || type == "ability" || type == "status"
                      || ends_with(type, " Ego")))
         {
             const text_pattern title_pattern(regex, true);
-            for (const string &key : getLongDescKeysByRegex(suffix() + "$",
-                                                           filter_forbid))
-                if (title_pattern.matches(_lookup_title(key, suffix())))
+            const string ending = suffix();
+            for (const string &key : getLongDescKeysByRegex(ending + "$", filter_forbid))
+            {
+                // Match display names, but keep the English keys for menu
+                // construction, enum lookup and description selection.
+                string title = _lookup_title(key, ending);
+                if (type == "monster")
+                    title = _monster_menu_name(_mon_by_name(key));
+                else if (type == "mutation")
+                    title = C_("mutation", title.c_str());
+                else if (type == "bane")
+                {
+                    const bane_type bane = bane_from_name(title);
+                    if (bane != NUM_BANES)
+                        title = bane_name(bane);
+                }
+                if (title_pattern.matches(title))
                     key_matches.push_back(key);
+            }
         }
 
         // Draw Stack shares Nemelex's dynamic Draw description.
@@ -719,8 +741,7 @@ static MenuEntry* _monster_menu_gen(char letter, const string &str,
     // Create and store fake monsters, so the menu code will
     // have something valid to refer to.
     monster_type m_type = _mon_by_name(str);
-    const string name = _is_soh(str) ? _soh_name(m_type)
-                                      : mons_type_name(m_type, DESC_PLAIN);
+    const string name = _monster_menu_name(m_type);
 
     monster_type base_type = MONS_NO_MONSTER;
     // HACK: Set an arbitrary humanoid monster as base type.
