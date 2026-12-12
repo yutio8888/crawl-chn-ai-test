@@ -1729,8 +1729,10 @@ TEST_CASE("Tier B2-d monster names and backgrounds keep separate identities",
         CHECK(lookup_help_matching_keys(LOOKUP_HELP_MONSTER, "^" + string(name.en) + "$")
               == expected);
         if (zh)
+        {
             CHECK(lookup_help_matching_keys(LOOKUP_HELP_MONSTER, "^" + string(name.display) + "$")
                   == expected);
+        }
         CHECK_FALSE(getLongDescription(expected.front()).empty());
     }
     const monster_info shifter(MONS_SHAPESHIFTER);
