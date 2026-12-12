@@ -7,6 +7,8 @@
 
 #ifdef USE_TILE_LOCAL
 
+#include <climits>
+#include <cstdint>
 #include <vector>
 
 #include "cursor-type.h"
@@ -87,7 +89,7 @@ struct HiDPIState
      */
     constexpr int logical_to_device(int n) const
     {
-        return n * device / logical;
+        return clamp_pixels(int64_t(n) * device / logical);
     };
 
     /**
@@ -102,7 +104,8 @@ struct HiDPIState
      */
     constexpr int device_to_logical(int n, bool round=true) const
     {
-        return (n * logical + (round ?  device - 1 : 0)) / device;
+        return clamp_pixels((int64_t(n) * logical + (round ? device - 1 : 0))
+                            / device);
     };
 
 
@@ -138,6 +141,11 @@ struct HiDPIState
     };
 
 private:
+    static constexpr int clamp_pixels(int64_t n)
+    {
+        return n > INT_MAX ? INT_MAX : n < INT_MIN ? INT_MIN : static_cast<int>(n);
+    }
+
     int device;
     int game_scale;
     int logical;

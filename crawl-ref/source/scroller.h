@@ -59,9 +59,12 @@ protected:
     int m_flags;
     int m_scroll;
 
-    bool m_contents_dirty, m_scroll_dirty;
+    bool m_contents_dirty = false;
+    bool m_scroll_dirty = false;
 
     virtual maybe_bool process_key(int keyin);
+    virtual shared_ptr<ui::Popup> make_popup(shared_ptr<ui::Widget> child,
+                                            ui::Text &text);
     shared_ptr<ui::Scroller> m_scroller;
 };
 
