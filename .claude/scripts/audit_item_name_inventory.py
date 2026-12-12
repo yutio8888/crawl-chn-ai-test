@@ -21,6 +21,7 @@ from pathlib import Path, PurePosixPath
 SCRIPT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from i18n_shared import (  # noqa: E402
+    AuditInput,
     AuditInputError,
     AuditRootError,
     AuditSnapshot,
@@ -40,6 +41,22 @@ SRC = ROOT / "crawl-ref/source"
 ZH_SOURCE = SRC / "dat/i18n/zh/source.txt"
 ZH_SOURCE_DIR = ZH_SOURCE.parent
 ISSUE29_REVIEW_BASE = "01dc9911ec9948aff661f6ec0b9b0a798fcf909d"
+# Both maintained lines carry this identical pre-B2c review ledger.
+B2C_REVIEW_LEDGER_BLOB = "d0a6cba2a9992cc5cd65262274acb1d54b705138"
+B2C_ITEM_ROWS = {
+    "gizmo:gizmo_modifier:0189",
+    "gizmo:gizmo_noun:0161",
+    "item-description:amulet of nothing",
+    "item-description:condenser vane",
+    "item-description:scroll of vulnerability",
+    "item-description:wand of light",
+    "unrand:UNRAND_CHARLATANS_ORB",
+    "unrand:UNRAND_DREAMSHARD_NECKLACE",
+    "unrand:UNRAND_FORCE_LANCE",
+    "unrand:UNRAND_GUARD",
+    "unrand:UNRAND_SINGING_SWORD",
+}
+CONTEXTUAL_UNRAND_NAMES = {"force lance", "singing sword"}
 QUALITY_M1_RUN_ID = "m1-item-description-v1"
 QUALITY_M1_SEED = "dcss-zh-quality-m0-item-description-v1"
 QUALITY_M1_REVIEW_BASE_ADJUST_COUNT = 6
@@ -1557,10 +1574,14 @@ def unrand_rows(db, source_db, base_db, base_source_db, review_base):
     changed_desc = changed_textdb_keys(
         SRC / "dat/descript/zh/unrand.txt", review_base
     )
+    names = {}
     changed_names = set()
     for definition in definitions:
         key = definition["name"].lower()
         name = source_db.get(key)
+        if key in CONTEXTUAL_UNRAND_NAMES:
+            name = source_db.get(f"unrand name|{key}") or name
+        names[key] = name
         if key in UNRAND_NAME_ORDER_KEYS and isinstance(name, str):
             ordered = re.fullmatch(r"「([^」]+)」([^「」]+)", name)
             if ordered:
@@ -1583,6 +1604,9 @@ def unrand_rows(db, source_db, base_db, base_source_db, review_base):
         'pair of quick blades "gyre" and "gimble"',  # P1-A12: name order.
         "partisan of prune", "staff of five virtues",
         "stagehand's sword", "swamp witch's dragon scales", "sword of cerebov",
+        # D-C-135 updates the live wording while retaining the review decisions.
+        "charlatan's orb", "dreamshard necklace", "force lance",
+        "glaive of the guard",
     }
     if changed_names != expected_changed_names:
         raise RuntimeError(
@@ -1616,7 +1640,7 @@ def unrand_rows(db, source_db, base_db, base_source_db, review_base):
             "lifecycle": lifecycle,
             "english_source": name,
             "_pre_review_chinese": base_source_db.get(key),
-            "current_chinese": source_db.get(key),
+            "current_chinese": names[key],
             "description_key": name,
             "description_present": key in db,
             "producer": "art-data.txt -> unranddata[]",
@@ -2289,7 +2313,9 @@ def source_db_dependency_spec(row):
     category = row["category"]
     english = row["english_source"]
     if category == "unrand":
-        context = None
+        context = (
+            "unrand name" if english.lower() in CONTEXTUAL_UNRAND_NAMES else None
+        )
     elif category == "appearance":
         if row["input"] == "crawl-ref/source/zh-scroll-appearance.cc":
             context = row.get("_metadata", {}).get("source_context")
@@ -2811,6 +2837,33 @@ def build_extended_inventory_v3(review_base=ISSUE29_REVIEW_BASE):
     v3_rows = v3_decision_cards(
         source_rows, public_rows, snapshot=audit_snapshot()
     )
+    if payload["baseline"] == ISSUE29_REVIEW_BASE:
+        # D-C-135 refreshes live evidence behind these already reviewed identities.
+        # Recover the original decisions from their frozen ledger.
+        ledger_path = "docs/item-extended-review-results.md"
+        ledger = subprocess.check_output(
+            ["git", "-C", str(ROOT), "cat-file", "blob", B2C_REVIEW_LEDGER_BLOB],
+            env=trusted_git_environment(),
+        )
+        prior_input = AuditInput(
+            audit_commit=None,
+            logical_path=ledger_path,
+            relative_path=ledger_path,
+            bytes=ledger,
+            text=ledger.decode("utf-8"),
+            sha256=sha_bytes(ledger),
+            git_blob_oid=B2C_REVIEW_LEDGER_BLOB,
+        )
+        prior = {
+            card["identity"]: card["decision"]
+            for card in parse_review_results_v3(prior_input)
+            if card["identity"] in B2C_ITEM_ROWS
+        }
+        for card in v3_rows:
+            if card["identity"] in B2C_ITEM_ROWS:
+                decision = prior[card["identity"]]
+                for field in ("terminal_conclusion", "semantic_reason"):
+                    card["decision"][field] = decision[field]
     payload["schema"] = "dcss-item-extended-review-inventory-v3"
     payload["candidate_inventory_sha256"] = payload.pop("inventory_sha256")
     payload["rows"] = v3_rows

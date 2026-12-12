@@ -326,7 +326,9 @@ static void _SINGING_SWORD_world_reacts(item_def *item)
     int tier = max(1, min(4, 1 + tension / 20));
     bool silent = silenced(you.pos());
 
-    string old_name = get_artefact_name(*item);
+    const string old_name = item->props.exists(ARTEFACT_NAME_KEY)
+        ? item->props[ARTEFACT_NAME_KEY].get_string()
+        : get_unrand_name_en(*item);
     string new_name;
     if (silent)
         new_name = "Sulking Sword";

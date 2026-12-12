@@ -3658,7 +3658,7 @@ concussive force
 冲击力
 %%%%
 condenser vane
-凝聚之翼
+凝云扇
 %%%%
 Confirm with . or Enter, or press
 按 . 或回车确认，或按 ? 或 * 列出所有法术。
@@ -5202,6 +5202,15 @@ lies inside a sanctuary
 light
 光亮
 %%%%
+wand type|light
+强光
+%%%%
+armour ego full name|light
+光辉
+%%%%
+armour ego terse|Light
+光辉
+%%%%
 Lightning
 闪电
 %%%%
@@ -5627,6 +5636,9 @@ partway
 %%%%
 nothing
 虚无
+%%%%
+jewellery full name|nothing
+空白
 %%%%
 Nothing answers your call.
 没有什么回应你的召唤。
@@ -8432,7 +8444,7 @@ Vitriol
 声音轰鸣道：背叛同胞者！
 %%%%
 vulnerability
-脆弱
+意志削弱
 %%%%
  waives the service fee.
 免除了服务费。
@@ -14182,6 +14194,9 @@ Apostate
 Charlatan
 江湖骗子
 %%%%
+unrand inscription|Charlatan
+诈术
+%%%%
 Prestidigitator
 戏法大师
 %%%%
@@ -14823,6 +14838,9 @@ Almost silent
 %%%%
 Quiet
 低微
+%%%%
+unrand inscription|Quiet
+安静
 %%%%
 A bit loud
 稍响
@@ -15760,6 +15778,12 @@ Attunement
 Command
 命令
 %%%%
+armour ego full name|command
+统御
+%%%%
+armour ego terse|Command
+统御
+%%%%
 Earth
 大地
 %%%%
@@ -15791,7 +15815,7 @@ Ponderous
 笨重
 %%%%
 Pyromania
-纵火
+狂焰
 %%%%
 Reflect
 反射
@@ -16349,7 +16373,7 @@ venomous
 剧毒
 %%%%
 vuln
-脆弱
+意志削弱
 %%%%
 weakening
 弱化
@@ -17040,6 +17064,9 @@ Beckoning Gale
 %%%%
 Force Lance
 力量之矛
+%%%%
+unrand name|Force Lance
+力场骑枪
 %%%%
 Sentinel's Mark
 哨兵印记
@@ -30393,7 +30420,7 @@ Hungry
 梦境
 %%%%
 *Englaciate
-冰冻
+*寒霜减速
 %%%%
 *Noise
 *噪音
@@ -30534,10 +30561,10 @@ Poleaxe
 长柄斧
 %%%%
 PotionHeal
-药效
+药疗
 %%%%
 PotionHeal*2
-药效*2
+药疗*2
 %%%%
 Prune
 梅干
@@ -30621,7 +30648,7 @@ anguish,
 哀痛，
 %%%%
 backblast,
-后爆，
+后坐力，
 %%%%
 chaos arc
 混沌弧光
@@ -30693,7 +30720,7 @@ omnireflect
 全反射
 %%%%
 orb Charlatan
-欺诈宝珠
+宝珠 诈术
 %%%%
 rPois∞
 毒免∞
@@ -30720,7 +30747,7 @@ slay drac,
 屠龙，
 %%%%
 slick, slippery,
-滑溜，滑溜，
+滑溜，滑步，
 %%%%
 spectral,
 幽魂，
@@ -30747,7 +30774,7 @@ Black Knight's barding
 黑骑士的马铠
 %%%%
 Charlatan's Orb
-江湖郎中的法球
+江湖术士的宝珠
 %%%%
 Delatra's gloves
 德拉特拉的手套
@@ -30793,6 +30820,12 @@ Maxwell's thermic engine
 %%%%
 Singing Sword
 歌唱之剑
+%%%%
+unrand name|Sulking Sword
+赌气之剑
+%%%%
+unrand name|Screaming Sword
+尖叫之剑
 %%%%
 Spriggan's Knife
 小精灵之刃
@@ -30930,7 +30963,7 @@ dreamdust necklace
 梦尘项链
 %%%%
 dreamshard necklace
-梦碎项链
+梦晶项链
 %%%%
 eveningstar "Brilliance"
 「光辉」暮星锤
@@ -30969,7 +31002,7 @@ glaive of Prune
 梅干长柄刀
 %%%%
 glaive of the Guard
-守卫之刃
+守卫长柄刀
 %%%%
 gloves of the gadgeteer
 机关师手套
@@ -38030,7 +38063,7 @@ Touched by the power of Zot (MHP
 被佐特之力触碰（最大生命值
 %%%%
 Saved by the dreamshard amulet
-被梦碎项链拯救
+被梦晶项链拯救
 %%%%
 Lost the 
 在佐特之力下丢失了

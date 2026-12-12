@@ -36,6 +36,7 @@
 #include "hiscores.h"
 #include "initfile.h"
 #include "invent.h"
+#include "item-name.h"
 #include "item-prop.h"
 #include "items.h"
 #include "kills.h"
@@ -1574,7 +1575,7 @@ static string _describe_action_subtype(caction_type type, int compound_subtype)
         return T_(ability_name((ability_type)subtype, true).c_str());
     case CACT_EVOKE:
         if (subtype >= UNRAND_START && subtype <= UNRAND_LAST)
-            return uppercase_first(T_(get_unrand_entry(subtype)->name));
+            return uppercase_first(unrand_name_for_display(subtype));
 
         if (auxtype > -1)
         {
@@ -1582,6 +1583,8 @@ static string _describe_action_subtype(caction_type type, int compound_subtype)
             dummy.base_type = (object_class_type)(auxtype);
             dummy.sub_type  = subtype;
             dummy.quantity  = 1;
+            if (dummy.base_type == OBJ_MISCELLANY)
+                return uppercase_first(sub_type_string(dummy));
             return uppercase_first(dummy.name(DESC_DBNAME, true));
         }
 

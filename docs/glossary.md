@@ -493,6 +493,41 @@
 | enchant | 附魔 |
 | curse | 诅咒 |
 
+### 物品、铭印与固定神器（B2-c）
+
+| 英文 | 中文 | 注释 |
+|---|---|---|
+| scroll of vulnerability | 意志削弱卷轴 | 拼接自 vulnerability；decision=D-C-135 |
+| vulnerability | 意志削弱 | 武器铭印全称、卷轴词根与同机制射线；decision=D-B-016/D-C-135 |
+| vuln | 意志削弱 | 武器铭印短称；decision=D-B-016/D-C-135 |
+| will-reducing | 意志削弱 | 武器铭印形容词；decision=D-B-016/D-C-135 |
+| `jewellery full name\|nothing` | 空白 | 拼出“空白项链”；普通 nothing 另译；decision=D-C-135 |
+| amulet of nothing | 空白项链 | 没有特殊属性的项链；decision=D-C-135 |
+| condenser vane | 凝云扇 | 凝成云雾的魔法器物；decision=D-C-135 |
+| pyromania | 狂焰 | 宝珠附魔，拼出“狂焰之宝珠”，短称“狂焰”；decision=D-C-135 |
+| `armour ego full name\|command` | 统御 | 护甲与宝珠附魔，短称同译；decision=D-C-135 |
+| `wand type\|light` | 强光 | 拼出“强光魔杖”；decision=D-C-135 |
+| wand of light | 强光魔杖 | 发射灼热致盲光线的魔杖；decision=D-C-135 |
+| `armour ego full name\|light` | 光辉 | 拼出“光辉之头盔”，短称同译；decision=D-C-135 |
+| slick, slippery, | 滑溜，滑步， | 固定神器铭文；decision=D-C-135 |
+| `unrand name\|Force Lance` | 力场骑枪 | 固定神器，与“力量之矛”法术区分；decision=D-B-023/D-C-135 |
+| `unrand inscription\|Quiet` | 安静 | 盗贼斗篷铭文与属性标题；decision=D-C-135 |
+| dreamshard necklace | 梦晶项链 | 水晶完好的形态；decision=D-C-135 |
+| dreamdust necklace | 梦尘项链 | 水晶破碎后的形态；decision=D-C-135 |
+| PotionHeal | 药疗 | 只指药水治疗，沿用“禁药疗”的紧凑词根；decision=D-C-135 |
+| PotionHeal*2 | 药疗*2 | 固定神器铭文，药水治疗翻倍；decision=D-C-135 |
+| NoPotionHeal | 禁药疗 | 禁止药水治疗的铭文；decision=D-C-135 |
+| *Englaciate | *寒霜减速 | 佐尔兽皮铭文及属性标题；decision=D-C-135 |
+| glaive of the Guard | 守卫长柄刀 | 固定神器，沿用 glaive 的武器类型；decision=D-C-135 |
+| backblast, | 后坐力， | 手炮铭文，与属性标题“后坐力”一致；decision=D-C-135 |
+| Charlatan's Orb | 江湖术士的宝珠 | 仿造宝珠；decision=D-C-135 |
+| orb Charlatan | 宝珠 诈术 | 江湖术士的宝珠铭文，保留宝珠身份与效果名；decision=D-C-135 |
+| Singing Sword | 歌唱之剑 | 固定神器常态及自称；decision=D-C-135 |
+| `unrand name\|Sulking Sword` | 赌气之剑 | 固定神器沉默态；decision=D-C-135 |
+| `unrand name\|Screaming Sword` | 尖叫之剑 | 固定神器高张力态；decision=D-C-135 |
+| @gizmo_modifier@corder | @gizmo_modifier@记录仪 | Gizmo 组合词件；decision=D-C-135 |
+| under | 欠载 | Gizmo 工程前缀；decision=D-C-135 |
+
 ### 基础物品显示名称（脚本 SSOT）
 
 <!-- item-name-terms -->

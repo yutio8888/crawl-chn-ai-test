@@ -1631,6 +1631,7 @@ TEST_CASE_METHOD(ZhTranslationFixture,
             "阿斯摩蒂斯之权杖"},
         Row{UNRAND_DRAGONSKIN, "opalescent scaly cloak",
             "乳白色鳞片斗篷", "龙皮斗篷"},
+        Row{UNRAND_FORCE_LANCE, "Force Lance", "力场骑枪", "力场骑枪"},
     }));
 
     item_def item;
@@ -1708,6 +1709,159 @@ TEST_CASE_METHOD(ZhTranslationFixture,
     REQUIRE_FALSE(canonical.empty());
     REQUIRE(get_item_description(item).find(trimmed_string(canonical))
             != string::npos);
+}
+
+TEST_CASE("Tier B2-c item names use their gameplay contexts",
+          "[zh-translation][tier-b2c][item-name]")
+{
+    init_properties();
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    const bool zh = language == lang_t::ZH;
+    TranslationFixture translation(language, zh ? "zh" : nullptr);
+
+    const struct
+    {
+        object_class_type base;
+        int subtype;
+        const char *en;
+        const char *zh;
+    } items[] = {
+        {OBJ_SCROLLS, SCR_VULNERABILITY, "scroll of vulnerability", "意志削弱卷轴"},
+        {OBJ_JEWELLERY, AMU_NOTHING, "amulet of nothing", "空白项链"},
+        {OBJ_JEWELLERY, RING_POSITIVE_ENERGY, "ring of positive energy", "正能量戒指"},
+        {OBJ_WANDS, WAND_LIGHT, "wand of light", "强光魔杖"},
+    };
+    for (const auto &entry : items)
+    {
+        CAPTURE(entry.en, zh);
+        item_def item;
+        item.base_type = entry.base;
+        item.sub_type = entry.subtype;
+        item.quantity = 1;
+        item.flags |= ISFLAG_IDENTIFIED;
+        CHECK(item.name(DESC_DBNAME) == (zh ? entry.zh : entry.en));
+    }
+
+    const struct
+    {
+        int subtype;
+        special_armour_type ego;
+        const char *en;
+        const char *zh;
+        const char *terse_en;
+        const char *terse_zh;
+    } armour[] = {
+        {ARM_ORB, SPARM_PYROMANIA, "orb of pyromania", "狂焰之宝珠", "Pyromania", "狂焰"},
+        {ARM_ORB, SPARM_COMMAND, "orb of command", "统御之宝珠", "Command", "统御"},
+        {ARM_HELMET, SPARM_LIGHT, "helmet of light", "光辉之头盔", "Light", "光辉"},
+        {ARM_LEATHER_ARMOUR, SPARM_POSITIVE_ENERGY, "leather armour of positive energy",
+         "正能量之皮甲", "rN+", "负能抗+"},
+    };
+    for (const auto &entry : armour)
+    {
+        CAPTURE(entry.en, zh);
+        item_def item;
+        item.base_type = OBJ_ARMOUR;
+        item.sub_type = entry.subtype;
+        item.brand = entry.ego;
+        item.quantity = 1;
+        item.flags |= ISFLAG_IDENTIFIED;
+        CHECK(item.name(DESC_PLAIN).find(zh ? entry.zh : entry.en) != string::npos);
+        CHECK(string(armour_ego_name(item, true)) == (zh ? entry.terse_zh : entry.terse_en));
+    }
+
+    CHECK(string(brand_type_name(SPWPN_VULNERABILITY, false))
+          == (zh ? "意志削弱" : "vulnerability"));
+    CHECK(string(brand_type_name(SPWPN_VULNERABILITY, true))
+          == (zh ? "意志削弱" : "vuln"));
+    CHECK(string(brand_type_adj(SPWPN_VULNERABILITY))
+          == (zh ? "意志削弱" : "will-reducing"));
+    CHECK(string(T_("nothing")) == (zh ? "虚无" : "nothing"));
+    CHECK(string(T_("light")) == (zh ? "光亮" : "light"));
+    CHECK(string(T_("Command")) == (zh ? "命令" : "Command"));
+}
+
+TEST_CASE("Tier B2-c Singing Sword names are translated after loading",
+          "[zh-translation][tier-b2c][artefact-name][tags]")
+{
+    init_properties();
+    item_def sword;
+    sword.quantity = 1;
+    const auto prior_status = get_unique_item_status(UNRAND_SINGING_SWORD);
+    REQUIRE(make_item_unrandart(sword, UNRAND_SINGING_SWORD));
+    unwinder restore_status([&]() { set_unique_item_status(sword, prior_status); });
+    sword.flags |= ISFLAG_IDENTIFIED;
+    sword.pos = coord_def(-1, -1);
+
+    const struct { const char *en; const char *zh; } states[] = {
+        {"Singing Sword", "歌唱之剑"},
+        {"Sulking Sword", "赌气之剑"},
+        {"Screaming Sword", "尖叫之剑"},
+    };
+    for (const auto &state : states)
+    {
+        CAPTURE(state.en);
+        // Older saves contain the same raw English property values.
+        set_artefact_name(sword, state.en);
+        vector<unsigned char> buffer;
+        writer output(&buffer);
+        marshallItem(output, sword, true);
+
+        reader input(buffer);
+        input.setMinorVersion(TAG_MINOR_VERSION);
+        item_def loaded;
+        unmarshallItem(input, loaded);
+        REQUIRE(loaded.unrand_idx == UNRAND_SINGING_SWORD);
+
+        for (const lang_t language : {lang_t::ZH, lang_t::EN})
+        {
+            const bool zh = language == lang_t::ZH;
+            TranslationFixture translation(language, zh ? "zh" : nullptr);
+            const char *expected = zh ? state.zh : state.en;
+            CHECK(get_artefact_name(loaded) == expected);
+            CHECK(loaded.name(DESC_PLAIN).find(expected) != string::npos);
+            CHECK(loaded.props[ARTEFACT_NAME_KEY].get_string() == state.en);
+            CHECK(string(get_unrand_name_en(loaded)) == "Singing Sword");
+        }
+    }
+}
+
+TEST_CASE("Tier B2-c fixed artefact inscriptions keep their meaning",
+          "[zh-translation][tier-b2c][artefact-name]")
+{
+    init_properties();
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    const bool zh = language == lang_t::ZH;
+    TranslationFixture translation(language, zh ? "zh" : nullptr);
+    const struct { int id; const char *en; const char *zh; } items[] = {
+        {UNRAND_SLICK_SLIPPERS, "slick, slippery,", "滑溜，滑步，"},
+        {UNRAND_THIEF, "Quiet", "安静"},
+        {UNRAND_ZHOR, "*Englaciate", "*寒霜减速"},
+        {UNRAND_MULE, "backblast,", "后坐力，"},
+        {UNRAND_CHARLATANS_ORB, "orb Charlatan", "宝珠 诈术"},
+        {UNRAND_KRYIAS, "PotionHeal*2", "药疗*2"},
+    };
+    for (const auto &entry : items)
+    {
+        CAPTURE(entry.en, zh);
+        const auto prior_status = get_unique_item_status(entry.id);
+        item_def item;
+        item.quantity = 1;
+        REQUIRE(make_item_unrandart(item, entry.id));
+        unwinder restore_status([&]() { set_unique_item_status(item, prior_status); });
+        item.flags |= ISFLAG_IDENTIFIED;
+        CHECK(artefact_inscription(item).find(zh ? entry.zh : entry.en) != string::npos);
+        if (entry.id == UNRAND_KRYIAS)
+        {
+            const string description = get_item_description(item);
+            const string title = string(zh ? entry.zh : entry.en) + ":";
+            CHECK(description.find(title) != string::npos);
+            CHECK(description.find(zh ? "药水对其穿戴者的治疗效果翻倍。"
+                                      : "Potions heal its wearer twice as much.") != string::npos);
+        }
+    }
+    CHECK(string(T_("Quiet")) == (zh ? "低微" : "Quiet"));
+    CHECK(string(T_("PotionHeal")) == (zh ? "药疗" : "PotionHeal"));
 }
 
 TEST_CASE_METHOD(ZhTranslationFixture,
@@ -5953,6 +6107,57 @@ struct scoped_monspeak_world
         return placed;
     }
 };
+
+TEST_CASE_METHOD(ZhTranslationFixture,
+                 "Tier B2-c Singing Sword stores English through live state changes",
+                 "[zh-translation][tier-b2c][artefact-name]")
+{
+    init_properties();
+    init_monsters();
+    scoped_monspeak_world world;
+    unwinder refresh_areas([]() { invalidate_agrid(); });
+    unwind_var<int> silence(you.duration[DUR_SILENCE], 0);
+    unwind_var<int> level(you.experience_level, 1);
+    unwind_var<int> health(you.hp, 10);
+    unwind_var<int> max_health(you.hp_max, 10);
+    unwind_var<bool> redraw(you.wield_change, false);
+    invalidate_agrid();
+
+    item_def sword;
+    sword.quantity = 1;
+    const auto prior_status = get_unique_item_status(UNRAND_SINGING_SWORD);
+    REQUIRE(make_item_unrandart(sword, UNRAND_SINGING_SWORD));
+    unwinder restore_status([&]() { set_unique_item_status(sword, prior_status); });
+    const auto react = get_unrand_entry(UNRAND_SINGING_SWORD)->world_reacts_func;
+
+    CHECK(get_artefact_name(sword) == "歌唱之剑");
+    react(&sword);
+    CHECK_FALSE(you.wield_change);
+    CHECK_FALSE(sword.props.exists(ARTEFACT_NAME_KEY));
+
+    you.duration[DUR_SILENCE] = 100;
+    invalidate_agrid();
+    REQUIRE(silenced(you.pos()));
+    react(&sword);
+    CHECK(you.wield_change);
+    CHECK(sword.props[ARTEFACT_NAME_KEY].get_string() == "Sulking Sword");
+    CHECK(get_artefact_name(sword) == "赌气之剑");
+    you.wield_change = false;
+    react(&sword);
+    CHECK_FALSE(you.wield_change);
+
+    you.duration[DUR_SILENCE] = 0;
+    invalidate_agrid();
+    monster *foe = world.place(MONS_ORB_OF_FIRE);
+    REQUIRE(foe != nullptr);
+    foe->set_hit_dice(25);
+    foe->hit_points = foe->max_hit_points = 100;
+    REQUIRE(get_tension(GOD_NO_GOD) >= 60);
+    react(&sword);
+    CHECK(you.wield_change);
+    CHECK(sword.props[ARTEFACT_NAME_KEY].get_string() == "Screaming Sword");
+    CHECK(get_artefact_name(sword) == "尖叫之剑");
+}
 
 // One production mons_speaks run in one display language: the genus/glyph
 // scenario monster is placed in a fresh world and the final emission is
