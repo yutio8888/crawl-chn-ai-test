@@ -77,6 +77,12 @@ void formatted_scroller::scroll_to_end()
     m_scroll_dirty = true;
 }
 
+shared_ptr<ui::Popup> formatted_scroller::make_popup(shared_ptr<Widget> child,
+                                                    Text &)
+{
+    return make_shared<ui::Popup>(std::move(child));
+}
+
 int formatted_scroller::show()
 {
 #ifdef __ANDROID__
@@ -145,7 +151,7 @@ int formatted_scroller::show()
         vbox->add_child(std::move(more));
     }
 
-    auto popup = make_shared<ui::Popup>(vbox);
+    auto popup = make_popup(vbox, *text);
 
     m_contents_dirty = false;
     bool done = false;
@@ -155,7 +161,6 @@ int formatted_scroller::show()
         // done = !process_key(m_lastch);
         if (m_contents_dirty)
         {
-            m_contents_dirty = false;
             text->set_text(contents);
 #ifdef USE_TILE_WEB
             tiles.json_open_object();
@@ -164,6 +169,7 @@ int formatted_scroller::show()
             tiles.json_write_string("highlight", highlight);
             tiles.ui_state_change("formatted-scroller", 0);
 #endif
+            m_contents_dirty = false;
         }
         if (m_scroll_dirty)
         {

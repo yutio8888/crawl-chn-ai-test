@@ -4622,6 +4622,15 @@ command_type describe_item_popup(const item_def &item,
 #endif
 
     auto title = make_shared<Text>(name);
+    title->set_wrap_text(true);
+    // Leave room for the description even with an arbitrarily long inscription.
+    title->set_ellipsize(true);
+    constexpr int max_title_lines = 3;
+#ifdef USE_TILE_LOCAL
+    title->max_size().height = max_title_lines * tiles.get_crt_font()->char_height();
+#else
+    title->max_size().height = max_title_lines;
+#endif
     title->set_margin_for_sdl(0, 0, 0, 10);
     title_hbox->add_child(std::move(title));
 
