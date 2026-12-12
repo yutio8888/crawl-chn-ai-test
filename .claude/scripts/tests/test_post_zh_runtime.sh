@@ -179,7 +179,7 @@ FRAME_MARKER: protocol:cloud:foul | foul pestilence
 FRAME_MARKER: protocol:trap:permanent | trap_teleport_permanent hook=trap_teleport_permanent
 FRAME_MARKER: phase:issue68:done | ok
 FRAME_MARKER: probe:issue48 | lang=zh
-FRAME_MARKER: path1:unid_appearance_msg | 歌唱之剑
+FRAME_MARKER: path1:unid_appearance_msg | 歌咏之剑
 FRAME_MARKER: path3:enchantress_msg | 妖术女王
 FRAME_MARKER: phase:issue48:done | ok
 BOTLOG

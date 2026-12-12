@@ -5847,7 +5847,7 @@ poke
 戳
 %%%%
 positive energy
-负能抗性
+负能量抗性
 %%%%
 potent
 强大的
@@ -30780,7 +30780,7 @@ Black Knight's barding
 黑骑士的马铠
 %%%%
 Charlatan's Orb
-诈师之球
+骗子的宝珠
 %%%%
 Delatra's gloves
 德拉特拉的手套

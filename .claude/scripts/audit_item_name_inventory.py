@@ -21,6 +21,7 @@ from pathlib import Path, PurePosixPath
 SCRIPT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from i18n_shared import (  # noqa: E402
+    AuditInput,
     AuditInputError,
     AuditRootError,
     AuditSnapshot,
@@ -40,7 +41,8 @@ SRC = ROOT / "crawl-ref/source"
 ZH_SOURCE = SRC / "dat/i18n/zh/source.txt"
 ZH_SOURCE_DIR = ZH_SOURCE.parent
 ISSUE29_REVIEW_BASE = "01dc9911ec9948aff661f6ec0b9b0a798fcf909d"
-B2C_REVIEW_BASE = "79f3766da0d05bec41a491a9183c4a5e0fd395f6"
+# Both maintained lines carry this identical pre-B2c review ledger.
+B2C_REVIEW_LEDGER_BLOB = "d0a6cba2a9992cc5cd65262274acb1d54b705138"
 B2C_ITEM_ROWS = {
     "gizmo:gizmo_adjective:0143",
     "gizmo:gizmo_adjective:0145",
@@ -2842,8 +2844,19 @@ def build_extended_inventory_v3(review_base=ISSUE29_REVIEW_BASE):
     if payload["baseline"] == ISSUE29_REVIEW_BASE:
         # D-C-135 refreshes live evidence behind these already reviewed identities.
         # Recover the original decisions from their frozen ledger.
-        prior_input = revision_snapshot(B2C_REVIEW_BASE).read(
-            "docs/item-extended-review-results.md"
+        ledger_path = "docs/item-extended-review-results.md"
+        ledger = subprocess.check_output(
+            ["git", "-C", str(ROOT), "cat-file", "blob", B2C_REVIEW_LEDGER_BLOB],
+            env=trusted_git_environment(),
+        )
+        prior_input = AuditInput(
+            audit_commit=None,
+            logical_path=ledger_path,
+            relative_path=ledger_path,
+            bytes=ledger,
+            text=ledger.decode("utf-8"),
+            sha256=sha_bytes(ledger),
+            git_blob_oid=B2C_REVIEW_LEDGER_BLOB,
         )
         prior = {
             card["identity"]: card["decision"]

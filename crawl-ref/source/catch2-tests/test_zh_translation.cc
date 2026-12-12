@@ -1728,7 +1728,7 @@ TEST_CASE("Tier B2-c item names use their gameplay contexts",
     } items[] = {
         {OBJ_SCROLLS, SCR_VULNERABILITY, "scroll of vulnerability", "意志削弱卷轴"},
         {OBJ_JEWELLERY, AMU_NOTHING, "amulet of nothing", "无用项链"},
-        {OBJ_JEWELLERY, RING_POSITIVE_ENERGY, "ring of positive energy", "负能抗性戒指"},
+        {OBJ_JEWELLERY, RING_POSITIVE_ENERGY, "ring of positive energy", "负能量抗性戒指"},
         {OBJ_WANDS, WAND_LIGHT, "wand of light", "强光魔杖"},
     };
     for (const auto &entry : items)
@@ -1756,7 +1756,7 @@ TEST_CASE("Tier B2-c item names use their gameplay contexts",
         {ARM_ORB, SPARM_COMMAND, "orb of command", "统御之宝珠", "Command", "统御"},
         {ARM_HELMET, SPARM_LIGHT, "helmet of light", "光辉之头盔", "Light", "光辉"},
         {ARM_LEATHER_ARMOUR, SPARM_POSITIVE_ENERGY, "leather armour of positive energy",
-         "负能抗性之皮甲", "rN+", "负能抗+"},
+         "负能量抗性之皮甲", "rN+", "负能抗+"},
     };
     for (const auto &entry : armour)
     {
@@ -1841,6 +1841,7 @@ TEST_CASE("Tier B2-c fixed artefact inscriptions keep their meaning",
         {UNRAND_ZHOR, "*Englaciate", "*寒霜减速"},
         {UNRAND_MULE, "backblast,", "后坐力，"},
         {UNRAND_CHARLATANS_ORB, "orb Charlatan", "宝珠 诈术"},
+        {UNRAND_KRYIAS, "PotionHeal*2", "药疗*2"},
     };
     for (const auto &entry : items)
     {
@@ -1852,10 +1853,17 @@ TEST_CASE("Tier B2-c fixed artefact inscriptions keep their meaning",
         unwinder restore_status([&]() { set_unique_item_status(item, prior_status); });
         item.flags |= ISFLAG_IDENTIFIED;
         CHECK(artefact_inscription(item).find(zh ? entry.zh : entry.en) != string::npos);
+        if (entry.id == UNRAND_KRYIAS)
+        {
+            const string description = get_item_description(item);
+            const string title = string(zh ? entry.zh : entry.en) + ":";
+            CHECK(description.find(title) != string::npos);
+            CHECK(description.find(zh ? "药水对其穿戴者的治疗效果翻倍。"
+                                      : "Potions heal its wearer twice as much.") != string::npos);
+        }
     }
     CHECK(string(T_("Quiet")) == (zh ? "低微" : "Quiet"));
     CHECK(string(T_("PotionHeal")) == (zh ? "药疗" : "PotionHeal"));
-    CHECK(string(T_("PotionHeal*2")) == (zh ? "药疗*2" : "PotionHeal*2"));
 }
 
 TEST_CASE_METHOD(ZhTranslationFixture,

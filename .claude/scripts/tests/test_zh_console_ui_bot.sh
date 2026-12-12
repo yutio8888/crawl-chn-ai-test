@@ -166,13 +166,13 @@ class KnownMiscPages:
             raise SystemExit('known-items probe used a non-page command')
         return self.pages.pop(0) if self.pages else ''
 
-first_misc_page = '杂物：凝聚之翼 幻影镜 洪水之瓶 百兽之盒'
+first_misc_page = '杂物：凝云风标 幻影镜 洪水之瓶 百兽之盒'
 second_misc_page = '盖尔的重力铃鼓 蜘蛛之袋 雷击杖 震颤石之罐'
 bot.assert_known_misc_items(KnownMiscPages([second_misc_page]), first_misc_page)
 for first, second in (
     (first_misc_page.replace('幻影镜', ''), second_misc_page),
     (first_misc_page + ' condenser vane', second_misc_page),
-    (first_misc_page.replace('凝聚之翼', 'condenser vane'), second_misc_page),
+    (first_misc_page.replace('凝云风标', 'condenser vane'), second_misc_page),
 ):
     try:
         bot.assert_known_misc_items(KnownMiscPages([second]), first)

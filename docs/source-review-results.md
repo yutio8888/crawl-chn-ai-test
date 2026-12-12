@@ -18811,9 +18811,9 @@ D-C-135 的现行采用值见下表。前文冻结记录保留各次审阅的终
 | P1-I02 | `jewellery full name\|nothing` → 无用 | 首饰全名拼出“无用项链”，裸键仍为“虚无”。 |
 | P1-I03 | `armour ego full name\|glass`、`armour ego terse\|Glass` → 玻璃化 | 宝珠全名、紧凑栏及附魔帮助，材质仍译“玻璃”。 |
 | P1-I04 | `condenser vane` → 凝云风标 | 物品全名、帮助、耗尽提示。 |
-| P1-I05 | `positive energy` → 负能抗性，`Pyromania` → 炽焰狂热，附魔 `command` → 统御，附魔 `light` → 光辉，`wand type\|light` → 强光 | 护甲、宝珠、戒指、魔杖的全名和相应紧凑名称；裸键 `Command`、`light` 保留。 |
+| P1-I05 | `positive energy` → 负能量抗性，`Pyromania` → 炽焰狂热，附魔 `command` → 统御，附魔 `light` → 光辉，`wand type\|light` → 强光 | 护甲、宝珠、戒指、魔杖的全名和相应紧凑名称；唐纳德对白沿用负能量抗性戒指，`rN+` 仍用“负能抗+”；裸键 `Command`、`light` 保留。 |
 | P1-I06 | `slick, slippery,` → 滑溜，滑步， | 固定神器短铭。 |
 | P1-I07 | `unrand name\|Force Lance` → 力场骑枪 | 固定神器显示和物品帮助；法术仍用“力量之矛”。 |
-| P1-I08 | `unrand inscription\|Quiet` → 安静，`dreamshard necklace` → 梦晶项链，`PotionHeal*2`／`PotionHeal` → 药疗*2／药疗，`*Englaciate` → \*寒霜减速，`glaive of the Guard` → 守卫长柄刀，`backblast,` → `后坐力，`，`Charlatan's Orb`／`orb Charlatan` → 诈师之球／宝珠 诈术 | 固定神器名、铭文、属性标题、梦晶项链救命笔记及诈师之球状态说明。 |
+| P1-I08 | `unrand inscription\|Quiet` → 安静，`dreamshard necklace` → 梦晶项链，`PotionHeal*2`／`PotionHeal` → 药疗*2／药疗，`*Englaciate` → \*寒霜减速，`glaive of the Guard` → 守卫长柄刀，`backblast,` → `后坐力，`，`Charlatan's Orb`／`orb Charlatan` → 骗子的宝珠／宝珠 诈术 | 固定神器名、铭文、属性标题、梦晶项链救命笔记及骗子的宝珠状态说明。 |
 | P1-I09 | `Singing Sword` → 歌咏之剑，`unrand name\|Sulking Sword`／`unrand name\|Screaming Sword` → 生闷气之剑／嘶吼之剑 | 物品显示按原英文状态值查译，实况对白和武器对白沿用常态名。 |
 | P1-I10 | 五处 Gizmo 组合词件见物品扩展词库证据卡 | 物品名生成和显示。 |
