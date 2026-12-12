@@ -78,7 +78,7 @@
 | Pandemonic | 万魔殿行者 | 马科列布的信徒称号；decision=D-C-134 |
 | Fruitful | 丰饶者 | 费德哈的信徒称号；decision=D-C-134 |
 | Epochal | 跨纪元者 | 切布理亚多的信徒称号；decision=D-C-134 |
-| Squelcher | 黏湿行者 | 吉瓦的信徒称号；decision=D-C-134 |
+| Squelcher | 踏泥者 | 吉瓦的信徒称号；decision=D-C-136 |
 | Damnatio Memoriae | 记忆被抹除者 | 惠普利亚卡纳的零虔诚称号，承受抹除；decision=D-C-134 |
 
 ---
@@ -320,7 +320,7 @@
 | fiery dragon vein | 火龙脉 | feature-data.h；同系列；decision=D-C-095 |
 | icy dragon vein | 冰龙脉 | feature-data.h；同系列；decision=D-C-095 |
 | assortment of trash | 杂乱垃圾 | features.txt；垃圾装饰地形新描述标题，非掉落物品；decision=D-C-095 |
-| flagged portal | 挂旗传送门 | 堡垒入口地形名与说明；decision=D-C-133 |
+| flagged portal | 旗标传送门 | 堡垒入口地形名与说明；decision=D-C-136 |
 | sparks | 电火花 | CLOUD_ELECTRICITY 的无害电火花轨迹，普通火花按语境翻译；decision=D-C-133 |
 | Descent | 下行 | trunk ALPHA 可见模式名；向地牢深处推进的游戏模式，英文配置身份不变；decision=D-C-095 |
 
@@ -527,6 +527,10 @@
 | `unrand name\|Screaming Sword` | 尖叫之剑 | 固定神器高张力态；decision=D-C-135 |
 | @gizmo_modifier@corder | @gizmo_modifier@记录仪 | Gizmo 组合词件；decision=D-C-135 |
 | under | 欠载 | Gizmo 工程前缀；decision=D-C-135 |
+| phial of floods | 洪水瓶 | 唤起物全名；decision=D-C-136 |
+| box of beasts | 百兽盒 | 唤起物全名；decision=D-C-136 |
+| sack of spiders | 蜘蛛袋 | 唤起物全名；decision=D-C-136 |
+| tin of tremorstones | 震颤石罐 | 唤起物全名；decision=D-C-136 |
 
 ### 基础物品显示名称（脚本 SSOT）
 
@@ -535,7 +539,7 @@
 |----|----|----------------|
 | Xom's Arena | 佐姆竞技场 | 佐姆竞技场分支与传送门；Arena = 竞技场；键为 `Xom's Arena`；decision=D-C-109 |
 | berserk sage | 狂博 | 药水词根，完整名“potion of berserk sage → 狂博药水”；谐音原型“狂暴药水”（berserk rage），恢复法力并赋予聪慧，随后进入焦躁；decision=D-C-131 |
-| expedience | 经便 | 药水词根，完整名“potion of expedience → 经便药水”；谐音原型“经验药水”（experience）并保留权宜／便宜之义，短时间内接敌移动一步覆盖任意距离；decision=D-C-131 |
+| expedience | 经捷 | 药水词根，完整名“potion of expedience → 经捷药水”；谐拟“经验药水”（experience），“捷”点出一步接敌的效果；decision=D-C-136 |
 | `scroll type\|frog` | 雨蛙 | 卷轴词根，完整名“scroll of frog → 雨蛙卷轴”；谐音原型“云雾卷轴”（fog），短时召唤蛙类同伴；与既有 `frog → 蛙` 区分；decision=D-C-131 |
 | plinking | 闪砾 | 卷轴与状态词根，完整名“scroll of plinking → 闪砾卷轴”，状态灯 `status\|Plink` 与短状态 `status\|plinking` 同译“闪砾”；谐音形近原型“闪烁卷轴”（blinking），持续数回合向敌人投掷石子砂砾；decision=D-C-131 |
 | gate leading to Xom's Arena | 通往佐姆竞技场的大门 | 佐姆竞技场入口地形描述；decision=D-C-109 |
@@ -561,7 +565,8 @@
 | Dissipate | 消散 | 消散项链的效果短标 |
 | Infuse | 灌注 | 护甲附魔短标；decision=D-B-020 |
 | SInv | 识破隐形 | 护甲及装备属性短标 |
-| wizardry | 施法辅助 | 戒指效果、被动标签及旧版法杖词根；与 Wiz 一致，表示提高施法成功率 |
+| wizardry | 施法精研 | 戒指效果、被动标签及旧版法杖词根，提高施法成功率；ring of wizardry 为“施法精研戒指”；decision=D-C-136 |
+| Wiz | 施法精研 | 戒指短铭、神器属性和大脑变异的施法成功率加成；decision=D-C-136 |
 | magical power | 法力强化 | jewellery effect; decision=D-B-020 |
 | mayhem | 暴乱 | armour ego; decision=D-B-020 |
 | moonshine | 私酒 | potion effect; decision=D-B-020 |
@@ -611,7 +616,7 @@
 | vampirism | 吸血 | weapon brand verbose; decision=D-B-016/D-B-020 |
 | vamp | 吸血 | weapon brand terse; decision=D-B-016/D-B-020 |
 | vampiric | 吸血 | weapon brand adjective; decision=D-B-016/D-B-020 |
-| harm | 双向增伤 | 围巾附魔完整名、紧凑 Harm 和神器属性共用；同时提高造成和承受的伤害；decision=D-C-132 |
+| harm | 伤害增幅 | 围巾附魔完整名、紧凑 Harm 和神器属性共用；同时提高造成和承受的伤害；decision=D-C-136 |
 
 ---
 
@@ -651,9 +656,9 @@
 | TrickPois | 诡毒 | art-data.txt；施加负面状态附带中毒；decision=D-C-095 |
 | IceDoom | 寒冰厄运 | art-data.txt；寒冷伤害累积 doom，复用厄运；decision=D-C-095 |
 | FireExpos | 火焰暴露 | art-data.txt；火伤触发 exposed；decision=D-C-095 |
-| FireWiz | 火焰施法辅助 | art-data.txt；提高火焰魔法成功率；decision=D-C-095 |
+| FireWiz | 火焰施法精研 | art-data.txt；提高火焰魔法成功率；decision=D-C-136 |
 | IceExpos | 寒冰暴露 | art-data.txt；冷伤触发 exposed；decision=D-C-095 |
-| IceWiz | 寒冰施法辅助 | art-data.txt；提高寒冰魔法成功率；decision=D-C-095 |
+| IceWiz | 寒冰施法精研 | art-data.txt；提高寒冰魔法成功率；decision=D-C-136 |
 | ShootingStar | 流星 | art-data.txt；命中／击退产生 shooting star；非装备伤害形容词；decision=D-C-095 |
 | ConstrDrown | 束缚溺水 | art-data.txt；攻击已受束缚目标时灌水入肺；decision=D-C-095 |
 | ConstrBog | 束缚毒沼 | art-data.txt；攻击已受束缚目标时制造毒沼；decision=D-C-095 |
@@ -909,8 +914,9 @@
 | `status\|Finesse` | 神速 | 奥卡瓦鲁的攻击速度状态灯及帮助标题；decision=D-C-134 |
 | `status\|finesse-ful` | 攻击神速 | 奥卡瓦鲁的攻击速度短状态；decision=D-C-134 |
 | `status\|vitalised` | 活力祝福 | 辛的短状态；状态灯用“活力”；decision=D-C-134 |
-| `status\|Slime` | 黏液化 | 吉瓦的武器裹黏液状态及帮助标题；玩家自身转化的 Slimifying 为“黏液化中”，紧凑栏分别用“黏液”和“液化”；decision=D-C-134 |
-| `status\|slimy` | 黏液化 | 吉瓦武器裹黏液的短状态；decision=D-C-134 |
+| `status\|Slime` | 黏液 | 吉瓦的武器或双拳裹上黏液时的状态灯与帮助标题；decision=D-C-136 |
+| `status\|slimy` | 裹满黏液 | 武器或双拳的短状态；decision=D-C-136 |
+| `topbar status\|Slimifying` | 黏化 | 玩家自身“黏液化中”的紧凑顶栏，与地面“液化”（Liquid）区分；decision=D-C-136 |
 | `status\|Lash` | 疾闪 | 灵蛇疾闪帮助标题，不带剩余次数；decision=D-C-134 |
 | `status\|Lash (%u)` | 疾闪(%u) | 灵蛇疾闪状态灯，带剩余次数；decision=D-C-134 |
 | `status\|serpent's lash` | 灵蛇疾闪 | 灵蛇疾闪短状态；decision=D-C-134 |
@@ -955,13 +961,13 @@
 | `status\|Sap` | 阻滞 | 法术阻滞状态灯与帮助标题；decision=D-C-133 |
 | `status\|magic-sapped` | 施法受阻 | 法术阻滞短状态及解除药水提示；decision=D-C-133 |
 | magic-sapped | 施法受阻 | 怪物受法术阻滞的长短标签；decision=D-C-133 |
-| `status\|Fusillade` | 倾射 | 试剂倾射状态灯与帮助标题；decision=D-C-133 |
-| `status\|raining reagents` | 正在倾射试剂 | 试剂倾射短状态；decision=D-C-133 |
-| `flag short\|vexed` | 烦乱 | 怪物短标签；decision=D-C-133 |
+| `status\|Fusillade` | 弹幕 | 试剂弹幕状态灯与帮助标题；decision=D-C-136 |
+| `status\|raining reagents` | 倾泻试剂 | 试剂弹幕短状态；decision=D-C-136 |
+| `flag short\|vexed` | 躁乱 | 怪物短标签；decision=D-C-136 |
 | `flag long\|lashing out in frustration` | 狂躁乱击 | 怪物检视标签；decision=D-C-133 |
-| `status\|Vexed` | 烦乱 | 玩家烦乱状态；decision=D-C-133 |
-| `flag short\|ablaze` | 燃忆 | 无名氏点燃记忆的怪物短标签；decision=D-C-133 |
-| `flag long\|ablaze with memories` | 燃忆施法 | 无名氏点燃记忆的怪物检视标签；decision=D-C-133 |
+| `status\|Vexed` | 躁乱 | 玩家躁乱状态；decision=D-C-136 |
+| `flag short\|ablaze` | 焚忆 | 无名氏点燃记忆的怪物短标签；decision=D-C-136 |
+| `flag long\|ablaze with memories` | 追忆燃烧 | 无名氏点燃记忆的怪物检视标签；decision=D-C-136 |
 | `status\|revving` | 暖机中 | 齿轮地精正在暖机，沿用状态灯暖机词根；decision=D-C-133 |
 | `status\|revved` | 暖机完毕 | 齿轮地精完成暖机；decision=D-C-133 |
 | `status\|fire susceptible` | 无法抗火 | 伊格尼斯神罚，紧凑栏显示 rF0；decision=D-C-133 |
@@ -1032,7 +1038,7 @@
 | `Reach+` | 延展+ | 佐姆延展祝福状态；近战攻击距离 +3；decision=D-C-109 |
 | `Lock (%d)` | 封梯(%d) | 佐姆封锁楼层楼梯状态；括号内为剩余解锁所需击杀数；decision=D-C-109 |
 | `Irate` | 焦躁 | 狂博药水（potion of berserk sage）后的倒计时状态；说明将很快进入狂暴；上游已把 Irrate 拼写修正为 Irate；decision=D-C-109/D-C-131 |
-| `Rampage+++` | 冲刺+++ | 经便药水（potion of expedience）赋予的极速接敌状态；直线接敌一步覆盖任意距离；decision=D-C-109/D-C-131 |
+| `Rampage+++` | 冲刺+++ | 经捷药水（potion of expedience）赋予的极速接敌状态；直线接敌一步覆盖任意距离；decision=D-C-109/D-C-136 |
 | `status\|Eisegesis` | 曲解 | 佐姆混沌曲解祝福状态灯短标签（2 字）；与 Divine Exegesis 的“释经”相对；完整词根见“曲解经文”；decision=D-C-109 |
 | eisegesis | 曲解经文 | 佐姆能力与祝福正文词根；`blessing of eisegesis`、状态描述同根；decision=D-C-109 |
 | `Guardian` | 守卫 | 佐姆守卫祝福状态灯；区别一般“守护者”描述；decision=D-C-109 |
@@ -1113,8 +1119,8 @@
 | Bend Time | 延缓时间 | 切布理亚多的邻近减速能力；decision=D-C-134 |
 | Temporal Distortion | 时间扭曲 | 切布理亚多让怪物经历额外时间流逝的能力；decision=D-C-134 |
 | Vitalisation | 活力祝福 | 辛的暂时属性提升与保护能力；decision=D-C-134 |
-| Finesse | 疾速战技 | 奥卡瓦鲁的攻击速度能力；常规武器攻击间隔减半，固定攻速武器除外；能力菜单的 Heroism 为“英勇气概”；decision=D-C-134 |
-| Slouch | 怠慢惩戒 | 切布理亚多对移动更快怪物的伤害能力；decision=D-C-134 |
+| Finesse | 神速战技 | 奥卡瓦鲁的攻击速度能力；常规武器攻击间隔减半，固定攻速武器除外；能力菜单的 Heroism 为“英勇气概”；decision=D-C-136 |
+| Slouch | 惩戒躁进 | 切布理亚多对移动更快怪物的伤害能力；decision=D-C-136 |
 | Step From Time | 跳脱时间 | 切布理亚多暂时离开时间流的能力；decision=D-C-134 |
 | Elemental Force | 元素大军 | 卡兹拉尔的信徒将自己产生的部分云雾化为元素盟友的能力；decision=D-C-134 |
 | Draw Stack | 抽牌堆 | 尼姆雷斯按预设顺序抽取牌堆的下一张牌；decision=D-C-134 |
@@ -1126,7 +1132,7 @@
 | Idealise | 理想重塑 | 惠普利亚卡纳治疗并短暂强化先祖的能力与效果；decision=D-C-134 |
 | Slimify | 黏液化 | 吉瓦的近战转化能力；decision=D-C-134 |
 | Serpent's Lash | 灵蛇疾闪 | 无间门派的瞬时移动与武术强化能力；decision=D-C-134 |
-| Cacophony | 喧嚣袭敌 | 骚灵让附身护甲自主攻击的能力；decision=D-C-134 |
+| Cacophony | 群甲喧嚣 | 骚灵让附身护甲自主攻击的能力；decision=D-C-136 |
 | Enkindle | 燃魂 | 归来者以记忆强化伤害法术的能力；decision=D-C-134 |
 | Vessel of Slaughter | 屠戮化身 | 马科列布狂热者印记的变身能力；对应“屠戮形态”；decision=D-C-134 |
 | Primordial Nightfall | 原初夜幕 | 迪斯姆诺逐步恢复视野的暗夜能力；原初沿用 D-C-087；decision=D-C-134 |
@@ -1272,7 +1278,7 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | slow casting | 施法缓慢 | form 伪变异／特征标签；mistmane:badmuts；不声称是可遗传突变；decision=D-C-098 |
 | quills | 刺毛护体 | form 伪变异／特征标签；quill:fakemuts；不声称是可遗传突变；decision=D-C-098 |
 | frigid aura | 酷寒灵光 | form 伪变异／特征标签；rime-yak:fakemuts；不声称是可遗传突变；decision=D-C-098 |
-| ice wizardry | 寒冰施法辅助 | form 伪变异／特征标签；rime-yak:fakemuts；不声称是可遗传突变；与 IceWiz 同根，降低施法难度，不表示法术威力增强；catalog 待负责译者修订；decision=D-C-098 |
+| ice wizardry | 寒冰施法精研 | form 伪变异／特征标签；rime-yak:fakemuts；不声称是可遗传突变；与 IceWiz 同根，降低施法难度，不表示法术威力增强；decision=D-C-136 |
 | two hats | 双帽 | form 伪变异／特征标签；serpent:fakemuts；不声称是可遗传突变；decision=D-C-098 |
 | damage resistance | 伤害抗性 | form 伪变异／特征标签；slaughter:fakemuts；不声称是可遗传突变；decision=D-C-098 |
 | doubled heal-on-kills | 杀敌治疗加倍 | form 伪变异／特征标签；slaughter:fakemuts；不声称是可遗传突变；decision=D-C-098 |
@@ -1289,7 +1295,7 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | evasive | 善于闪避 | form 伪变异／特征标签；storm:fakemuts；不声称是可遗传突变；decision=D-C-098 |
 | sun companion | 太阳伙伴 | form 伪变异／特征标签；sun-scarab:fakemuts；不声称是可遗传突变；指随身的太阳热球／余烬伙伴，companion 不增加伴侣的情爱关系；catalog 待负责译者修订；decision=D-C-098 |
 | searing attack | 灼热攻击 | form 伪变异／特征标签；sun-scarab:fakemuts；不声称是可遗传突变；decision=D-C-098 |
-| fire wizardry | 火焰施法辅助 | form 伪变异／特征标签；sun-scarab:fakemuts；不声称是可遗传突变；与 FireWiz 同根，降低施法难度，不表示法术威力增强；catalog 待负责译者修订；decision=D-C-098 |
+| fire wizardry | 火焰施法精研 | form 伪变异／特征标签；sun-scarab:fakemuts；不声称是可遗传突变；与 FireWiz 同根，降低施法难度，不表示法术威力增强；decision=D-C-136 |
 | resilient | 坚韧 | form 伪变异／特征标签；tree:fakemuts；不声称是可遗传突变；decision=D-C-098 |
 | bat form | 蝠群变形 | form 伪变异／特征标签；vampire:fakemuts；不声称是可遗传突变；vampire fakemut 的说明明确变成一群蝙蝠，复用 batswarm-form 的蝠群词根；catalog 待负责译者修订；decision=D-C-098 |
 | hypnotic gaze | 催眠凝视 | form 伪变异／特征标签；vampire:fakemuts；不声称是可遗传突变；decision=D-C-098 |
@@ -2090,7 +2096,7 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | Fugue of the Fallen | 亡灵赋格 | ✅ |
 | Fulminant Prism | 爆裂棱镜 | ✅ |
 | Fulsome Distillation | 精华蒸馏 | ⚠️ 已移除兼容；暂缓术语；恢复时复审 |
-| Fulsome Fusillade | 试剂倾射 | ✅；召唤并持续倾射炼金试剂；decision=D-C-133 |
+| Fulsome Fusillade | 试剂弹幕 | ✅；召唤并持续倾泻炼金试剂；decision=D-C-136 |
 | Funeral Dirge | 葬礼哀歌 | ✅ |
 | Ghostly Fireball | 幽灵火球 | ✅；负能量爆炸使范围内活物衰竭 |
 | Ghostly Sacrifice | 幽灵献祭 | ✅；吞噬友方并产生使活物衰竭的负能量爆发 |
@@ -2194,7 +2200,7 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | Prayer of Brilliance | 聪慧祈祷 | ✅ |
 | Primal Wave | 原初浪潮 | 🆕；召出激流击退目标并留下短时浅水 |
 | Pyroclastic Surge | 火山碎屑涌 | ✅ |
-| Pyrrhic Recollection | 燃忆追思 | ✅；无名氏点燃记忆施法；decision=D-C-133 |
+| Pyrrhic Recollection | 焚烧追忆 | ✅；无名氏点燃记忆施法；decision=D-C-136 |
 | Random Effects | 随机效果 | ⚠️ 已移除兼容；暂缓术语；恢复时复审 |
 | Ravenous Swarm | 饥渴蝠群 | 🆕；吸血蝙蝠群啃咬非亡灵并最终使其入睡 |
 | Rearrange the Pieces | 重新布局 | ⚠️ 已移除兼容；暂缓术语；恢复时复审 |
@@ -2282,7 +2288,7 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | Upheaval | 剧变 | ✅ |
 | Vampiric Draining | 吸血术 | ✅ |
 | Vanquished Vanguard | 败军先锋 | 📝 |
-| Vex | 烦乱 | ✅；强迫目标攻击相邻位置；decision=D-C-133 |
+| Vex | 扰心躁乱 | ✅；强迫目标攻击相邻位置；decision=D-C-136 |
 | Virulence | 毒性 | ✅ |
 | Vitrify | 玻璃化 | ✅ |
 | Volatile Blastmotes | 不稳定爆尘 | ✅ |

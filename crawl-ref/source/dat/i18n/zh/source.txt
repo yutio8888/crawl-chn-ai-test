@@ -3315,7 +3315,7 @@ Bound item
 绑定物品
 %%%%
 box of beasts
-百兽之盒
+百兽盒
 %%%%
 Brand Self
 烙印自身
@@ -4502,7 +4502,7 @@ haloed
 被光环笼罩
 %%%%
 harm (+%d%% outgoing, +%d%% incoming)
-双向增伤（输出+%d%%，承伤+%d%%）
+伤害增幅（输出+%d%%，承伤+%d%%）
 %%%%
  has fought their way back out of the Abyss!
  从深渊中杀回来了！
@@ -5782,7 +5782,7 @@ Phantoms take shape in the air.
 虚无的人影在空中成形。
 %%%%
 phial of floods
-洪水之瓶
+洪水瓶
 %%%%
 pinch
 
@@ -6338,7 +6338,7 @@ Running generate_weapon_item tests.
 <cyan>真幸运！%s其实是%s</cyan>！
 %%%%
 sack of spiders
-蜘蛛之袋
+蜘蛛袋
 %%%%
 Sacrifice
 献祭
@@ -8065,7 +8065,7 @@ tickle
 挠痒
 %%%%
 tin of tremorstones
-震颤石之罐
+震颤石罐
 %%%%
 To do this, you must remove one of the following items:
 要这么做，你必须移除以下物品之一：
@@ -8645,10 +8645,10 @@ Without enough magic to sustain it, your %s dissipates.
 没有足够的法力维持，你的%s消散了。
 %%%%
 wizardry
-施法辅助
+施法精研
 %%%%
 wizardry (x%d)
-施法辅助（x%d）
+施法精研（x%d）
 %%%%
  wobbles defiantly for a moment.
 顽强地短暂摇晃了一下。
@@ -10792,7 +10792,7 @@ You must recover your energy before scattering into bats again.
 你必须恢复能量才能再次化为蝙蝠群。
 %%%%
 You must recover your energy before unleashing another cacophony.
-你必须恢复能量才能再次发动喧嚣袭敌。
+你必须恢复能量才能再次掀起群甲喧嚣。
 %%%%
 You must stoke the torch's fire more first.
 你必须先给火炬添加更多燃料。
@@ -11619,7 +11619,7 @@ Your familiar is too far away to imbue with magic.
 你的使魔太远了，无法为其注入魔力。
 %%%%
 Your finesse ends abruptly.
-你的疾速战技突然结束了。
+你的神速战技突然结束了。
 %%%%
 Your fire resistance burns away!
 你的火焰抗性被烧尽了！
@@ -11799,7 +11799,7 @@ Your projectile teleports!
 你的投射物被传送了！
 %%%%
 Your rain of reagents ends.
-你的试剂倾射结束了。
+你的试剂弹幕结束了。
 %%%%
 Your recitation is interrupted.
 你的吟诵被打断了。
@@ -15287,7 +15287,7 @@ Scum
 浮渣
 %%%%
 Squelcher
-黏湿行者
+踏泥者
 %%%%
 god title|Ooze
 软泥
@@ -15986,7 +15986,7 @@ hand cannon
 手炮
 %%%%
 harm
-双向增伤
+伤害增幅
 %%%%
 hat
 帽子
@@ -17540,7 +17540,7 @@ Magnavolt
 磁暴
 %%%%
 Fulsome Fusillade
-试剂倾射
+试剂弹幕
 %%%%
 Rimeblight
 霜疫
@@ -17651,7 +17651,7 @@ Magma Barrage
 岩浆弹幕
 %%%%
 Vex
-烦乱
+扰心躁乱
 %%%%
 Ravenous Swarm
 饥渴蝠群
@@ -17690,7 +17690,7 @@ nonexistent spell
 不存在的法术
 %%%%
 Pyrrhic Recollection
-燃忆追思
+焚烧追忆
 %%%%
 Planar Overlay
 位面叠加
@@ -20458,7 +20458,7 @@ You have acidic saliva.
 你有酸性唾液。
 %%%%
 You have an absolutely massive brain. (Int +6, Wiz)
-你有一个绝对庞大无比的大脑。（智力+6，巫术）
+你有一个绝对庞大无比的大脑。（智力+6，施法精研）
 %%%%
 You have an armoured tail.
 你有一条装甲尾巴。
@@ -21448,10 +21448,10 @@ chaos-laced
 混沌编织
 %%%%
 flag short|vexed
-烦乱
+躁乱
 %%%%
 flag short|ablaze
-燃忆
+焚忆
 %%%%
 bee
 蜜蜂
@@ -21721,7 +21721,7 @@ flag long|lashing out in frustration
 狂躁乱击
 %%%%
 flag long|ablaze with memories
-燃忆施法
+追忆燃烧
 %%%%
 winding a clockwork bee
 正在给发条蜂上发条
@@ -23101,7 +23101,7 @@ explore horizon
 探索边界
 %%%%
 flagged portal
-挂旗传送门
+旗标传送门
 %%%%
 fountain of blood
 鲜血喷泉
@@ -25417,7 +25417,7 @@ You freeze nearby walls in an area that expands as you fight.
 你会冻结附近的墙壁，冻结区域随着战斗而扩大。
 %%%%
 ice wizardry
-寒冰施法辅助
+寒冰施法精研
 %%%%
 You can cast Ice magic more easily.
 你施放寒冰系法术更加容易。
@@ -25651,7 +25651,7 @@ Your melee attacks sometimes make enemies vulnerable to fire.
 你的近战攻击有时会使敌人更容易受到火焰伤害。
 %%%%
 fire wizardry
-火焰施法辅助
+火焰施法精研
 %%%%
 You can cast Fire magic much more easily.
 你施放火焰系法术容易得多。
@@ -26438,7 +26438,7 @@ There are no visible enemies. Unleash your apocalypse anyway?
 没有可见的敌人。仍然释放你的天启吗？
 %%%%
 There's no one hasty visible. Invoke Slouch anyway?
-视野内没有行动迅捷的生物。仍要发动怠慢惩戒吗？
+视野内没有行动迅捷的生物。仍要发动惩戒躁进吗？
 %%%%
 There's no open space to fill with poison.
 没有可填充毒气的空地。
@@ -27035,7 +27035,7 @@ You are unable to speak a word of chaos.
 你无法说出混沌之语。
 %%%%
 You are unleashing a barrage of alchemical reagents.
-你正在倾射一连串炼金试剂。
+你正在倾泻一连串炼金试剂。
 %%%%
 You are untethered in space.
 你在空间中不受束缚。
@@ -27461,7 +27461,7 @@ You feel quick.
 你感到敏捷。
 %%%%
 You feel ready to unleash a true cacophony.
-你感到已经可以发动喧嚣袭敌。
+你感到已经可以掀起群甲喧嚣。
 %%%%
 You feel rebellious.
 你感到叛逆。
@@ -30249,7 +30249,7 @@ You are unable to create a polar vortex.
 你无法创造极地漩涡。
 %%%%
 You are vexed.
-你心神烦乱。
+你心神躁乱。
 %%%%
 You feel very devious.
 你感到十分狡诈。
@@ -30345,7 +30345,7 @@ Clar
 清明
 %%%%
 Wiz
-施法辅助
+施法精研
 %%%%
 BAcc
 基础命中
@@ -30492,10 +30492,10 @@ FireExpos
 火焰暴露
 %%%%
 FireExpos FireWiz
-火焰暴露 火焰施法辅助
+火焰暴露 火焰施法精研
 %%%%
 FireWiz
-火焰施法辅助
+火焰施法精研
 %%%%
 Flames, rFlCloud
 烈焰，免疫火云
@@ -30525,10 +30525,10 @@ IceExpos
 寒冰暴露
 %%%%
 IceExpos IceWiz
-寒冰暴露 寒冰施法辅助
+寒冰暴露 寒冰施法精研
 %%%%
 IceWiz
-寒冰施法辅助
+寒冰施法精研
 %%%%
 Inacc
 失准
@@ -33432,7 +33432,7 @@ Heroism
 英勇气概
 %%%%
 Finesse
-疾速战技
+神速战技
 %%%%
 Apocalypse
 启示录
@@ -33447,7 +33447,7 @@ Heavenly Storm
 天堂风暴
 %%%%
 Slouch
-怠慢惩戒
+惩戒躁进
 %%%%
 Grand Finale
 华丽终曲
@@ -33558,7 +33558,7 @@ Triple Draw
 三连抽
 %%%%
 Cacophony
-喧嚣袭敌
+群甲喧嚣
 %%%%
 Enkindle
 燃魂
@@ -40905,7 +40905,7 @@ status|Fungus
 真菌
 %%%%
 status|Fusillade
-倾射
+弹幕
 %%%%
 status|Gem (%d)
 宝石(%d)
@@ -41112,7 +41112,7 @@ status|Slay +%d
 杀戮+%d
 %%%%
 status|Slime
-黏液化
+黏液
 %%%%
 status|Slow
 减速
@@ -41181,7 +41181,7 @@ status|Vertigo
 头晕
 %%%%
 status|Vexed
-烦乱
+躁乱
 %%%%
 status|Vit
 活力
@@ -41604,7 +41604,7 @@ status|radiating poison
 辐射毒素
 %%%%
 status|raining reagents
-正在倾射试剂
+倾泻试剂
 %%%%
 status|reciting
 吟诵中
@@ -41646,7 +41646,7 @@ status|silenced
 沉默
 %%%%
 status|slimy
-黏液化
+裹满黏液
 %%%%
 status|slimy shroud
 黏液护罩
@@ -41988,7 +41988,7 @@ topbar status|Slow
 减速
 %%%%
 topbar status|Slimifying
-液化
+黏化
 %%%%
 topbar status|Fly
 飞行
@@ -42726,7 +42726,7 @@ invoked
 ……在睡眠状态下%1$s
 %%%%
 ... while vexed%1$s
-……在烦乱状态下%1$s
+……在躁乱状态下%1$s
 %%%%
 %s (L%d %s)
 %1$s（%2$d级，%3$s）
@@ -50264,7 +50264,7 @@ Paralysed by %s for %.2g turns
 被%s麻痹了%.2g回合
 %%%%
 Vexed by %s for %d turns
-因%s而陷入烦乱，持续%d回合
+因%s而陷入躁乱，持续%d回合
 %%%%
 Offered knowledge of %s by Vehumet.
 获得了维胡梅特传授的%s法术知识。
@@ -53616,11 +53616,11 @@ attack prompt action|refrigerate
 
 %%%%
 attack prompt action|release a tremorstone
-释放震石
+释放震颤石
 
 %%%%
 attack prompt action|Slouch
-施展怠慢惩戒
+施展惩戒躁进
 
 %%%%
 attack prompt action|unravel
@@ -53636,7 +53636,7 @@ attack prompt action|zap
 
 %%%%
 Aim the phial where?
-要将洪水之瓶瞄准哪里？
+要用洪水瓶瞄准哪里？
 
 %%%%
 Aiming: <white>Phantom Mirror</white>
@@ -54051,7 +54051,7 @@ blessing of spellstride (%s)
 法术阔步之祝福（%s）
 %%%%
 expedience
-经便
+经捷
 %%%%
 flag long|maybe fake
 疑似假身
@@ -54888,10 +54888,10 @@ warped sight and space for %d monsters
 扭曲了%d只怪物的视野与空间
 %%%%
 chaos laced + vexed %d monster
-以混沌缠绕了%d只怪物，使其陷入烦乱
+以混沌缠绕了%d只怪物，使其陷入躁乱
 %%%%
 chaos laced + vexed %d monsters
-以混沌缠绕了%d只怪物，使其陷入烦乱
+以混沌缠绕了%d只怪物，使其陷入躁乱
 %%%%
 blessing of guardians: %d %s
 守卫之祝福：%d只%s
