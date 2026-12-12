@@ -334,7 +334,7 @@ def assert_known_misc_items(bot: PtyBot, screen: str) -> None:
     # The knowledge/autopickup menu uses KnownEntry, not inventory InvEntry.
     # Follow real menu pages so the check also works in a 24-row terminal.
     names = (
-        ('condenser vane', '凝云风标'),
+        ('condenser vane', '凝云扇'),
         ('phantom mirror', '幻影镜'),
         ('phial of floods', '洪水之瓶'),
         ('box of beasts', '百兽之盒'),

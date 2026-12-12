@@ -759,7 +759,3 @@
 本轮冻结生产版本为 `d2d19e5640af7fb04d2e8af769d146f8bf1b1412`。严格schema中由工具常量规定的 consumer / producer / evidence_locations 行号是历史契约锚点，不表示该版本的当前行号；当前语义追踪使用逐卡 fresh rationale 和下列按符号核对的定位。冻结正文、源文件摘要及身份集合仍绑定本轮生产版本。
 
 本域当前消费者事实已由当前清单提取，或按稳定符号和路径表述；不以历史叙述中的行号替代本轮正文及消费者复核。
-
-## B2-c 术语同步
-
-D-C-135 将 `the Shining One Donald` 对白中的戒指名称同步为“负能量抗性戒指”。`crawl-ref/source/dat/database/zh/monspeak.txt` 的现行变体为 `@The_monster@ 说："那这负能量抗性戒指是用不着了，对吧？"`，权重为 10。

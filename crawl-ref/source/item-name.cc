@@ -781,7 +781,7 @@ const char* special_armour_type_name(special_armour_type ego, bool terse)
         case SPARM_DEATH:             return T_("death");
         case SPARM_RESONANCE:         return T_("resonance");
         case SPARM_PARRYING:          return T_("parrying");
-        case SPARM_GLASS:             return C_("armour ego full name", "glass");
+        case SPARM_GLASS:             return T_("glass");
         case SPARM_PYROMANIA:         return T_("pyromania");
         case SPARM_STARDUST:          return T_("stardust");
         case SPARM_MESMERISM:         return T_("mesmerism");
@@ -833,7 +833,7 @@ const char* special_armour_type_name(special_armour_type ego, bool terse)
         case SPARM_DEATH:             return T_("Death");
         case SPARM_RESONANCE:         return T_("Resonance");
         case SPARM_PARRYING:          return T_("Parrying");
-        case SPARM_GLASS:             return C_("armour ego terse", "Glass");
+        case SPARM_GLASS:             return T_("Glass");
         case SPARM_PYROMANIA:         return T_("Pyromania");
         case SPARM_STARDUST:          return T_("Stardust");
         case SPARM_MESMERISM:         return T_("Mesmerism");

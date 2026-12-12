@@ -1687,7 +1687,7 @@ TEST_CASE_METHOD(ZhTranslationFixture,
     {
         TranslationFixture mode(language, language == lang_t::ZH ? "zh" : nullptr);
         const bool zh = language == lang_t::ZH;
-        CHECK(cannot_evoke_item_reason(&vane) == (zh ? "凝云风标目前处于休眠状态。"
+        CHECK(cannot_evoke_item_reason(&vane) == (zh ? "凝云扇目前处于休眠状态。"
                                                    : "The condenser vane is presently inert."));
         REQUIRE(dump_char(filename, true));
         ifstream file(filename + ".txt");
@@ -1706,7 +1706,7 @@ TEST_CASE_METHOD(ZhTranslationFixture,
             CHECK(dump.find("长矛") != string::npos);
             CHECK(dump.find("战锤") != string::npos);
             CHECK(dump.find("吴卡德") != string::npos);
-            CHECK(dump.find("凝云风标") != string::npos);
+            CHECK(dump.find("凝云扇") != string::npos);
             CHECK(dump.find("Condenser vane") == string::npos);
             CHECK(dump.find("Lance") == string::npos);
             CHECK(dump.find("Maul") == string::npos);

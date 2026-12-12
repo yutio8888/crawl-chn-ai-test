@@ -954,7 +954,7 @@ ring of poison resistance
 %%%%
 ring of positive energy
 
-这枚戒指能保护佩戴者抵御负能量的影响。
+这枚戒指能帮助佩戴者抵抗负能量。
 %%%%
 ring of protection
 
