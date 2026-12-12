@@ -17,7 +17,7 @@
 
 | 译键或显示路径 | 现行译文与范围 |
 |---|---|
-| `harm`、`harm (+%d%% outgoing, +%d%% incoming)` | 双向增伤。概况逐项显示输出与承伤。 |
+| `harm`、`harm (+%d%% outgoing, +%d%% incoming)` | 伤害增幅。概况逐项显示输出与承伤。 |
 | `Jinxbite`、`status/Jinx`、`status/jinxed` | 厄灵之咬、厄灵、厄灵环绕。召来、助攻及厄灵离开的消息同步。 |
 | `status/Ruin`、`Sign of Ruin` | 破灭、破灭印记。印记形成、消散及怪物标记同步。 |
 | `flag short/silencing`、`flag short/mute`、`flag short/unsilenced` | 沉默场、失声、免疫沉默。怪物详情同步。 |
@@ -18726,7 +18726,7 @@ S03：盟友命令首列统一为第15显示列（前缀14格），s/f统一为�
 
 ## 第三批 B2-a 现行 SourceDB 与生产消费者
 
-本节记录 D-C-133 的现行采用值和对应入口。前文审核终态保留在各次冻结清单中。
+本节记录 D-C-133 各项的现行译法和对应入口，其中 P1-S07、P1-S08、P1-S10、P1-W05 已按 D-C-136 更正。前文审核终态保留在各次冻结清单中。
 
 | 项目 | 现行键与译名 | 直接消费者 |
 |---|---|---|
@@ -18736,26 +18736,26 @@ S03：盟友命令首列统一为第15显示列（前缀14格），s/f统一为�
 | P1-S04 | Mindburst → 心智爆裂 | 法术、魔杖与伤害类型。 |
 | P1-S05 | Gloom → 阴霾，thick gloom → 浓重阴霾 | 法术、云名及怪物被阴霾笼罩消息。 |
 | P1-S06 | Hellfire Court → 地狱火宫廷 | 法术和阿斯摩蒂斯权杖效果名称。 |
-| P1-S07 | Vex、`status\|Vexed`、`flag short\|vexed` → 烦乱，`flag long\|lashing out in frustration` → 狂躁乱击 | 法术、玩家状态及怪物长短状态。 |
-| P1-S08 | Pyrrhic Recollection → 燃忆追思，`flag short\|ablaze` → 燃忆，`flag long\|ablaze with memories` → 燃忆施法 | 无名氏法术和怪物检视，实际点燃记忆的消息仍显示获得的法术。 |
+| P1-S07 | Vex → 扰心躁乱，`status\|Vexed`、`flag short\|vexed` → 躁乱，`flag long\|lashing out in frustration` → 狂躁乱击 | 法术、玩家状态及怪物长短状态。 |
+| P1-S08 | Pyrrhic Recollection → 焚烧追忆，`flag short\|ablaze` → 焚忆，`flag long\|ablaze with memories` → 追忆燃烧 | 无名氏法术和怪物检视，实际点燃记忆的消息仍显示获得的法术。 |
 | P1-S09 | Ignition → 燃爆 | 法术标题，爆炸射线按原意显示为火球。 |
-| P1-S10 | Fulsome Fusillade → 试剂倾射，`status\|Fusillade` → 倾射，`status\|raining reagents` → 正在倾射试剂 | 状态、法力不足、施放及结束消息。 |
+| P1-S10 | Fulsome Fusillade → 试剂弹幕，`status\|Fusillade` → 弹幕，`status\|raining reagents` → 倾泻试剂 | 状态、法力不足、施放及结束消息。 |
 | P1-W01 | `status\|revving` → 暖机中，`status\|revved` → 暖机完毕，RevGuard → 暖机护卫 | 三档状态灯分别查找 `Rev status`、`Rev+ status`、`Rev* status`，共享暖机显示词根。暖机护卫说明保留护甲及施法法力消耗机制。 |
 | P1-W02 | `status\|fire susceptible` → 无法抗火，`status\|fire vulnerable` → 火焰易伤 | 两种火抗机制说明，`topbar status` 分别显示 rF0 和 rF-。 |
 | P1-W03 | `status\|Phobia (-%d)` → 幽闭(-%d)，`status\|Phobia` → 幽闭 | 状态灯与顶栏保留数值，帮助使用无数值标题。 |
 | P1-W04 | `status\|enshackling` → 镣铐领域 | 持续状态短名、长说明及帮助。正文写伊莱德莱姆努尔以吸命锁链笼罩这片区域。 |
-| P1-W05 | flagged portal → 挂旗传送门 | 堡垒入口地形显示和检查。 |
+| P1-W05 | flagged portal → 旗标传送门 | 堡垒入口地形显示和检查。 |
 | P1-W06 | sparks → 电火花 | 电火花云雾显示与检查，Lua 和 TextDB 名称保持英文。 |
 
-P1-S07 补记：`Vexed by %s for %d turns`（玩家笔记）、`... while vexed%1$s`（死亡回顾）、`chaos laced + vexed %d monster`／`chaos laced + vexed %d monsters`（希姆日志）现统一使用“烦乱”，保留英文身份和各自的格式占位符。
+P1-S07 补记：`Vexed by %s for %d turns`（玩家笔记）、`... while vexed%1$s`（死亡回顾）、`chaos laced + vexed %d monster`／`chaos laced + vexed %d monsters`（佐姆日志）现统一使用“躁乱”，保留英文身份和各自的格式占位符。
 
 ## 第四批 B2b 现行 SourceDB 与生产消费者
 
 | 项目 | 现行显示依据 |
 |---|---|
-| P1-G01～G05 | `religion.cc` 神祇能力行、`god-abil.cc` 发动和返回提示、`player-act.cc` 狂暴提前结束消息。Slouch 的能力名、无迅捷目标确认、攻击友方确认的动作标签采用“怠慢惩戒”。活力祝福的瘴气保护提示为“活力祝福让你免受瘴气侵害！”，疾速战技首次发动提示为“你现在可以施展快如闪电的攻击。” |
+| P1-G01～G05 | `religion.cc` 神祇能力行、`god-abil.cc` 发动和返回提示、`player-act.cc` 狂暴提前结束消息。Slouch 的能力名、无迅捷目标确认、攻击友方确认的动作标签采用“惩戒躁进”。活力祝福的瘴气保护提示为“活力祝福让你免受瘴气侵害！”，神速战技首次发动提示为“你现在可以施展快如闪电的攻击。” |
 | P1-G06～G10 | 元素召唤消息写云雾凝聚成形，普通元素之力的共用措辞仍用于卡兹拉尔神罚。牌堆相关动态参数使用“牌堆”。激发潜能的提示保留能力名，换位与治疗消息分别描述交换位置和得到治疗与保护。 |
-| P1-G11～G14 | `status.cc` 与 `output.cc` 分别显示“黏液化”及“黏液化中”，击败笔记继续由 `KILL_SLIMIFIED` 映射。解除药水按既有可解除属性列出短状态。喧嚣袭敌发动和状态消息描述护甲的声响，再次发动时显示“你已经闹出一片喧嚣了！”。燃魂消散消息写最后一份记忆燃尽时火焰平息。恩赐变形标签仍称屠戮形态。 |
+| P1-G11～G14 | `status.cc` 与 `output.cc` 分别显示“黏液”及“黏液化中”，击败笔记继续由 `KILL_SLIMIFIED` 映射。解除药水按既有可解除属性列出短状态。群甲喧嚣发动和状态消息描述护甲的声响，再次发动时显示“你已经闹出一片喧嚣了！”。燃魂消散消息写最后一份记忆燃尽时火焰平息。恩赐变形标签仍称屠戮形态。 |
 | P1-G15～G16 | 称号由 `describe-god.cc` 的槽位提供，六条具体称号均进入 OmegaT 导出，并由 `player_title()` 验证角色显示。墓志铭消费显示值，死亡记录按英文身份保存与查询。费德哈神罚归因沿 `notes.cc`／`hiscores.cc` 解析规范来源文本。 |
 
 ## 第四批 B2b 现行神祇与能力用词
@@ -18766,8 +18766,8 @@ D-C-134 记录了每个项目的 C++ 机制依据。此处记录现行用词及�
 |---|---|---|
 | P1-G01 | `ABIL_CHEIBRIADOS_TIME_BEND`、`ABIL_CHEIBRIADOS_DISTORTION` | 延缓时间尝试使相邻生物减速，祈神越高越难抵抗。时间扭曲保留。 |
 | P1-G02 | `ABIL_ZIN_VITALISATION` | 活力祝福暂时提高三项属性，并保护玩家免受中毒、混乱、石化、疾病和腐臭瘟疫云影响。 |
-| P1-G03 | `ABIL_OKAWARU_FINESSE` | 疾速战技大幅提高攻击速度，祈神技能可延长持续时间。 |
-| P1-G04 | `ABIL_CHEIBRIADOS_SLOUCH` | 怠慢惩戒伤害视野内移动更快的怪物，速度差越大，伤害越高。 |
+| P1-G03 | `ABIL_OKAWARU_FINESSE` | 神速战技大幅提高攻击速度，祈神技能可延长持续时间。 |
+| P1-G04 | `ABIL_CHEIBRIADOS_SLOUCH` | 惩戒躁进伤害视野内移动更快的怪物，速度差越大，伤害越高。 |
 | P1-G05 | `ABIL_CHEIBRIADOS_TIME_STEP` | 跳脱时间使玩家暂时离开时间流，并以离开时的状态返回。祈神技能提高怪物再度入睡的可能性。 |
 | P1-G06 | `ABIL_QAZLAL_ELEMENTAL_FORCE` | 元素大军使元素云凝聚为友方元素生物，祈神技能提高每次凝聚的数量上限。 |
 | P1-G07 | `ABIL_NEMELEX_DRAW_STACK` | 抽牌堆从已排好顺序的牌堆抽牌，查看帮助时按现有存档属性只读显示。 |
@@ -18776,9 +18776,9 @@ D-C-134 记录了每个项目的 C++ 机制依据。此处记录现行用词及�
 | P1-G10 | `ABIL_HEPLIAKLQANA_TRANSFERENCE`、`ABIL_HEPLIAKLQANA_IDEALISE` | 移形换位使指定生物穿越记忆领域并与先祖换位。虔诚很高时，目标附近的生物会陷入衰竭。理想重塑保留。 |
 | P1-G11 | `ABIL_JIYVA_SLIMIFY` | 黏液化将下一次击中的活物或有形亡灵转化为中立的史莱姆。 |
 | P1-G12 | `ABIL_WU_JIAN_SERPENTS_LASH` | 灵蛇疾闪使最多两格的普通移动瞬间完成，武术攻击伤害更高且总能命中。 |
-| P1-G13 | `ABIL_CACOPHONY`、`ABIL_ENKINDLE` | 喧嚣袭敌使附身护甲自主攻击。燃魂消耗记忆来强化伤害法术。 |
+| P1-G13 | `ABIL_CACOPHONY`、`ABIL_ENKINDLE` | 群甲喧嚣使附身护甲自主攻击。燃魂消耗记忆来强化伤害法术。 |
 | P1-G14 | `ABIL_MAKHLEB_VESSEL_OF_SLAUGHTER`、`ABIL_DITHMENOS_PRIMORDIAL_NIGHTFALL` | 屠戮化身保留。原初夜幕将视野降至零后渐渐恢复，期间提高潜行能力。 |
-| P1-G15 | `title:GOD_MAKHLEB:4`、`title:GOD_MAKHLEB:6`、`title:GOD_FEDHAS:4`、`title:GOD_CHEIBRIADOS:5`、`title:GOD_JIYVA:1`、`title:GOD_HEPLIAKLQANA:0` | 分别改为邪魔之徒、万魔殿行者、丰饶者、跨纪元者、黏湿行者、记忆被抹除者。 |
+| P1-G15 | `title:GOD_MAKHLEB:4`、`title:GOD_MAKHLEB:6`、`title:GOD_FEDHAS:4`、`title:GOD_CHEIBRIADOS:5`、`title:GOD_JIYVA:1`、`title:GOD_HEPLIAKLQANA:0` | 分别改为邪魔之徒、万魔殿行者、丰饶者、跨纪元者、踏泥者、记忆被抹除者。 |
 | P1-G16 | `fedhas lastname`、`xom lastname` 的 Elder Chaos God 变体 | 改为费德哈·马达什、混沌古神佐姆。费德哈祭坛与死亡归因采用新长名，佐姆保留各变体的权重。 |
 
 ## 第四批 B2b 现行状态与描述
@@ -18792,7 +18792,7 @@ D-C-134 的能力正文与状态说明依照英文原文的范围。现行名称
 | `duration:DUR_FINESSE`、`finesse status` | “神速”与“攻击神速”。正文说明攻击速度大幅提高。 |
 | `ability_description:draw ability`、`ability_description:stack five ability` | 常规牌组与排好顺序的牌堆区分，Draw Stack 详情由 `_nemelex_desc` 生成。 |
 | `ability_description:sacrifice nimbleness ability`、`ability_description:sacrifice artifice ability` | 禁用闪避及魔力释放技能的条件写清，消耗列显示“灵巧”和“器物”。 |
-| `duration:DUR_SLIMIFY`、`duration:DUR_SLIMIFYING`、`slime status`、`slimifying status` | 武器“黏液化”（紧凑栏“黏液”），玩家自身转化“黏液化中”（紧凑栏“液化”）。 |
+| `duration:DUR_SLIMIFY`、`duration:DUR_SLIMIFYING`、`slime status`、`slimifying status` | 武器“黏液”（短状态“裹满黏液”），玩家自身转化“黏液化中”（紧凑栏“黏化”）。 |
 | `status:STATUS_SERPENTS_LASH`、`lash status` | “疾闪(%u)”与“闪%u”都保留剩余次数。详情使用 `Lash`，说明移动瞬间完成，武术攻击伤害更高且总能命中。 |
 | `duration:DUR_CACOPHONY`、`cacophony status` | 状态灯和短状态“喧嚣”，长状态描述声响。正文说明护甲自主行动、所受伤害不会波及玩家、可供穿射，以及攻击可能施加的负面状态。 |
 | `duration:DUR_ENKINDLED`、`enkindled status`、`memories status` | “燃魂(%d)”与“魂%d”保留剩余记忆量，短状态为“燃魂”。伤害法术消耗记忆，记忆状态说明此刻发动燃魂可施放多少个法术。 |
@@ -18818,3 +18818,12 @@ D-C-135 的现行采用值见下表。前文冻结记录保留各次审阅的终
 | P1-I08 | `unrand inscription\|Quiet` → 安静，`dreamshard necklace` → 梦晶项链，`PotionHeal*2`／`PotionHeal` → 药疗*2／药疗，`*Englaciate` → \*寒霜减速，`glaive of the Guard` → 守卫长柄刀，`backblast,` → `后坐力，`，`Charlatan's Orb`／`orb Charlatan` → 江湖术士的宝珠／宝珠 诈术 | 固定神器名、铭文、属性标题、梦晶项链救命笔记及江湖术士的宝珠状态说明。 |
 | P1-I09 | `Singing Sword` → 歌唱之剑，`unrand name\|Sulking Sword`／`unrand name\|Screaming Sword` → 赌气之剑／尖叫之剑 | 物品显示按原英文状态值查译，实况对白和武器对白沿用常态名。 |
 | P1-I10 | `@gizmo_modifier@corder` → `@gizmo_modifier@记录仪`，`under` → 欠载 | Gizmo 物品名生成和显示。 |
+
+## D-C-136 现行物品词根与显示
+
+`wizardry`、`wizardry (x%d)`、`Wiz` 和大脑变异第三级的 Wiz 均用“施法精研”。
+`FireWiz`、`IceWiz`、含暴露属性的复合铭文及两种形态特征分别用“火焰施法精研”和“寒冰施法精研”。
+`expedience` 用“经捷”，与“药水”组合。以上及前述四批现行译名以 D-C-136 为准，原审卡保留当时的译文和理由。
+`phial of floods` → 洪水瓶、`box of beasts` → 百兽盒、`sack of spiders` → 蜘蛛袋、`tin of tremorstones` → 震颤石罐。
+`Aim the phial where?` 显示“要用洪水瓶瞄准哪里？”。`attack prompt action|release a tremorstone` 显示“释放震颤石”，与无可见目标时的确认提示及爆炸消息一致。
+词表 SHA-256 `3fbf8de19e9f0e76098a05f5cbd5f39b7a2efa45e2ad474fec2c8964d6460f8a`。

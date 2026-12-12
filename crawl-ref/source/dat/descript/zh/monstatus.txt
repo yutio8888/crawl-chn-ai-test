@@ -289,7 +289,7 @@ interlaced with chaos monstatus
 %%%%
 lashing out in frustration monstatus
 
-这个生物受到魔法影响，心神烦乱，每回合被迫攻击一个随机的相邻位置，而不是执行其他动作。
+这个生物受到魔法影响，心神躁乱，每回合被迫攻击一个随机的相邻位置，而不是执行其他动作。
 它更可能攻击有生物的位置而非空格，但会同样毫不犹豫地攻击自己的盟友和敌人。
 %%%%
 lightly drained monstatus

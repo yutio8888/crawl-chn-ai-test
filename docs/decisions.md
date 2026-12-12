@@ -5329,3 +5329,37 @@ trunk 的后续正文复核沿用 D-C-131 至 D-C-134 的定稿译名，描述�
 | P1-I10 | Gizmo 的 `@gizmo_modifier@corder` 译作 `@gizmo_modifier@记录仪`，`under` 用双字工程前缀**欠载**。保留 `coptic`、`choric`、`bolic` 原有的“旋翼”“分色”“代谢”及组合占位符（`database/zh/gizmo.txt`）。 |
 
 `?/I` 支持按中英文检索普通物品和固定神器，三态剑名均指向 `Singing Sword`，选择后按英文键读描述。`?/R` 也匹配当前附魔标题。英语查询仍走原名，法术详情单独读取 `Force Lance spell`。
+
+### D-C-136 — 前四批专名语感纠偏与唤起物名称精简
+
+- **Type**: C — Batch ruling
+- **Status**: active
+- **Date**: 2026-12-12
+- **Scope**: 维护者与 Gemini 4 Carbon 复盘 #545、#547、#549、#551 及 D-C-131 后定稿。
+合入 D-C-135（#557、#558）后，按维护者确认的选项 B 增补四件唤起物。双线基线为 `chn-trunk: 53b9a1ee59` / `chn-0.35-base: ec5ee390cd`。下列更正适用于两线相同的显示语境，保留原审结论、理由和英文检索键。
+
+| 原文 | 现行译法与适用范围 |
+|---|---|
+| harm / Harm | 围巾附魔、紧凑铭文、神器和概况恢复“伤害增幅”。“It increases damage dealt and taken.” 指造成和承受的伤害都提高，正文保留两个方向。 |
+| Slouch | “惩戒躁进”。“Causes damage to everyone in sight who is moving faster than you, dealing more damage with greater differences in speed.” 受罚的是移动更快者。能力名、神祇说明、无目标确认和攻击确认同译。 |
+| Pyrrhic Recollection | “焚烧追忆”。无名氏点燃记忆时，怪物短标 ablaze 为“焚忆”，长标 ablaze with memories 为“追忆燃烧”。 |
+| Fulsome Fusillade | “试剂弹幕”。状态灯“弹幕”，短状态“倾泻试剂”，结束提示“你的试剂弹幕结束了。”Salvo 仍为“齐射”。 |
+| Cacophony | “群甲喧嚣”点明骚灵驱使多件护甲。恢复提示与能力同名，状态灯和短状态仍用“喧嚣”。 |
+| Vex / Vexed | 法术“扰心躁乱”，玩家状态、怪物短标及相关笔记、死亡回顾和佐姆日志用“躁乱”。怪物长标“狂躁乱击”保留被迫攻击之意。 |
+| Squelcher | 吉瓦第一阶称号改为“踏泥者”。 |
+| wizardry / Wiz | “施法精研”，完整名“施法精研戒指”。FireWiz、IceWiz 及对应形态特征分别为“火焰施法精研”“寒冰施法精研”。大脑变异的 Wiz 也是施法成功率加成。 |
+| flagged portal | 堡垒入口名和说明恢复“旗标传送门”。 |
+| Slimify / Slime / slimy / Slimifying | 神技仍为“黏液化”。武器或双拳的状态灯“黏液”、短状态“裹满黏液”。玩家自身“黏液化中”在紧凑顶栏用“黏化”，与地面 Liquid“液化”区分。 |
+| Finesse | 能力“神速战技”与状态灯“神速”、短状态“攻击神速”同根。 |
+| potion of expedience | “经捷药水”。用“经捷”谐拟“经验”，以“捷”暗示一步接敌。随机神器名词库中的 Expedience 另有语境。 |
+| phial of floods | “洪水瓶”。 |
+| box of beasts | “百兽盒”。 |
+| sack of spiders | “蜘蛛袋”。 |
+| tin of tremorstones | “震颤石罐”。 |
+
+四件唤起物省去“之”，与雷击杖、幻影镜、凝云扇的命名一致。洪水瓶的瞄准提示使用全名。
+震颤石罐投出的单颗石子称“震颤石”，内部法术名 `Tremorstone` 沿用“震石”。
+
+物品名由 `item-name.cc` 组合，概况、铭文与详情沿用同一词根。神技与确认提示经
+`ability.cc`、`god-abil.cc` 显示，Slouch 的目标规则见 `is_slouchable` 和 `slouch_damage`。
+法术名和状态分别经 `spell_title`、`fill_status_info` 与怪物标记表显示，帮助检索仍以英文键加载正文。
