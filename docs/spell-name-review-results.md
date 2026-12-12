@@ -3681,7 +3681,7 @@ inventory 减本文为 0 项，本文减 inventory 也为 0 项。因此这里�
 本节是本文件的续审记录；前文历史基线和命名裁定保留。冻结输入请求基线 c759f8ff383a7f803e4a2c6430e0f3300154a541，生产快照交付 d20758170b1c34ba2ebdfa140b20a8c79cac2cc9；本批实施基线 31d6c0d7a41fde6e39d3600788d040b3ac65e14c。核心法术定义与正文在冻结期间与请求基线字节相同；共享显示接口按冻结时文件摘要绑定。
 覆盖：524 个法术定义（含兼容、内部与描述占位身份）、411 个 EN/ZH 正文键、44 个法术专用动态说明身份，共 979 张唯一卡。清单与卡片集合双向相等，重复、遗漏与多余均为零。此边界不覆盖全库通用消息，也不声称所有无正文的法术获得了新正文。
 冻结清单内容 SHA-256：`2cafa38b7fa3860659f959e5587c422f86aa4098490f475651732ac3df7fe91f`；完整清单文件 SHA-256：`cfc6a1aa732914d35cd26db97e2f1aff1b14f8b1427e62968ad941438d85e3e0`；原始审查文件 SHA-256：`5ea15b1b564a38360f08acdf75dc428a9919a47f3250616d7d240bfbbbad1d1e`。原冻结结论为 keep 825、adjust 51、defer terminology 103；51 项 Needs Fix 与 19 项 Suggestion 分开记录。
-当前术语 SHA-256：`e47b7b2aee9e32cd5448b15eb45dea34cfdea82b31d9161e8bf30fff8dd24b8a`。glossary 是一致性约束，不是词义正确性的证明。未变条目沿用本轮完整阅读与机制审查的证据；本批改动则使用当前正文、完整显示模板和独立语言复核闭环。四地狱专名依赖按 D-C-103 重审，既有合理近义命名未被自动判错。
+当前术语 SHA-256：`dbf5e62d9b3bddf1d8dccdcd7bb694c0c47c32e63c94a4625b28da08ee9d15eb`。glossary 是一致性约束，不是词义正确性的证明。未变条目沿用本轮完整阅读与机制审查的证据；本批改动则使用当前正文、完整显示模板和独立语言复核闭环。四地狱专名依赖按 D-C-103 重审，既有合理近义命名未被自动判错。
 51 项确认问题全部实施：45 个正文身份、6 个动态身份；采用 14 项建议，保留另外 5 项建议。下表的 adjust 是已实施的本轮裁定，不将关闭后记录改成从未有问题的 keep。兼容延期保留原值、责任人与重新进入条件。正文保留源键并定位到生产文件；中文列为本次审定内容，名称与正文是独立身份。
 
 ### 完整正文
@@ -3694,7 +3694,7 @@ inventory 减本文为 0 项，本文减 inventory 也为 0 项。因此这里�
 | textdb:airstrike spell | airstrike spell | <br>使目标生物周围的空气扭曲成一团狂暴的气旋。<br>如果目标周围空旷，它会造成更大的伤害。 | keep | 目标周围狂暴空气旋涡、越空旷越高伤齐全；空袭无新增军械含义。 | crawl-ref/source/dat/descript/spells.txt:20；crawl-ref/source/dat/descript/zh/spells.txt:18 |
 | textdb:alistair's intoxication spell | alistair's intoxication spell | <br>将你周围怪物的大脑中的一小部分物质转化成酒精，<br>以此混乱视野中的所有智慧生物（但有毒抗的生物可能会抵抗这个效果）。<br>如果施法者成功与其他心灵接触，便会短暂眩晕。<br>在巫师们的宴会上，这道法术经常被用来打破冷场。 | keep | 脑物质转酒精、视野智慧目标、毒抗可能抵抗、成功心灵接触才自身短眩晕、宴会破冰幽默齐全。 | crawl-ref/source/dat/descript/spells.txt:25；crawl-ref/source/dat/descript/zh/spells.txt:23 |
 | textdb:alistair's walking alembic spell | alistair's walking alembic spell | <br>构建一个可移动且具战斗能力的炼金制造厂。它利用近战摩擦来酿造各种<br>有用的药水，在出拳时排放有毒副产品的云雾。当积累足够热量完成合成时，<br>它将在解体前自动向附近盟友分发成品药水。 | keep | 移动战斗炼金厂、近战摩擦酿药、拳目标排毒副产云、热量够则附近友军得成药并解体齐全。 | crawl-ref/source/dat/descript/spells.txt:33；crawl-ref/source/dat/descript/zh/spells.txt:1551 |
-| textdb:anguish spell | anguish spell | <br>用超自然的痛苦折磨附近的敌人，<br>使他们在效果持续期间发出的所有伤害会反弹到他们身上。<br>意志力强的敌人可以抵抗痛苦的死灵幻觉，而没有意识的生物则不受到影响。 | keep | 附近敌人所致全伤害反弹、持续期间、意志抵抗、无心智免疫齐全。 | crawl-ref/source/dat/descript/spells.txt:41；crawl-ref/source/dat/descript/zh/spells.txt:30 |
+| textdb:anguish spell | anguish spell | <br>用超自然的哀痛折磨附近的敌人，<br>使他们在效果持续期间造成的所有伤害都反弹到自己身上。<br>意志力强的敌人可以抵抗痛苦的死灵幻觉，而没有意识的生物则不受影响。 | keep | 附近敌人所致全伤害反弹、持续期间、意志抵抗、无心智免疫齐全。 | crawl-ref/source/dat/descript/spells.txt:41；crawl-ref/source/dat/descript/zh/spells.txt:30 |
 | textdb:animate dead spell | animate dead spell | <br>施法后的一段时间内，被施法者杀死的活物会化作丧尸复起。<br>使怪物化作丧尸的概率和效果持续时间随法术威力提高。<br>重新施放此法术会使丧尸归于尘土，离开当前楼层也同样如此。 | keep | 施法后一段时间内自己杀活物变丧尸、概率与持续随威力、重施/离层清丧尸齐全。 | crawl-ref/source/dat/descript/spells.txt:47；crawl-ref/source/dat/descript/zh/spells.txt:44 |
 | textdb:antimagic gaze spell | antimagic gaze spell | <br>使目标的魔力泄入空气，如同被反魔法武器击中，无需直达射线即可生效。 | keep | 目标汲魔如反魔武器、无需直射路径齐全。 | crawl-ref/source/dat/descript/spells.txt:54；crawl-ref/source/dat/descript/zh/spells.txt:50 |
 | textdb:apportation spell | apportation spell | <br>将地面上指定位置的所有物品拉向施法者。<br><br>法术威力较低时，物品可能无法一直被拉到施法者所在的位置。<br><br>特别强大的魔法物品，例如佐特宝珠，可能会主动抵抗该法术的拉力。 | keep | 地面指定位置全部物品拉向己、低威力未必拉到、极强神器如宝珠可抵抗齐全。 | crawl-ref/source/dat/descript/spells.txt:59；crawl-ref/source/dat/descript/zh/spells.txt:54 |

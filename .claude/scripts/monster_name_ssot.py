@@ -50,6 +50,10 @@ EN_MONSTER_DESCRIPTIONS = SRC / "dat" / "descript" / "monsters.txt"
 ZH_MONSTER_DESCRIPTIONS = SRC / "dat" / "descript" / "zh" / "monsters.txt"
 ZH_MONSTER_TITLES = SRC / "dat" / "database" / "zh" / "montitle.txt"
 GLOSSARY = ROOT / "docs" / "glossary.md"
+# Issue #24 classified changes between these two revisions. Later terminology
+# edits refresh the evidence, but cannot change that historical comparison.
+ISSUE24_BASE = "7e7e7e78f5ab7c7fc5f5ee458a205850510ad15c"
+ISSUE24_REVIEWED = "4caef7517f0a7364b62d217498d037e91254ec7e"
 HISTORICAL_REVIEW_INPUTS = (
     ZH_SOURCE,
     ZH_MONSTER_DESCRIPTIONS,
@@ -355,6 +359,11 @@ def _normalize(name: str) -> str:
     return name.casefold()
 
 
+def _monster_name(entries: Mapping[str, str], key: str) -> str:
+    """Match zh_monster_name's C_("monster", en) and shared-key fallback."""
+    return (entries.get(f"monster|{key}") or entries.get(key, "")).strip()
+
+
 def _canonicalize(definitions: list[MonsterDefinition]) -> dict[str, Monster]:
     grouped: dict[str, list[MonsterDefinition]] = defaultdict(list)
     for definition in definitions:
@@ -631,7 +640,7 @@ def audit_repository(
     findings: list[str] = []
     zh_names: dict[str, str] = {}
     for key, monster in monsters.items():
-        zh_name = src_entries.get(key, "").strip()
+        zh_name = _monster_name(src_entries, key)
         zh_names[key] = zh_name
         if not zh_name:
             findings.append(
@@ -772,7 +781,7 @@ def _inventory_rows(
             "lifecycle": "current_definition",
             "exposure": _exposure(definition),
             "english_source_name": definition.en_name,
-            "current_chinese_name": source_entries.get(key, "").strip() or None,
+            "current_chinese_name": _monster_name(source_entries, key) or None,
             "genus_identity": _field_enum(
                 fields, "genus",
                 fields.get("species", identity.removeprefix("MONS_").lower()),
@@ -958,6 +967,11 @@ def build_inventory(
                 f"{expected_historical_inputs!r}"
             )
         payload["review_baseline_snapshot"] = historical_metadata
+        if historical.audit_commit == ISSUE24_BASE:
+            reviewed = _revision_snapshot(ISSUE24_REVIEWED)
+            for relative in expected_historical_inputs:
+                reviewed.read(relative)
+            payload["review_endpoint_snapshot"] = reviewed.metadata()
     return payload
 
 
@@ -1139,21 +1153,19 @@ def render_review_results(
             **payload,
             "glossary_sha256": glossary_overlay,
         }
-    baseline_names = _parse_textdb_content(
-        f"{baseline_ref}:{_relative(ZH_SOURCE)}",
-        _git_text(baseline_ref, ZH_SOURCE),
-        trim_keys=False,
-    )
-    current_names = _parse_required_textdb(
-        str(ZH_SOURCE), trim_keys=False
-    )
-    baseline_descriptions = _parse_textdb_content(
-        f"{baseline_ref}:{_relative(ZH_MONSTER_DESCRIPTIONS)}",
-        _git_text(baseline_ref, ZH_MONSTER_DESCRIPTIONS),
-    )
-    current_descriptions = _parse_required_textdb(
-        str(ZH_MONSTER_DESCRIPTIONS)
-    )
+    def review_input(path: Path, ref: str | None) -> dict[str, str]:
+        if ref is None:
+            return _parse_required_textdb(str(path), trim_keys=path != ZH_SOURCE)
+        return _parse_textdb_content(
+            f"{ref}:{_relative(path)}", _git_text(ref, path),
+            trim_keys=path != ZH_SOURCE,
+        )
+
+    endpoint = ISSUE24_REVIEWED if baseline_ref == ISSUE24_BASE else None
+    baseline_names = review_input(ZH_SOURCE, baseline_ref)
+    reviewed_names = review_input(ZH_SOURCE, endpoint)
+    baseline_descriptions = review_input(ZH_MONSTER_DESCRIPTIONS, baseline_ref)
+    reviewed_descriptions = review_input(ZH_MONSTER_DESCRIPTIONS, endpoint)
 
     lines = [
         "# Issue #24 怪物翻译全量复审结果",
@@ -1166,6 +1178,8 @@ def render_review_results(
         "- 证据规则：每行绑定 enum 身份、生命周期、暴露类型、现行中英名称、"
         "genus/species、生产数据文件及描述存在性；完整原始字段由同一清单"
         "命令生成的 JSON 提供。",
+        *([f"- 历史终态比较截止于 `{endpoint}`，现行证据随候选版本更新。"]
+          if endpoint else []),
         "- 终态规则：兼容枚举没有现行 `dat/mons` 定义或显示消费者，"
         "统一记为 `defer implementation`；现行项逐项对照后，未改动者为 "
         "`keep`，名称改动为 `adjust`，描述改动为 `retranslate`。",
@@ -1191,9 +1205,11 @@ def render_review_results(
             )
         else:
             key = _normalize(str(row["english_source_name"]))
-            name_changed = baseline_names.get(key) != current_names.get(key)
+            name_changed = (
+                _monster_name(baseline_names, key) != _monster_name(reviewed_names, key)
+            )
             description_changed = (
-                baseline_descriptions.get(key) != current_descriptions.get(key)
+                baseline_descriptions.get(key) != reviewed_descriptions.get(key)
             )
             evidence = (
                 f"current; exposure={row['exposure']}; "

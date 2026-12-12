@@ -101,7 +101,7 @@ CHANGE_RATIONALES = {
     "_graffiti_class_any_": "按英文语义顺序恢复补习课默认权重与大师课 w:2。",
     "_graffiti_class_master_": "恢复匿名艺术课 w:1，并按现行术语修正 ogre、oni 与 felid。",
     "_graffiti_class_remedial_": "恢复五个专门技能补习分支的 w:2，不改变技能 token 或教授组合。",
-    "_graffiti_fight_": "移除英文不存在的可选署名，恢复 unrestricted author 与两条专门争斗 w:2，并采用暗影/暗影食尸鬼权威名称。",
+    "_graffiti_fight_": "移除英文不存在的可选署名，恢复 unrestricted author 与两条专门争斗 w:2，并按 D-C-137 使用“暗影”和“暗影怨灵”，保留“猩红怨血症患者”的双关。",
     "_graffiti_hailed_god_": "把错误的完整句/self-cycle 恢复为五个名词片段：佐姆、未知神、沃格、奶酪之力和煎饼车，权重为 10/2/1/1/1。",
     "_graffiti_happened_reason_": "补回遗漏的 unnecessary，并恢复 coincidence 的 unrestricted author；修正 undeserved 组合语义。",
     "_graffiti_image_": "把图像恢复为由根统一组合的纯内容片段，重新获得可选署名，并修正 human、oni、deep elf、tengu、felid 等现行术语。",

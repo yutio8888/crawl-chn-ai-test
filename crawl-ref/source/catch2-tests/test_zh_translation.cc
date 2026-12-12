@@ -13744,9 +13744,9 @@ TEST_CASE_METHOD(ZhTranslationFixture,
         const string body = display.substr(string(T_("XOM: ")).size());
         CHECK(body.find_first_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ") == string::npos);
         if (text == "chaos laced + vexed 1 monster")
-            CHECK(body == "以混沌缠绕了1只怪物，使其陷入躁乱");
+            CHECK(body == "以混沌浸染了1只怪物，使其陷入躁乱");
         if (text == "chaos laced + vexed 2 monsters")
-            CHECK(body == "以混沌缠绕了2只怪物，使其陷入躁乱");
+            CHECK(body == "以混沌浸染了2只怪物，使其陷入躁乱");
         CHECK(loaded.name == text);
         {
             const ScopedLangEn english;
@@ -14132,8 +14132,54 @@ TEST_CASE("Tier B1 spells and player status lights keep distinct meanings",
     CHECK(info.short_text == (zh ? "破灭印记" : "sign of ruin"));
 }
 
-TEST_CASE("Tier B1 and B2-a monster flags distinguish their effects",
-          "[zh-translation][tier-b1][tier-b2a][monster-status]")
+TEST_CASE_METHOD(ZhTranslationFixture,
+                 "Tier B2-d skill ranks render contextual titles and expand the genus",
+                 "[zh-translation][tier-b2d][skill-title]")
+{
+    unwind_var<player> restore_player(you, player());
+    const struct
+    {
+        skill_type skill;
+        uint8_t rank;
+        const char *display;
+    } titles[] = {
+        {SK_CONJURATIONS, 0, "咒法师"}, {SK_CONJURATIONS, 1, "摧毁者"},
+        {SK_CONJURATIONS, 2, "毁灭者"}, {SK_CONJURATIONS, 3, "破灭者"},
+        {SK_CONJURATIONS, 4, "湮灭者"}, {SK_FIRE_MAGIC, 0, "玩火者"},
+        {SK_RANGED_WEAPONS, 4, "绿林人类"}, {SK_RANGED_WEAPONS, 3, "神准射手"},
+        {SK_STAVES, 4, "执杖宗师"}, {SK_SPELLCASTING, 0, "魔法师"},
+        {SK_EVOCATIONS, 2, "拜物者"}, {SK_EVOCATIONS, 3, "御器师"},
+        {SK_LONG_BLADES, 1, "斩削者"}, {SK_SHORT_BLADES, 1, "割裂者"},
+        {SK_AIR_MAGIC, 1, "疾风术士"},
+    };
+    for (const auto &title : titles)
+    {
+        CAPTURE(title.skill, title.rank);
+        CHECK(skill_title_by_rank(title.skill, title.rank, SP_HUMAN,
+                                  10, 20, 10, GOD_NO_GOD, 0, false) == title.display);
+    }
+    CHECK(string(T_("Destroyer")) == "毁灭者");
+}
+
+TEST_CASE_METHOD(ZhTranslationFixture,
+                 "Tier B2-d mutation descriptions and Trickster status keep their display forms",
+                 "[zh-translation][tier-b2d][status]")
+{
+    init_mut_index();
+    unwind_var<player> restore_player(you, player());
+    you.species = SP_POLTERGEIST;
+    you.mutation[MUT_TRICKSTER] = 1;
+    you.props[TRICKSTER_POW_KEY].get_int() = 250;
+    status_info info;
+    REQUIRE(fill_status_info(STATUS_TRICKSTER, info));
+    CHECK(info.short_db_key == "trickster (+2.5 AC)");
+    CHECK(info.short_text == "诡术（AC +2.5）");
+    CHECK(string(mutation_name(MUT_TRICKSTER)) == "诡术者");
+    CHECK(mutation_desc(MUT_DEFORMED, 1, false) == "护甲在你形状怪异的身体上不合身。");
+}
+
+TEST_CASE("Tier B monster flags distinguish their effects",
+          "[zh-translation][tier-b1][tier-b2a][tier-b2d][monster-status]")
 {
     init_monsters();
     unwind_var<game_type> game(crawl_state.type, GAME_TYPE_NORMAL);
@@ -14157,7 +14203,13 @@ TEST_CASE("Tier B1 and B2-a monster flags distinguish their effects",
         {MB_VEXED, "vexed", "lashing out in frustration", "躁乱", "狂躁乱击"},
         {MB_PYRRHIC_RECOLLECTION, "ablaze", "ablaze with memories", "焚忆", "追忆燃烧"},
         {MB_BURNING, "burning", "covered in liquid flames", "燃烧中", "被液体火焰覆盖"},
+        {MB_CLOUD_RING_FOG, "clouds", "surrounded by fog", "云雾环", "被雾气环绕"},
+        {MB_ANGUISH, "anguished", "anguished", "哀痛", "哀痛"},
+        {MB_AWAITING_RECRUITMENT, "anointable", "ready to become your apostle",
+         "可招募", "准备好成为你的使徒"},
+        {MB_CHAOS_LACE, "chaos-laced", "interlaced with chaos", "混沌浸染", "受混沌浸染"},
     };
+    CHECK(string(T_("clouds")) == (zh ? "云朵" : "clouds"));
     for (const auto& flag : flags)
     {
         CAPTURE(flag.flag);

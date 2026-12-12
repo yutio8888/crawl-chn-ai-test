@@ -217,7 +217,7 @@ Mennas title
 %%%%
 Mlioglotl title
 
-姆利奥格洛特尔，无形的恐怖
+姆利奥格洛特尔，未成形的恐怖
 %%%%
 Mnoleg title
 
@@ -273,7 +273,7 @@ Robin title
 %%%%
 Roxanne title
 
-罗克珊，名誉堪舆师
+罗克珊，名誉大地术士
 %%%%
 Rupert title
 
