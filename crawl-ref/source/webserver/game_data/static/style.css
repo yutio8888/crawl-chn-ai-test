@@ -724,7 +724,16 @@ canvas {
     margin-bottom: 15px;
 }
 .describe-item > .header > canvas {
+    flex-shrink: 0;
     margin-right: 10px;
+}
+.describe-item > .header > span {
+    min-width: 0;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    overflow-wrap: anywhere;
 }
 .describe-item > .body {
     -webkit-box-flex: 1;
@@ -926,6 +935,10 @@ canvas {
     flex-direction: column;
     white-space: pre;
     max-height: inherit;
+}
+.formatted-scroller[data-tag="resists"] {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 .formatted-scroller > .body .highlight {
     background: rgba(255,255,0,0.196);
