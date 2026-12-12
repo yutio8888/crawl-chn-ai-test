@@ -1,12 +1,12 @@
 # Item translation review decisions
 
 <!-- BEGIN ITEM REVIEW ARTIFACT v3 -->
-{"baseline":"01dc9911ec9948aff661f6ec0b9b0a798fcf909d","decision_inventory_sha256":"396b7225364996fe2ae1dc0cf6713cd25ee865ddc05585928db17fdc907247ad","glossary_sha256":"02a26001310ccd273ac819300e97a997a7a63b6fc0b56eb8e2ff789440c06bf6","review_schema":"dcss-item-review-decisions-v3","row_count":4191,"terminal_conclusion_counts":{"adjust":1049,"keep":3026,"retranslate":116}}
+{"baseline":"01dc9911ec9948aff661f6ec0b9b0a798fcf909d","decision_inventory_sha256":"396b7225364996fe2ae1dc0cf6713cd25ee865ddc05585928db17fdc907247ad","glossary_sha256":"3fbf8de19e9f0e76098a05f5cbd5f39b7a2efa45e2ad474fec2c8964d6460f8a","review_schema":"dcss-item-review-decisions-v3","row_count":4191,"terminal_conclusion_counts":{"adjust":1049,"keep":3026,"retranslate":116}}
 <!-- END ITEM REVIEW ARTIFACT v3 -->
 
 - Review schema: `dcss-item-review-decisions-v3`
 - Decision inventory SHA-256: `396b7225364996fe2ae1dc0cf6713cd25ee865ddc05585928db17fdc907247ad`
-- Glossary SHA-256: `02a26001310ccd273ac819300e97a997a7a63b6fc0b56eb8e2ff789440c06bf6`
+- Glossary SHA-256: `3fbf8de19e9f0e76098a05f5cbd5f39b7a2efa45e2ad474fec2c8964d6460f8a`
 - Review base: `01dc9911ec9948aff661f6ec0b9b0a798fcf909d`
 - Decision rows: `4191`
 
@@ -4212,9 +4212,13 @@ Issue #147 F2: the eight additions/replacements in frozen Chinese `c55cf7f7a5` a
 
 ## Full-content semantic review
 
-### 2026-12-11 P0-03 双向增伤
+### D-C-136 现行附魔、戒指、药水与唤起物名
 
-`name:armour_ego:SPARM_HARM` 现行完整名和紧凑名均为“双向增伤”。`body:egos:harm (harm) armour ego` 与神器铭文同步，描述仍说明造成和承受的伤害都会增加。
+`name:armour_ego:SPARM_HARM` 现行完整名和紧凑名均为“伤害增幅”。`body:egos:harm (harm) armour ego` 与神器铭文同步，描述仍说明造成和承受的伤害都会增加。
+
+`RING_WIZARDRY` 显示“施法精研戒指”，短铭“施法精研”。两种龙鳞甲的 FireWiz、IceWiz 铭文与详情标题分别用“火焰施法精研”“寒冰施法精研”。
+`POT_EXPEDIENCE` 显示“经捷药水”，与 `POT_EXPERIENCE` 的“经验药水”区分。
+`MISC_PHIAL_OF_FLOODS`、`MISC_BOX_OF_BEASTS`、`MISC_SACK_OF_SPIDERS`、`MISC_TIN_OF_TREMORSTONES` 分别显示为“洪水瓶”“百兽盒”“蜘蛛袋”“震颤石罐”。物品帮助按原英文键读取描述。
 
 ### 2026-11-01 五族正文、生产名称与直接动态说明续审
 前文 v3 卡片为其既有生产边界的规范记录，本节保存本轮新审的逐项语义证据；前文自动生成的 keep 不代表本节全审结论。规范卡片的机器校验只覆盖前文，不能据此声称本节语义或身份集合已通过。

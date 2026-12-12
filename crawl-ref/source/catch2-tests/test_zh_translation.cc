@@ -1719,6 +1719,13 @@ TEST_CASE("Tier B2-c item names use their gameplay contexts",
     const bool zh = language == lang_t::ZH;
     TranslationFixture translation(language, zh ? "zh" : nullptr);
 
+    if (zh)
+    {
+        CHECK(string(T_("Aim the phial where?")) == "要用洪水瓶瞄准哪里？");
+        CHECK(string(C_("attack prompt action", "release a tremorstone"))
+              == "释放震颤石");
+    }
+
     const struct
     {
         object_class_type base;
@@ -2382,12 +2389,18 @@ TEST_CASE_METHOD(ZhTranslationFixture,
         make_identified_item(OBJ_POTIONS, POT_INVISIBILITY);
     const item_def might_potion =
         make_identified_item(OBJ_POTIONS, POT_MIGHT);
+    const item_def expedience_potion =
+        make_identified_item(OBJ_POTIONS, POT_EXPEDIENCE);
+    const item_def experience_potion =
+        make_identified_item(OBJ_POTIONS, POT_EXPERIENCE);
     const item_def necromancy_book =
         make_identified_item(OBJ_BOOKS, BOOK_NECROMANCY);
     const item_def flight_ring =
         make_identified_item(OBJ_JEWELLERY, RING_FLIGHT);
     REQUIRE(invisibility_potion.name(DESC_PLAIN) == "隐形药水");
     REQUIRE(might_potion.name(DESC_PLAIN) == "力量药水");
+    REQUIRE(expedience_potion.name(DESC_PLAIN) == "经捷药水");
+    REQUIRE(experience_potion.name(DESC_PLAIN) == "经验药水");
     REQUIRE(necromancy_book.name(DESC_PLAIN) == "死灵术之书");
     REQUIRE(flight_ring.name(DESC_PLAIN) == "飞行戒指");
 
@@ -2493,7 +2506,8 @@ TEST_CASE_METHOD(ZhTranslationFixture, "Tier A labels render through item, god, 
     ring.sub_type = RING_WIZARDRY;
     ring.quantity = 1;
     ring.flags |= ISFLAG_IDENTIFIED;
-    CHECK(ring.name(DESC_PLAIN) == "施法辅助戒指");
+    CHECK(ring.name(DESC_PLAIN) == "施法精研戒指");
+    CHECK(string(jewellery_effect_name(RING_WIZARDRY, true)) == "施法精研");
     ring.sub_type = AMU_MANA_REGENERATION;
     CHECK(ring.name(DESC_PLAIN, true).find("法力再生") != string::npos);
 
@@ -11327,7 +11341,7 @@ TEST_CASE("source rereview: complete note sentences retain event fields across l
                 "得到了" + god + "的赦免",
                 "收到了" + god + "的神赐 (gift-name)",
                 "被source-name麻痹了2.5回合",
-                "因source-name而陷入烦乱，持续7回合",
+                "因source-name而陷入躁乱，持续7回合",
                 "给自己烙上了mark-name",
                 "获得了gem-name（距时限尚余1回合）",
                 "获得了gem-name（距时限尚余3回合）",
@@ -13713,9 +13727,9 @@ TEST_CASE_METHOD(ZhTranslationFixture,
         const string body = display.substr(string(T_("XOM: ")).size());
         CHECK(body.find_first_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ") == string::npos);
         if (text == "chaos laced + vexed 1 monster")
-            CHECK(body == "以混沌缠绕了1只怪物，使其陷入烦乱");
+            CHECK(body == "以混沌缠绕了1只怪物，使其陷入躁乱");
         if (text == "chaos laced + vexed 2 monsters")
-            CHECK(body == "以混沌缠绕了2只怪物，使其陷入烦乱");
+            CHECK(body == "以混沌缠绕了2只怪物，使其陷入躁乱");
         CHECK(loaded.name == text);
         {
             const ScopedLangEn english;
@@ -14021,8 +14035,8 @@ TEST_CASE("Tier B1 Harm uses the same name on armour and artefacts",
     scarf.quantity = 1;
     scarf.flags |= ISFLAG_IDENTIFIED;
     scarf.brand = SPARM_HARM;
-    CHECK(scarf.name(DESC_PLAIN) == (zh ? "双向增伤之围巾" : "scarf of harm"));
-    CHECK(scarf.name(DESC_PLAIN, true) == (zh ? "围巾 {双向增伤}" : "scarf {Harm}"));
+    CHECK(scarf.name(DESC_PLAIN) == (zh ? "伤害增幅之围巾" : "scarf of harm"));
+    CHECK(scarf.name(DESC_PLAIN, true) == (zh ? "围巾 {伤害增幅}" : "scarf {Harm}"));
     CHECK(string(special_armour_type_name_en(SPARM_HARM, false)) == "harm");
     CHECK(string(special_armour_type_name_en(SPARM_HARM, true)) == "Harm");
 
@@ -14037,7 +14051,7 @@ TEST_CASE("Tier B1 Harm uses the same name on armour and artefacts",
         artefact_set_property(robe, static_cast<artefact_prop_type>(prop), 0);
     artefact_set_property(robe, ARTP_HARM, 1);
     robe.flags |= ISFLAG_IDENTIFIED;
-    CHECK(artefact_inscription(robe) == (zh ? "双向增伤" : "Harm"));
+    CHECK(artefact_inscription(robe) == (zh ? "伤害增幅" : "Harm"));
 }
 
 TEST_CASE("Tier B1 spells and player status lights keep distinct meanings",
@@ -14123,8 +14137,8 @@ TEST_CASE("Tier B1 and B2-a monster flags distinguish their effects",
         {MB_SILENCE_IMMUNE, "unsilenced", "unaffected by silence",
          "免疫沉默", "不受沉默影响"},
         {MB_SAP_MAGIC, "magic-sapped", "magic-sapped", "施法受阻", "施法受阻"},
-        {MB_VEXED, "vexed", "lashing out in frustration", "烦乱", "狂躁乱击"},
-        {MB_PYRRHIC_RECOLLECTION, "ablaze", "ablaze with memories", "燃忆", "燃忆施法"},
+        {MB_VEXED, "vexed", "lashing out in frustration", "躁乱", "狂躁乱击"},
+        {MB_PYRRHIC_RECOLLECTION, "ablaze", "ablaze with memories", "焚忆", "追忆燃烧"},
         {MB_BURNING, "burning", "covered in liquid flames", "燃烧中", "被液体火焰覆盖"},
     };
     for (const auto& flag : flags)
@@ -14179,9 +14193,9 @@ TEST_CASE("Tier B2-a status lights, short states and descriptions agree",
         const char* body_zh;
     } durations[] = {
         {DUR_SAP_MAGIC, "Sap", "阻滞", "magic-sapped", "施法受阻", "法术阻滞"},
-        {DUR_FUSILLADE, "Fusillade", "倾射", "raining reagents", "正在倾射试剂", "倾射"},
+        {DUR_FUSILLADE, "Fusillade", "弹幕", "raining reagents", "倾泻试剂", "倾泻"},
         {DUR_FATHOMLESS_SHACKLES, "Shackles", "镣铐", "enshackling", "镣铐领域", "镣铐领域"},
-        {DUR_VEXED, "Vexed", "烦乱", "vexed", "烦乱", "心神烦乱"},
+        {DUR_VEXED, "Vexed", "躁乱", "vexed", "躁乱", "心神躁乱"},
     };
     for (const auto& entry : durations)
     {
@@ -14274,6 +14288,27 @@ TEST_CASE("Tier B2-a status lights, short states and descriptions agree",
     CHECK(status_light_text(DUR_SALVO, true).tostring() == (zh ? "齐射（2）" : "Salvo (2)"));
 }
 
+TEST_CASE_METHOD(ZhTranslationFixture,
+                 "Elemental wizardry matches in inscriptions and property titles",
+                 "[zh-translation][artefact-description][item-name]")
+{
+    init_properties();
+    for (const auto &entry : {
+            pair<int, const char*>{UNRAND_FIRE_DRAGON_OCCULTIST_SCALES, "火焰施法精研"},
+            {UNRAND_ICE_DRAGON_ARCANIST_SCALES, "寒冰施法精研"}})
+    {
+        CAPTURE(entry.first);
+        unique_item_status_guard restore_unique(entry.first);
+        item_def scales;
+        scales.quantity = 1;
+        REQUIRE(make_item_unrandart(scales, entry.first));
+        scales.flags |= ISFLAG_IDENTIFIED;
+        CHECK(artefact_inscription(scales).find(entry.second) != string::npos);
+        const string title = string("\n") + entry.second + ":";
+        CHECK(get_item_description(scales).find(title) != string::npos);
+    }
+}
+
 TEST_CASE("Tier B2-a Storm Queen's Shield separates its property from the Shock spell",
           "[zh-translation][tier-b2a][artefact-description]")
 {
@@ -14331,8 +14366,8 @@ TEST_CASE("Tier B2-a wand, terrain and cloud displays use their English lookup i
     env.map_knowledge(portal).set_feature(DNGN_ENTER_BAILEY);
     describe_info feature;
     get_feature_desc(portal, feature, false);
-    CHECK(feature.title.find(zh ? "挂旗传送门" : "flagged portal") != string::npos);
-    CHECK(feature.body.str().find(zh ? "挂旗传送门" : "leading to a bailey") != string::npos);
+    CHECK(feature.title.find(zh ? "旗标传送门" : "flagged portal") != string::npos);
+    CHECK(feature.body.str().find(zh ? "旗标传送门" : "leading to a bailey") != string::npos);
     CHECK(feat_by_desc("flagged portal") == DNGN_ENTER_BAILEY);
 
     const coord_def sparks(20, 22);
@@ -14935,9 +14970,9 @@ TEST_CASE("Tier B2b Ru costs and divine statuses use the current display names",
     } statuses[] = {
         {DUR_DIVINE_STAMINA, "Vit", "Vit", "活力", "活力", "vitalised", "活力祝福"},
         {DUR_FINESSE, "Finesse", "Finesse", "神速", "神速", "finesse-ful", "攻击神速"},
-        {DUR_SLIMIFY, "Slime", "Slime", "黏液化", "黏液",
-         "slimy", "黏液化"},
-        {DUR_SLIMIFYING, "Slimifying", "Slimifying", "黏液化中", "液化", "", ""},
+        {DUR_SLIMIFY, "Slime", "Slime", "黏液", "黏液",
+         "slimy", "裹满黏液"},
+        {DUR_SLIMIFYING, "Slimifying", "Slimifying", "黏液化中", "黏化", "", ""},
         {STATUS_SERPENTS_LASH, "Lash", "Lash (2)", "疾闪(2)", "闪2",
          "serpent's lash", "灵蛇疾闪"},
         {DUR_CACOPHONY, "Cacophony", "Cacophony", "喧嚣", "喧嚣",
@@ -14996,7 +15031,7 @@ TEST_CASE("Tier B2b divine titles and long names render in both languages",
         {GOD_MAKHLEB, piety_breakpoint(4), "Pandemonic", "万魔殿行者"},
         {GOD_FEDHAS, piety_breakpoint(2), "Fruitful", "丰饶者"},
         {GOD_CHEIBRIADOS, piety_breakpoint(3), "Epochal", "跨纪元者"},
-        {GOD_JIYVA, 1, "Squelcher", "黏湿行者"},
+        {GOD_JIYVA, 1, "Squelcher", "踏泥者"},
         {GOD_HEPLIAKLQANA, 0, "Damnatio Memoriae", "记忆被抹除者"},
     };
     for (const auto& row : titles)

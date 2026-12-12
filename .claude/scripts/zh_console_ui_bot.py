@@ -336,12 +336,12 @@ def assert_known_misc_items(bot: PtyBot, screen: str) -> None:
     names = (
         ('condenser vane', '凝云扇'),
         ('phantom mirror', '幻影镜'),
-        ('phial of floods', '洪水之瓶'),
-        ('box of beasts', '百兽之盒'),
+        ('phial of floods', '洪水瓶'),
+        ('box of beasts', '百兽盒'),
         ("Gell's gravitambourine", '盖尔的重力铃鼓'),
-        ('sack of spiders', '蜘蛛之袋'),
+        ('sack of spiders', '蜘蛛袋'),
         ('lightning rod', '雷击杖'),
-        ('tin of tremorstones', '震颤石之罐'),
+        ('tin of tremorstones', '震颤石罐'),
     )
     for _ in range(8):
         if all(chinese in screen for _, chinese in names):
