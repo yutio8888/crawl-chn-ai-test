@@ -1,7 +1,7 @@
 %%%%
 ablaze with memories monstatus
 
-这个生物燃烧记忆，暂时获得了施放特定法术的能力。
+这个生物暂时获得了施放特定法术的能力。
 一旦受到足够伤害，它将再次失去这些能力。
 %%%%
 about to teleport monstatus
