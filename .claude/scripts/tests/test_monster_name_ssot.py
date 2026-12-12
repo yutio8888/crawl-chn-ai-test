@@ -472,6 +472,34 @@ class MonsterNameSsotTests(unittest.TestCase):
             self.assertFalse(result["artifact_exact"])
             self.assertEqual(1, cli_result())
 
+    def test_context_name_wins_over_shared_background_key(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            fixture = Fixture(Path(tmp))
+            fixture.monster("shapeshifter.yaml", "shapeshifter", "变形人")
+            fixture.monster("other.yaml", "other", "变形人")
+            self.assertTrue(fixture.audit().findings)
+            fixture.zh_names["monster|shapeshifter"] = "变形怪"
+            self.assertFalse(fixture.audit().findings)
+
+    def test_issue24_keeps_reviewed_conclusion_with_current_name(self) -> None:
+        payload = audit.build_inventory(baseline_ref=audit.ISSUE24_BASE)
+        self.assertEqual(audit.ISSUE24_REVIEWED,
+                         payload["review_endpoint_snapshot"]["audit_commit"])
+        rendered = audit.render_review_results(payload, audit.ISSUE24_BASE)
+        row = next(line for line in rendered.splitlines()
+                   if line.startswith("| `monster:MONS_SHAPESHIFTER`"))
+        self.assertIn("name=shapeshifter→变形怪;", row)
+        self.assertTrue(row.endswith("| keep |"))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "results.md"
+            for forged in (row.replace("keep", "adjust"),
+                           row.replace("变形怪", "变形人")):
+                path.write_text(rendered.replace(row, forged), encoding="utf-8")
+                result = audit.review_coverage(
+                    payload, review_input(path), audit.ISSUE24_BASE
+                )
+                self.assertFalse(result["coverage_equal"])
+
     def test_reverse_duplicate_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             fixture = Fixture(Path(tmp))

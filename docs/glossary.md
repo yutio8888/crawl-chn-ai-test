@@ -837,7 +837,6 @@
 | oni | 鬼 | D-C-095 | 0.34.1 已有的现行种族；本次不是 Ogre 改名，ogre → 食人魔继续用于怪物 |
 | poltergeist | 骚灵 | [D-A-033] | — |
 | revenant | 归来者 | — | — |
-| faun | 牧神 | — | — |
 
 **复合命名规则**：`[种族基词] + [职业/角色名]`，不使用斜杠、破折号或空格分隔。
 
@@ -891,6 +890,23 @@
 | Invocations | 祈神 | skill; source=source.txt; decision=D-C-001 |
 | Evocations | 魔力释放 | skill; source=source.txt; decision=D-A-052 |
 | Shapeshifting | 变形术 | skill; source=source.txt; decision=D-C-001 |
+
+### 技能头衔（B2-d）
+
+| EN | ZH | 依据 / 作用域 |
+|----|----|---------------|
+| `skill title\|Destroyer` | 摧毁者 | 咒法第二阶；decision=D-C-137 |
+| `skill title\|Devastator` | 毁灭者 | 咒法第三阶；decision=D-C-137 |
+| `skill title\|Firebug` | 玩火者 | 火焰系；decision=D-C-137 |
+| `skill title\|Merry @Genus@` | 绿林@Genus@ | 远程武器，保留族属替换槽；decision=D-C-137 |
+| `skill title\|Chief of Staff` | 执杖宗师 | 杖类；decision=D-C-137 |
+| `skill title\|Crack Shot` | 神准射手 | 远程武器；decision=D-C-137 |
+| `skill title\|Magician` | 魔法师 | 施法能力；decision=D-C-137 |
+| `skill title\|Fetichist` | 拜物者 | 魔力释放，保留原译；decision=D-C-137 |
+| `skill title\|Evocator` | 御器师 | 魔力释放；decision=D-C-137 |
+| `skill title\|Carver` | 斩削者 | 长刃；decision=D-C-137 |
+| `skill title\|Slicer` | 割裂者 | 短刃；decision=D-C-137 |
+| `skill title\|Zephyrmancer` | 疾风术士 | 空气系，与精灵疾风法师同根；decision=D-C-137 |
 
 ### 技能参数补登记（B0-2）
 
@@ -986,6 +1002,18 @@
 | Frozen | 冰封 | status; source=status.txt |
 | Petrification | 石化 | status; source=status.txt |
 | Resistance | 抗性 | status; source=status.txt |
+
+### 灾祸与状态（B2-d）
+
+| EN | ZH | 依据 / 作用域 |
+|----|----|---------------|
+| Warding | 护敌结界 | 灾祸短名，Bane of Warding 显示为“护敌结界之灾”；decision=D-C-137 |
+| trickster (+%.1f AC) | 诡术（AC +%.1f） | 骚灵护甲加成，与 status 语境一致；decision=D-C-137 |
+| `flag short\|clouds` | 云雾环 | 怪物周身环绕云雾，梦晶项链的裸键 clouds 仍为“云朵”；decision=D-C-137 |
+| anguished | 哀痛 | 怪物状态，与法术 Anguish 同根；decision=D-C-137 |
+| anointable | 可招募 | 可成为使徒的怪物短标；decision=D-C-137 |
+| chaos-laced | 混沌浸染 | 怪物短标；decision=D-C-137 |
+| interlaced with chaos | 受混沌浸染 | 怪物长标；decision=D-C-137 |
 
 ### 新增云与状态（trunk B0）
 
@@ -1217,6 +1245,24 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | unskilled | 资质欠佳 | MUT_UNSKILLED；降低技能资质，仍能获得和训练技能；decision=D-C-102 |
 | persistent drain | 持久衰竭 | MUT_PERSISTENT_DRAIN；经验恢复生命上限衰竭较慢，不是自然回血减半；decision=D-C-102 |
 
+### 变异短名（B2-d）
+
+| EN | ZH | 依据 / 作用域 |
+|----|----|---------------|
+| disrupted magic | 施法受扰 | 负面变异；decision=D-C-137 |
+| subdued magic | 魔法受抑 | 负面变异；decision=D-C-137 |
+| MP-powered wands | 法力强化魔杖 | 正面变异；decision=D-C-137 |
+| bedevilling | 魔魅妖术 | 恶魔裔妖术变异；decision=D-C-137 |
+| forlorn | 神缘断绝 | 无法信奉神祇；decision=D-C-137 |
+| initially attractive | 初见牵引 | 首次相遇时牵引；decision=D-C-137 |
+| deformed body | 畸形躯体 | 护甲不合身；decision=D-C-137 |
+| `mutation\|clarity` | 心智清明 | 仅变异，保留兼容项链裸键；decision=D-C-137 |
+| corrupting presence | 腐化气场 | 恶魔裔变异；decision=D-C-137 |
+| inviolate magic | 不破魔法 | 变异短名；decision=D-C-137 |
+| trickster | 诡术者 | 骚灵先天变异；decision=D-C-137 |
+| `mutation\|acrobatic` | 轻灵身法 | 仅变异，区别玩家状态；decision=D-C-137 |
+| `mutation\|talons` | 足爪 | 仅变异，区别身体部位名；decision=D-C-137 |
+
 ### 新增变异与形态特征（trunk B0）
 
 | EN | ZH | 依据 / 作用域 |
@@ -1321,9 +1367,9 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | alligator snapping turtle | 巨鳄龟 | monster; source=source.txt; distinguished from snapping turtle → 鳄龟 |
 | anaconda | 水蟒 | monster; source=source.txt |
 | ancestor | 先祖 | monster; source=source.txt |
-| ancient champion | 远古冠军 | monster; source=source.txt |
+| ancient champion | 远古斗士 | monster; source=source.txt; decision=D-C-137 |
 | ancient lich | 远古巫妖 | monster; source=source.txt |
-| ancient zyme | 古酶 | monster; source=source.txt |
+| ancient zyme | 远古疫瘤 | monster; source=source.txt; decision=D-C-137 |
 | angel | 天使 | monster; source=source.txt |
 | ophan | 座天使 | 神圣轮状怪物，与天使、智天使、炽天使同系；decision=D-C-132 |
 | armataur | 甲马人 | monster; trunk 已移除，保留历史兼容；decision=D-C-095 |
@@ -1352,11 +1398,11 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | blizzard demon | 暴雪恶魔 | monster; source=source.txt |
 | bloated husk | 肿胀尸壳 | monster; source=source.txt |
 | block of ice | 冰块 | monster; source=source.txt |
-| bog body | 沼泽之躯 | monster; source=source.txt |
+| bog body | 沼泽古尸 | monster; source=source.txt; decision=D-C-137 |
 | boggart | 博加特 | monster; source=source.txt |
 | bombardier beetle | 投弹甲虫 | monster; source=source.txt |
 | bone dragon | 骨龙 | monster; source=source.txt |
-| gnoll bouda | 豺狼人布达 | monster; source=source.txt |
+| gnoll bouda | 豺狼人女巫 | monster; source=source.txt; decision=D-C-137 |
 | hellion | 地狱魔 | MONS_HELLION 名称及派生／复数／所有格显示；不含其他 hell 系怪物或普通地狱叙述；decision=D-C-119; reject=地狱骑兵 |
 | boulder | 巨石 | monster; source=source.txt |
 | boulder beetle | 巨砾甲虫 | monster; source=source.txt |
@@ -1404,6 +1450,25 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | Serpent of Hell cocytus | 悲叹河地狱巨蛇 | unique-monster; source=monsters.txt; branch-qualified display name |
 | Serpent of Hell dis | 迪斯地狱巨蛇 | unique-monster; source=monsters.txt; branch-qualified display name; decision=D-C-103 |
 | Serpent of Hell tartarus | 塔尔塔罗斯地狱巨蛇 | unique-monster; source=monsters.txt; branch-qualified display name |
+
+### 怪物名称与变形语境（B2-d）
+
+| EN | ZH | 依据 / 作用域 |
+|----|----|---------------|
+| shadowghast | 暗影怨灵 | 怪物名及涂鸦；decision=D-C-137 |
+| sixfirhy | 西克斯菲 | 怪物名及随机书名；decision=D-C-137 |
+| sleepcap | 催眠菌 | 怪物名；decision=D-C-137 |
+| slymdra | 史莱姆多头蛇 | 怪物名；decision=D-C-137 |
+| spark wasp | 电弧黄蜂 | 怪物名；decision=D-C-137 |
+| wyrmhole | 虫洞蠕龙 | 怪物名；decision=D-C-137 |
+| oni incarcerator | 鬼族狱卒 | 怪物名；decision=D-C-137 |
+| `monster\|shapeshifter` | 变形怪 | 怪物与击杀标注，背景 Shapeshifter 仍为“变形人”；decision=D-C-137 |
+| erythrospite | 猩红怨血 | 怪物名及 spiteful blood 生成物；decision=D-C-137 |
+| juggernaut | 破阵巨人 | 怪物名；decision=D-C-137 |
+| faun | 半羊人 | 怪物名及 satyr 正文；decision=D-C-137 |
+| cognitogaunt | 噬智枯尸 | 怪物名；decision=D-C-137 |
+| antique champion | 古董斗士 | 区别 ancient champion；decision=D-C-137 |
+| deep elf zephyrmancer | 精灵疾风法师 | 沿用精灵职业命名，与疾风术士同根；decision=D-C-137 |
 
 ### 新增怪物与先祖类型（trunk B0）
 
@@ -1455,6 +1520,7 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 
 | EN | ZH | Scope / comment |
 |----|----|----------------|
+| Blorkula the Orcula | 吸血兽人布洛库拉 | 独特怪物全名；decision=D-C-137 |
 | Agnes | 艾格尼丝 | unique-monster; source=source.txt |
 | Aizul | 艾祖尔 | unique-monster; source=source.txt |
 | Amaemon | 亚麦蒙 | unique-monster; source=source.txt |
@@ -1620,7 +1686,7 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | Maurice title | 盗贼莫里斯 | monster-title; source=database/zh/montitle.txt |
 | Menkaure title | 门卡拉，尘土王子 | monster-title; source=database/zh/montitle.txt |
 | Mennas title | 门纳斯，辛的代言人 | monster-title; source=database/zh/montitle.txt |
-| Mlioglotl title | 姆利奥格洛特尔，无形的恐怖 | monster-title; source=database/zh/montitle.txt |
+| Mlioglotl title | 姆利奥格洛特尔，未成形的恐怖 | monster-title; source=database/zh/montitle.txt; decision=D-C-137 |
 | Mnoleg title | 姆诺雷格，混沌之恶魔领主 | monster-title; source=database/zh/montitle.txt |
 | Murray title | 会说话的恶魔头骨默里 | monster-title; source=database/zh/montitle.txt |
 | Natasha title | 娜塔莎，生死仆从 | monster-title; source=database/zh/montitle.txt |
@@ -1635,7 +1701,7 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | Pikel title | 皮克尔，灵魂商人 | monster-title; source=database/zh/montitle.txt |
 | Polyphemus title | 警惕的牧羊人波吕斐摩斯 | monster-title; source=database/zh/montitle.txt |
 | Robin title | 强臂罗宾 | monster-title; source=database/zh/montitle.txt |
-| Roxanne title | 罗克珊，名誉堪舆师 | monster-title; source=database/zh/montitle.txt |
+| Roxanne title | 罗克珊，名誉大地术士 | monster-title; source=database/zh/montitle.txt; decision=D-C-137 |
 | Rupert title | 野人鲁珀特 | monster-title; source=database/zh/montitle.txt |
 | Saint Roka title | 弥赛亚圣罗卡 | monster-title; source=database/zh/montitle.txt |
 | Sigmund title | 可怕的西格蒙德 | monster-title; source=database/zh/montitle.txt |

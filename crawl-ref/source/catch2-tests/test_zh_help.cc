@@ -44,6 +44,7 @@
 #include "colour.h"
 #include "branch.h"          // branch_by_shortname, branches
 #include "branch-type.h"     // NUM_BRANCHES
+#include "jobs.h"
 #include "religion.h"        // str_to_god, god_name
 #include "god-type.h"        // GOD_NO_GOD, NUM_GODS
 #include "god-menu.h"
@@ -1689,6 +1690,107 @@ TEST_CASE_METHOD(ZhTranslationFixture,
     CHECK(item_name_list_for_zh_regex("不存在的物品").empty());
     // Function call doesn't crash (regardless of cache state)
     SUCCEED("item_name_list_for_zh_regex called without crash");
+}
+
+TEST_CASE("Tier B2-d monster names and backgrounds keep separate identities",
+          "[zh-help][tier-b2d][monster]")
+{
+    init_monsters();
+    init_mon_name_cache();
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    const bool zh = language == lang_t::ZH;
+    TranslationFixture translation(language, zh ? "zh" : nullptr);
+
+    CHECK(lookup_help_type_shortcut(LOOKUP_HELP_MONSTER) == 'M');
+    const struct
+    {
+        const char *en;
+        const char *display;
+    } names[] = {
+        {"shapeshifter", "变形怪"}, {"shadowghast", "暗影怨灵"},
+        {"sixfirhy", "西克斯菲"}, {"sleepcap", "催眠菌"},
+        {"slymdra", "史莱姆多头蛇"}, {"spark wasp", "电弧黄蜂"},
+        {"wyrmhole", "虫洞蠕龙"}, {"oni incarcerator", "鬼族狱卒"},
+        {"erythrospite", "猩红怨血"}, {"juggernaut", "破阵巨人"},
+        {"bog body", "沼泽古尸"}, {"faun", "半羊人"},
+        {"cognitogaunt", "噬智枯尸"}, {"ancient zyme", "远古疫瘤"},
+        {"ancient champion", "远古斗士"}, {"antique champion", "古董斗士"},
+        {"Blorkula the Orcula", "吸血兽人布洛库拉"},
+        {"deep elf zephyrmancer", "精灵疾风法师"}, {"gnoll bouda", "豺狼人女巫"},
+    };
+    for (const auto &name : names)
+    {
+        CAPTURE(name.en);
+        const monster_type type = get_monster_by_name(name.en);
+        REQUIRE(type != MONS_PROGRAM_BUG);
+        CHECK(mons_type_name_en(type, DESC_PLAIN) == name.en);
+        CHECK(mons_type_name(type, DESC_PLAIN) == (zh ? name.display : name.en));
+        const vector<string> expected{lowercase_string(name.en)};
+        CHECK(lookup_help_matching_keys(LOOKUP_HELP_MONSTER, "^" + string(name.en) + "$")
+              == expected);
+        if (zh)
+            CHECK(lookup_help_matching_keys(LOOKUP_HELP_MONSTER, "^" + string(name.display) + "$")
+                  == expected);
+        CHECK_FALSE(getLongDescription(expected.front()).empty());
+    }
+    const monster_info shifter(MONS_SHAPESHIFTER);
+    CHECK(shifter.db_name() == "shapeshifter");
+    CHECK(shifter.full_name() == (zh ? "变形怪" : "shapeshifter"));
+    CHECK(monster_info(MONS_ROXANNE).title_name()
+          == (zh ? "「罗克珊」，名誉大地术士" : "Roxanne, Geomancer Emeritus"));
+    CHECK(monster_info(MONS_MLIOGLOTL).title_name()
+          == (zh ? "「姆利奥格洛特尔」，未成形的恐怖" : "Mlioglotl, the Unformed Horror"));
+    CHECK(get_monster_by_name("变形怪") == MONS_PROGRAM_BUG);
+    CHECK(lookup_help_matching_keys(LOOKUP_HELP_MONSTER, "^变形人$").empty());
+    CHECK(string(T_(" (shapeshifter)")) == (zh ? "（变形怪）" : " (shapeshifter)"));
+
+    // ?/B lists branches. Background selection uses the job lookup instead.
+    CHECK(lookup_help_type_shortcut(LOOKUP_HELP_BRANCH) == 'B');
+    const auto keys = lookup_help_matching_keys(LOOKUP_HELP_BRANCH, "");
+    CHECK(std::find(keys.begin(), keys.end(), branches[BRANCH_DUNGEON].shortname) != keys.end());
+    CHECK(string(get_job_name_en(JOB_SHAPESHIFTER)) == "Shapeshifter");
+    CHECK(string(get_job_name(JOB_SHAPESHIFTER)) == (zh ? "变形人" : "Shapeshifter"));
+    CHECK(get_job_by_name("Shapeshifter") == JOB_SHAPESHIFTER);
+    if (zh)
+        CHECK(get_job_by_name("变形人") == JOB_SHAPESHIFTER);
+    CHECK(get_job_by_name("变形怪") == JOB_UNKNOWN);
+}
+
+TEST_CASE_METHOD(ZhTranslationFixture,
+                 "Tier B2-d mutation and bane searches return English description keys",
+                 "[zh-help][tier-b2d][mutation-desc]")
+{
+    init_mut_index();
+    const struct
+    {
+        mutation_type type;
+        const char *en;
+        const char *display;
+    } mutations[] = {
+        {MUT_CLARITY, "clarity", "心智清明"},
+        {MUT_ACROBATIC, "acrobatic", "轻灵身法"},
+        {MUT_TALONS, "talons", "足爪"},
+    };
+    for (const auto &mut : mutations)
+    {
+        CAPTURE(mut.en);
+        CHECK(string(mutation_name_en(mut.type)) == mut.en);
+        CHECK(string(mutation_name(mut.type)) == mut.display);
+        CHECK(mutation_from_name(mut.display, false) == mut.type);
+        const vector<string> expected{string(mut.en) + " mutation"};
+        CHECK(lookup_help_matching_keys(LOOKUP_HELP_MUTATION, "^" + expected.front() + "$")
+              == expected);
+        CHECK(lookup_help_matching_keys(LOOKUP_HELP_MUTATION, "^" + string(mut.display) + "$")
+              == expected);
+        CHECK_FALSE(getLongDescription(expected.front()).empty());
+    }
+    CHECK(string(T_("clarity")) == "清晰");
+    CHECK(string(C_("status", "acrobatic")) == "身手敏捷");
+    CHECK(string(C_("foot", "talons")) == "利爪");
+    CHECK(bane_name(BANE_WARDING, true) == "warding");
+    CHECK(bane_name(BANE_WARDING) == "护敌结界之灾");
+    for (const string query : {"^warding bane$", "^护敌结界之灾$"})
+        CHECK(lookup_help_matching_keys(LOOKUP_HELP_BANE, query) == vector<string>{"warding bane"});
 }
 
 TEST_CASE("Tier B2-c item help searches names in both languages",
