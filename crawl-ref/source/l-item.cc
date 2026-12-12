@@ -1282,6 +1282,7 @@ IDEF(artefact_name)
 {
     ASSERT_DLUA;
 
+    ScopedLangEn en;
     if (is_artefact(*item))
         lua_pushstring(ls, get_artefact_name(*item, true).c_str());
     else

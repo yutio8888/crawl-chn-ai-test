@@ -1574,7 +1574,7 @@ static string _describe_action_subtype(caction_type type, int compound_subtype)
         return T_(ability_name((ability_type)subtype, true).c_str());
     case CACT_EVOKE:
         if (subtype >= UNRAND_START && subtype <= UNRAND_LAST)
-            return uppercase_first(T_(get_unrand_entry(subtype)->name));
+            return uppercase_first(unrand_name_for_display(subtype));
 
         if (auxtype > -1)
         {

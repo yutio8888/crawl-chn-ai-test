@@ -30,6 +30,7 @@
 #include "item-prop.h"
 #include "item-name.h"
 #include "items.h"
+#include "lang-en-guard.h"
 #include "libutil.h" // map_find
 #include "macro.h"
 #include "makeitem.h" // item_colour
@@ -338,6 +339,19 @@ static spell_type _spell_from_lookup_key(string name)
     return spell_by_name(name);
 }
 
+// This subtype is reserved for fixed artefacts, but has its own help entry.
+static const char empty_amulet_key[] = "amulet of nothing";
+
+static item_def _empty_amulet_for_help()
+{
+    item_def amulet;
+    amulet.base_type = OBJ_JEWELLERY;
+    amulet.sub_type = AMU_NOTHING;
+    amulet.quantity = 1;
+    amulet.flags |= ISFLAG_IDENTIFIED;
+    return amulet;
+}
+
 vector<string> LookupType::get_desc_keys(string regex) const
 {
     vector<string> key_matches, body_matches;
@@ -364,8 +378,21 @@ vector<string> LookupType::get_desc_keys(string regex) const
     {
         key_matches = getLongDescKeysByRegex(regex, filter_forbid);
         body_matches = getLongDescBodiesByRegex(regex, filter_forbid);
-        if (Options.language != lang_t::EN
-            && (type == "spell" || type == "ability" || type == "status"))
+        if (Options.language != lang_t::EN && type == "item")
+        {
+            const bool names_only = key_matches.empty() && body_matches.empty();
+            for (const string &key : item_name_list_for_zh_regex(regex))
+            {
+                if (names_only || !getLongDescription(key).empty())
+                    key_matches.push_back(key);
+            }
+            const text_pattern title_pattern(regex, true);
+            if (title_pattern.matches(_empty_amulet_for_help().name(DESC_DBNAME)))
+                key_matches.push_back(empty_amulet_key);
+        }
+        else if (Options.language != lang_t::EN
+                 && (type == "spell" || type == "ability" || type == "status"
+                     || ends_with(type, " Ego")))
         {
             const text_pattern title_pattern(regex, true);
             for (const string &key : getLongDescKeysByRegex(suffix() + "$",
@@ -540,6 +567,8 @@ static bool _spell_filter(string key, string /*body*/)
 
 static bool _item_filter(string key, string /*body*/)
 {
+    if (lowercase_string(key) == empty_amulet_key)
+        return false;
     item_kind ik = item_kind_by_name(key);
     return ik.base_type == OBJ_UNASSIGNED
         && !item_type_removed(ik.base_type, ik.sub_type)
@@ -723,6 +752,7 @@ static bool _make_item_fake_unrandart(item_def &item, int unrand_index)
     // duplicated
     const auto prior_status = get_unique_item_status(unrand_index);
     unwind_var<uint8_t> octo(you.octopus_king_rings, 0x0); // easier to do unconditionally
+    item.quantity = 1;
     const bool r = make_item_unrandart(item, unrand_index);
     set_unique_item_status(item, prior_status);
     return r;
@@ -736,12 +766,17 @@ static MenuEntry* _item_menu_gen(char letter, const string &str, string &key)
     MenuEntry* me = _simple_menu_gen(letter, str, key);
     item_def item;
     item_kind kind = item_kind_by_name(key);
-    if (kind.base_type == OBJ_UNASSIGNED)
+    if (key == empty_amulet_key)
+        item = _empty_amulet_for_help();
+    else if (kind.base_type == OBJ_UNASSIGNED)
         _make_item_fake_unrandart(item, extant_unrandart_by_exact_name(key));
     else
+    {
+        ScopedLangEn en;
         get_item_by_name(&item, key.c_str(), kind.base_type);
+    }
     item_colour(item);
-    me->text = item.name(DESC_PLAIN, true);
+    me->text = item.name(DESC_PLAIN, !is_unrandom_artefact(item));
     tileidx_t idx = tileidx_item(item);
     tileidx_t base_item = tileidx_known_base_item(idx);
     if (base_item)
@@ -975,12 +1010,6 @@ vector<string> LookupType::matching_keys(string regex) const
     else
         key_list = get_desc_keys(regex);
 
-    // Chinese name fallback for items: the DB key/body search only
-    // matches English keys and description bodies. For Chinese item
-    // names, search through T_()'d names via item_def::name().
-    if (key_list.empty() && type == "item")
-        key_list = item_name_list_for_zh_regex(regex);
-
     if (recap != nullptr)
         (*recap)(key_list);
 
@@ -1097,6 +1126,9 @@ static string _status_lookup_title(const string &name)
 
 static string _lookup_title(const string &key, const string &suffix)
 {
+    if (ends_with(suffix, " Ego"))
+        return uppercase_first(ego_title_for_display(key));
+
     string title = key;
     if (strip_suffix(title, suffix))
     {
@@ -1337,6 +1369,19 @@ static int _describe_cloud(const string &key, const string &suffix,
 #endif
 }
 
+static bool _get_lookup_item(item_def &item, const string &name)
+{
+    if (lowercase_string(name) == empty_amulet_key)
+    {
+        item = _empty_amulet_for_help();
+        return true;
+    }
+    if (get_item_by_exact_name(item, name.c_str()))
+        return true;
+    const int unrand_idx = extant_unrandart_by_exact_name(name);
+    return unrand_idx && _make_item_fake_unrandart(item, unrand_idx);
+}
+
 /**
  * Describe the item with the given name.
  *
@@ -1352,15 +1397,10 @@ static int _describe_item(const string &key, const string &suffix,
     if (!strip_suffix(item_name, suffix))
         item_name = key.substr(0, key.size() - suffix.size());
     item_def item;
-    if (!get_item_by_exact_name(item, item_name.c_str()))
+    if (!_get_lookup_item(item, item_name))
     {
-        const int unrand_idx = extant_unrandart_by_exact_name(item_name);
-        if (!unrand_idx)
-        {
-            ui::error(make_stringf(T_("Unable to get item '%s' by name"), key.c_str()));
-            return 0;
-        }
-        _make_item_fake_unrandart(item, unrand_idx);
+        ui::error(make_stringf(T_("Unable to get item '%s' by name"), key.c_str()));
+        return 0;
     }
     describe_item_popup(item);
     return 0;
@@ -1753,7 +1793,8 @@ describe_info lookup_help_text_entry_for_test(lookup_help_type lht, string key,
 {
     ASSERT(lht == LOOKUP_HELP_STATUS || lht == LOOKUP_HELP_PASSIVE
            || lht == LOOKUP_HELP_SPELL || lht == LOOKUP_HELP_CLOUD
-           || lht == LOOKUP_HELP_ABILITY || lht == LOOKUP_HELP_GOD);
+           || lht == LOOKUP_HELP_ABILITY || lht == LOOKUP_HELP_GOD
+           || lht == LOOKUP_HELP_ITEM || lht == LOOKUP_HELP_ARMOUR_EGO);
     const auto &lookup = lookup_types[lht];
     const unique_ptr<MenuEntry> entry(lookup.make_menu_entry('a', key));
     label = entry->text;
@@ -1774,6 +1815,21 @@ describe_info lookup_help_text_entry_for_test(lookup_help_type lht, string key,
     {
         return _cloud_description(description_key, lookup.suffix(), "",
                                   _cloud_from_lookup_key(description_key));
+    }
+    if (lht == LOOKUP_HELP_ITEM)
+    {
+        item_def item;
+        describe_info inf;
+        if (_get_lookup_item(item, description_key))
+            get_item_desc(item, inf);
+        return inf;
+    }
+    if (lht == LOOKUP_HELP_ARMOUR_EGO)
+    {
+        describe_info inf;
+        inf.title = _lookup_title(description_key, lookup.suffix());
+        inf.body << getEgoString(description_key);
+        return inf;
     }
     return _key_description(description_key, lookup.suffix(), "", "", "");
 }
