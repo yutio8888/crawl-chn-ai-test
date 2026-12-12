@@ -158,8 +158,9 @@ def _verify_provenance(blobs: dict[str, bytes]) -> dict[str, object]:
         DESCRIBE_CC: (
             "inf.body << long_desc;\n\n    if (include_extra)",
             "// And quotes {due}\n    inf.quote = getQuoteString(db_name);",
-            "quote = getQuoteString(get_unrand_name_en(item));",
-            "quote = getQuoteString(item.name(DESC_DBNAME, true, false, false));",
+            "return getQuoteString(get_unrand_name_en(item));",
+            "key = item.name(DESC_DBNAME, true, false, false);",
+            "const string quote = get_item_popup_quote(item);",
             'getQuoteString(string(spell_english_name(spell)) + " spell")',
             "quote2 = getQuoteString(symbol_suffix);",
         ),
