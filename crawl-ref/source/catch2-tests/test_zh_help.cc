@@ -51,6 +51,7 @@
 #include "mon-util.h"        // get_monster_by_name, init_monsters
 #include "monster-type.h"
 #include "item-name.h"       // item_kind_by_name
+#include "item-prop.h"       // init_properties
 #include "terrain.h"         // feat_by_desc, init_feat_desc_cache
 #include "feature.h"         // get_feature_def
 #include "dungeon-feature-type.h" // NUM_FEATURES
@@ -1687,6 +1688,111 @@ TEST_CASE_METHOD(ZhTranslationFixture,
     CHECK(item_name_list_for_zh_regex("不存在的物品").empty());
     // Function call doesn't crash (regardless of cache state)
     SUCCEED("item_name_list_for_zh_regex called without crash");
+}
+
+TEST_CASE("Tier B2-c item help searches names in both languages",
+          "[zh-help][tier-b2c][item]")
+{
+    init_properties();
+    init_item_name_cache();
+    init_spell_descs();
+    init_spell_name_cache();
+
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    const bool zh = language == lang_t::ZH;
+    TranslationFixture translation(language, zh ? "zh" : nullptr);
+
+    const struct
+    {
+        const char *key;
+        const char *zh;
+        const char *quote_zh = nullptr;
+    } items[] = {
+        {"scroll of vulnerability", "意志削弱卷轴", "我的生命是一张重写过的卷轴"},
+        {"amulet of nothing", "空白项链", "这是护身符"},
+        {"wand of light", "强光魔杖", "是魔术师的法杖"},
+        {"condenser vane", "凝云扇"},
+        {"ring of positive energy", "正能量戒指", "一枚金戒指和一只乳白鸽"},
+        {"Force Lance", "力场骑枪"},
+        {"dreamshard necklace", "梦晶项链"},
+        {"glaive of the Guard", "守卫长柄刀"},
+        {"Charlatan's Orb", "江湖术士的宝珠"},
+        {"Singing Sword", "歌唱之剑"},
+    };
+    for (const auto &entry : items)
+    {
+        const string body = getLongDescription(entry.key);
+        REQUIRE_FALSE(body.empty());
+        vector<string> queries = zh ? vector<string>{entry.key, entry.zh}
+                                    : vector<string>{entry.key};
+        if (string(entry.key) == "Singing Sword")
+        {
+            queries.insert(queries.end(), {"Sulking Sword", "Screaming Sword",
+                                           "^(Singing|Sulking|Screaming) Sword$"});
+            if (zh)
+                queries.insert(queries.end(), {"赌气之剑", "尖叫之剑"});
+        }
+        for (const string &query : queries)
+        {
+            CAPTURE(entry.key, query, zh);
+            const auto keys = lookup_help_matching_keys(LOOKUP_HELP_ITEM, query);
+            CHECK(std::count(keys.begin(), keys.end(), entry.key) == 1);
+            const auto found = std::find(keys.begin(), keys.end(), entry.key);
+            REQUIRE(found != keys.end());
+            string label, selected_key;
+            const auto info = lookup_help_text_entry_for_test(LOOKUP_HELP_ITEM, *found,
+                                                              label, &selected_key);
+            CHECK(selected_key == entry.key);
+            const string expected = lowercase_string(zh ? entry.zh : entry.key);
+            CAPTURE(label);
+            CHECK(lowercase_string(label).find(expected) != string::npos);
+            INFO(info.body.str());
+            CHECK(info.body.str().find(trimmed_string(body)) != string::npos);
+            if (entry.quote_zh)
+            {
+                CHECK_FALSE(info.quote.empty());
+                CHECK(info.quote == getQuoteString(entry.key));
+                if (zh)
+                    CHECK(info.quote.find(entry.quote_zh) != string::npos);
+            }
+        }
+    }
+
+    const char *spell_name = zh ? "力量之矛" : "Force Lance";
+    CHECK(string(spell_title(SPELL_FORCE_LANCE)) == spell_name);
+    CHECK(spell_by_name("Force Lance") == SPELL_FORCE_LANCE);
+    const auto spells = lookup_help_matching_keys(LOOKUP_HELP_SPELL, spell_name);
+    CHECK(std::find(spells.begin(), spells.end(), "force lance spell") != spells.end());
+}
+
+TEST_CASE("Tier B2-c armour ego help searches the displayed names",
+          "[zh-help][tier-b2c][ego]")
+{
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    const bool zh = language == lang_t::ZH;
+    TranslationFixture translation(language, zh ? "zh" : nullptr);
+    const struct { const char *key; const char *en; const char *zh; } egos[] = {
+        {"light (Light) armour ego", "Light", "光辉"},
+        {"command (Command) armour ego", "Command", "统御"},
+        {"pyromania (Pyromania) armour ego", "Pyromania", "狂焰"},
+        {"positive energy (rN+) armour ego", "Positive energy", "正能量"},
+    };
+    for (const auto &ego : egos)
+    {
+        CAPTURE(ego.key, zh);
+        const string name = zh ? ego.zh : ego.en;
+        const auto keys = lookup_help_matching_keys(LOOKUP_HELP_ARMOUR_EGO, "^" + name);
+        const auto found = std::find(keys.begin(), keys.end(), lowercase_string(ego.key));
+        REQUIRE(found != keys.end());
+        string label, selected_key;
+        const auto info = lookup_help_text_entry_for_test(LOOKUP_HELP_ARMOUR_EGO, *found,
+                                                          label, &selected_key);
+        CHECK(selected_key == *found);
+        CHECK(starts_with(label, name));
+        CHECK(info.title == label);
+        CHECK(info.body.str() == getEgoString(ego.key));
+        CHECK_FALSE(info.body.str().empty());
+    }
 }
 
 // Verify get_mutation_desc uses English DB key under ZH (Issue 53 followup).

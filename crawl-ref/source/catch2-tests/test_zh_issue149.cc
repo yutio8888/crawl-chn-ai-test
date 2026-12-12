@@ -22,6 +22,7 @@
 #include "database.h"
 #include "dungeon.h"
 #include "env.h"
+#include "evoke.h"
 #include "describe.h"
 #include "directn.h"
 #include "files.h"
@@ -1648,7 +1649,7 @@ TEST_CASE_METHOD(ZhTranslationFixture,
 
 TEST_CASE_METHOD(ZhTranslationFixture,
                  "playtest round4: action dump localizes labels without changing counts",
-                 "[zh-translation][playtest-round4][morgue]")
+                 "[zh-translation][playtest-round4][morgue][tier-b2c]")
 {
     const string saved_locale = setlocale(LC_CTYPE, nullptr);
     unwinder restore_locale([saved_locale]() { setlocale(LC_CTYPE, saved_locale.c_str()); });
@@ -1657,6 +1658,7 @@ TEST_CASE_METHOD(ZhTranslationFixture,
     init_monsters();
     init_spell_descs();
     unwind_var<player> restore_player(you);
+    unwind_var<uint32_t> restore_level_state(env.level_state, 0);
     unwind_var<vector<string>> order(Options.dump_order, {"action_counts"});
     unwind_var<string> directory(Options.morgue_dir, ".");
     issue149_player();
@@ -1668,6 +1670,13 @@ TEST_CASE_METHOD(ZhTranslationFixture,
     count_action(CACT_MELEE, UNRAND_WYRMBANE);
     count_action(CACT_MELEE, UNRAND_DARK_MAUL);
     count_action(CACT_EVOKE, UNRAND_WUCAD_MU);
+    count_action(CACT_EVOKE, MISC_CONDENSER_VANE, OBJ_MISCELLANY);
+    item_def vane;
+    vane.base_type = OBJ_MISCELLANY;
+    vane.sub_type = MISC_CONDENSER_VANE;
+    vane.quantity = 1;
+    expend_xp_evoker(vane.sub_type);
+    REQUIRE(evoker_charges(vane.sub_type) == 0);
     const auto original_counts = you.action_count;
     const string filename = "catch2-playtest-round4-actions-" + to_string(getpid());
     unwinder cleanup([filename]() {
@@ -1677,6 +1686,9 @@ TEST_CASE_METHOD(ZhTranslationFixture,
     for (lang_t language : {lang_t::ZH, lang_t::EN, lang_t::ZH})
     {
         TranslationFixture mode(language, language == lang_t::ZH ? "zh" : nullptr);
+        const bool zh = language == lang_t::ZH;
+        CHECK(cannot_evoke_item_reason(&vane) == (zh ? "凝云扇目前处于休眠状态。"
+                                                   : "The condenser vane is presently inert."));
         REQUIRE(dump_char(filename, true));
         ifstream file(filename + ".txt");
         REQUIRE(file.good());
@@ -1694,6 +1706,8 @@ TEST_CASE_METHOD(ZhTranslationFixture,
             CHECK(dump.find("长矛") != string::npos);
             CHECK(dump.find("战锤") != string::npos);
             CHECK(dump.find("吴卡德") != string::npos);
+            CHECK(dump.find("凝云扇") != string::npos);
+            CHECK(dump.find("Condenser vane") == string::npos);
             CHECK(dump.find("Lance") == string::npos);
             CHECK(dump.find("Maul") == string::npos);
         }
@@ -1705,6 +1719,7 @@ TEST_CASE_METHOD(ZhTranslationFixture,
             CHECK(dump.find("Lance") != string::npos);
             CHECK(dump.find("Maul") != string::npos);
             CHECK(dump.find("Crystal ball of W") != string::npos);
+            CHECK(dump.find("Condenser vane") != string::npos);
         }
         int action_rows = 0;
         for (const string &line : split_string("\n", dump, false))
@@ -1717,7 +1732,7 @@ TEST_CASE_METHOD(ZhTranslationFixture,
             CHECK(strwidth(line.substr(0, separator)) == 26);
             ++action_rows;
         }
-        CHECK(action_rows == 7);
+        CHECK(action_rows == 8);
         const size_t spear = dump.find(language == lang_t::ZH ? "长矛" : "Spear");
         const size_t lance = dump.find(language == lang_t::ZH ? "骑枪" : "Lance");
         REQUIRE(spear != string::npos);

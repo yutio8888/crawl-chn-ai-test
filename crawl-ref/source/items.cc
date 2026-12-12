@@ -1620,10 +1620,11 @@ bool items_similar(const item_def &item1, const item_def &item2)
 
     if (is_artefact(item1) != is_artefact(item2))
         return false;
-    else if (is_artefact(item1)
-             && get_artefact_name(item1) != get_artefact_name(item2))
+    if (is_artefact(item1))
     {
-        return false;
+        ScopedLangEn en;
+        if (get_artefact_name(item1) != get_artefact_name(item2))
+            return false;
     }
 
     // Missiles with different egos shouldn't merge.
@@ -4705,7 +4706,7 @@ bool get_item_by_name(item_def *item, const char* specs,
                         make_item_unrandart(*item, index);
                         if (create_for_real)
                         {
-                            mprf("%s (%s)", T_(entry->name),
+                            mprf("%s (%s)", unrand_name_for_display(index),
                                  debug_art_val_str(*item).c_str());
                         }
                         return true;

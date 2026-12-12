@@ -720,7 +720,7 @@ gizmo_noun
 
 小部件
 
-@gizmo_modifier@绕线器
+@gizmo_modifier@记录仪
 
 @gizmo_modifier@循环器
 
@@ -1123,7 +1123,7 @@ gizmo_modifier
 
 极
 
-不足
+欠载
 
 单
 

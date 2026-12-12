@@ -33,6 +33,7 @@
 #include "god-item.h"
 #include "god-passive.h"
 #include "invent.h"
+#include "item-name.h"
 #include "item-prop.h"
 #include "items.h"
 #include "item-use.h"
@@ -1104,9 +1105,9 @@ string cannot_evoke_item_reason(const item_def *item, bool temp, bool ident,
 
     if (temp && is_xp_evoker(*item) && evoker_charges(item->sub_type) <= 0)
     {
-        // DESC_THE prints "The tin of tremorstones (inert) is presently inert."
+        // The subtype display name omits charge and inert suffixes.
         return make_stringf(T_("The %s is presently inert."),
-                                            item->name(DESC_DBNAME).c_str());
+                            sub_type_string(*item).c_str());
     }
 
     return "";

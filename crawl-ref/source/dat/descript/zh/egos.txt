@@ -227,8 +227,7 @@ invisibility (+Inv) armour ego
 %%%%
 light (Light) armour ego
 
-它使你周围环绕着发光的光环，揭示隐形的生物，增加对光环内除你之外
-所有生物的命中率，并降低你的潜行能力。
+它会在你周围形成一道光环，照出隐形生物，使光环内除你之外的生物更容易被击中，并降低你的潜行能力。
 %%%%
 mayhem (Mayhem) armour ego
 
@@ -265,9 +264,8 @@ protection (AC+3) armour ego
 %%%%
 pyromania (Pyromania) armour ego
 
-它可以增强你的火焰魔法，并可能在你以攻击之外的任何方式击杀敌人时
-在你周围释放火焰爆发。爆炸概率和伤害都随魔力释放技能提升，
-每回合最多触发一次。
+它会增强你的火焰魔法，你每次以攻击以外的方式击杀敌人时，它都有可能在你周围引发一阵烈焰。
+爆炸概率和伤害都随魔力释放技能提高，且爆炸每回合最多触发一次。
 %%%%
 rampaging (Rampage) armour ego
 

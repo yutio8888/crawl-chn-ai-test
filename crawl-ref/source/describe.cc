@@ -681,7 +681,7 @@ static vector<string> _randart_propnames(const item_def& item,
     }
 
     if (is_unrandom_artefact(item) && entry && entry->inscrip != nullptr)
-        propnames.push_back(T_(entry->inscrip));
+        propnames.push_back(C_("unrand inscription", entry->inscrip));
 
     for (const artefact_prop_type &prop : artprop_annotation_order)
     {
@@ -918,7 +918,8 @@ static string _format_dbrand(string dbrand)
             ASSERT(brand.size() == 2);
             const string &desc = brand[1];
             // Pad by display width, without truncating a long brand name.
-            const string name = string(T_(brand[0].c_str())) + ": ";
+            const string name =
+                string(C_("unrand inscription", brand[0].c_str())) + ": ";
             const string pre = chop_string(name,
                 max(MAX_ARTP_NAME_LEN + 1, strwidth(name)));
             out.push_back(_format_prop_desc(pre, T_(desc.c_str())));
@@ -4528,6 +4529,19 @@ void target_item(item_def &item)
     reset_training();
 }
 
+string get_item_popup_quote(const item_def &item)
+{
+    if (is_unrandom_artefact(item) && item.is_identified())
+        return getQuoteString(get_unrand_name_en(item));
+
+    string key;
+    {
+        ScopedLangEn en;
+        key = item.name(DESC_DBNAME, true, false, false);
+    }
+    return getQuoteString(key);
+}
+
 /**
  *  Display a pop-up describe any item in the game.
  *
@@ -4563,12 +4577,7 @@ command_type describe_item_popup(const item_def &item,
 
     desc += get_item_description(item);
 
-    string quote;
-    if (is_unrandom_artefact(item) && item.is_identified())
-        quote = getQuoteString(get_unrand_name_en(item));
-    else
-        quote = getQuoteString(item.name(DESC_DBNAME, true, false, false));
-
+    const string quote = get_item_popup_quote(item);
     if (!(crawl_state.game_is_hints_tutorial()
           || quote.empty()))
     {
@@ -5891,16 +5900,18 @@ void describe_weapon_ego(brand_type wpn)
     show_description(inf);
 }
 
-void describe_armour_ego(special_armour_type arm)
+describe_info get_armour_ego_description(special_armour_type arm)
 {
     describe_info inf;
-    string ego_key = _armour_ego_key(arm);
-    string ego_desc = getEgoString(ego_key);
-
+    const string ego_key = _armour_ego_key(arm);
     inf.title = uppercase_first(ego_title_for_display(ego_key));
-    inf.body << ego_desc;
+    inf.body << getEgoString(ego_key);
+    return inf;
+}
 
-    show_description(inf);
+void describe_armour_ego(special_armour_type arm)
+{
+    show_description(get_armour_ego_description(arm));
 }
 
 void describe_missile_ego(special_missile_type msl)

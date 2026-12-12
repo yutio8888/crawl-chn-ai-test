@@ -766,7 +766,7 @@ const char* special_armour_type_name(special_armour_type ego, bool terse)
         case SPARM_RAMPAGING:         return T_("rampaging");
         case SPARM_INFUSION:
             return C_("armour ego full name", "infusion");
-        case SPARM_LIGHT:             return T_("light");
+        case SPARM_LIGHT:             return C_("armour ego full name", "light");
         case SPARM_RAGE:              return T_("wrath");
         case SPARM_MAYHEM:            return T_("mayhem");
         case SPARM_GUILE:             return T_("guile");
@@ -777,7 +777,7 @@ const char* special_armour_type_name(special_armour_type ego, bool terse)
         case SPARM_AIR:               return T_("air");
         case SPARM_EARTH:             return T_("earth");
         case SPARM_ARCHERY:           return T_("archery");
-        case SPARM_COMMAND:           return T_("command");
+        case SPARM_COMMAND:           return C_("armour ego full name", "command");
         case SPARM_DEATH:             return T_("death");
         case SPARM_RESONANCE:         return T_("resonance");
         case SPARM_PARRYING:          return T_("parrying");
@@ -818,7 +818,7 @@ const char* special_armour_type_name(special_armour_type ego, bool terse)
         case SPARM_SHADOWS:           return T_("Shadows");
         case SPARM_RAMPAGING:         return T_("Rampage");
         case SPARM_INFUSION:          return T_("Infuse");
-        case SPARM_LIGHT:             return T_("Light");
+        case SPARM_LIGHT:             return C_("armour ego terse", "Light");
         case SPARM_RAGE:              return T_("*Rage");
         case SPARM_MAYHEM:            return T_("Mayhem");
         case SPARM_GUILE:             return T_("Guile");
@@ -829,7 +829,7 @@ const char* special_armour_type_name(special_armour_type ego, bool terse)
         case SPARM_AIR:               return T_("Air");
         case SPARM_EARTH:             return T_("Earth");
         case SPARM_ARCHERY:           return T_("Archery");
-        case SPARM_COMMAND:           return T_("Command");
+        case SPARM_COMMAND:           return C_("armour ego terse", "Command");
         case SPARM_DEATH:             return T_("Death");
         case SPARM_RESONANCE:         return T_("Resonance");
         case SPARM_PARRYING:          return T_("Parrying");
@@ -975,7 +975,7 @@ static const char* _wand_type_name(int wandtype)
     case WAND_CHARMING:        return T_("charming");
     case WAND_ACID:            return T_("acid");
     case WAND_MINDBURST:       return T_("mindburst");
-    case WAND_LIGHT:           return T_("light");
+    case WAND_LIGHT:           return C_("wand type", "light");
     case WAND_QUICKSILVER:     return T_("quicksilver");
     case WAND_ROOTS:           return T_("roots");
     case WAND_WARPING:         return T_("warping");
@@ -1140,7 +1140,7 @@ const char* jewellery_effect_name(int jeweltype, bool terse)
         case AMU_WILDSHAPE:              return C_("jewellery full name", "wildshape");
         case AMU_CHEMISTRY:              return C_("jewellery full name", "chemistry");
         case AMU_DISSIPATION:            return T_("dissipation");
-        case AMU_NOTHING:                return T_("nothing");
+        case AMU_NOTHING:                return C_("jewellery full name", "nothing");
         default: return "buggy jewellery";
         }
     }
@@ -4341,6 +4341,21 @@ vector<string> item_name_list_for_zh_regex(const string &regex)
 
         if (!zh_name.empty() && tpat.matches(zh_name))
             matches.push_back(en_key);
+    }
+
+    for (int id = UNRAND_START + 1; id < UNRAND_LAST; ++id)
+    {
+        const auto *entry = get_unrand_entry(id);
+        if (entry->flags & UNRAND_FLAG_DELETED)
+            continue;
+
+        if (tpat.matches(unrand_name_for_display(id))
+            || (id == UNRAND_SINGING_SWORD
+                && (tpat.matches(C_("unrand name", "Sulking Sword"))
+                    || tpat.matches(C_("unrand name", "Screaming Sword")))))
+        {
+            matches.push_back(lowercase_string(entry->name));
+        }
     }
 
     return matches;

@@ -71,6 +71,7 @@ string feature_description_en(dungeon_feature_type feat);
 command_type describe_item_popup(const item_def &item,
                                  function<void (string&)> fixup_desc = nullptr,
                                  bool do_actions = false);
+string get_item_popup_quote(const item_def &item);
 bool describe_item(item_def &item, function<void (string&)> fixup_desc = nullptr,
     bool do_actions = true);
 brand_type weapon_ego_from_name(string name, vector<brand_type> *partial_matches = nullptr);
@@ -109,6 +110,7 @@ void describe_bane(bane_type bane);
 string bane_long_description(bane_type bane, bool ignore_player = false);
 void describe_weapon_ego(brand_type wpn);
 void describe_armour_ego(special_armour_type arm);
+describe_info get_armour_ego_description(special_armour_type arm);
 void describe_missile_ego(special_missile_type msl);
 
 string short_ghost_description(const monster *mon, bool abbrev = false);

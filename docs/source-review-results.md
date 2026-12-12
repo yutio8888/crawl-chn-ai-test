@@ -18800,3 +18800,21 @@ D-C-134 的能力正文与状态说明依照英文原文的范围。现行名称
 | `duration:DUR_PRIMORDIAL_NIGHTFALL`、`nightfall status` | 原初夜幕从零视野逐步恢复，四列紧凑栏用“夜幕”。 |
 
 费德哈的祭坛正文及归来者的种族说明已分别更新至现行世界和种族台账。
+
+## 第五批 B2-c 现行 SourceDB 与生产消费者
+
+D-C-135 的现行采用值见下表。前文冻结记录保留各次审阅的终态和理由。
+
+| 项目 | 现行键与译名 | 直接消费者 |
+|---|---|---|
+| P1-I01 | `vulnerability`、`vuln`、`will-reducing` → 意志削弱 | 卷轴拼出“意志削弱卷轴”，武器铭印的全称、短称及形容词一致；同机制射线共用全称键。 |
+| P1-I02 | `jewellery full name\|nothing` → 空白 | 首饰全名拼出“空白项链”，裸键仍为“虚无”。 |
+| P1-I03 | `glass`、`Glass` → 玻璃 | 沿用“玻璃之宝珠”和紧凑栏“{玻璃}”。 |
+| P1-I04 | `condenser vane` → 凝云扇 | 物品全名、帮助、休眠提示和行动统计。耗尽提示沿用“冷凝器干涸了！” |
+| P1-I05a | `positive energy` → 正能量 | 正能量之皮甲、正能量戒指和唐纳德对白沿用原译，`rN+` 仍为“负能抗+”。戒指弹窗用英文键读取中文引文。 |
+| P1-I05b | `Pyromania` → 狂焰，附魔 `command` → 统御，附魔 `light` → 光辉，`wand type\|light` → 强光 | 狂焰之宝珠和紧凑栏“{狂焰}”、统御之宝珠、光辉之头盔、强光魔杖。裸键 `Command`、`light` 保留。 |
+| P1-I06 | `slick, slippery,` → 滑溜，滑步， | 固定神器短铭。 |
+| P1-I07 | `unrand name\|Force Lance` → 力场骑枪 | 固定神器显示和物品帮助；法术仍用“力量之矛”。 |
+| P1-I08 | `unrand inscription\|Quiet` → 安静，`dreamshard necklace` → 梦晶项链，`PotionHeal*2`／`PotionHeal` → 药疗*2／药疗，`*Englaciate` → \*寒霜减速，`glaive of the Guard` → 守卫长柄刀，`backblast,` → `后坐力，`，`Charlatan's Orb`／`orb Charlatan` → 江湖术士的宝珠／宝珠 诈术 | 固定神器名、铭文、属性标题、梦晶项链救命笔记及江湖术士的宝珠状态说明。 |
+| P1-I09 | `Singing Sword` → 歌唱之剑，`unrand name\|Sulking Sword`／`unrand name\|Screaming Sword` → 赌气之剑／尖叫之剑 | 物品显示按原英文状态值查译，实况对白和武器对白沿用常态名。 |
+| P1-I10 | `@gizmo_modifier@corder` → `@gizmo_modifier@记录仪`，`under` → 欠载 | Gizmo 物品名生成和显示。 |
