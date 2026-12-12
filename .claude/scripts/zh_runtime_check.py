@@ -140,7 +140,7 @@ BOT_REQUIRED_CONTENT = {
     "end": ("ok",),
     "probe:spells": ("lang=zh", "你攻击"),
     "probe:issue48": ("lang=zh",),
-    "path1:unid_appearance_msg": ("歌咏之剑",),
+    "path1:unid_appearance_msg": ("歌唱之剑",),
     "path3:enchantress_msg": ("妖术女王",),
 }
 

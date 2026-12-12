@@ -44,14 +44,10 @@ ISSUE29_REVIEW_BASE = "01dc9911ec9948aff661f6ec0b9b0a798fcf909d"
 # Both maintained lines carry this identical pre-B2c review ledger.
 B2C_REVIEW_LEDGER_BLOB = "d0a6cba2a9992cc5cd65262274acb1d54b705138"
 B2C_ITEM_ROWS = {
-    "gizmo:gizmo_adjective:0143",
-    "gizmo:gizmo_adjective:0145",
-    "gizmo:gizmo_adjective:0147",
     "gizmo:gizmo_modifier:0189",
     "gizmo:gizmo_noun:0161",
     "item-description:amulet of nothing",
     "item-description:condenser vane",
-    "item-description:ring of positive energy",
     "item-description:scroll of vulnerability",
     "item-description:wand of light",
     "unrand:UNRAND_CHARLATANS_ORB",
@@ -1610,7 +1606,7 @@ def unrand_rows(db, source_db, base_db, base_source_db, review_base):
         "stagehand's sword", "swamp witch's dragon scales", "sword of cerebov",
         # D-C-135 updates the live wording while retaining the review decisions.
         "charlatan's orb", "dreamshard necklace", "force lance",
-        "glaive of the guard", "singing sword",
+        "glaive of the guard",
     }
     if changed_names != expected_changed_names:
         raise RuntimeError(

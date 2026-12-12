@@ -316,16 +316,16 @@ gizmo_adjective
 
 @gizmo_modifier@轴向
 
-@gizmo_modifier@抛物
+@gizmo_modifier@代谢
 
 @gizmo_modifier@曲面
 
-@gizmo_modifier@容
+@gizmo_modifier@分色
 
 @gizmo_modifier@控制
 
 # 从“涡轮封装器”的“hydrocoptic”反向构词
-@gizmo_modifier@科普特
+@gizmo_modifier@旋翼
 
 @gizmo_modifier@耦合
 
@@ -1123,7 +1123,7 @@ gizmo_modifier
 
 极
 
-欠
+欠载
 
 单
 

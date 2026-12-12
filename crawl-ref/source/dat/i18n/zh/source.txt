@@ -3658,7 +3658,7 @@ concussive force
 冲击力
 %%%%
 condenser vane
-凝云风标
+凝云扇
 %%%%
 Confirm with . or Enter, or press
 按 . 或回车确认，或按 ? 或 * 列出所有法术。
@@ -5638,7 +5638,7 @@ nothing
 虚无
 %%%%
 jewellery full name|nothing
-无用
+空白
 %%%%
 Nothing answers your call.
 没有什么回应你的召唤。
@@ -5847,7 +5847,7 @@ poke
 戳
 %%%%
 positive energy
-负能量抗性
+正能量
 %%%%
 potent
 强大的
@@ -7281,7 +7281,7 @@ The cold chills your senses.
 寒冷冻结了你的感官。
 %%%%
 The condenser dries out!
-凝云风标干涸了！
+冷凝器干涸了！
 %%%%
 The current training targets, if any.\n
 当前的训练目标（如有）。\n
@@ -7698,7 +7698,7 @@ the Shining One
 光辉者
 %%%%
 The Singing Sword hums in delight!
-歌咏之剑愉快地哼唱起来！
+歌唱之剑愉快地哼唱着！
 %%%%
 the Sky
 天空
@@ -7746,7 +7746,7 @@ The sword of Cerebov burns away your fire resistance.
 塞雷波夫之剑烧去了你的火焰抗性。
 %%%%
 The sword says, "Hi! I'm the Singing Sword!"
-剑说道："嗨！我是歌咏之剑！"
+剑说道："嗨！我是歌唱之剑！"
 %%%%
 The tentacle pulls %s backwards!
 触手把%s向后拉去！
@@ -15796,12 +15796,6 @@ Fly
 Glass
 玻璃
 %%%%
-armour ego full name|glass
-玻璃化
-%%%%
-armour ego terse|Glass
-玻璃化
-%%%%
 Guile
 狡诈
 %%%%
@@ -15821,7 +15815,7 @@ Ponderous
 笨重
 %%%%
 Pyromania
-炽焰狂热
+狂焰
 %%%%
 Reflect
 反射
@@ -30780,7 +30774,7 @@ Black Knight's barding
 黑骑士的马铠
 %%%%
 Charlatan's Orb
-骗子的宝珠
+江湖术士的宝珠
 %%%%
 Delatra's gloves
 德拉特拉的手套
@@ -30825,13 +30819,13 @@ Maxwell's thermic engine
 麦克斯韦的热力引擎
 %%%%
 Singing Sword
-歌咏之剑
+歌唱之剑
 %%%%
 unrand name|Sulking Sword
-生闷气之剑
+赌气之剑
 %%%%
 unrand name|Screaming Sword
-嘶吼之剑
+尖叫之剑
 %%%%
 Spriggan's Knife
 小精灵之刃
@@ -52911,7 +52905,7 @@ Praying here may force you to remove some of your equipment. Pray anyway?
 在此祈祷可能迫使你卸下部分装备。仍要祈祷吗？
 %%%%
 The Singing Sword sighs.
-歌咏之剑叹了口气。
+歌唱之剑叹了口气。
 %%%%
 You feel an uncomfortable desire to slay dragons.
 你感到一股令人不安的屠龙欲望。

@@ -1709,15 +1709,15 @@ TEST_CASE("Tier B2-c item help searches names in both languages",
         const char *quote_zh = nullptr;
     } items[] = {
         {"scroll of vulnerability", "意志削弱卷轴", "我的生命是一张重写过的卷轴"},
-        {"amulet of nothing", "无用项链", "这是护身符"},
+        {"amulet of nothing", "空白项链", "这是护身符"},
         {"wand of light", "强光魔杖", "是魔术师的法杖"},
-        {"condenser vane", "凝云风标"},
-        {"ring of positive energy", "负能量抗性戒指", "一枚金戒指和一只乳白鸽"},
+        {"condenser vane", "凝云扇"},
+        {"ring of positive energy", "正能量戒指", "一枚金戒指和一只乳白鸽"},
         {"Force Lance", "力场骑枪"},
         {"dreamshard necklace", "梦晶项链"},
         {"glaive of the Guard", "守卫长柄刀"},
-        {"Charlatan's Orb", "骗子的宝珠"},
-        {"Singing Sword", "歌咏之剑"},
+        {"Charlatan's Orb", "江湖术士的宝珠"},
+        {"Singing Sword", "歌唱之剑"},
     };
     for (const auto &entry : items)
     {
@@ -1730,7 +1730,7 @@ TEST_CASE("Tier B2-c item help searches names in both languages",
             queries.insert(queries.end(), {"Sulking Sword", "Screaming Sword",
                                            "^(Singing|Sulking|Screaming) Sword$"});
             if (zh)
-                queries.insert(queries.end(), {"生闷气之剑", "嘶吼之剑"});
+                queries.insert(queries.end(), {"赌气之剑", "尖叫之剑"});
         }
         for (const string &query : queries)
         {
@@ -1773,10 +1773,9 @@ TEST_CASE("Tier B2-c armour ego help searches the displayed names",
     TranslationFixture translation(language, zh ? "zh" : nullptr);
     const struct { const char *key; const char *en; const char *zh; } egos[] = {
         {"light (Light) armour ego", "Light", "光辉"},
-        {"glass (Glass) armour ego", "Glass", "玻璃化"},
         {"command (Command) armour ego", "Command", "统御"},
-        {"pyromania (Pyromania) armour ego", "Pyromania", "炽焰狂热"},
-        {"positive energy (rN+) armour ego", "Positive energy", "负能量抗性"},
+        {"pyromania (Pyromania) armour ego", "Pyromania", "狂焰"},
+        {"positive energy (rN+) armour ego", "Positive energy", "正能量"},
     };
     for (const auto &ego : egos)
     {

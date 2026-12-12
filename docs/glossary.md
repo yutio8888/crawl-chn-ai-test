@@ -501,12 +501,10 @@
 | vulnerability | 意志削弱 | 武器铭印全称、卷轴词根与同机制射线；decision=D-B-016/D-C-135 |
 | vuln | 意志削弱 | 武器铭印短称；decision=D-B-016/D-C-135 |
 | will-reducing | 意志削弱 | 武器铭印形容词；decision=D-B-016/D-C-135 |
-| `jewellery full name\|nothing` | 无用 | 拼出“无用项链”；普通 nothing 另译；decision=D-C-135 |
-| amulet of nothing | 无用项链 | 没有特殊属性的项链；decision=D-C-135 |
-| `armour ego full name\|glass` | 玻璃化 | 宝珠附魔，拼出“玻璃化之宝珠”；短称同译；decision=D-C-135 |
-| condenser vane | 凝云风标 | 凝成云雾的魔法器物；decision=D-C-135 |
-| positive energy | 负能量抗性 | 护甲与戒指全名词根，亦用于唐纳德对白中的负能量抗性戒指；紧凑栏 rN+ 用“负能抗+”；decision=D-C-135 |
-| pyromania | 炽焰狂热 | 宝珠附魔词根及短称；decision=D-C-135 |
+| `jewellery full name\|nothing` | 空白 | 拼出“空白项链”；普通 nothing 另译；decision=D-C-135 |
+| amulet of nothing | 空白项链 | 没有特殊属性的项链；decision=D-C-135 |
+| condenser vane | 凝云扇 | 凝成云雾的魔法器物；decision=D-C-135 |
+| pyromania | 狂焰 | 宝珠附魔，拼出“狂焰之宝珠”，短称“狂焰”；decision=D-C-135 |
 | `armour ego full name\|command` | 统御 | 护甲与宝珠附魔，短称同译；decision=D-C-135 |
 | `wand type\|light` | 强光 | 拼出“强光魔杖”；decision=D-C-135 |
 | wand of light | 强光魔杖 | 发射灼热致盲光线的魔杖；decision=D-C-135 |
@@ -522,16 +520,13 @@
 | *Englaciate | *寒霜减速 | 佐尔兽皮铭文及属性标题；decision=D-C-135 |
 | glaive of the Guard | 守卫长柄刀 | 固定神器，沿用 glaive 的武器类型；decision=D-C-135 |
 | backblast, | 后坐力， | 手炮铭文，与属性标题“后坐力”一致；decision=D-C-135 |
-| Charlatan's Orb | 骗子的宝珠 | 仿造宝珠；decision=D-C-135 |
-| orb Charlatan | 宝珠 诈术 | 骗子的宝珠铭文，保留宝珠身份与效果名；decision=D-C-135 |
-| Singing Sword | 歌咏之剑 | 固定神器常态及自称；decision=D-C-135 |
-| `unrand name\|Sulking Sword` | 生闷气之剑 | 固定神器沉默态；decision=D-C-135 |
-| `unrand name\|Screaming Sword` | 嘶吼之剑 | 固定神器高张力态；decision=D-C-135 |
+| Charlatan's Orb | 江湖术士的宝珠 | 仿造宝珠；decision=D-C-135 |
+| orb Charlatan | 宝珠 诈术 | 江湖术士的宝珠铭文，保留宝珠身份与效果名；decision=D-C-135 |
+| Singing Sword | 歌唱之剑 | 固定神器常态及自称；decision=D-C-135 |
+| `unrand name\|Sulking Sword` | 赌气之剑 | 固定神器沉默态；decision=D-C-135 |
+| `unrand name\|Screaming Sword` | 尖叫之剑 | 固定神器高张力态；decision=D-C-135 |
 | @gizmo_modifier@corder | @gizmo_modifier@记录仪 | Gizmo 组合词件；decision=D-C-135 |
-| @gizmo_modifier@bolic | @gizmo_modifier@抛物 | Gizmo 组合词件；decision=D-C-135 |
-| @gizmo_modifier@choric | @gizmo_modifier@容 | Gizmo 组合词件；decision=D-C-135 |
-| @gizmo_modifier@coptic | @gizmo_modifier@科普特 | Gizmo 组合词件；decision=D-C-135 |
-| under | 欠 | Gizmo 前缀，与 over 的“过”成对；decision=D-C-135 |
+| under | 欠载 | Gizmo 工程前缀；decision=D-C-135 |
 
 ### 基础物品显示名称（脚本 SSOT）
 

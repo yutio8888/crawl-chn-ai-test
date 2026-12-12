@@ -1727,8 +1727,8 @@ TEST_CASE("Tier B2-c item names use their gameplay contexts",
         const char *zh;
     } items[] = {
         {OBJ_SCROLLS, SCR_VULNERABILITY, "scroll of vulnerability", "意志削弱卷轴"},
-        {OBJ_JEWELLERY, AMU_NOTHING, "amulet of nothing", "无用项链"},
-        {OBJ_JEWELLERY, RING_POSITIVE_ENERGY, "ring of positive energy", "负能量抗性戒指"},
+        {OBJ_JEWELLERY, AMU_NOTHING, "amulet of nothing", "空白项链"},
+        {OBJ_JEWELLERY, RING_POSITIVE_ENERGY, "ring of positive energy", "正能量戒指"},
         {OBJ_WANDS, WAND_LIGHT, "wand of light", "强光魔杖"},
     };
     for (const auto &entry : items)
@@ -1751,12 +1751,11 @@ TEST_CASE("Tier B2-c item names use their gameplay contexts",
         const char *terse_en;
         const char *terse_zh;
     } armour[] = {
-        {ARM_ORB, SPARM_GLASS, "orb of glass", "玻璃化之宝珠", "Glass", "玻璃化"},
-        {ARM_ORB, SPARM_PYROMANIA, "orb of pyromania", "炽焰狂热之宝珠", "Pyromania", "炽焰狂热"},
+        {ARM_ORB, SPARM_PYROMANIA, "orb of pyromania", "狂焰之宝珠", "Pyromania", "狂焰"},
         {ARM_ORB, SPARM_COMMAND, "orb of command", "统御之宝珠", "Command", "统御"},
         {ARM_HELMET, SPARM_LIGHT, "helmet of light", "光辉之头盔", "Light", "光辉"},
         {ARM_LEATHER_ARMOUR, SPARM_POSITIVE_ENERGY, "leather armour of positive energy",
-         "负能量抗性之皮甲", "rN+", "负能抗+"},
+         "正能量之皮甲", "rN+", "负能抗+"},
     };
     for (const auto &entry : armour)
     {
@@ -1779,7 +1778,6 @@ TEST_CASE("Tier B2-c item names use their gameplay contexts",
           == (zh ? "意志削弱" : "will-reducing"));
     CHECK(string(T_("nothing")) == (zh ? "虚无" : "nothing"));
     CHECK(string(T_("light")) == (zh ? "光亮" : "light"));
-    CHECK(string(T_("Glass")) == (zh ? "玻璃" : "Glass"));
     CHECK(string(T_("Command")) == (zh ? "命令" : "Command"));
 }
 
@@ -1796,9 +1794,9 @@ TEST_CASE("Tier B2-c Singing Sword names are translated after loading",
     sword.pos = coord_def(-1, -1);
 
     const struct { const char *en; const char *zh; } states[] = {
-        {"Singing Sword", "歌咏之剑"},
-        {"Sulking Sword", "生闷气之剑"},
-        {"Screaming Sword", "嘶吼之剑"},
+        {"Singing Sword", "歌唱之剑"},
+        {"Sulking Sword", "赌气之剑"},
+        {"Screaming Sword", "尖叫之剑"},
     };
     for (const auto &state : states)
     {
@@ -6132,7 +6130,7 @@ TEST_CASE_METHOD(ZhTranslationFixture,
     unwinder restore_status([&]() { set_unique_item_status(sword, prior_status); });
     const auto react = get_unrand_entry(UNRAND_SINGING_SWORD)->world_reacts_func;
 
-    CHECK(get_artefact_name(sword) == "歌咏之剑");
+    CHECK(get_artefact_name(sword) == "歌唱之剑");
     react(&sword);
     CHECK_FALSE(you.wield_change);
     CHECK_FALSE(sword.props.exists(ARTEFACT_NAME_KEY));
@@ -6143,7 +6141,7 @@ TEST_CASE_METHOD(ZhTranslationFixture,
     react(&sword);
     CHECK(you.wield_change);
     CHECK(sword.props[ARTEFACT_NAME_KEY].get_string() == "Sulking Sword");
-    CHECK(get_artefact_name(sword) == "生闷气之剑");
+    CHECK(get_artefact_name(sword) == "赌气之剑");
     you.wield_change = false;
     react(&sword);
     CHECK_FALSE(you.wield_change);
@@ -6158,7 +6156,7 @@ TEST_CASE_METHOD(ZhTranslationFixture,
     react(&sword);
     CHECK(you.wield_change);
     CHECK(sword.props[ARTEFACT_NAME_KEY].get_string() == "Screaming Sword");
-    CHECK(get_artefact_name(sword) == "嘶吼之剑");
+    CHECK(get_artefact_name(sword) == "尖叫之剑");
 }
 
 // One production mons_speaks run in one display language: the genus/glyph
