@@ -4346,8 +4346,13 @@ vector<string> item_name_list_for_zh_regex(const string &regex)
     for (int id = UNRAND_START + 1; id < UNRAND_LAST; ++id)
     {
         const auto *entry = get_unrand_entry(id);
-        if (!(entry->flags & UNRAND_FLAG_DELETED)
-            && tpat.matches(unrand_name_for_display(id)))
+        if (entry->flags & UNRAND_FLAG_DELETED)
+            continue;
+
+        if (tpat.matches(unrand_name_for_display(id))
+            || (id == UNRAND_SINGING_SWORD
+                && (tpat.matches(C_("unrand name", "Sulking Sword"))
+                    || tpat.matches(C_("unrand name", "Screaming Sword")))))
         {
             matches.push_back(lowercase_string(entry->name));
         }

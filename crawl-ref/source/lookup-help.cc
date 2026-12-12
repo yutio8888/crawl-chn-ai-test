@@ -342,6 +342,14 @@ static spell_type _spell_from_lookup_key(string name)
 // This subtype is reserved for fixed artefacts, but has its own help entry.
 static const char empty_amulet_key[] = "amulet of nothing";
 
+static string _item_lookup_key(const string &key)
+{
+    const string name = lowercase_string(key);
+    if (name == "sulking sword" || name == "screaming sword")
+        return "singing sword";
+    return key;
+}
+
 static item_def _empty_amulet_for_help()
 {
     item_def amulet;
@@ -416,6 +424,9 @@ vector<string> LookupType::get_desc_keys(string regex) const
     // Merge all types of matches, discarding duplicates.
     vector<string> tmp = key_matches;
     tmp.insert(tmp.end(), body_matches.begin(), body_matches.end());
+    if (type == "item")
+        for (string &key : tmp)
+            key = _item_lookup_key(key);
     sort(tmp.begin(), tmp.end());
     vector<string> all_matches;
     for (unsigned int i = 0, size = tmp.size(); i < size; i++)
@@ -572,7 +583,7 @@ static bool _item_filter(string key, string /*body*/)
     item_kind ik = item_kind_by_name(key);
     return ik.base_type == OBJ_UNASSIGNED
         && !item_type_removed(ik.base_type, ik.sub_type)
-        && !extant_unrandart_by_exact_name(key);
+        && !extant_unrandart_by_exact_name(_item_lookup_key(key));
 }
 
 static bool _feature_filter(string key, string /*body*/)
@@ -1378,7 +1389,7 @@ static bool _get_lookup_item(item_def &item, const string &name)
     }
     if (get_item_by_exact_name(item, name.c_str()))
         return true;
-    const int unrand_idx = extant_unrandart_by_exact_name(name);
+    const int unrand_idx = extant_unrandart_by_exact_name(_item_lookup_key(name));
     return unrand_idx && _make_item_fake_unrandart(item, unrand_idx);
 }
 
@@ -1613,11 +1624,17 @@ static int _describe_weapon_ego(const string &key, const string &suffix,
     return 0;
 }
 
-static int _describe_armour_ego(const string &key, const string &suffix,
-                                string /*footer*/)
+static special_armour_type _armour_ego_from_lookup_key(const string &key,
+                                                       const string &suffix)
 {
     const string armour_ego_name = key.substr(0, key.size() - suffix.size());
-    const special_armour_type arm = armour_ego_from_name(armour_ego_name.c_str());
+    return armour_ego_from_name(armour_ego_name.c_str());
+}
+
+static int _describe_armour_ego(const string &key, const string &suffix,
+                               string /*footer*/)
+{
+    const special_armour_type arm = _armour_ego_from_lookup_key(key, suffix);
     if (arm == NUM_SPECIAL_ARMOURS)
     {
         ui::error(make_stringf(T_("Unable to get '%s' by name"), key.c_str()));
@@ -1821,15 +1838,16 @@ describe_info lookup_help_text_entry_for_test(lookup_help_type lht, string key,
         item_def item;
         describe_info inf;
         if (_get_lookup_item(item, description_key))
+        {
             get_item_desc(item, inf);
+            inf.quote = get_item_popup_quote(item);
+        }
         return inf;
     }
     if (lht == LOOKUP_HELP_ARMOUR_EGO)
     {
-        describe_info inf;
-        inf.title = _lookup_title(description_key, lookup.suffix());
-        inf.body << getEgoString(description_key);
-        return inf;
+        return get_armour_ego_description(
+            _armour_ego_from_lookup_key(description_key, lookup.suffix()));
     }
     return _key_description(description_key, lookup.suffix(), "", "", "");
 }

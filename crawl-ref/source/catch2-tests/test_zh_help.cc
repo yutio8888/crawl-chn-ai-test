@@ -1702,28 +1702,41 @@ TEST_CASE("Tier B2-c item help searches names in both languages",
     const bool zh = language == lang_t::ZH;
     TranslationFixture translation(language, zh ? "zh" : nullptr);
 
-    const struct { const char *key; const char *zh; } items[] = {
-        {"scroll of vulnerability", "意志削弱卷轴"},
-        {"amulet of nothing", "无用项链"},
-        {"wand of light", "强光魔杖"},
+    const struct
+    {
+        const char *key;
+        const char *zh;
+        const char *quote_zh = nullptr;
+    } items[] = {
+        {"scroll of vulnerability", "意志削弱卷轴", "我的生命是一张重写过的卷轴"},
+        {"amulet of nothing", "无用项链", "这是护身符"},
+        {"wand of light", "强光魔杖", "是魔术师的法杖"},
         {"condenser vane", "凝云风标"},
-        {"ring of positive energy", "负能抗性戒指"},
+        {"ring of positive energy", "负能量抗性戒指", "一枚金戒指和一只乳白鸽"},
         {"Force Lance", "力场骑枪"},
         {"dreamshard necklace", "梦晶项链"},
         {"glaive of the Guard", "守卫长柄刀"},
-        {"Charlatan's Orb", "诈师之球"},
+        {"Charlatan's Orb", "骗子的宝珠"},
         {"Singing Sword", "歌咏之剑"},
     };
     for (const auto &entry : items)
     {
         const string body = getLongDescription(entry.key);
         REQUIRE_FALSE(body.empty());
-        const vector<string> queries = zh ? vector<string>{entry.key, entry.zh}
-                                          : vector<string>{entry.key};
+        vector<string> queries = zh ? vector<string>{entry.key, entry.zh}
+                                    : vector<string>{entry.key};
+        if (string(entry.key) == "Singing Sword")
+        {
+            queries.insert(queries.end(), {"Sulking Sword", "Screaming Sword",
+                                           "^(Singing|Sulking|Screaming) Sword$"});
+            if (zh)
+                queries.insert(queries.end(), {"生闷气之剑", "嘶吼之剑"});
+        }
         for (const string &query : queries)
         {
             CAPTURE(entry.key, query, zh);
             const auto keys = lookup_help_matching_keys(LOOKUP_HELP_ITEM, query);
+            CHECK(std::count(keys.begin(), keys.end(), entry.key) == 1);
             const auto found = std::find(keys.begin(), keys.end(), entry.key);
             REQUIRE(found != keys.end());
             string label, selected_key;
@@ -1735,6 +1748,13 @@ TEST_CASE("Tier B2-c item help searches names in both languages",
             CHECK(lowercase_string(label).find(expected) != string::npos);
             INFO(info.body.str());
             CHECK(info.body.str().find(trimmed_string(body)) != string::npos);
+            if (entry.quote_zh)
+            {
+                CHECK_FALSE(info.quote.empty());
+                CHECK(info.quote == getQuoteString(entry.key));
+                if (zh)
+                    CHECK(info.quote.find(entry.quote_zh) != string::npos);
+            }
         }
     }
 
@@ -1756,7 +1776,7 @@ TEST_CASE("Tier B2-c armour ego help searches the displayed names",
         {"glass (Glass) armour ego", "Glass", "玻璃化"},
         {"command (Command) armour ego", "Command", "统御"},
         {"pyromania (Pyromania) armour ego", "Pyromania", "炽焰狂热"},
-        {"positive energy (rN+) armour ego", "Positive energy", "负能抗性"},
+        {"positive energy (rN+) armour ego", "Positive energy", "负能量抗性"},
     };
     for (const auto &ego : egos)
     {
