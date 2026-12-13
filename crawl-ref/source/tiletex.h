@@ -11,6 +11,7 @@ enum MipMapOptions
 {
     MIPMAP_CREATE,
     MIPMAP_NONE,
+    MIPMAP_PIXEL, // Nearest only, including minification.
     MIPMAP_MAX,
 };
 

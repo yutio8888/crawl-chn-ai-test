@@ -5,6 +5,7 @@
 #include "tiletex.h"
 
 #include "files.h"
+#include "options.h"
 #include "glwrapper.h"
 #include "rltiles/tiledef-dngn.h"
 #include "rltiles/tiledef-gui.h"
@@ -185,8 +186,8 @@ ImageManager::~ImageManager()
 
 bool ImageManager::load_textures(bool need_mips)
 {
-    MipMapOptions mip = need_mips ?
-        MIPMAP_CREATE : MIPMAP_NONE;
+    const MipMapOptions mip = Options.tile_sampling == "pixel" ? MIPMAP_PIXEL
+                           : need_mips ? MIPMAP_CREATE : MIPMAP_NONE;
 
     int i = 0;
     for (const auto &f : get_texture_filenames())

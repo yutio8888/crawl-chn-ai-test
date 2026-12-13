@@ -490,12 +490,12 @@ bool OGLStateManager::load_texture(unsigned char *pixels, unsigned int width,
     else
 #endif
     {
-        glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER,
-                        Options.tile_filter_scaling ? GL_LINEAR : GL_NEAREST);
-        errors |= glDebug("glTexParameterf GL_TEXTURE_MIN_FILTER");
-        glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER,
-                        Options.tile_filter_scaling ? GL_LINEAR : GL_NEAREST);
-        errors |= glDebug("glTexParameterf GL_TEXTURE_MAG_FILTER");
+        const GLint filter = mip_opt != MIPMAP_PIXEL && Options.tile_filter_scaling
+                             ? GL_LINEAR : GL_NEAREST;
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, filter);
+        errors |= glDebug("glTexParameteri GL_TEXTURE_MIN_FILTER");
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, filter);
+        errors |= glDebug("glTexParameteri GL_TEXTURE_MAG_FILTER");
         if (xoffset >= 0 && yoffset >= 0)
         {
             glTexSubImage2D(GL_TEXTURE_2D, 0, xoffset, yoffset, width, height,

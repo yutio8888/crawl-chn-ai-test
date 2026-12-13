@@ -2524,6 +2524,12 @@ tile_sidebar_pixels = 32
         The width and height of tiles in the local tiles sidebar view,
         in (logical) pixels.
 
+tile_sampling = legacy
+        Set to pixel for crisp nearest-neighbour tile scaling on local Tiles
+        and WebTiles. This overrides tile_filter_scaling and disables whole
+        atlas mipmaps locally. Small map views can look more jagged. Restart
+        the client after changing this option.
+
 tile_filter_scaling = false
         Used in conjunction with tile_cell_pixels or tile_sidebar_pixels.
         Setting it to true filters the textures resulting in a smoother but

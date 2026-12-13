@@ -851,6 +851,7 @@ const vector<GameOption*> game_options::build_options_list()
         new BoolGameOption(SIMPLE_NAME(tile_skip_title), false),
         new BoolGameOption(SIMPLE_NAME(tile_menu_icons), true),
         new BoolGameOption(SIMPLE_NAME(tile_filter_scaling), false),
+        new StringGameOption(SIMPLE_NAME(tile_sampling), "legacy", false),
         new BoolGameOption(SIMPLE_NAME(tile_force_overlay), false),
         new TileColGameOption(SIMPLE_NAME(tile_overlay_col), "#646464"),
         new IntGameOption(SIMPLE_NAME(tile_overlay_alpha_percent), 40, 0, 100),
@@ -5624,6 +5625,7 @@ void game_options::write_webtiles_options(const string& name)
     tiles.json_write_int("tile_viewport_scale", fixedp<int,100>(tile_viewport_scale).to_scaled());
     tiles.json_write_int("tile_map_scale", fixedp<int,100>(tile_map_scale).to_scaled());
     tiles.json_write_bool("tile_filter_scaling", tile_filter_scaling);
+    tiles.json_write_string("tile_sampling", tile_sampling);
     tiles.json_write_bool("tile_water_anim", tile_water_anim);
     tiles.json_write_bool("tile_misc_anim", tile_misc_anim);
     tiles.json_write_bool("tile_realtime_anim", tile_realtime_anim);
