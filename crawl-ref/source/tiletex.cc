@@ -127,7 +127,10 @@ bool TilesTexture::get_coords(tileidx_t idx,
     float fheight = m_height;
 
     // Centre tiles on x, but allow taller tiles to extend upwards.
-    int size_ox = centre ? TILE_X / 2 - inf.width / 2 : 0;
+    // Fit oversized floor overlays (seismorock) to one cell without
+    // trimming their source UVs. Other sprites retain their overhangs.
+    const bool fit_floor = inf.width > TILE_X && m_info_func == &tile_floor_info;
+    int size_ox = centre && !fit_floor ? TILE_X / 2 - inf.width / 2 : 0;
     int size_oy = centre ? TILE_Y - inf.height : 0;
 
     int pos_sy_adjust = ofs_y + inf.offset_y + size_oy;
@@ -145,9 +148,10 @@ bool TilesTexture::get_coords(tileidx_t idx,
     if (sy >= ey)
         return false; // Nothing to draw.
 
-    pos_sx += (ofs_x + inf.offset_x + size_ox) / tile_x;
+    const float xscale = fit_floor ? float(TILE_X) / inf.width : 1.0f;
+    pos_sx += (ofs_x + inf.offset_x * xscale + size_ox) / tile_x;
     pos_sy += sy / tile_y;
-    pos_ex = pos_sx + (inf.ex - inf.sx) / tile_x;
+    pos_ex = pos_sx + (inf.ex - inf.sx) * xscale / tile_x;
     pos_ey = pos_sy + (ey - sy) / tile_y;
 
     tex_sx = inf.sx / fwidth;

@@ -1143,7 +1143,8 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
             // canvas. Now we just need to figure out where in the scaled
             // cell size the tile belongs.
             var info = mod.get_tile_info(idx);
-            var img = get_img(mod.get_img(idx));
+            const page = mod.get_img(idx);
+            const img = get_img(page);
             if (!info)
             {
                 throw new Error("Tile not found: " + idx);
@@ -1153,7 +1154,10 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
                 img_scale = 1;
 
             centre = centre === undefined ? true : centre;
-            var size_ox = !centre ? 0 : 16 - Math.floor(info.w / 2);
+            // Seismorock 0/1 are 33px wide. Map the complete floor source
+            // onto one cell, including when only this overlay is refreshed.
+            const fit_floor = info.w > 32 && page === "floor";
+            const size_ox = !centre || fit_floor ? 0 : 16 - Math.floor(info.w / 2);
             var size_oy = !centre ? 0 : 32 - info.h;
             var pos_sy_adjust = (ofsy || 0) + info.oy + size_oy;
             var pos_ey_adjust = pos_sy_adjust + info.ey - info.sy;
@@ -1165,7 +1169,8 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
             if (sy >= ey)
                 return;
 
-            var total_x_offset = ((ofsx || 0) + info.ox + size_ox);
+            const left = (ofsx || 0) + size_ox;
+            const total_x_offset = left + (fit_floor ? info.ox * 32 / info.w : info.ox);
 
             // Offsets can be negative, in which case we are drawing overlapped
             // with a cell either to the right or above. If so, store the
@@ -1185,7 +1190,9 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
             const h = ey - sy;
             const dx = this.tile_dx(total_x_offset * img_scale);
             const dy = this.tile_dy(sy * img_scale);
-            const scaled_w = this.tile_dx((total_x_offset + w) * img_scale) - dx;
+            const right = fit_floor ? left + (info.ox + w) * 32 / info.w
+                                    : total_x_offset + w;
+            const scaled_w = this.tile_dx(right * img_scale) - dx;
             const scaled_h = this.tile_dy(ey * img_scale) - dy;
 
             if (this.ctx.imageSmoothingEnabled !== smooth)

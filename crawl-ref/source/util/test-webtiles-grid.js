@@ -164,3 +164,58 @@ for (const ratio of [1.25, 1.5])
     assert.deepEqual([view.view_center.x, view.view_center.y], [0, 0]);
 }
 console.log("WebTiles grid, pointer, shift and minimap checks passed.");
+
+// Rasterize opaque sentinel sprites into a byte per device pixel. Exercise the
+// production projection and redraw paths without depending on a canvas library.
+const surface = canvas();
+view.init(surface);
+let pixels;
+function paint(x, y, w, h, colour)
+{
+    const left = Math.max(x, 0), right = Math.min(surface.width, x + w);
+    for (let j = Math.max(0, y); j < Math.min(surface.height, y + h); ++j)
+        pixels.fill(colour, j * surface.width + left, j * surface.width + right);
+}
+function setup(size, ratio)
+{
+    window.devicePixelRatio = ratio;
+    view.set_cell_size(size, size);
+    view.set_size(7, 5);
+    view.view.x = view.view.y = 0;
+    pixels = new Uint8Array(surface.width * surface.height);
+}
+function full()
+{
+    for (let j = 0; j < view.rows; ++j)
+        for (let i = 0; i < view.cols; ++i)
+            view.render_grid_cell(i + view.view.x, j + view.view.y);
+}
+function sprite(file, page, colour)
+{
+    const png = fs.readFileSync(path.join(__dirname, "../rltiles", file + ".png"));
+    const w = png.readUInt32BE(16), h = png.readUInt32BE(20);
+    return {get_img: () => page, get_tile_info: () =>
+        ({w, h, sx: colour, sy: 0, ex: colour + w, ey: h, ox: 0, oy: 0})};
+}
+const rocks = [0, 1, 2, 3].map(i => sprite("dngn/floor/seismorock" + i, "floor", 250));
+for (const size of [32, 33])
+for (const ratio of [1, 1.25, 1.5, 2])
+for (const rock of rocks)
+{
+    setup(size, ratio);
+    view.ctx.drawImage = (img, sx, sy, sw, sh, x, y, w, h) => {
+        assert.equal(sw, rock.get_tile_info().w); // retain the entire source
+        assert.equal(w, view.grid_cell.width);
+        paint(x, y, w, h, sx);
+    };
+    view.render_cell = function(cx, cy, x, y) {
+        paint(x, y, this.grid_cell.width, this.grid_cell.height, cx + 1);
+        if (cx === 3 && cy === 2)
+            this.draw_tile(0, x, y, rock);
+    };
+    full();
+    const reference = pixels.slice();
+    view.render_loc(3, 2);
+    assert.ok(pixels.every((value, i) => value === reference[i]));
+}
+console.log("Seismorock 0-3: 32 single-cell redraws match full frames.");
