@@ -4,6 +4,7 @@ import argparse
 from collections import Counter, defaultdict
 from hashlib import sha256
 import json
+import posixpath
 from pathlib import Path
 import sys
 
@@ -68,13 +69,44 @@ def audit(root):
                 floors=baseline(floors(root)), files=files)
 
 
+def add_manifests(report, directory):
+    files = report["files"]
+    report["layout"] = {}
+    for name in ("floor", "wall", "feat", "main", "player", "gui", "icons"):
+        data = json.loads((directory / (name + ".json")).read_text())
+        for source in sorted(set(data["inputs"])):
+            if source.endswith(".png"):
+                path = posixpath.normpath(source)
+                if path not in files:
+                    raise ValueError(f"{name}: missing source {path}")
+                files[path].setdefault("pages", []).append(name)
+        rectangles = Counter(tuple(tile["rect"]) for tile in data["tiles"])
+        g = data["gutter"]
+        allocated = body = shared = 0
+        for (x, y, right, bottom), count in rectangles.items():
+            w, h = right - x, bottom - y
+            if not (0 <= x <= right <= data["width"] and 0 <= y <= bottom <= data["height"]):
+                raise ValueError(f"{name}: out of bounds rectangle")
+            if w and h:
+                allocated += (w + 2*g) * (h + 2*g)
+                body += w*h
+                shared += (count-1) * w*h
+        report["layout"][name] = dict(tiles=len(data["tiles"]), body=body,
+            shared=shared, padding=allocated-body,
+            unused=data["width"]*data["height"]-allocated)
+    report["unreferenced"] = [p for p, row in files.items() if "pages" not in row]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--manifest-dir", type=Path)
     parser.add_argument("--atlas-dir", type=Path)
     parser.add_argument("-o", "--output", type=Path)
     args = parser.parse_args()
     report = audit(args.root)
+    if args.manifest_dir:
+        add_manifests(report, args.manifest_dir)
     if args.atlas_dir:
         report["pages"] = atlas_stats(args.atlas_dir)
     summary = {k: report[k] for k in ("count", "sizes", "floors")}
