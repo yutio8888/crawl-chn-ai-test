@@ -3,13 +3,32 @@
     paths: { "game-{{ version }}": "/gamedata/{{ version }}" },
   });
   require(["jquery", "client"], function ($, client) {
-    client.inhibit_messages();
-    window.game_loading = true;
-    require(["game-{{ version }}/game"], function (game) {
+    // Older lobby clients also wait for this flag before releasing their barrier.
+    if (!client.atlas_loader) {
+      client.inhibit_messages();
+      window.game_loading = true;
+    }
+    function module(name) {
+      return new Promise(function (resolve, reject) {
+        require(["game-{{ version }}/" + name], resolve, reject);
+      });
+    }
+    function failed(error) {
+      console.error(error);
+      $("#loader_text").empty().append(
+        $("<button type='button'>↻</button>").on("click", function () {
+          window.location.reload();
+        })
+      ).show();
+    }
+    var atlases = module("atlas_loader").then(function (loadAtlases) {
+      return loadAtlases(document.querySelectorAll("#game img[data-png]"));
+    });
+    Promise.all([atlases, module("game")]).then(function () {
       $(document).trigger("game_preinit");
       $(document).trigger("game_init");
       client.uninhibit_messages();
-    });
+    }).catch(failed);
   });
 </script>
 <link
@@ -480,11 +499,10 @@
 
 <!-- Tile images -->
 <div style="display: none">
-  <img id="floor" src="/gamedata/{{ version }}/floor.png" />
-  <img id="wall" src="/gamedata/{{ version }}/wall.png" />
-  <img id="feat" src="/gamedata/{{ version }}/feat.png" />
-  <img id="main" src="/gamedata/{{ version }}/main.png" />
-  <img id="player" src="/gamedata/{{ version }}/player.png" />
-  <img id="icons" src="/gamedata/{{ version }}/icons.png" />
-  <img id="gui" src="/gamedata/{{ version }}/gui.png" />
+  {% for page in ("floor", "wall", "feat", "main", "player", "icons", "gui") %}
+  {% set width, height, webp = globals().get("atlas_sources", {}).get(page, (0, 0, False)) %}
+  <img id="{{ page }}" data-png="/gamedata/{{ version }}/{{ page }}.png"
+       data-width="{{ width }}" data-height="{{ height }}"
+       {% if webp %}data-webp="/gamedata/{{ version }}/{{ page }}.webp"{% end %} />
+  {% end %}
 </div>

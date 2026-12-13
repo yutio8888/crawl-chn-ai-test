@@ -66,3 +66,29 @@ class TestClientHTTP(AsyncHTTPTestCase):
             assert self.fetch('/gamedata/deadbeef/main.png').code == 404
         with patch('webtiles.config.get', return_value=True):
             assert 'no-store' in self.fetch(old).headers['Cache-Control']
+
+
+def test_template_only_advertises_matching_webp(tmp_path):
+    import hashlib
+    import json
+    import struct
+
+    make_release(tmp_path)
+    template = Path(__file__).parents[1] / 'game_data/templates/game.html'
+    (tmp_path / 'templates/game.html').write_bytes(template.read_bytes())
+    png = b'\x89PNG\r\n\x1a\n' + b'\0' * 8 + struct.pack('>II', 1024, 128)
+    webp = b'webp copy'
+    root = tmp_path / 'static'
+    (root / 'main.png').write_bytes(png)
+    (root / 'main.webp').write_bytes(webp)
+    digests = [hashlib.sha256(data).hexdigest() for data in (png, webp)]
+    (root / 'tile-webp.json').write_text(json.dumps({'main': digests}))
+    client = GameClient.load(tmp_path, None)
+    assert client.html.count('data-png=') == 7
+    assert 'data-width="1024" data-height="128"' in client.html
+    assert 'data-webp="/gamedata/' + client.version + '/main.webp"' in client.html
+    (root / 'main.png').write_bytes(png + b'changed')
+    assert 'data-webp=' not in GameClient.load(tmp_path, None).html
+    (root / 'main.png').write_bytes(png)
+    (root / 'main.webp').write_bytes(webp + b'changed')
+    assert 'data-webp=' not in GameClient.load(tmp_path, None).html

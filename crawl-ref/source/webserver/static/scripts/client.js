@@ -1508,6 +1508,9 @@ function (exports, $, key_conversion, chat, comm) {
             loaded_modules.push(map.id);
     }
 
+    // New templates release this barrier after both modules and atlas decode.
+    exports.atlas_loader = true;
+
     function receive_game_client(data)
     {
         if (game_version == null || data["version"] != game_version)
@@ -1524,6 +1527,8 @@ function (exports, $, key_conversion, chat, comm) {
         show_loading_screen();
         delete window.game_loading;
         $("#game").html(data.content);
+        if ($("#game img[data-png]").length)
+            return;
         if (data.content.indexOf("game_loading") === -1)
         {
             // old version, uninhibit can happen too early
