@@ -1195,6 +1195,13 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
             const scaled_w = this.tile_dx(right * img_scale) - dx;
             const scaled_h = this.tile_dy(ey * img_scale) - dy;
 
+            if (this.grid_cell && (dx < 0 || dy < 0
+                || dx + scaled_w > this.grid_cell.width
+                || dy + scaled_h > this.grid_cell.height))
+            {
+                this.has_overhang = true;
+            }
+
             if (this.ctx.imageSmoothingEnabled !== smooth)
                 this.ctx.imageSmoothingEnabled = smooth;
             this.ctx.drawImage(img, info.sx, info.sy + sy - pos_sy_adjust, w, h,

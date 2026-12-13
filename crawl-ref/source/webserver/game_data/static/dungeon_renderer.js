@@ -168,6 +168,7 @@ function ($, comm, cr, map_knowledge, options, dngn, util, view_data, enums,
 
             this.ratio = ratio;
             this.mode = mode;
+            this.has_overhang = false;
             this.cols = c;
             this.rows = r;
             this.view.x = this.view_center.x - Math.floor(c / 2);
@@ -225,8 +226,13 @@ function ($, comm, cr, map_knowledge, options, dngn, util, view_data, enums,
 
             // A translated bitmap may have the same total width but a
             // different sequence of cell widths. Repaint in overlap order.
-            if ((x && this.grid_x.fractional) || (y && this.grid_y.fractional))
+            // The old bitmap also lacks clipped heads and weapons and may
+            // contain fragments of sprites leaving the bottom/right edge.
+            // Use what was painted, even if a map update removed the sprite.
+            if (this.has_overhang || (x && this.grid_x.fractional)
+                || (y && this.grid_y.fractional))
             {
+                this.has_overhang = false;
                 for (let row = 0; row < this.rows; ++row)
                     for (let col = 0; col < this.cols; ++col)
                         this.render_grid_cell(col + this.view.x, row + this.view.y);
@@ -409,7 +415,7 @@ function ($, comm, cr, map_knowledge, options, dngn, util, view_data, enums,
                 if (map_knowledge.visible(map_cell) && cell_is_animated(cell))
                 {
                     animate_cell(cell);
-                    this.render_grid_cell(cx, cy, map_cell, cell);
+                    this.render_loc(cx, cy, map_cell);
                 }
             }
         },

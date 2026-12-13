@@ -47,6 +47,8 @@ const listeners = [];
 const deps = {
     jquery: $, comm: {send_message: (...args) => messages.push(args)},
     "./options": {get: key => opts[key] ?? {}, add_listener(fn) { listeners.push(fn); }},
+    "./tileinfo-dngn": {basetile: n => n, DNGN_LAVA: 1, FLOOR_MAX: 3,
+                         tile_count: () => 8},
     "./view_data": {place_cursor() {}},
     "./enums": {gxm: 80, gym: 70, MF_UNSEEN: 0},
     "./map_knowledge": {get: () => ({}),
@@ -85,7 +87,7 @@ function mouse(element, x, y)
 const tile = {get_img: () => "floor", get_tile_info: () =>
     ({w: 32, h: 32, sx: 0, sy: 0, ex: 32, ey: 32, ox: 0, oy: 0})};
 const original = view.render_cell;
-view.render_cell = function(cx, cy, x, y, map)
+const renderOverhang = function(cx, cy, x, y, map)
 {
     original.call(this, cx, cy, x, y, map);
     this.draw_tile(0, x, y, tile);
@@ -93,6 +95,7 @@ view.render_cell = function(cx, cy, x, y, map)
     this.draw_tile(0, x, y, tile, -1, -16);
 };
 
+view.render_cell = renderOverhang;
 for (const size of [16, 24, 32, 33, 40, 48, 64])
 for (const ratio of [1, 1.25, 1.5, 2, 0.9, 1.1])
 {
@@ -130,10 +133,16 @@ for (const ratio of [1, 1.25, 1.5, 2, 0.9, 1.1])
     view.handle_mouse(mouse(main, 0, -1));
     assert.equal(click, null);
 
+    // This frame included negative offsets, so even an integer translation
+    // cannot recover all of it by copying the old viewport.
+    view.render_cell = original;
+    view.shift(-1, -1);
+    assert.equal(imageCalls.some(args => args[0] === main), false);
     const count = imageCalls.length;
     view.shift(1, 1);
     assert.equal(imageCalls.slice(count).some(args => args[0] === main),
                  main.width % 40 === 0 && main.height % 23 === 0);
+    view.render_cell = renderOverhang;
     imageCalls.length = fills.length = clips.length = 0;
 }
 
@@ -219,3 +228,93 @@ for (const rock of rocks)
     assert.ok(pixels.every((value, i) => value === reference[i]));
 }
 console.log("Seismorock 0-3: 32 single-cell redraws match full frames.");
+
+// A clipped first-row head must reappear when it moves down. Conversely a
+// departing last row must leave no head behind. Test left extensions too.
+const giant = sprite("mon/unique/asmodeus", "player", 241);
+assert.equal(giant.get_tile_info().h, 48);
+const weapon = sprite("item/weapon/flail3", "main", 242);
+const knowledge = deps["./map_knowledge"];
+let cells;
+knowledge.get = (x, y) => cells.get(x + "," + y) || {};
+knowledge.visible = cell => !!cell.t;
+view.ctx.drawImage = (img, sx, sy, sw, sh, x, y, w, h) => {
+    if (img !== surface)
+        return paint(x, y, w, h, sx);
+    const old = pixels.slice();
+    assert.equal(sw, w);
+    assert.equal(sh, h);
+    for (let row = 0; row < h; ++row)
+    {
+        const offset = (sy + row) * surface.width + sx;
+        pixels.set(old.subarray(offset, offset + w), (y + row) * surface.width + x);
+    }
+};
+view.render_cell = function(cx, cy, x, y, map) {
+    paint(x, y, this.grid_cell.width, this.grid_cell.height,
+          100 + (cx + cy * 11) % 90);
+    if (!map.t) return;
+    this.current_sy = this.current_left_overlap = 0;
+    if (map.t.sprite)
+        this.draw_tile(0, x, y, map.t.sprite, map.t.offset);
+    map.t.sy = this.current_sy;
+    map.t.left_overlap = this.current_left_overlap;
+};
+function compareFull(label)
+{
+    const actual = pixels;
+    pixels = new Uint8Array(actual.length);
+    full();
+    assert.ok(Buffer.from(actual.buffer).equals(Buffer.from(pixels.buffer)), label);
+    pixels = actual;
+}
+let moves = 0;
+for (const ratio of [1, 1.25, 1.5, 2])
+for (const size of [32, 33])
+{
+    setup(size, ratio);
+    cells = new Map();
+    for (const pos of ["3,0", "2,4"])
+        cells.set(pos, {t: {sprite: giant}});
+    for (const pos of ["0,3", "6,1"])
+        cells.set(pos, {t: {sprite: weapon, offset: -6}});
+    full();
+    if (size === 32 && ratio === 1.25)
+    {
+        // Exercise repeated integer shifts across all four clipping edges.
+        for (const [dx, dy] of [[1,0], [0,1], [1,1]])
+        {
+            for (let n = 0; n < 100; ++n)
+            {
+                const sign = n % 4 < 2 ? 1 : -1;
+                view.view.x += sign * dx;
+                view.view.y += sign * dy;
+                view.shift(sign * dx, sign * dy);
+                compareFull("repeated shift " + [dx, dy, n]);
+                moves++;
+            }
+        }
+    }
+    for (const [dx, dy] of [[0,-1], [0,1], [-1,0], [1,0],
+                             [-1,-1], [1,-1], [-1,1], [1,1]])
+    {
+        for (const sign of [1, -1])
+        {
+            view.view.x += sign * dx;
+            view.view.y += sign * dy;
+            view.shift(sign * dx, sign * dy);
+            compareFull("shift " + [size, ratio, dx, dy, sign]);
+            moves++;
+        }
+    }
+    cells.set("2,3", {t: {bg: {value: 1}}});
+    cells.set("5,1", {t: {bg: {value: 1}}});
+    opts.tile_water_anim = true;
+    view.animate();
+    compareFull("animated neighbours must retain the head and weapon");
+    cells.clear();
+    view.view.y++;
+    view.shift(0, 1);
+    compareFull("removed sprites must not survive a shift");
+}
+console.log(moves + " axial/diagonal shifts and animation redraws match full frames.");
