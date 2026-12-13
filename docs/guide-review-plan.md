@@ -1,7 +1,7 @@
 # Standalone Guide Review Plan
 
-- Inventory digest: `9196637875ea8ed42c5862ce9397413317c27b541fbf5f23591aed1a6f9a59ea`
-- Glossary SHA-256: `8a36accf4fc362bf8f103d84ba5d5e6639615274e94d38b16a2d2afe0b0c04cf`
+- Inventory digest: `a6b6e03b7de0945a9d8e9e8fac07f64906c3989f0a57cd01c687452f70877e3e`
+- Glossary SHA-256: `dbf5e62d9b3bddf1d8dccdcd7bb694c0c47c32e63c94a4625b28da08ee9d15eb`
 - Frozen identities: 79
 
 The boundary is the five canonical English/Chinese guide pairs. Each identity below requires one structural terminal conclusion; linguistic readiness remains reviewer-owned.
