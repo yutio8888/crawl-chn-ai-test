@@ -28,7 +28,7 @@ let load;
 const root = path.join(__dirname, "../webserver/game_data");
 const file = path.join(root, "static/atlas_loader.js");
 vm.runInNewContext(fs.readFileSync(file, "utf8"), {
-    ...clock, define(factory) { load = factory(); }
+    ...clock, AbortController, define(factory) { load = factory(); }
 });
 
 function image(outcomes)
@@ -91,7 +91,7 @@ function bootstrap(hold, page)
     }
     require.config = () => {};
     vm.runInNewContext(script, {
-        ...clock, require, console: {error(error) { loader.error = error; }},
+        ...clock, AbortController, require, console: {error(error) { loader.error = error; }},
         document: {
             querySelectorAll: () => [page], getElementById: () => loader,
             createElement: () => ({})
@@ -131,6 +131,17 @@ function checkRetry({events, loader})
 
     for (const failure of ["stall", "pending"])
     {
+        // A terminal failure must cancel siblings, even during decode.
+        const sibling = image([failure]);
+        const fatal = image(["error", "error"]);
+        await assert.rejects(load([sibling, fatal]), /Cannot load/);
+        assert.equal(timers.size, 0);
+        assert.ok(sibling.attempts[0].aborted);
+        sibling.attempts[0].resume();
+        await flush();
+        assert.deepEqual(sibling.requests, ["/abc/main.webp"]);
+        assert.ok(!sibling.replacement);
+
         const page = image([failure, "pending"]);
         const state = bootstrap(null, page);
         await timeout();
@@ -166,5 +177,17 @@ function checkRetry({events, loader})
         await flush();
         checkRetry(failed);
     }
-    console.log("WebTiles atlas fallback, deadlines and retry tests passed");
+    const stalled = image(["stall"]);
+    const state = bootstrap("game-abc/game", stalled);
+    await flush();
+    // Expire just the module group. No PNG retry or late DOM replacement.
+    timers.values().next().value();
+    await flush();
+    stalled.attempts[0].resume();
+    state.loader.resume();
+    await flush();
+    assert.deepEqual(stalled.requests, ["/abc/main.webp"]);
+    assert.ok(stalled.attempts[0].aborted && !stalled.replacement);
+    checkRetry(state);
+    console.log("WebTiles atlas fallback, deadlines, batch cancellation and retry tests passed");
 })().catch(error => { console.error(error); process.exitCode = 1; });

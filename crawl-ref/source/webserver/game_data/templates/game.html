@@ -6,9 +6,12 @@
 
   // The lobby disables RequireJS timeouts. Bound each module group here,
   // including the bootstrap needed to run the image loader.
+  const batch = new AbortController();
   function modules(names) {
-    var timer;
+    var timer, cancel;
     return new Promise(function (resolve, reject) {
+      cancel = function () { reject(new Error("Module load cancelled")); };
+      batch.signal.addEventListener("abort", cancel);
       timer = setTimeout(function () {
         reject(new Error("Module timeout: " + names.join(", ")));
       }, 30000);
@@ -16,11 +19,13 @@
         resolve(arguments);
       }, reject);
     }).finally(function () {
+      batch.signal.removeEventListener("abort", cancel);
       clearTimeout(timer);
     });
   }
 
   function failed(error) {
+    batch.abort();
     console.error(error);
     var loader = document.getElementById("loader_text");
     var retry = document.createElement("button");
@@ -40,7 +45,7 @@
       window.game_loading = true;
     }
     var atlases = modules(["game-{{ version }}/atlas_loader"]).then(function (loaded) {
-      return loaded[0](document.querySelectorAll("#game img[data-png]"));
+      return loaded[0](document.querySelectorAll("#game img[data-png]"), batch);
     });
     return Promise.all([atlases, modules(["game-{{ version }}/game"])]).then(function () {
       $(document).trigger("game_preinit");

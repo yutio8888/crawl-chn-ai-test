@@ -3,11 +3,15 @@
 define(function () {
     "use strict";
 
-    function loadImage(placeholder, url)
+    function loadImage(placeholder, url, signal)
     {
         var image = placeholder.cloneNode(false);
-        var timer;
+        var timer, cancel;
         return new Promise(function (resolve, reject) {
+            cancel = function () { reject(new Error("Atlas load cancelled")); };
+            if (signal.aborted)
+                return cancel();
+            signal.addEventListener("abort", cancel);
             // Cover the whole attempt, including decode after load.
             timer = setTimeout(function () {
                 reject(new Error("Atlas timeout: " + url));
@@ -31,6 +35,7 @@ define(function () {
             };
             image.src = url;
         }).finally(function () {
+            signal.removeEventListener("abort", cancel);
             clearTimeout(timer);
             image.onload = image.onerror = null;
         }).catch(function (error) {
@@ -39,18 +44,24 @@ define(function () {
         });
     }
 
-    return function (images) {
+    return function (images, batch = new AbortController()) {
+        const signal = batch.signal;
         return Promise.all(Array.prototype.map.call(images, function (image) {
             function loadPNG() {
-                return loadImage(image, image.dataset.png);
+                return loadImage(image, image.dataset.png, signal);
             }
             if (image.dataset.webp)
-                return loadImage(image, image.dataset.webp).catch(loadPNG);
+                return loadImage(image, image.dataset.webp, signal).catch(loadPNG);
             return loadPNG();
         })).then(function (loaded) {
+            if (signal.aborted)
+                return;
             loaded.forEach(function (image, index) {
                 images[index].replaceWith(image);
             });
+        }).catch(function (error) {
+            batch.abort();
+            throw error;
         });
     };
 });
