@@ -190,4 +190,4 @@ function checkRetry({events, loader})
     assert.ok(stalled.attempts[0].aborted && !stalled.replacement);
     checkRetry(state);
     console.log("WebTiles atlas fallback, deadlines, batch cancellation and retry tests passed");
-})().catch(error => { console.error(error); process.exitCode = 1; });
+})().catch (error => { console.error(error); process.exitCode = 1; });

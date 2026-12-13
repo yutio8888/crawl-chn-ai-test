@@ -31,14 +31,14 @@ define(function () {
                         throw new Error("Invalid atlas size for " + url);
                     }
                     resolve(image);
-                }).catch(reject);
+                }).catch (reject);
             };
             image.src = url;
         }).finally(function () {
             signal.removeEventListener("abort", cancel);
             clearTimeout(timer);
             image.onload = image.onerror = null;
-        }).catch(function (error) {
+        }).catch (function (error) {
             image.removeAttribute("src");
             throw error;
         });
@@ -51,7 +51,7 @@ define(function () {
                 return loadImage(image, image.dataset.png, signal);
             }
             if (image.dataset.webp)
-                return loadImage(image, image.dataset.webp, signal).catch(loadPNG);
+                return loadImage(image, image.dataset.webp, signal).catch (loadPNG);
             return loadPNG();
         })).then(function (loaded) {
             if (signal.aborted)
@@ -59,7 +59,7 @@ define(function () {
             loaded.forEach(function (image, index) {
                 images[index].replaceWith(image);
             });
-        }).catch(function (error) {
+        }).catch (function (error) {
             batch.abort();
             throw error;
         });
