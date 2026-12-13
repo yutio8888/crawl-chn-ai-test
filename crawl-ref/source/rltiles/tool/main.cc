@@ -3,11 +3,12 @@
 
 static void _usage(const char *fname)
 {
-    fprintf(stderr, "Usage: %s [-i] [-c] (tile_list.txt)\n", fname);
+    fprintf(stderr, "Usage: %s [-i] [-c] [-m directory] (tile_list.txt)\n", fname);
 }
 
 int main(int argc, char **argv)
 {
+    const char *manifest = nullptr;
     int arg = 1;
     bool image = false;
     bool code  = false;
@@ -22,6 +23,14 @@ int main(int argc, char **argv)
         }
         switch (argv[arg][1])
         {
+        case 'm':
+            if (++arg >= argc || !argv[arg][0])
+            {
+                _usage(argv[0]);
+                return -1;
+            }
+            manifest = argv[arg];
+            break;
         case 'i':
             image = true;
             break;
@@ -41,7 +50,7 @@ int main(int argc, char **argv)
         return -1;
     }
 
-    if (!image && !code)
+    if (!image && !code && !manifest)
         image = code = true; // Backwards compatibility.
 
     tile_list_processor proc;
@@ -53,7 +62,7 @@ int main(int argc, char **argv)
         return -2;
     }
 
-    if (!proc.write_data(image, code))
+    if (!proc.write_data(image, code, manifest))
     {
         fprintf(stderr, "Error: failed to write data for '%s'\n", argv[arg]);
         return -3;

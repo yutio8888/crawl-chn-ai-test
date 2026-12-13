@@ -95,6 +95,16 @@ OBJECTS := $(BASE_OBJECTS:%=$(TOOLDIR)/%)
 all: $(TILEGEN) $(HEADERS) $(SOURCE) $(JAVASCRIPT)
 ifdef TILES
 all: $(IMAGES)
+
+# Optional audit artifacts, outside of the runtime distribution. Re-run the
+# parser even on a warm build so deleted manifests are always regenerated.
+ifdef TILE_MANIFEST
+MANIFESTS := $(INPUTS:%=manifest-%)
+.PHONY: $(MANIFESTS)
+all: $(MANIFESTS)
+$(MANIFESTS): manifest-%: dc-%.txt $(TILEGEN)
+	$(QUIET_GEN)$(TILEGEN) -m "$(TILE_MANIFEST)" $<
+endif
 endif
 
 %.png: dc-%.txt $(TILEGEN)
