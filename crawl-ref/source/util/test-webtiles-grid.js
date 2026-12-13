@@ -1,0 +1,155 @@
+// Run with node. Load the AMD renderers with recording canvases and a mock DOM.
+"use strict";
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const document = {}, window = {debug_mode: true};
+const imageCalls = [], fills = [], clips = [], messages = [];
+function canvas()
+{
+    const ctx = {
+        drawImage(...args) { imageCalls.push(args); },
+        fillRect(...args) { fills.push(args); },
+        rect(...args) { clips.push(args); },
+        clearRect() {}, strokeRect() {}, beginPath() {}, clip() {}
+    };
+    return {
+        style: {}, getContext: () => ctx,
+        getBoundingClientRect() {
+            return {left: 12.5, top: 24.25, width: parseFloat(this.style.width),
+                    height: parseFloat(this.style.height)};
+        }
+    };
+}
+const main = canvas(), mini = canvas(), overlay = canvas();
+const nodes = {"#minimap": mini, "#minimap_overlay": overlay};
+let initMap, farview, click;
+function $(selector)
+{
+    return {
+        0: nodes[selector],
+        bind(name, fn) { initMap = fn; },
+        mousedown(fn) { farview = fn; return this; },
+        trigger(event) { click = event.cell; },
+        off() { return this; }, on() { return this; },
+        mousemove() { return this; }, mouseup() { return this; }, mouseleave() {},
+        css() {}, show() {}, width() {}, height() {}
+    };
+}
+$.extend = Object.assign;
+$.each = () => {};
+const opts = {tile_web_mouse_control: true,
+              tile_filter_scaling: false, tile_display_mode: "tiles"};
+const deps = {
+    jquery: $, comm: {send_message: (...args) => messages.push(args)},
+    "./options": {get: key => opts[key] ?? {}, add_listener() {}},
+    "./view_data": {place_cursor() {}},
+    "./enums": {gxm: 80, gym: 70, MF_UNSEEN: 0},
+    "./map_knowledge": {get: () => ({}),
+        bounds: () => ({left: -30, top: -15, right: 20, bottom: 16})},
+    "./player": {pos: {x: 0, y: 0}}
+};
+function load(name)
+{
+    const file = path.join(__dirname, "../webserver/game_data/static", name + ".js");
+    vm.runInNewContext(fs.readFileSync(file, "utf8"), {
+        window, document, game: {can_target: () => true},
+        define(names, factory) {
+            deps["./" + name] = factory(...names.map(dep => deps[dep]));
+        }
+    }, {filename: file});
+    return deps["./" + name];
+}
+
+load("util");
+load("cell_renderer");
+const view = load("dungeon_renderer");
+const minimap = load("minimap");
+view.init(main);
+initMap();
+minimap.init_options();
+
+function mouse(element, x, y)
+{
+    const rect = element.getBoundingClientRect();
+    return {type: "mousedown", which: 3,
+            clientX: rect.left + x * rect.width / element.width,
+            clientY: rect.top + y * rect.height / element.height};
+}
+
+const tile = {get_img: () => "floor", get_tile_info: () =>
+    ({w: 32, h: 32, sx: 0, sy: 0, ex: 32, ey: 32, ox: 0, oy: 0})};
+const original = view.render_cell;
+view.render_cell = function(cx, cy, x, y, map)
+{
+    original.call(this, cx, cy, x, y, map);
+    this.draw_tile(0, x, y, tile);
+    this.set_submerged_clip(x, y, 16);
+    this.draw_tile(0, x, y, tile, -1, -16);
+};
+
+for (const size of [16, 24, 32, 33, 40, 48, 64])
+for (const ratio of [1, 1.25, 1.5, 2, 0.9, 1.1])
+{
+    window.devicePixelRatio = ratio;
+    view.set_cell_size(size, size);
+    view.set_size(40, 23);
+    assert.equal(main.width, Math.floor(40 * size * ratio));
+    assert.equal(main.height, Math.floor(23 * size * ratio));
+    const X = i => Math.floor(i * main.width / 40);
+    const Y = j => Math.floor(j * main.height / 23);
+    for (let j = 0; j < 23; ++j)
+    for (let i = 0; i < 40; ++i)
+    {
+        const cx = view.view.x + i, cy = view.view.y + j;
+        view.render_grid_cell(cx, cy);
+        const box = [X(i), Y(j), X(i+1) - X(i), Y(j+1) - Y(j)];
+        assert.deepEqual(fills.pop(), box);
+        assert.equal(clips.pop()[1], Y(j + 0.5));
+        const overhang = imageCalls.pop();
+        assert.deepEqual(overhang.slice(5, 7), [X(i - 1/32), Y(j - 0.5)]);
+        assert.deepEqual(imageCalls.pop().slice(5), box);
+        assert.equal(view.ctx.imageSmoothingEnabled, false);
+        for (const delta of [0, 0.5, 1])
+        {
+            const x = X(i) + Math.floor((box[2] - 1) * delta);
+            const y = Y(j) + Math.floor((box[3] - 1) * delta);
+            view.handle_mouse(mouse(main, x, y));
+            assert.deepEqual([click.x, click.y], [cx, cy]);
+            const [type, loc] = messages.at(-1);
+            assert.deepEqual([type, loc.x, loc.y], ["target_cursor", cx, cy]);
+        }
+    }
+    click = null;
+    view.handle_mouse(mouse(main, main.width, 0));
+    view.handle_mouse(mouse(main, 0, -1));
+    assert.equal(click, null);
+
+    const count = imageCalls.length;
+    view.shift(1, 1);
+    assert.equal(imageCalls.slice(count).some(args => args[0] === main),
+                 main.width % 40 === 0 && main.height % 23 === 0);
+    imageCalls.length = fills.length = clips.length = 0;
+}
+
+view.render_cell = original;
+for (const ratio of [1.25, 1.5])
+{
+    window.devicePixelRatio = ratio;
+    minimap.fit_to(253);
+    assert.equal(mini.width, Math.floor(253 * ratio));
+    assert.equal(overlay.width, mini.width);
+    assert.equal(overlay.height, mini.height);
+    minimap.update(-13, 5, {mf: 0});
+    const [x, y, w, h] = fills.pop();
+    for (const delta of [0, 1])
+    {
+        farview(mouse(overlay, x + delta * (w - 1), y + delta * (h - 1)));
+        assert.deepEqual([view.view_center.x, view.view_center.y], [-13, 5]);
+    }
+    minimap.stop_minimap_farview();
+    assert.deepEqual([view.view_center.x, view.view_center.y], [0, 0]);
+}
+console.log("WebTiles grid, pointer, shift and minimap checks passed.");

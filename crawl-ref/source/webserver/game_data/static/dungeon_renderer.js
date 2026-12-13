@@ -104,12 +104,12 @@ function ($, comm, cr, map_knowledge, options, dngn, util, view_data, enums,
             }
             else
             {
-                // convert logical mouse coordinates to device coordinates
-                let scaled = this.scaled_size(ev.clientX, ev.clientY);
-                let cell_size = this.scaled_size();
-                var loc = {
-                    x: Math.floor(scaled.width / cell_size.width) + this.view.x,
-                    y: Math.floor(scaled.height / cell_size.height) + this.view.y
+                const point = util.canvas_point(this.element, ev);
+                if (!point || !this.cols || !this.rows)
+                    return;
+                const loc = {
+                    x: this.grid_x.index(point.x) + this.view.x,
+                    y: this.grid_y.index(point.y) + this.view.y
                 };
 
                 view_data.place_cursor(enums.CURSOR_MOUSE, loc);
@@ -154,18 +154,27 @@ function ($, comm, cr, map_knowledge, options, dngn, util, view_data, enums,
 
         set_size: function (c, r)
         {
-            if ((this.cols == c) && (this.rows == r) &&
-                (this.element.width == c * this.cell_width) &&
-                (this.element.height == r * this.cell_height))
+            const width = c * this.cell_width;
+            const height = r * this.cell_height;
+            const ratio = window.devicePixelRatio;
+            const mode = options.get("tile_display_mode");
+            if (this.cols === c && this.rows === r && this.ratio === ratio
+                && this.mode === mode
+                && this.element.width === Math.floor(width * ratio)
+                && this.element.height === Math.floor(height * ratio)
+                && this.element.style.width === width + "px"
+                && this.element.style.height === height + "px")
                 return;
 
+            this.ratio = ratio;
+            this.mode = mode;
             this.cols = c;
             this.rows = r;
             this.view.x = this.view_center.x - Math.floor(c / 2);
             this.view.y = this.view_center.y - Math.floor(r / 2);
-            util.init_canvas(this.element,
-                             c * this.cell_width,
-                             r * this.cell_height);
+            util.init_canvas(this.element, width, height);
+            this.grid_x = util.grid_axis(this.element.width, c);
+            this.grid_y = util.grid_axis(this.element.height, r);
             this.init(this.element);
             this.clear(); // clear the canvas and override default alpha fill
         },
@@ -187,9 +196,8 @@ function ($, comm, cr, map_knowledge, options, dngn, util, view_data, enums,
         // use the visible grid (with 0,0 in the upper left of the screen)
         canvas_coords: function(cx, cy, cw, ch, screen_grid)
         {
-            let scaled_cell = this.scaled_size();
-            cw = cw || 1;
-            ch = ch || 1;
+            if (cw === undefined) cw = 1;
+            if (ch === undefined) ch = 1;
             cx = cx || 0;
             cy = cy || 0;
             if (!screen_grid)
@@ -197,11 +205,12 @@ function ($, comm, cr, map_knowledge, options, dngn, util, view_data, enums,
                 cx -= this.view.x;
                 cy -= this.view.y;
             }
+            const x = this.grid_x.edge(cx);
+            const y = this.grid_y.edge(cy);
             return {
-                x: cx * scaled_cell.width,
-                y: cy * scaled_cell.height,
-                width: cw * scaled_cell.width,
-                height: ch * scaled_cell.height
+                col: cx, row: cy, x: x, y: y,
+                width: this.grid_x.edge(cx + cw) - x,
+                height: this.grid_y.edge(cy + ch) - y
             };
         },
 
@@ -210,6 +219,19 @@ function ($, comm, cr, map_knowledge, options, dngn, util, view_data, enums,
         {
             if ((x == 0) && (y == 0))
                 return;
+
+            if (!this.cols || !this.rows)
+                return;
+
+            // A translated bitmap may have the same total width but a
+            // different sequence of cell widths. Repaint in overlap order.
+            if ((x && this.grid_x.fractional) || (y && this.grid_y.fractional))
+            {
+                for (let row = 0; row < this.rows; ++row)
+                    for (let col = 0; col < this.cols; ++col)
+                        this.render_grid_cell(col + this.view.x, row + this.view.y);
+                return;
+            }
 
             if (x > this.cols) x = this.cols;
             if (x < -this.cols) x = -this.cols;
@@ -309,8 +331,8 @@ function ($, comm, cr, map_knowledge, options, dngn, util, view_data, enums,
             else
                 this.set_cell_size(cell_size.w, cell_size.h);
 
-            var view_width = Math.floor(width / this.cell_width);
-            var view_height = Math.floor(height / this.cell_height);
+            var view_width = Math.max(1, Math.floor(width / this.cell_width));
+            var view_height = Math.max(1, Math.floor(height / this.cell_height));
             this.set_size(view_width, view_height);
         },
 
@@ -328,7 +350,15 @@ function ($, comm, cr, map_knowledge, options, dngn, util, view_data, enums,
             map_cell = map_cell || map_knowledge.get(cx, cy);
             cell = cell || map_cell.t;
             let scaled = this.canvas_coords(cx, cy);
-            this.render_cell(cx, cy, scaled.x, scaled.y, map_cell, cell);
+            this.grid_cell = scaled;
+            try
+            {
+                this.render_cell(cx, cy, scaled.x, scaled.y, map_cell, cell);
+            }
+            finally
+            {
+                this.grid_cell = null;
+            }
         },
 
         // render a cell on the map grid, recursing as necessary based on

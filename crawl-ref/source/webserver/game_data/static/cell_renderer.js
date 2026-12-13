@@ -89,8 +89,8 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
 
         set_cell_size: function(w, h)
         {
-            this.cell_width = Math.floor(w);
-            this.cell_height = Math.floor(h);
+            this.cell_width = Math.max(1, Math.floor(w));
+            this.cell_height = Math.max(1, Math.floor(h));
             this.x_scale = this.cell_width / 32;
             this.y_scale = this.cell_height / 32;
         },
@@ -197,12 +197,30 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
 
         scaled_size: function(w, h)
         {
+            if (this.grid_cell && w === undefined && h === undefined)
+                return this.grid_cell;
             w = w === undefined ? this.cell_width : w;
             h = h === undefined ? this.cell_height : h;
             const ratio = window.devicePixelRatio;
             const width = Math.floor(w * ratio);
             const height = Math.floor(h * ratio);
             return {width: width, height: height};
+        },
+
+        // Snap both endpoints in the full viewport, including for sprites
+        // above or left of their cell. Standalone menu canvases have no grid.
+        tile_dx: function(u)
+        {
+            if (this.grid_cell)
+                return this.grid_x.edge(this.grid_cell.col + u / 32) - this.grid_cell.x;
+            return Math.floor(u * this.x_scale * window.devicePixelRatio);
+        },
+
+        tile_dy: function(v)
+        {
+            if (this.grid_cell)
+                return this.grid_y.edge(this.grid_cell.row + v / 32) - this.grid_cell.y;
+            return Math.floor(v * this.y_scale * window.devicePixelRatio);
         },
 
         clear: function()
@@ -575,7 +593,7 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
                 else
                 {
                     this.ctx.fillText(map_cell.g, x,
-                        y + this.glyph_mode_baseline * window.devicePixelRatio);
+                        y + this.tile_dy(32 * this.glyph_mode_baseline / this.cell_height));
                 }
             }
             finally
@@ -608,19 +626,19 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
         set_submerged_clip: function(x, y, water_level)
         {
             this.ctx.beginPath();
-            const scaled = this.scaled_size(null, water_level * this.y_scale);
+            const waterline = y + this.tile_dy(water_level);
             // this clip is across the entire row
-            this.ctx.rect(0, y + scaled.height,
+            this.ctx.rect(0, waterline,
                           this.element.width,
-                          this.element.height - y - scaled.height);
+                          this.element.height - waterline);
             this.ctx.clip();
         },
 
         set_nonsubmerged_clip: function(x, y, water_level)
         {
             this.ctx.beginPath();
-            const scaled = this.scaled_size(null, water_level * this.y_scale);
-            this.ctx.rect(0, 0, this.element.width, y + scaled.height);
+            const waterline = y + this.tile_dy(water_level);
+            this.ctx.rect(0, 0, this.element.width, waterline);
             this.ctx.clip();
         },
 
@@ -1126,20 +1144,11 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
                 throw new Error("Tile not found: " + idx);
             }
 
-            // this somewhat convoluted approach is to avoid fp scaling
-            // artifacts at scale 1.0
-            var img_xscale = this.x_scale;
-            var img_yscale = this.y_scale;
-            if (img_scale != undefined)
-            {
-                img_xscale = img_xscale * img_scale;
-                img_yscale = img_yscale * img_scale;
-            }
-            else
-                img_scale = 1.0;
+            if (img_scale == undefined)
+                img_scale = 1;
 
             centre = centre === undefined ? true : centre;
-            var size_ox = !centre ? 0 : 32 / 2 - info.w / 2;
+            var size_ox = !centre ? 0 : 16 - Math.floor(info.w / 2);
             var size_oy = !centre ? 0 : 32 - info.h;
             var pos_sy_adjust = (ofsy || 0) + info.oy + size_oy;
             var pos_ey_adjust = pos_sy_adjust + info.ey - info.sy;
@@ -1169,24 +1178,16 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
             // dimensions in the source (the tilesheet)
             const w = info.ex - info.sx;
             const h = ey - sy;
-            const ratio = window.devicePixelRatio;
-            // dimensions in the target cell. To get this right at the pixel
-            // level, we need to calculate the height/width as if it is offset
-            // relative to the cell origin. Because of differences in how x/y
-            // are treated above, these may look like they're doing something
-            // different, but they shouldn't be.
-            const scaled_w = Math.floor((total_x_offset + w) * img_xscale * ratio)
-                                - Math.floor(total_x_offset * img_xscale * ratio);
-            const scaled_h = Math.floor(ey * img_yscale * ratio)
-                                - Math.floor(sy * img_yscale * ratio);
+            const dx = this.tile_dx(total_x_offset * img_scale);
+            const dy = this.tile_dy(sy * img_scale);
+            const scaled_w = this.tile_dx((total_x_offset + w) * img_scale) - dx;
+            const scaled_h = this.tile_dy(ey * img_scale) - dy;
 
-            this.ctx.imageSmoothingEnabled = options.get("tile_filter_scaling");
-            this.ctx.drawImage(img,
-                           info.sx, info.sy + sy - pos_sy_adjust, w, h,
-                           x + Math.floor(total_x_offset * img_xscale * ratio),
-                           y + Math.floor(sy * img_yscale * ratio),
-                           scaled_w,
-                           scaled_h);
+            const smooth = !!options.get("tile_filter_scaling");
+            if (this.ctx.imageSmoothingEnabled !== smooth)
+                this.ctx.imageSmoothingEnabled = smooth;
+            this.ctx.drawImage(img, info.sx, info.sy + sy - pos_sy_adjust, w, h,
+                               x + dx, y + dy, scaled_w, scaled_h);
         },
 
         draw_dngn: function(idx, x, y, img_scale)

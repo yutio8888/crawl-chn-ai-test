@@ -89,6 +89,7 @@ function ($, exports, comm, client, key_conversion, dungeon_renderer, display,
 
     function layout(params, force)
     {
+        params.pixel_ratio = window.devicePixelRatio;
         var window_width = params.window_width = $(window).width();
         var window_height = params.window_height = $(window).height();
 
@@ -483,17 +484,37 @@ function ($, exports, comm, client, key_conversion, dungeon_renderer, display,
         }
     }
 
-    $(document).ready(function () {
-        $(window)
-            .off("resize.game")
-            .on("resize.game", function () {
-            if (layout_parameters)
-            {
-                var params = $.extend({}, layout_parameters);
-                layout(params);
-            }
-            $("#action-panel").triggerHandler("update");
+    function resize_game()
+    {
+        if (layout_parameters)
+            layout($.extend({}, layout_parameters));
+        $("#action-panel").triggerHandler("update");
+    }
+
+    // Moving across displays may change DPR without changing the CSS viewport.
+    let resolution;
+    function watch_resolution()
+    {
+        resolution = window.matchMedia("(resolution: " + window.devicePixelRatio + "dppx)");
+        resolution.addListener(on_resolution_change);
+    }
+
+    function on_resolution_change()
+    {
+        resolution.removeListener(on_resolution_change);
+        watch_resolution();
+        resize_game();
+    }
+
+    $(document).off("game_init.resolution game_cleanup.resolution")
+        .on("game_init.resolution", watch_resolution)
+        .on("game_cleanup.resolution", function () {
+            if (resolution)
+                resolution.removeListener(on_resolution_change);
         });
+
+    $(document).ready(function () {
+        $(window).off("resize.game").on("resize.game", resize_game);
     });
 
     comm.register_handlers({

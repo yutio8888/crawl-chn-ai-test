@@ -8,8 +8,7 @@ function ($, map_knowledge, dungeon_renderer, view_data,
     var minimap_colours;
     var overlay;
     var ctx, overlay_ctx;
-    var cell_w, cell_h;
-    var cell_x = 0, cell_y = 0;
+    var grid;
     var display_x = 0, display_y = 0;
     var enabled = true;
 
@@ -26,10 +25,11 @@ function ($, map_knowledge, dungeon_renderer, view_data,
         overlay_ctx.clearRect(0, 0, overlay.width, overlay.height);
         overlay_ctx.strokeStyle =
             vcolour_to_css_colour(options.get("tile_window_col"));
-        overlay_ctx.strokeRect(display_x + (view.x - cell_x) * cell_w + 0.5,
-                               display_y + (view.y - cell_y) * cell_h + 0.5,
-                               dungeon_renderer.cols * cell_w - 1,
-                               dungeon_renderer.rows * cell_h - 1);
+        const x = grid.edge(view.x);
+        const y = grid.edge(view.y);
+        overlay_ctx.strokeRect(display_x + x + 0.5, display_y + y + 0.5,
+                               grid.edge(view.x + dungeon_renderer.cols) - x - 1,
+                               grid.edge(view.y + dungeon_renderer.rows) - y - 1);
     }
 
     function fit_to(width)
@@ -44,24 +44,24 @@ function ($, map_knowledge, dungeon_renderer, view_data,
         if (!canvas) return;
 
         block.width(width);
-        canvas.width = width;
-        cell_w = cell_h = Math.floor(width / gxm);
+        let cell_size = Math.max(1, Math.floor(width / gxm));
         if (options.get("tile_map_pixels") > 0)
-            cell_w = cell_h = Math.min(cell_w, options.get("tile_map_pixels"));
-        block.height(gym * cell_h);
-        canvas.height = gym * cell_h;
+            cell_size = Math.min(cell_size, options.get("tile_map_pixels"));
+        const height = gym * cell_size;
+        block.height(height);
+        util.init_canvas(canvas, width, height);
         ctx = canvas.getContext("2d");
 
         overlay = $("#minimap_overlay")[0];
-        overlay.width = canvas.width;
-        overlay.height = canvas.height;
+        util.init_canvas(overlay, width, height);
         overlay_ctx = overlay.getContext("2d");
 
-        if (cell_x !== 0 || cell_y !== 0)
-        {
-            clear();
+        // Anchor cell edges in world coordinates, so moving the origin
+        // always translates the complete image by whole device pixels.
+        grid = util.grid_axis(canvas.height, gym);
+        clear();
+        if (map_knowledge.bounds())
             center();
-        }
 
         $("#minimap, #minimap_overlay").css("display", display);
         // suppress rclick menu (so we can rclick to view)
@@ -72,9 +72,7 @@ function ($, map_knowledge, dungeon_renderer, view_data,
     function clear()
     {
         ctx.fillStyle = "black";
-        ctx.fillRect(0, 0,
-                     $("#minimap").width(),
-                     $("#minimap").height());
+        ctx.fillRect(0, 0, overlay.width, overlay.height);
     }
 
     function center()
@@ -85,21 +83,15 @@ function ($, map_knowledge, dungeon_renderer, view_data,
 
         var minimap = $("#minimap")[0];
         var bounds = map_knowledge.bounds();
-        var mm_w = bounds.right - bounds.left;
-        var mm_h = bounds.bottom - bounds.top;
+        const old_x = display_x;
+        const old_y = display_y;
+        display_x = Math.floor((minimap.width - grid.edge(bounds.left)
+                                - grid.edge(bounds.right + 1)) / 2);
+        display_y = Math.floor((minimap.height - grid.edge(bounds.top)
+                                - grid.edge(bounds.bottom + 1)) / 2);
 
-        if (mm_w < 0 || mm_h < 0) return;
-
-        var old_x = display_x - cell_x * cell_w;
-        var old_y = display_y - cell_y * cell_h;
-
-        cell_x = bounds.left;
-        cell_y = bounds.top;
-        display_x = Math.floor((minimap.width - cell_w * mm_w) / 2);
-        display_y = Math.floor((minimap.height - cell_h * mm_h) / 2);
-
-        var dx = display_x - cell_x * cell_w - old_x;
-        var dy = display_y - cell_y * cell_h - old_y;
+        const dx = display_x - old_x;
+        const dy = display_y - old_y;
 
         ctx.drawImage(minimap, 0, 0, minimap.width, minimap.height,
                                dx, dy, minimap.width, minimap.height);
@@ -121,12 +113,11 @@ function ($, map_knowledge, dungeon_renderer, view_data,
     {
         if (!enabled || colour === undefined) return;
 
-        var x = cx - cell_x;
-        var y = cy - cell_y;
+        const x = grid.edge(cx);
+        const y = grid.edge(cy);
         ctx.fillStyle = colour;
-        ctx.fillRect(display_x + x * cell_w,
-                     display_y + y * cell_h,
-                     cell_w, cell_h);
+        ctx.fillRect(display_x + x, display_y + y,
+                     grid.edge(cx + 1) - x, grid.edge(cy + 1) - y);
     }
 
     function init_options()
@@ -200,7 +191,9 @@ function ($, map_knowledge, dungeon_renderer, view_data,
     {
         if (ev.which == 3 || farview_old_vc)
         {
-            var offset = $("#minimap").offset();
+            const point = util.canvas_point(overlay, ev);
+            if (!point)
+                return;
             if (farview_old_vc === undefined)
             {
                 farview_old_vc = {
@@ -208,11 +201,8 @@ function ($, map_knowledge, dungeon_renderer, view_data,
                     y: dungeon_renderer.view_center.y
                 }
             }
-            var x = Math.round((ev.pageX - display_x - offset.left)
-                               / cell_w + cell_x - 0.5);
-            var y = Math.round((ev.pageY - display_y - offset.top)
-                               / cell_h + cell_y - 0.5);
-            vgrdc(x, y);
+            vgrdc(grid.index(point.x - display_x),
+                  grid.index(point.y - display_y));
         }
     }
 
@@ -226,12 +216,13 @@ function ($, map_knowledge, dungeon_renderer, view_data,
     }
 
     $(document).bind("game_init", function () {
-        cell_x = cell_y = display_x = display_y = 0;
+        display_x = display_y = 0;
 
         $("#minimap_overlay")
             .mousedown(minimap_farview)
             .mousemove(minimap_farview)
             .mouseup(stop_minimap_farview)
+            .mouseleave(stop_minimap_farview)
     });
 
     return {
