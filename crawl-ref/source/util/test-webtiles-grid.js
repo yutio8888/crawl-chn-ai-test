@@ -345,6 +345,21 @@ for (const dx of [1, -1])
     compareFull("retained vertical overhang");
 }
 view.render_cell = draw;
+cells.clear();
+view.render_loc(20, 10);
+const batch = view.render_batch;
+let batches = 0;
+view.render_batch = function(locations) { ++batches; batch.call(this, locations); };
+view.view.x++;
+view.shift(1, 0);
+assert.equal(batches, 0, "plain strip needs no overlap traversal");
+compareFull("plain strip after removal");
+cells.set("0,5", {t: {sprite: weapon, offset: 6, mcache: [[1, 6, 0]]}});
+view.view.x--;
+view.shift(-1, 0);
+assert.equal(batches, 1, "incoming equipment can extend into the retained area");
+compareFull("incoming right extension");
+view.render_batch = batch;
 
 // Read the real source alpha, not just the dimensions. One channel suffices
 // to expose repeated source-over on the opaque floor. Firefox checks all RGBA.

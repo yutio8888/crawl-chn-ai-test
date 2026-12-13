@@ -291,9 +291,24 @@ function ($, comm, cr, map_knowledge, options, dngn, util, view_data, enums,
                 const exposed = [];
                 const start = x > 0 ? cw : 0;
                 const end = x > 0 ? this.cols : dx;
+                let overlaps = this.overhangs.size > 0;
                 for (let row = 0; row < this.rows; ++row)
                     for (let col = start; col < end; ++col)
-                        exposed.push({x: this.view.x + col, y: this.view.y + row});
+                    {
+                        const cx = this.view.x + col, cy = this.view.y + row;
+                        const cell = map_knowledge.get(cx, cy);
+                        exposed.push({x: cx, y: cy, cell});
+                        if (cell.t && (cell.t.doll || cell.t.mcache))
+                            overlaps = true;
+                    }
+                // Plain strips are already in paint order, with no neighbours
+                // to restore. Avoid building a graph or looking cells up twice.
+                if (!overlaps)
+                {
+                    for (const loc of exposed)
+                        this.render_grid_cell(loc.x, loc.y, loc.cell);
+                    return;
+                }
                 for (const [key, box] of this.overhangs)
                 {
                     box.left -= x;
