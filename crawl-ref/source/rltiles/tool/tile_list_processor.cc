@@ -1,4 +1,5 @@
 #include "tile_list_processor.h"
+#include "tilegen_config.h"
 
 #include <cassert>
 #include <cstdint>

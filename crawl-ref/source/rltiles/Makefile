@@ -104,6 +104,13 @@ all: $(TILEGEN) $(HEADERS) $(SOURCE) $(JAVASCRIPT)
 ifdef TILES
 all: $(IMAGES)
 
+# Also exercise the direct build used by IDE projects, without the layout
+# definitions in CFLAGS. Run with make TILES=y check-tilegen.
+.PHONY: check-tilegen
+check-tilegen: $(TILEGEN)
+	$(HOSTCXX) $(STDFLAG) $(PNG_INCLUDE) -DUSE_TILE -fsyntax-only $(OBJECTS:.o=.cc)
+	python3 $(TOOLDIR)/test_tilegen.py
+
 # Optional audit artifacts, outside of the runtime distribution. Re-run the
 # parser even on a warm build so deleted manifests are always regenerated.
 ifdef TILE_MANIFEST

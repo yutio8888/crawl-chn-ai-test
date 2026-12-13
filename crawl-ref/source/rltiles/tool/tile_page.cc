@@ -1,4 +1,5 @@
 #include "tile_page.h"
+#include "tilegen_config.h"
 #include "tile_colour.h"
 #include <stdio.h>
 #include <string.h>
@@ -6,9 +7,6 @@
 #include "tile.h"
 #include <algorithm>
 #include <map>
-
-static_assert(TILE_GUTTER >= 0 && TILE_GUTTER <= 2, "Use TILE_GUTTER=0, 1 or 2");
-static_assert(TILE_DEDUP == 0 || TILE_DEDUP == 1, "Use TILE_DEDUP=0 or 1");
 
 tile_page::tile_page() : m_width(1024), m_height(0)
 {

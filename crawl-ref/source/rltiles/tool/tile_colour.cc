@@ -1,4 +1,5 @@
 #include "tile_colour.h"
+#include "tilegen_config.h"
 #include <cassert>
 #include <vector>
 #include <stdlib.h>
@@ -265,7 +266,6 @@ bool write_png(const char *filename, tile_colour *pixels,
     }
 
     png_init_io(png_ptr, fp);
-    static_assert(TILE_PNG_OPT == 0 || TILE_PNG_OPT == 1, "Use TILE_PNG_OPT=0 or 1");
     if (TILE_PNG_OPT)
     {
         // Repeated palette colours and transparent pixels compress better
