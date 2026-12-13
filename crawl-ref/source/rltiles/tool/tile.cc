@@ -552,59 +552,30 @@ tile_colour &tile::get_pixel(int x, int y)
 
 void tile::get_bounding_box(int &x0, int &y0, int &w, int &h)
 {
+    // Scan the whole canvas, including both far edges. In particular a
+    // single opaque pixel can set two different extrema at once.
+    x0 = y0 = w = h = 0;
     if (!valid())
-    {
-        x0 = y0 = w = h = 0;
         return;
-    }
 
-    x0 = y0 = 0;
-    int x1 = m_width - 1;
-    int y1 = m_height - 1;
-    while (x0 <= x1)
+    int left = m_width, top = m_height;
+    int right = 0, bottom = 0;
+    for (int y = 0; y < m_height; ++y)
+        for (int x = 0; x < m_width; ++x)
+        {
+            if (!get_pixel(x, y).a)
+                continue;
+            left = min(left, x);
+            top = min(top, y);
+            right = max(right, x + 1);
+            bottom = max(bottom, y + 1);
+        }
+
+    if (right)
     {
-        bool found = false;
-        for (int y = y0; !found && y < y1; y++)
-            found |= (get_pixel(x0, y).a > 0);
-
-        if (found)
-            break;
-        x0++;
+        x0 = left;
+        y0 = top;
+        w = right - left;
+        h = bottom - top;
     }
-
-    while (x0 <= x1)
-    {
-        bool found = false;
-        for (int y = y0; !found && y < y1; y++)
-            found |= (get_pixel(x1, y).a > 0);
-
-        if (found)
-            break;
-        x1--;
-    }
-
-    while (y0 <= y1)
-    {
-        bool found = false;
-        for (int x = x0; !found && x < x1; x++)
-            found |= (get_pixel(x, y0).a > 0);
-
-        if (found)
-            break;
-        y0++;
-    }
-
-    while (y0 <= y1)
-    {
-        bool found = false;
-        for (int x = x0; !found && x < x1; x++)
-            found |= (get_pixel(x, y1).a > 0);
-
-        if (found)
-            break;
-        y1--;
-    }
-
-    w = x1 - x0 + 1;
-    h = y1 - y0 + 1;
 }
