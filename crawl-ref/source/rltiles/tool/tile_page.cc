@@ -5,6 +5,10 @@
 #include <cassert>
 #include "tile.h"
 #include <algorithm>
+#include <map>
+
+static_assert(TILE_GUTTER >= 0 && TILE_GUTTER <= 2, "Use TILE_GUTTER=0, 1 or 2");
+static_assert(TILE_DEDUP == 0 || TILE_DEDUP == 1, "Use TILE_DEDUP=0 or 1");
 
 tile_page::tile_page() : m_width(1024), m_height(0)
 {
@@ -51,6 +55,12 @@ bool tile_page::place_images()
         m_offsets.push_back(m_tiles[i]->width());
         m_offsets.push_back(m_tiles[i]->height());
 
+        if (TILE_GUTTER || TILE_DEDUP)
+        {
+            m_texcoords.insert(m_texcoords.end(), {0, 0, tilew, tileh});
+            continue;
+        }
+
         if (xcur + tilew > m_width)
         {
             ycur = ymin = ymax;
@@ -89,6 +99,82 @@ bool tile_page::place_images()
         ycur += tileh;
     }
 
+    if (TILE_GUTTER || TILE_DEDUP)
+        return pack_images();
+    return true;
+}
+
+// Physical order is independent of enumeration order. For equal sizes,
+// stable_sort preserves the input order and equal skyline heights prefer left.
+bool tile_page::pack_images()
+{
+    vector<size_t> order;
+    m_height = 0;
+    for (size_t i = 0; i < m_tiles.size(); ++i)
+    {
+        if (m_texcoords[i*4+2] && m_texcoords[i*4+3])
+            order.push_back(i);
+    }
+    stable_sort(order.begin(), order.end(), [&](size_t a, size_t b) {
+        const int *lhs = &m_texcoords[a*4];
+        const int *rhs = &m_texcoords[b*4];
+        return lhs[3] != rhs[3] ? lhs[3] > rhs[3] : lhs[2] > rhs[2];
+    });
+
+    vector<int> skyline(m_width);
+    map<pair<int, string>, size_t> seen;
+    constexpr int g = TILE_GUTTER;
+    for (size_t i : order)
+    {
+        int *rect = &m_texcoords[i*4];
+        const int w = rect[2], h = rect[3];
+        if (w + 2*g > m_width)
+        {
+            fprintf(stderr, "Tile %zu exceeds atlas width with gutter\n", i);
+            return false;
+        }
+        if (TILE_DEDUP)
+        {
+            // Compare exact emitted bytes, including the canonical transparent
+            // colour. Width plus byte count uniquely identifies the shape.
+            string body;
+            body.reserve(w * h * 4);
+            for (int y = 0; y < h; ++y)
+                for (int x = 0; x < w; ++x)
+                {
+                    const auto &pixel = m_tiles[i]->get_pixel(
+                        m_offsets[i*4] + x, m_offsets[i*4+1] + y);
+                    for (int c = 0; c < 4; ++c)
+                        body += pixel.a ? pixel[c] : 0;
+                }
+            auto match = seen.emplace(make_pair(w, move(body)), i);
+            if (!match.second)
+            {
+                copy_n(&m_texcoords[match.first->second*4], 4, rect);
+                continue;
+            }
+        }
+
+        int left = 0, top = m_height + 1;
+        for (int x = 0; x + w + 2*g <= m_width && top; ++x)
+        {
+            int y = 0;
+            for (int j = x; j < x + w + 2*g && y < top; ++j)
+                y = max(y, skyline[j]);
+            if (y < top)
+            {
+                left = x;
+                top = y;
+            }
+        }
+        const int bottom = top + h + 2*g;
+        fill_n(skyline.begin() + left, w + 2*g, bottom);
+        m_height = max(m_height, bottom);
+        rect[0] = left + g;
+        rect[1] = top + g;
+        rect[2] = rect[0] + w;
+        rect[3] = rect[1] + h;
+    }
     return true;
 }
 
@@ -156,12 +242,15 @@ bool tile_page::write_image(const char *filename)
         int ofs_x = m_offsets[i*4];
         int ofs_y = m_offsets[i*4+1];
 
-        for (int y = 0; y < wy; y++)
-            for (int x = 0; x < wx; x++)
+        if (!wx || !wy)
+            continue;
+        constexpr int g = TILE_GUTTER;
+        for (int y = -g; y < wy + g; y++)
+            for (int x = -g; x < wx + g; x++)
             {
                 tile_colour &dest = pixels[(sx+x) + (sy+y)*m_width];
-                tile_colour &src = m_tiles[i]->get_pixel(ofs_x+x, ofs_y+y);
-                dest = src;
+                dest = m_tiles[i]->get_pixel(ofs_x + max(0, min(x, wx-1)),
+                                             ofs_y + max(0, min(y, wy-1)));
 
                 // Clear colour from transparent areas.
                 if (!dest.a)

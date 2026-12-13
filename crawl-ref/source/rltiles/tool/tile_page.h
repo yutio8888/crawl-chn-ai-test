@@ -31,6 +31,7 @@ public:
     vector<unsigned int> m_base_tiles;
 
 protected:
+    bool pack_images();
     int m_width;
     int m_height;
 };

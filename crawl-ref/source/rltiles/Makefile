@@ -41,6 +41,14 @@ ifdef TILES
   CFLAGS += -DUSE_TILE
 endif
 
+# Keep layout identical in the -i, -c and -m passes. .cflags triggers
+# regeneration when switching in either direction, including rollback.
+TILE_GUTTER ?= 0
+TILE_DEDUP ?= 0
+TILE_PNG_OPT ?= 0
+CFLAGS += -DTILE_GUTTER=$(TILE_GUTTER) -DTILE_DEDUP=$(TILE_DEDUP) \
+          -DTILE_PNG_OPT=$(TILE_PNG_OPT)
+
 ifdef DEBUG
 CFLAGS += -O0 -DDEBUG -ggdb
 endif

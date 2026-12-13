@@ -11,6 +11,7 @@ from PIL import Image
 def check_page(directory, atlas_dir, name):
     manifest = json.loads((directory / f"{name}.json").read_text())
     atlas = Image.open(atlas_dir / f"{name}.png")
+    atlas.load()
     if (manifest["page"] != name or atlas.mode != "RGBA"
             or atlas.size != (manifest["width"], manifest["height"])):
         raise ValueError(f"{name}: wrong page, size or format")
@@ -26,6 +27,8 @@ def check_page(directory, atlas_dir, name):
 
     failures = 0
     occupied = Image.new("L", atlas.size)
+    seen = set()
+    g = manifest["gutter"]
     with (directory / f"{name}.rgba").open("rb") as data:
         for i, tile in enumerate(entries):
             sx, sy, ex, ey = tile["rect"]
@@ -38,10 +41,22 @@ def check_page(directory, atlas_dir, name):
             actual = Image.new("RGBA", (w, h))
             rect = tuple(tile["rect"])
             if ex > sx and ey > sy:
-                if occupied.crop(rect).getbbox():
-                    raise ValueError(f"{label}: overlapping tiles")
-                occupied.paste(255, rect)
+                padded = (sx - g, sy - g, ex + g, ey + g)
+                if sx < g or sy < g or ex + g > atlas.width or ey + g > atlas.height:
+                    raise ValueError(f"{label}: out-of-range gutter")
+                if occupied.crop(padded).getbbox():
+                    if not manifest.get("dedup") or rect not in seen:
+                        raise ValueError(f"{label}: overlapping tiles")
+                occupied.paste(255, padded)
+                seen.add(rect)
                 actual.paste(atlas.crop(rect), (x, y))
+                for j in range(sy - g, ey + g):
+                    for k in range(sx - g, ex + g):
+                        if sx <= k < ex and sy <= j < ey:
+                            continue
+                        ref = (min(max(k, sx), ex - 1), min(max(j, sy), ey - 1))
+                        if atlas.getpixel((k, j)) != atlas.getpixel(ref):
+                            raise ValueError(f"{label}: invalid gutter at {(k, j)}")
             if data.read(w * h * 4) != actual.tobytes():
                 print(f"{label}: RGBA mismatch")
                 failures += 1

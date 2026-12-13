@@ -1177,7 +1177,9 @@ bool tile_list_processor::write_manifest(const string &dir, const string &page)
         return false;
     }
     out << "{\"page\":" << json_string(page)
-        << ",\"layout\":1,\"gutter\":0,\"scale\":1,\"width\":" << m_page.width()
+        << ",\"layout\":" << (TILE_GUTTER || TILE_DEDUP ? 2 : 1)
+        << ",\"gutter\":" << TILE_GUTTER << ",\"dedup\":" << TILE_DEDUP
+        << ",\"scale\":1,\"width\":" << m_page.width()
         << ",\"height\":" << m_page.height() << ",\"inputs\":[";
     for (size_t i = 0; i < m_depends.size(); ++i)
         out << (i ? "," : "") << json_string(m_depends[i]);

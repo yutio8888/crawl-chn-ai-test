@@ -38,7 +38,8 @@ class TilegenTest(unittest.TestCase):
             subprocess.run([TOOL / "tilegen.elf", "-i", "-c", "-m", ".", "dc-test.txt"],
                            cwd=root, check=True)
             self.assertEqual(check_page(root, root, "test"), 0)
-            tiles = json.loads((root / "test.json").read_text())["tiles"]
+            manifest = json.loads((root / "test.json").read_text())
+            tiles = manifest["tiles"]
             self.assertEqual(len(tiles), len(cases) + 2)
             for t, image in zip(tiles, cases.values()):
                 x, y = t["offset"]
@@ -51,6 +52,19 @@ class TilegenTest(unittest.TestCase):
             atlas = Image.open(root / "test.png")
             sx, sy, _, _ = tiles[-3]["rect"]
             self.assertEqual(atlas.getpixel((sx + 25, sy))[3], 255)
+            if manifest["dedup"]:
+                self.assertEqual(tiles[0]["rect"], tiles[1]["rect"])
+                self.assertNotEqual(tiles[0]["offset"], tiles[1]["offset"])
+            # Inject a sentinel into a protected corner or corrupt the JS table.
+            if manifest["gutter"]:
+                atlas.putpixel((sx - 1, sy - 1), (255, 0, 255, 255))
+                atlas.save(root / "test.png")
+                with self.assertRaisesRegex(ValueError, "invalid gutter"):
+                    check_page(root, root, "test")
+            js = root / "tileinfo-test.js"
+            js.write_text(js.read_text().replace("w: 32", "w: 33", 1))
+            with self.assertRaisesRegex(ValueError, "coordinate table mismatch"):
+                check_page(root, root, "test")
 
 
 if __name__ == "__main__":
