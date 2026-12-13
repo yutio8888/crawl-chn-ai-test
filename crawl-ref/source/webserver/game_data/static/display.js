@@ -44,12 +44,11 @@ function ($, comm, map_knowledge, view_data, monster_list, minimap,
             var cell = map_knowledge.get(loc.x, loc.y);
             cell.dirty = false;
             monster_list.update_loc(loc);
-            dungeon_renderer.render_loc(loc.x, loc.y, cell);
             minimap.update(loc.x, loc.y, cell);
         }
         map_knowledge.reset_dirty();
 
-        dungeon_renderer.animate();
+        dungeon_renderer.animate(dirty_locs);
 
         monster_list.update(inv_mons_msg);
 
@@ -91,23 +90,6 @@ function ($, comm, map_knowledge, view_data, monster_list, minimap,
 
         if ("invis_mon_desc" in data)
             inv_mons_msg = data.invis_mon_desc;
-
-        // Mark cells overlapped by dirty cells as dirty
-        $.each(map_knowledge.dirty().slice(), function (i, loc) {
-            var cell = map_knowledge.get(loc.x, loc.y);
-            // high cell
-            if (cell.t && cell.t.sy && cell.t.sy < 0)
-                map_knowledge.touch(loc.x, loc.y - 1);
-            // left overlap
-            if (cell.t && cell.t.left_overlap && cell.t.left_overlap < 0)
-            {
-                map_knowledge.touch(loc.x - 1, loc.y);
-                // If we overlap at both top *and* left, we may additionally
-                // overlap diagonally.
-                if (cell.t.sy && cell.t.sy < 0)
-                    map_knowledge.touch(loc.x - 1, loc.y - 1);
-            }
-        });
 
         display();
     }

@@ -251,10 +251,6 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
                 return;
             }
 
-            // track whether this cell overlaps to the top or left
-            this.current_sy = 0;
-            this.current_left_overlap = 0;
-
             cell.fg = enums.prepare_fg_flags(cell.fg || 0);
             cell.bg = enums.prepare_bg_flags(cell.bg || 0);
             cell.cloud = enums.prepare_fg_flags(cell.cloud || 0);
@@ -477,9 +473,6 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
                                   x + 0.5 * scaled.width,
                                   y + 0.5 * scaled.height);
             }
-
-            cell.sy = this.current_sy;
-            cell.left_overlap = this.current_left_overlap;
         },
 
         // adapted from DungeonRegion::draw_minibars in tilereg_dgn.cc
@@ -1172,19 +1165,6 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
             const left = (ofsx || 0) + size_ox;
             const total_x_offset = left + (fit_floor ? info.ox * 32 / info.w : info.ox);
 
-            // Offsets can be negative, in which case we are drawing overlapped
-            // with a cell either to the right or above. If so, store the
-            // overlap in cell state so that it can later be checked to trigger
-            // a redraw.
-            // These store logical pixels, but that currently doesn't matter
-            // because they are only used for a comparison vs 0
-            // See dungeon_renderer.js, render_loc.
-            if (total_x_offset < this.current_left_overlap)
-                this.current_left_overlap = total_x_offset;
-
-            if (sy < this.current_sy)
-                this.current_sy = sy;
-
             // dimensions in the source (the tilesheet)
             const w = info.ex - info.sx;
             const h = ey - sy;
@@ -1199,7 +1179,16 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
                 || dx + scaled_w > this.grid_cell.width
                 || dy + scaled_h > this.grid_cell.height))
             {
-                this.has_overhang = true;
+                // Keep the painted footprint separate from mutable map data.
+                // A replacement or removal still needs the old pixels erased.
+                const cell = this.grid_cell;
+                const box = cell.overhang || (cell.overhang = {
+                    left: cell.col, right: cell.col, top: cell.row, bottom: cell.row
+                });
+                box.left = Math.min(box.left, this.grid_x.index(x + dx));
+                box.right = Math.max(box.right, this.grid_x.index(x + dx + scaled_w - 1));
+                box.top = Math.min(box.top, this.grid_y.index(y + dy));
+                box.bottom = Math.max(box.bottom, this.grid_y.index(y + dy + scaled_h - 1));
             }
 
             if (this.ctx.imageSmoothingEnabled !== smooth)

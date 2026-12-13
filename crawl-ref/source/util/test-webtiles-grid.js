@@ -254,18 +254,22 @@ view.render_cell = function(cx, cy, x, y, map) {
     paint(x, y, this.grid_cell.width, this.grid_cell.height,
           100 + (cx + cy * 11) % 90);
     if (!map.t) return;
-    this.current_sy = this.current_left_overlap = 0;
     if (map.t.sprite)
         this.draw_tile(0, x, y, map.t.sprite, map.t.offset);
-    map.t.sy = this.current_sy;
-    map.t.left_overlap = this.current_left_overlap;
 };
 function compareFull(label)
 {
     const actual = pixels;
+    const ref = Object.assign(Object.create(view), {overhangs: new Map()});
     pixels = new Uint8Array(actual.length);
-    full();
-    assert.ok(Buffer.from(actual.buffer).equals(Buffer.from(pixels.buffer)), label);
+    for (let y = 0; y < view.rows; ++y)
+        for (let x = 0; x < view.cols; ++x)
+            ref.render_grid_cell(x + view.view.x, y + view.view.y);
+    if (!Buffer.from(actual.buffer).equals(Buffer.from(pixels.buffer)))
+    {
+        const delta = actual.reduce((n, value, i) => n + (value !== pixels[i]), 0);
+        assert.fail(label + ": differing pixels " + delta);
+    }
     pixels = actual;
 }
 let moves = 0;
@@ -318,3 +322,69 @@ for (const size of [32, 33])
     compareFull("removed sprites must not survive a shift");
 }
 console.log(moves + " axial/diagonal shifts and animation redraws match full frames.");
+
+// Read the real source alpha, not just the dimensions. One channel suffices
+// to expose repeated source-over on the opaque floor. Firefox checks all RGBA.
+const asmodeus = require("node:child_process").execFileSync("python3", [
+    "-c", "import sys; from PIL import Image; sys.stdout.buffer.write(" +
+          "Image.open(sys.argv[1]).convert('RGBA').tobytes())",
+    path.join(__dirname, "../rltiles/mon/unique/asmodeus.png")
+]);
+const sentinel = (2 * 32 + 19) * 4;
+assert.deepEqual([...asmodeus.subarray(sentinel, sentinel + 4)], [0, 80, 80, 108]);
+let draws = [];
+Object.assign(deps["./tileinfo-dngn"], {
+    basetile: n => n >= 998 ? 998 : n, DNGN_LAVA: 998, FLOOR_MAX: 1147,
+    tile_count: () => 12
+});
+view.ctx.drawImage = (img, sx, sy, sw, sh, x, y, w, h) => {
+    draws.push([x, y]);
+    for (let j = 0; j < h; ++j)
+    for (let i = 0; i < w; ++i)
+    {
+        if (x+i < 0 || y+j < 0 || x+i >= surface.width || y+j >= surface.height)
+            continue;
+        const src = 4 * (Math.floor(j * sh / h) * sw + Math.floor(i * sw / w));
+        const dest = (y+j) * surface.width + x+i;
+        const alpha = sx === 241 ? asmodeus[src+3] : 128;
+        const red = sx === 241 ? asmodeus[src] : 223;
+        pixels[dest] = Math.round((pixels[dest] * (255-alpha) + red * alpha) / 255);
+    }
+};
+view.render_cell = function(cx, cy, x, y, map) {
+    const t = map.t || {};
+    paint(x, y, this.grid_cell.width, this.grid_cell.height, 112 + (t.bg?.value || 0) % 16);
+    if (t.sprite)
+        this.draw_tile(0, x, y, t.sprite, t.offset);
+};
+let frames = 0;
+for (const ratio of [1, 1.25, 1.5, 2])
+for (const animated of [[1,2], [1], [2], [1,2,3,4]])
+{
+    setup(32, ratio);
+    cells = new Map();
+    for (let y = 1; y <= 4; ++y)
+    {
+        const t = {};
+        if (animated.includes(y)) t.bg = {value: 998};
+        if (y === 2 || (animated.length === 4 && y > 2)) t.sprite = giant;
+        cells.set("2," + y, {t});
+    }
+    if (animated.length === 4)
+        cells.set("3,2", {t: {sprite: weapon, offset: -8, bg: {value: 998}}});
+    full();
+    for (let i = 0; i < 6; ++i)
+    {
+        draws = [];
+        // Map updates and animation can invalidate the same cells.
+        view.animate(i % 2 ? [{x: 2, y: 2}, {x: 2, y: 2}] : []);
+        const count = draws.length;
+        compareFull("animation " + [ratio, animated, i]);
+        assert.equal(count, animated.length === 4 ? 4 : 1);
+        frames++;
+    }
+    cells.delete("2,2");
+    view.render_loc(2, 2);
+    compareFull("removed monster " + [ratio, animated]);
+}
+console.log(frames + " translucent animation frames and 16 removals match full frames.");
