@@ -34,6 +34,7 @@ tile::~tile()
 void tile::unload()
 {
     m_layers.clear();
+    m_textures.clear();
     delete[] m_pixels;
     m_pixels = nullptr;
     m_width  = m_height = 0;
@@ -96,6 +97,7 @@ void tile::set_shrink(bool new_shrink)
 void tile::resize(int new_width, int new_height)
 {
     m_layers = {""};
+    m_textures.clear();
     delete[] m_pixels;
     m_width  = new_width;
     m_height = new_height;
@@ -198,6 +200,7 @@ void tile::corpsify(int corpse_width, int corpse_height,
 
     resize(corpse_width, corpse_height);
     m_layers = orig.m_layers;
+    m_textures = orig.m_textures;
     fill(tile_colour::transparent);
 
     // Track which pixels have been written to with valid image data
@@ -315,6 +318,7 @@ void tile::copy(const tile &img)
     m_height   = img.m_height;
     m_filename = img.m_filename;
     m_layers   = img.m_layers;
+    m_textures = img.m_textures;
     m_pixels   = new tile_colour[m_width * m_height];
     m_shrink   = img.m_shrink;
     memcpy(m_pixels, img.m_pixels, m_width * m_height * sizeof(tile_colour));
@@ -359,6 +363,8 @@ bool tile::compose(const tile &img)
 #endif
 
     m_layers.insert(m_layers.end(), img.m_layers.begin(), img.m_layers.end());
+    m_textures.insert(m_textures.end(), img.m_textures.begin(),
+                      img.m_textures.end());
     return true;
 }
 
@@ -394,6 +400,10 @@ bool tile::texture(const tile &img)
         // alpha is unchanged
     }
 
+    // Texture inputs replace RGB, not another source-over layer.
+    m_textures.insert(m_textures.end(), img.m_layers.begin(), img.m_layers.end());
+    m_textures.insert(m_textures.end(), img.m_textures.begin(),
+                      img.m_textures.end());
     return true;
 }
 

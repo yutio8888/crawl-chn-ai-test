@@ -1222,6 +1222,10 @@ bool tile_list_processor::write_manifest(const string &dir, const string &page)
             << ",\"layers\":[";
         for (size_t j = 0; j < layers.size(); ++j)
             out << (j ? "," : "") << layer_name(layers[j]);
+        out << "],\"textures\":[";
+        const auto &textures = img.textures();
+        for (size_t j = 0; j < textures.size(); ++j)
+            out << (j ? "," : "") << layer_name(textures[j]);
         out << "],\"options\":{\"corpse\":" << o.corpse << ",\"rim\":" << o.rim
             << ",\"mirror\":" << o.mirror << ",\"compose\":" << o.compose
             << ",\"texture\":" << o.texture << ",\"recolour\":" << o.recolour

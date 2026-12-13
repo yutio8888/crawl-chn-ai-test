@@ -23,16 +23,22 @@ class TilegenTest(unittest.TestCase):
                 "body CORPSE\n%start\n%compose wing\n%compose enum:BODY\n"
                 "%finish WINGED\n%corpse 0\n%back none\n%repeat WINGED COPY\n"
                 "%start\n%blank 32 32\n%finish BLANK\n"
+                "%texture wing\n%back mud\nbody PAINTED\n%texture none\n"
+                "%back none\n%repeat PAINTED REUSED\n"
             )
             subprocess.run([TOOL / "tilegen.elf", "-m", ".", "dc-test.txt"],
                            cwd=root, check=True)
             tiles = json.loads((root / "test.json").read_text())["tiles"]
-            self.assertEqual([t["source"] for t in tiles], ["body.png"] * 4 + [None])
+            self.assertEqual([t["source"] for t in tiles], ["body.png"] * 4 + [None] + ["body.png"] * 2)
             self.assertEqual([t["background"] for t in tiles],
-                             [None, "mud.png", "blood.png", "blood.png", None])
+                             [None, "mud.png", "blood.png", "blood.png", None] + ["mud.png"] * 2)
             self.assertEqual(tiles[2]["layers"], ["blood.png", "wing.png", "body.png"])
             self.assertEqual(tiles[3]["layers"], tiles[2]["layers"])
             self.assertEqual(tiles[4]["layers"], [None])
+            self.assertTrue(all(not t["textures"] for t in tiles[:5]))
+            for t in tiles[5:]:
+                self.assertEqual(t["layers"], ["mud.png", "body.png"])
+                self.assertEqual(t["textures"], ["wing.png"])
 
     def test_shrink(self):
         with tempfile.TemporaryDirectory() as tmp:

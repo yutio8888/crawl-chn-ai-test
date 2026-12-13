@@ -69,6 +69,7 @@ public:
     void fill(const tile_colour &col);
 
     const string &filename() const;
+    const vector<string> &textures() const { return m_textures; }
     const vector<string> &layers() const { return m_layers; }
     int enumcount() const;
     const string &enumname(int idx) const;
@@ -88,6 +89,7 @@ protected:
     string m_filename;
     // Source files in compositing order. A generated %blank has no filename.
     vector<string> m_layers;
+    vector<string> m_textures;
     vector<string> m_enumname;
     string m_parts_ctg;
     tile_colour *m_pixels;
