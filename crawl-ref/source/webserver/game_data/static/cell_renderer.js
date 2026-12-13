@@ -13,6 +13,11 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
 
     var fg_term_colours, bg_term_colours;
     var healthy, hp_spend, magic, magic_spend;
+    let smooth = false;
+    options.add_listener(function () {
+        smooth = options.get("tile_sampling") !== "pixel"
+                 && !!options.get("tile_filter_scaling");
+    });
 
     function determine_colours()
     {
@@ -1183,7 +1188,6 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
             const scaled_w = this.tile_dx((total_x_offset + w) * img_scale) - dx;
             const scaled_h = this.tile_dy(ey * img_scale) - dy;
 
-            const smooth = !!options.get("tile_filter_scaling");
             if (this.ctx.imageSmoothingEnabled !== smooth)
                 this.ctx.imageSmoothingEnabled = smooth;
             this.ctx.drawImage(img, info.sx, info.sy + sy - pos_sy_adjust, w, h,

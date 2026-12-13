@@ -40,11 +40,13 @@ function $(selector)
 }
 $.extend = Object.assign;
 $.each = () => {};
-const opts = {tile_web_mouse_control: true,
-              tile_filter_scaling: false, tile_display_mode: "tiles"};
+const opts = {tile_web_mouse_control: true, tile_sampling: "pixel",
+              tile_filter_scaling: true, tile_display_mode: "tiles",
+              tile_realtime_anim: false};
+const listeners = [];
 const deps = {
     jquery: $, comm: {send_message: (...args) => messages.push(args)},
-    "./options": {get: key => opts[key] ?? {}, add_listener() {}},
+    "./options": {get: key => opts[key] ?? {}, add_listener(fn) { listeners.push(fn); }},
     "./view_data": {place_cursor() {}},
     "./enums": {gxm: 80, gym: 70, MF_UNSEEN: 0},
     "./map_knowledge": {get: () => ({}),
@@ -67,6 +69,7 @@ load("util");
 load("cell_renderer");
 const view = load("dungeon_renderer");
 const minimap = load("minimap");
+listeners.forEach(fn => fn());
 view.init(main);
 initMap();
 minimap.init_options();
@@ -134,6 +137,14 @@ for (const ratio of [1, 1.25, 1.5, 2, 0.9, 1.1])
     imageCalls.length = fills.length = clips.length = 0;
 }
 
+opts.tile_sampling = "legacy";
+listeners.forEach(fn => fn());
+view.render_grid_cell(0, 0);
+assert.equal(view.ctx.imageSmoothingEnabled, true);
+opts.tile_filter_scaling = false;
+listeners.forEach(fn => fn());
+view.render_grid_cell(0, 0);
+assert.equal(view.ctx.imageSmoothingEnabled, false);
 view.render_cell = original;
 for (const ratio of [1.25, 1.5])
 {
