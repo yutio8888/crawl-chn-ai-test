@@ -13,6 +13,23 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
 
     var fg_term_colours, bg_term_colours;
     var healthy, hp_spend, magic, magic_spend;
+    let smooth = false;
+    options.add_listener(function () {
+        smooth = options.get("tile_sampling") !== "pixel"
+                 && !!options.get("tile_filter_scaling");
+    });
+
+    // At fractional zoom a destination pixel centre can lie exactly between
+    // two texels. Firefox can round this tie differently after translation,
+    // so a copied column then differs from a newly painted one. Bias ties
+    // towards the lower texel, inside the source rectangle. Non-ties are at
+    // least 1/(2 * dest) from a boundary. Leave integer scales untouched.
+    function nearest_span(src, dest)
+    {
+        if (!src || src % 2 || dest % src === 0)
+            return src;
+        return src - 1 / (4 * Math.max(64, dest));
+    }
 
     function determine_colours()
     {
@@ -89,8 +106,8 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
 
         set_cell_size: function(w, h)
         {
-            this.cell_width = Math.floor(w);
-            this.cell_height = Math.floor(h);
+            this.cell_width = Math.max(1, Math.floor(w));
+            this.cell_height = Math.max(1, Math.floor(h));
             this.x_scale = this.cell_width / 32;
             this.y_scale = this.cell_height / 32;
         },
@@ -197,12 +214,30 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
 
         scaled_size: function(w, h)
         {
+            if (this.grid_cell && w === undefined && h === undefined)
+                return this.grid_cell;
             w = w === undefined ? this.cell_width : w;
             h = h === undefined ? this.cell_height : h;
             const ratio = window.devicePixelRatio;
             const width = Math.floor(w * ratio);
             const height = Math.floor(h * ratio);
             return {width: width, height: height};
+        },
+
+        // Snap both endpoints in the full viewport, including for sprites
+        // above or left of their cell. Standalone menu canvases have no grid.
+        tile_dx: function(u)
+        {
+            if (this.grid_cell)
+                return this.grid_x.edge(this.grid_cell.col + u / 32) - this.grid_cell.x;
+            return Math.floor(u * this.x_scale * window.devicePixelRatio);
+        },
+
+        tile_dy: function(v)
+        {
+            if (this.grid_cell)
+                return this.grid_y.edge(this.grid_cell.row + v / 32) - this.grid_cell.y;
+            return Math.floor(v * this.y_scale * window.devicePixelRatio);
         },
 
         clear: function()
@@ -227,10 +262,6 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
                 this.render_cursors(cx, cy, x, y);
                 return;
             }
-
-            // track whether this cell overlaps to the top or left
-            this.current_sy = 0;
-            this.current_left_overlap = 0;
 
             cell.fg = enums.prepare_fg_flags(cell.fg || 0);
             cell.bg = enums.prepare_bg_flags(cell.bg || 0);
@@ -454,9 +485,6 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
                                   x + 0.5 * scaled.width,
                                   y + 0.5 * scaled.height);
             }
-
-            cell.sy = this.current_sy;
-            cell.left_overlap = this.current_left_overlap;
         },
 
         // adapted from DungeonRegion::draw_minibars in tilereg_dgn.cc
@@ -575,7 +603,7 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
                 else
                 {
                     this.ctx.fillText(map_cell.g, x,
-                        y + this.glyph_mode_baseline * window.devicePixelRatio);
+                        y + this.tile_dy(32 * this.glyph_mode_baseline / this.cell_height));
                 }
             }
             finally
@@ -608,19 +636,19 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
         set_submerged_clip: function(x, y, water_level)
         {
             this.ctx.beginPath();
-            const scaled = this.scaled_size(null, water_level * this.y_scale);
+            const waterline = y + this.tile_dy(water_level);
             // this clip is across the entire row
-            this.ctx.rect(0, y + scaled.height,
+            this.ctx.rect(0, waterline,
                           this.element.width,
-                          this.element.height - y - scaled.height);
+                          this.element.height - waterline);
             this.ctx.clip();
         },
 
         set_nonsubmerged_clip: function(x, y, water_level)
         {
             this.ctx.beginPath();
-            const scaled = this.scaled_size(null, water_level * this.y_scale);
-            this.ctx.rect(0, 0, this.element.width, y + scaled.height);
+            const waterline = y + this.tile_dy(water_level);
+            this.ctx.rect(0, 0, this.element.width, waterline);
             this.ctx.clip();
         },
 
@@ -1120,26 +1148,21 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
             // canvas. Now we just need to figure out where in the scaled
             // cell size the tile belongs.
             var info = mod.get_tile_info(idx);
-            var img = get_img(mod.get_img(idx));
+            const page = mod.get_img(idx);
+            const img = get_img(page);
             if (!info)
             {
                 throw new Error("Tile not found: " + idx);
             }
 
-            // this somewhat convoluted approach is to avoid fp scaling
-            // artifacts at scale 1.0
-            var img_xscale = this.x_scale;
-            var img_yscale = this.y_scale;
-            if (img_scale != undefined)
-            {
-                img_xscale = img_xscale * img_scale;
-                img_yscale = img_yscale * img_scale;
-            }
-            else
-                img_scale = 1.0;
+            if (img_scale == undefined)
+                img_scale = 1;
 
             centre = centre === undefined ? true : centre;
-            var size_ox = !centre ? 0 : 32 / 2 - info.w / 2;
+            // Seismorock 0/1 are 33px wide. Map the complete floor source
+            // onto one cell, including when only this overlay is refreshed.
+            const fit_floor = info.w > 32 && page === "floor";
+            const size_ox = !centre || fit_floor ? 0 : 16 - Math.floor(info.w / 2);
             var size_oy = !centre ? 0 : 32 - info.h;
             var pos_sy_adjust = (ofsy || 0) + info.oy + size_oy;
             var pos_ey_adjust = pos_sy_adjust + info.ey - info.sy;
@@ -1151,42 +1174,42 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
             if (sy >= ey)
                 return;
 
-            var total_x_offset = ((ofsx || 0) + info.ox + size_ox);
-
-            // Offsets can be negative, in which case we are drawing overlapped
-            // with a cell either to the right or above. If so, store the
-            // overlap in cell state so that it can later be checked to trigger
-            // a redraw.
-            // These store logical pixels, but that currently doesn't matter
-            // because they are only used for a comparison vs 0
-            // See dungeon_renderer.js, render_loc.
-            if (total_x_offset < this.current_left_overlap)
-                this.current_left_overlap = total_x_offset;
-
-            if (sy < this.current_sy)
-                this.current_sy = sy;
+            const left = (ofsx || 0) + size_ox;
+            const total_x_offset = left + (fit_floor ? info.ox * 32 / info.w : info.ox);
 
             // dimensions in the source (the tilesheet)
             const w = info.ex - info.sx;
             const h = ey - sy;
-            const ratio = window.devicePixelRatio;
-            // dimensions in the target cell. To get this right at the pixel
-            // level, we need to calculate the height/width as if it is offset
-            // relative to the cell origin. Because of differences in how x/y
-            // are treated above, these may look like they're doing something
-            // different, but they shouldn't be.
-            const scaled_w = Math.floor((total_x_offset + w) * img_xscale * ratio)
-                                - Math.floor(total_x_offset * img_xscale * ratio);
-            const scaled_h = Math.floor(ey * img_yscale * ratio)
-                                - Math.floor(sy * img_yscale * ratio);
+            const dx = this.tile_dx(total_x_offset * img_scale);
+            const dy = this.tile_dy(sy * img_scale);
+            const right = fit_floor ? left + (info.ox + w) * 32 / info.w
+                                    : total_x_offset + w;
+            const scaled_w = this.tile_dx(right * img_scale) - dx;
+            const scaled_h = this.tile_dy(ey * img_scale) - dy;
 
-            this.ctx.imageSmoothingEnabled = options.get("tile_filter_scaling");
-            this.ctx.drawImage(img,
-                           info.sx, info.sy + sy - pos_sy_adjust, w, h,
-                           x + Math.floor(total_x_offset * img_xscale * ratio),
-                           y + Math.floor(sy * img_yscale * ratio),
-                           scaled_w,
-                           scaled_h);
+            if (this.grid_cell && (dx < 0 || dy < 0
+                || dx + scaled_w > this.grid_cell.width
+                || dy + scaled_h > this.grid_cell.height))
+            {
+                // Keep the painted footprint separate from mutable map data.
+                // A replacement or removal still needs the old pixels erased.
+                const cell = this.grid_cell;
+                const box = cell.overhang || (cell.overhang = {
+                    left: cell.col, right: cell.col, top: cell.row, bottom: cell.row
+                });
+                box.left = Math.min(box.left, this.grid_x.index(x + dx));
+                box.right = Math.max(box.right, this.grid_x.index(x + dx + scaled_w - 1));
+                box.top = Math.min(box.top, this.grid_y.index(y + dy));
+                box.bottom = Math.max(box.bottom, this.grid_y.index(y + dy + scaled_h - 1));
+            }
+
+            if (this.ctx.imageSmoothingEnabled !== smooth)
+                this.ctx.imageSmoothingEnabled = smooth;
+            const snap = this.grid_cell && !smooth;
+            this.ctx.drawImage(img, info.sx, info.sy + sy - pos_sy_adjust,
+                               snap ? nearest_span(w, scaled_w) : w,
+                               snap ? nearest_span(h, scaled_h) : h,
+                               x + dx, y + dy, scaled_w, scaled_h);
         },
 
         draw_dngn: function(idx, x, y, img_scale)

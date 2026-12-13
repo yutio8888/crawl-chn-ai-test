@@ -15,7 +15,8 @@ public:
     virtual ~tile_list_processor();
 
     bool process_list(const char *list_file);
-    bool write_data(bool image, bool code);
+    bool write_data(bool image, bool code, const char *manifest);
+    bool write_manifest(const string &dir, const string &page);
 protected:
     bool load_image_from_tile(tile &img, string filename);
     bool load_image(tile &img, const char *filename, bool background = false);
@@ -92,6 +93,16 @@ protected:
     lum_list m_lum;
 
     vector<string> m_depends;
+    string m_list_file;
+    int m_line;
+    struct origin
+    {
+        string list;
+        int line;
+        int weight;
+        bool corpse, rim, mirror, compose, texture, recolour;
+    };
+    vector<origin> m_origins;
 
     typedef pair<string, string> string_pair;
     typedef vector<string_pair> string_pair_list;

@@ -31,6 +31,8 @@ function ($, comm) {
     function handle_options_message(data)
     {
         options = data.options;
+        if (options.tile_sampling === undefined)
+            options.tile_sampling = "legacy";
         listeners.fire();
     }
 

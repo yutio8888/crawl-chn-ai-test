@@ -1,7 +1,6 @@
 import datetime
 import errno
 import fcntl
-import hashlib
 import logging
 import os
 import os.path
@@ -11,18 +10,17 @@ import time
 
 from tornado.escape import json_decode
 from tornado.escape import json_encode
-from tornado.escape import to_unicode
 from tornado.escape import utf8
 from tornado.escape import xhtml_escape
 from tornado.ioloop import IOLoop
 
-from webtiles import config, connection, game_data_handler, inotify, terminal, util, ws_handler
+from webtiles import config, connection, inotify, terminal, util, ws_handler
 from webtiles.config import dgl_format_str
 from webtiles.connection import WebtilesSocketConnection
-from webtiles.game_data_handler import GameDataHandler
+from webtiles.game_data_handler import GameClient
 from webtiles.inotify import DirectoryWatcher
 from webtiles.terminal import TerminalRecorder
-from webtiles.util import DynamicTemplateLoader, parse_where_data, PeriodicCallback
+from webtiles.util import parse_where_data, PeriodicCallback
 from webtiles.ws_handler import CrawlWebSocket, remove_in_lobbys, update_all_lobbys
 
 try:
@@ -97,24 +95,6 @@ def watch_socket_dirs():
             continue
         watcher.watch(socket_dir, handle_new_socket)
 
-def _static_fingerprint(static_path):
-    # type: (str) -> str
-    try:
-        entries = sorted(os.scandir(static_path), key=lambda e: e.name)
-    except OSError:
-        return ""
-    parts = []
-    for entry in entries:
-        try:
-            if not entry.is_file():
-                continue
-            st = entry.stat()
-        except OSError:
-            continue
-        parts.append("%s:%d:%d" % (entry.name, st.st_size, st.st_mtime_ns))
-    return "|".join(parts)
-
-
 class CrawlProcessHandlerBase(object):
     def __init__(self, game_params, username, logger):
         self.game_params = game_params
@@ -138,6 +118,8 @@ class CrawlProcessHandlerBase(object):
         self.process = None
         self.client_path = self.config_path("client_path")
         self.crawl_version = None
+        self.client = (GameClient.load(self.client_path, self.crawl_version)
+                       if self.client_path else None)
         self.where = {}
         self.wheretime = 0
         self.last_milestone = None
@@ -618,24 +600,8 @@ class CrawlProcessHandlerBase(object):
                                            self.username)
 
     def _send_client(self, watcher):
-        h = hashlib.sha1(utf8(os.path.abspath(self.client_path)))
-        if self.crawl_version:
-            h.update(utf8(self.crawl_version))
-        # The version is only known when the binary reports it (WEBDIR
-        # builds). Also fingerprint the static files, so rebuilt tile atlases
-        # and tileinfo scripts get a new /gamedata/<hash>/ URL and browsers
-        # cannot pair a new binary with cached tiles from an older build.
-        h.update(utf8(_static_fingerprint(
-                            os.path.join(self.client_path, "static"))))
-        v = h.hexdigest()
-        GameDataHandler.add_version(v,
-                                    os.path.join(self.client_path, "static"))
-
-        templ_path = os.path.join(self.client_path, "templates")
-        loader = DynamicTemplateLoader.get(templ_path)
-        templ = loader.load("game.html")
-        game_html = to_unicode(templ.generate(version = v))
-        watcher.send_message("game_client", version = v, content = game_html)
+        watcher.send_message("game_client", version=self.client.version,
+                             content=self.client.html)
 
     def stop(self, delay=False):
         if delay:
@@ -1195,6 +1161,7 @@ class CrawlProcessHandler(CrawlProcessHandlerBase):
                     if "version" in msgobj:
                         self.crawl_version = msgobj["version"]
                         self.logger.info("Crawl version: %s.", self.crawl_version)
+                    self.client = GameClient.load(self.client_path, self.crawl_version)
                     self.send_client_to_all()
             elif msgobj["msg"] == "flush_messages":
                 # only queue, once we know the crawl process asks for flushes

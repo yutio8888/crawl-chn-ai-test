@@ -1,6 +1,8 @@
 #include "tile_list_processor.h"
+#include "tilegen_config.h"
 
 #include <cassert>
+#include <cstdint>
 #include <cctype>
 #include <iostream>
 #include <fstream>
@@ -303,6 +305,8 @@ void tile_list_processor::maybe_mirror(tile &img)
 bool tile_list_processor::process_line(char *read_line, const char *list_file,
                                        int line)
 {
+    m_list_file = list_file;
+    m_line = line;
     eat_comments(read_line);
 
     const char *delim = " ";
@@ -1007,6 +1011,11 @@ void tile_list_processor::add_image(tile &img, const char *enumname)
     tile *new_img = new tile(img, enumname, m_parts_ctg.c_str());
     new_img->set_shrink(m_shrink);
 
+    m_origins.push_back({m_list_file, m_line, m_weight, m_corpsify,
+                         m_rim && !m_corpsify, m_mirror_horizontal,
+                         m_composing || !m_back.empty(), m_texture != nullptr,
+                         !m_palette.empty() || !m_hues.empty() || !m_lum.empty()
+                         || !m_desat.empty() || m_alpha != 0});
     m_page.m_tiles.push_back(new_img);
     m_page.m_counts.push_back(1);
 
@@ -1135,7 +1144,105 @@ void tile_list_processor::write_variations(FILE* fp,
             lcname, name);
 }
 
-bool tile_list_processor::write_data(bool image, bool code)
+static string json_string(const string &s)
+{
+    string result = "\"";
+    for (unsigned char c : s)
+    {
+        if (c < ' ')
+        {
+            char escape[7];
+            snprintf(escape, sizeof(escape), "\\u%04x", c);
+            result += escape;
+        }
+        else
+        {
+            if (c == '"' || c == '\\')
+                result += '\\';
+            result += c;
+        }
+    }
+    return result + '"';
+}
+
+// Dump every transformed logical canvas in enumeration order. The independent
+// readback check compares exact bytes, not the informational FNV-1a digests.
+bool tile_list_processor::write_manifest(const string &dir, const string &page)
+{
+    const string path = dir + "/" + page;
+    ofstream out(path + ".json");
+    ofstream raw(path + ".rgba", ios::binary);
+    if (!out || !raw)
+    {
+        fprintf(stderr, "Cannot write manifest to %s\n", dir.c_str());
+        return false;
+    }
+    out << "{\"page\":" << json_string(page)
+        << ",\"layout\":" << (TILE_GUTTER || TILE_DEDUP ? 2 : 1)
+        << ",\"gutter\":" << TILE_GUTTER << ",\"dedup\":" << TILE_DEDUP
+        << ",\"scale\":1,\"width\":" << m_page.width()
+        << ",\"height\":" << m_page.height() << ",\"inputs\":[";
+    for (size_t i = 0; i < m_depends.size(); ++i)
+        out << (i ? "," : "") << json_string(m_depends[i]);
+    out << "],\"tiles\":[\n";
+    for (size_t i = 0; i < m_page.m_tiles.size(); ++i)
+    {
+        auto &img = *m_page.m_tiles[i];
+        const auto &layers = img.layers();
+        const auto layer_name = [](const string &name) {
+            return name.empty() ? "null" : json_string(name);
+        };
+        const origin &o = m_origins[i];
+        const int *ofs = &m_page.m_offsets[i*4];
+        const int *rect = &m_page.m_texcoords[i*4];
+        uint64_t hash = 14695981039346656037ULL;
+        for (int y = 0; y < img.height(); ++y)
+            for (int x = 0; x < img.width(); ++x)
+            {
+                const auto &pixel = img.get_pixel(x, y);
+                for (int c = 0; c < 4; ++c)
+                {
+                    const unsigned char value = pixel.a ? pixel[c] : 0;
+                    raw.put(value);
+                    hash = (hash ^ value) * 1099511628211ULL;
+                }
+            }
+        out << (i ? ",\n" : "") << "{\"names\":[";
+        for (int j = 0; j < img.enumcount(); ++j)
+            out << (j ? "," : "") << json_string(img.enumname(j));
+        out << "],\"base\":" << m_page.m_base_tiles[i]
+            << ",\"category\":" << json_string(img.parts_ctg())
+            << ",\"count\":" << m_page.m_counts[i]
+            << ",\"weight\":" << o.weight
+            << ",\"list\":" << json_string(o.list) << ",\"line\":" << o.line
+            << ",\"source\":"
+            << (layers.empty() ? "null" : layer_name(layers.back()))
+            << ",\"background\":"
+            << (layers.size() > 1 ? layer_name(layers.front()) : "null")
+            << ",\"layers\":[";
+        for (size_t j = 0; j < layers.size(); ++j)
+            out << (j ? "," : "") << layer_name(layers[j]);
+        out << "],\"textures\":[";
+        const auto &textures = img.textures();
+        for (size_t j = 0; j < textures.size(); ++j)
+            out << (j ? "," : "") << layer_name(textures[j]);
+        out << "],\"options\":{\"corpse\":" << o.corpse << ",\"rim\":" << o.rim
+            << ",\"mirror\":" << o.mirror << ",\"compose\":" << o.compose
+            << ",\"texture\":" << o.texture << ",\"recolour\":" << o.recolour
+            << ",\"shrink\":" << img.shrink() << "}"
+            << ",\"size\":[" << ofs[2] << "," << ofs[3]
+            << "],\"offset\":[" << ofs[0] << "," << ofs[1]
+            << "],\"rect\":[" << rect[0] << "," << rect[1]
+            << "," << rect[2] << "," << rect[3]
+            << "],\"hash\":\"" << hex << hash << dec << "\"}";
+    }
+    out << "\n]}\n";
+    out.close();
+    raw.close();
+    return out.good() && raw.good();
+}
+
+bool tile_list_processor::write_data(bool image, bool code, const char *manifest)
 {
     if (m_name == "")
     {
@@ -1194,6 +1301,9 @@ bool tile_list_processor::write_data(bool image, bool code)
             }
         }
     }
+
+    if (manifest && m_abstract.empty() && !write_manifest(manifest, lcname))
+        return false;
 
     if (!code)
         return true;

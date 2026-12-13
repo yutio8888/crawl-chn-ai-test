@@ -8,3 +8,6 @@ banned_players.txt
 webtiles/version.txt
 Pipfile
 Pipfile.lock
+
+game_data/static/*.webp
+game_data/static/tile-webp.json

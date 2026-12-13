@@ -160,6 +160,34 @@ function () {
         element.style.height = h + 'px';
     }
 
+    // One transform for both whole cells and fractional (sprite) positions.
+    // Negative indices are intentional for overhangs and minimap world coords.
+    function grid_axis(pixels, count)
+    {
+        return {
+            edge: i => Math.floor(i * pixels / count),
+            // Last i with floor(i * pixels / count) <= p.
+            index: p => Math.ceil((Math.floor(p) + 1) * count / pixels) - 1,
+            fractional: pixels % count !== 0
+        };
+    }
+
+    function canvas_point(canvas, event)
+    {
+        const rect = canvas.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        if (!(x >= 0 && x < rect.width && y >= 0 && y < rect.height)
+            || !canvas.width || !canvas.height)
+            return null;
+
+        // Undo roundoff from fractional CSS offsets at exact device edges.
+        return {
+            x: Math.min(canvas.width - 1, Math.floor(x * canvas.width / rect.width + 1e-9)),
+            y: Math.min(canvas.height - 1, Math.floor(y * canvas.height / rect.height + 1e-9))
+        };
+    }
+
     function make_key(x, y) {
         // Zig-zag encode X and Y.
         x = (x << 1) ^ (x >> 31);
@@ -187,6 +215,8 @@ function () {
         formatted_string_to_html: formatted_string_to_html,
         terminal_cell_html: terminal_cell_html,
         init_canvas: init_canvas,
+        grid_axis: grid_axis,
+        canvas_point: canvas_point,
         make_key: make_key
     };
 });

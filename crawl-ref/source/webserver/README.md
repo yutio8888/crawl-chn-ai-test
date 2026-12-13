@@ -44,6 +44,22 @@ servers, you should also use `USE_DGAMELAUNCH=y`; this disables some things
 like Wizmode (except to admin users), and enables the milestone and player
 location display in the lobby.
 
+### Versioned game assets
+
+Publish the binary and its matching `game_data` as a complete release. Build
+in a fresh location and switch releases atomically. Keep the previous release
+for rollback and for restarting servers with old games. Each game pins a
+content-addressed snapshot of the templates and static files in server memory.
+Concurrent games with the same release share a snapshot. Refreshing an
+existing game still uses that snapshot. Start a new game to test changed
+files. Set `game_data_no_cache = False` for long-lived browser caching.
+
+To try smaller downloads, use `make WEBTILES=y TILE_WEBP=y` with Pillow and
+libwebp available to the build Python. The build checks decoded RGBA bytes
+and selects WebP only for pages saving at least 5%. Browser load, size or
+decode failures retry the same release's PNG. Omit `TILE_WEBP` to build the
+PNG-only release. The server needs no additional image libraries.
+
 ## Running the server for testing purposes
 
 One way to install the prerequisites cleanly is to use a virtual environment.

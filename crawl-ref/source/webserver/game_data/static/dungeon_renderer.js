@@ -59,6 +59,7 @@ function ($, comm, cr, map_knowledge, options, dngn, util, view_data, enums,
     {
         cr.DungeonCellRenderer.call(this);
 
+        this.overhangs = new Map();
         this.cols = 0;
         this.rows = 0;
 
@@ -77,9 +78,7 @@ function ($, comm, cr, map_knowledge, options, dngn, util, view_data, enums,
             $(element)
                 .off("update_cells mousemove mouseleave mousedown")
                 .on("update_cells", function (ev, cells) {
-                    $.each(cells, function (i, loc) {
-                        renderer.render_loc(loc.x, loc.y);
-                    });
+                    renderer.render_batch(cells);
                 })
                 .on("mousemove mouseleave mousedown", function (ev) {
                     renderer.handle_mouse(ev);
@@ -104,12 +103,12 @@ function ($, comm, cr, map_knowledge, options, dngn, util, view_data, enums,
             }
             else
             {
-                // convert logical mouse coordinates to device coordinates
-                let scaled = this.scaled_size(ev.clientX, ev.clientY);
-                let cell_size = this.scaled_size();
-                var loc = {
-                    x: Math.floor(scaled.width / cell_size.width) + this.view.x,
-                    y: Math.floor(scaled.height / cell_size.height) + this.view.y
+                const point = util.canvas_point(this.element, ev);
+                if (!point || !this.cols || !this.rows)
+                    return;
+                const loc = {
+                    x: this.grid_x.index(point.x) + this.view.x,
+                    y: this.grid_y.index(point.y) + this.view.y
                 };
 
                 view_data.place_cursor(enums.CURSOR_MOUSE, loc);
@@ -154,18 +153,28 @@ function ($, comm, cr, map_knowledge, options, dngn, util, view_data, enums,
 
         set_size: function (c, r)
         {
-            if ((this.cols == c) && (this.rows == r) &&
-                (this.element.width == c * this.cell_width) &&
-                (this.element.height == r * this.cell_height))
+            const width = c * this.cell_width;
+            const height = r * this.cell_height;
+            const ratio = window.devicePixelRatio;
+            const mode = options.get("tile_display_mode");
+            if (this.cols === c && this.rows === r && this.ratio === ratio
+                && this.mode === mode
+                && this.element.width === Math.floor(width * ratio)
+                && this.element.height === Math.floor(height * ratio)
+                && this.element.style.width === width + "px"
+                && this.element.style.height === height + "px")
                 return;
 
+            this.ratio = ratio;
+            this.mode = mode;
+            this.overhangs.clear();
             this.cols = c;
             this.rows = r;
             this.view.x = this.view_center.x - Math.floor(c / 2);
             this.view.y = this.view_center.y - Math.floor(r / 2);
-            util.init_canvas(this.element,
-                             c * this.cell_width,
-                             r * this.cell_height);
+            util.init_canvas(this.element, width, height);
+            this.grid_x = util.grid_axis(this.element.width, c);
+            this.grid_y = util.grid_axis(this.element.height, r);
             this.init(this.element);
             this.clear(); // clear the canvas and override default alpha fill
         },
@@ -187,9 +196,8 @@ function ($, comm, cr, map_knowledge, options, dngn, util, view_data, enums,
         // use the visible grid (with 0,0 in the upper left of the screen)
         canvas_coords: function(cx, cy, cw, ch, screen_grid)
         {
-            let scaled_cell = this.scaled_size();
-            cw = cw || 1;
-            ch = ch || 1;
+            if (cw === undefined) cw = 1;
+            if (ch === undefined) ch = 1;
             cx = cx || 0;
             cy = cy || 0;
             if (!screen_grid)
@@ -197,11 +205,12 @@ function ($, comm, cr, map_knowledge, options, dngn, util, view_data, enums,
                 cx -= this.view.x;
                 cy -= this.view.y;
             }
+            const x = this.grid_x.edge(cx);
+            const y = this.grid_y.edge(cy);
             return {
-                x: cx * scaled_cell.width,
-                y: cy * scaled_cell.height,
-                width: cw * scaled_cell.width,
-                height: ch * scaled_cell.height
+                col: cx, row: cy, x: x, y: y,
+                width: this.grid_x.edge(cx + cw) - x,
+                height: this.grid_y.edge(cy + ch) - y
             };
         },
 
@@ -210,6 +219,24 @@ function ($, comm, cr, map_knowledge, options, dngn, util, view_data, enums,
         {
             if ((x == 0) && (y == 0))
                 return;
+
+            if (!this.cols || !this.rows)
+                return;
+
+            // A translated bitmap may have the same total width but a
+            // different sequence of cell widths. Repaint in overlap order.
+            // The old bitmap also lacks clipped heads and weapons and may
+            // contain fragments of sprites leaving the bottom/right edge.
+            // Use what was painted, even if a map update removed the sprite.
+            if ((y && this.overhangs.size) || (x && this.grid_x.fractional)
+                || (y && this.grid_y.fractional))
+            {
+                this.overhangs.clear();
+                for (let row = 0; row < this.rows; ++row)
+                    for (let col = 0; col < this.cols; ++col)
+                        this.render_grid_cell(col + this.view.x, row + this.view.y);
+                return;
+            }
 
             if (x > this.cols) x = this.cols;
             if (x < -this.cols) x = -this.cols;
@@ -256,22 +283,53 @@ function ($, comm, cr, map_knowledge, options, dngn, util, view_data, enums,
                     dest.x, dest.y, dest.width, dest.height);
             }
 
-            // Render cells that came into view
-            for (var cy = 0; cy < dy; cy++)
-                for (var cx = 0; cx < this.cols; cx++)
-                    this.render_grid_cell(cx + this.view.x, cy + this.view.y);
-
-            for (var cy = dy; cy < this.rows - sy; cy++)
+            // Collect the complement of the copied rectangle in paint order.
+            // On diagonal moves the new rows own the corners. Inspect every
+            // incoming doll before drawing anything over the retained pixels.
+            const exposed = [];
+            const sideStart = x > 0 ? cw : 0;
+            const sideEnd = x > 0 ? this.cols : dx;
+            let overlaps = this.overhangs.size > 0;
+            for (let row = 0; row < this.rows; ++row)
             {
-                for (var cx = 0; cx < dx; cx++)
-                    this.render_grid_cell(cx + this.view.x, cy + this.view.y);
-                for (var cx = this.cols - sx; cx < this.cols; cx++)
-                    this.render_grid_cell(cx + this.view.x, cy + this.view.y);
+                const wholeRow = row < dy || row >= dy + ch;
+                const start = wholeRow ? 0 : sideStart;
+                const end = wholeRow ? this.cols : sideEnd;
+                for (let col = start; col < end; ++col)
+                {
+                    const cx = this.view.x + col, cy = this.view.y + row;
+                    const cell = map_knowledge.get(cx, cy);
+                    exposed.push({x: cx, y: cy, cell});
+                    if (cell.t && (cell.t.doll || cell.t.mcache))
+                        overlaps = true;
+                }
             }
 
-            for (var cy = this.rows - sy; cy < this.rows; cy++)
-                for (var cx = 0; cx < this.cols; cx++)
-                    this.render_grid_cell(cx + this.view.x, cy + this.view.y);
+            // Plain strips are already in paint order, with no neighbours
+            // to restore. Avoid building a graph or looking cells up twice.
+            if (!overlaps)
+            {
+                for (const loc of exposed)
+                    this.render_grid_cell(loc.x, loc.y, loc.cell);
+                return;
+            }
+
+            // Only horizontal copies can retain old overhangs (see above).
+            for (const [key, box] of this.overhangs)
+            {
+                box.left -= x;
+                box.right -= x;
+                box.col -= x;
+                if (box.col < 0 || box.col >= this.cols)
+                {
+                    // A departing owner may leave a fragment in the copy.
+                    this.overhangs.delete(key);
+                    for (let j = box.top; j <= box.bottom; ++j)
+                        for (let i = box.left; i <= box.right; ++i)
+                            exposed.push({x: this.view.x + i, y: this.view.y + j});
+                }
+            }
+            this.render_batch(exposed);
         },
 
         fit_to: function(width, height, min_diameter)
@@ -309,8 +367,8 @@ function ($, comm, cr, map_knowledge, options, dngn, util, view_data, enums,
             else
                 this.set_cell_size(cell_size.w, cell_size.h);
 
-            var view_width = Math.floor(width / this.cell_width);
-            var view_height = Math.floor(height / this.cell_height);
+            var view_width = Math.max(1, Math.floor(width / this.cell_width));
+            var view_height = Math.max(1, Math.floor(height / this.cell_height));
             this.set_size(view_width, view_height);
         },
 
@@ -328,46 +386,83 @@ function ($, comm, cr, map_knowledge, options, dngn, util, view_data, enums,
             map_cell = map_cell || map_knowledge.get(cx, cy);
             cell = cell || map_cell.t;
             let scaled = this.canvas_coords(cx, cy);
-            this.render_cell(cx, cy, scaled.x, scaled.y, map_cell, cell);
-        },
-
-        // render a cell on the map grid, recursing as necessary based on
-        // overlaps with adjacent cells below/right
-        render_loc: function(cx, cy, map_cell)
-        {
-            this.render_grid_cell(cx, cy, map_cell);
-
-            // Redraw the cell below if it overlapped
-            if (this.in_view(cx, cy + 1))
+            this.grid_cell = scaled;
+            try
             {
-                let cell_below = map_knowledge.get(cx, cy + 1);
-                if (cell_below.t && cell_below.t.sy && (cell_below.t.sy < 0))
-                    this.render_loc(cx, cy + 1, cell_below);
-            }
-            // Redraw the cell to the right if it overlapped
-            if (this.in_view(cx + 1, cy))
-            {
-                let cell_right = map_knowledge.get(cx + 1, cy);
-                if (cell_right.t && cell_right.t.left_overlap
-                    && (cell_right.t.left_overlap < 0))
+                this.render_cell(cx, cy, scaled.x, scaled.y, map_cell, cell);
+                if (scaled.overhang)
                 {
-                    this.render_loc(cx + 1, cy, cell_right);
+                    scaled.overhang.col = scaled.col;
+                    this.overhangs.set(util.make_key(cx, cy), scaled.overhang);
                 }
+                else if (this.overhangs.size)
+                    this.overhangs.delete(util.make_key(cx, cy));
             }
-            // And the cell to the bottom-right if both overlapped
-            if (this.in_view(cx + 1, cy + 1))
+            finally
             {
-                let cell_diag = map_knowledge.get(cx + 1, cy + 1);
-                if (cell_diag.t && cell_diag.t.sy && (cell_diag.t.sy < 0)
-                    && cell_diag.t.left_overlap && (cell_diag.t.left_overlap < 0))
-                {
-                    this.render_loc(cx + 1, cy + 1, cell_diag);
-                }
+                this.grid_cell = null;
             }
         },
 
-        animate: function ()
+        render_loc: function(x, y)
         {
+            this.render_batch([{x, y}]);
+        },
+
+        // Redrawing either end of an overlap requires rebuilding both the
+        // underlying pixels and the sprite. Follow chains in both directions,
+        // then paint each cell once in the same order as a complete frame.
+        render_batch: function(locations)
+        {
+            const dirty = new Set();
+            const add = (x, y) => {
+                if (this.in_view(x, y))
+                    dirty.add((y - this.view.y) * this.cols + x - this.view.x);
+            };
+            for (const {x, y} of locations)
+            {
+                if (!this.in_view(x, y))
+                    continue;
+                add(x, y);
+                // A newly arrived doll/weapon has no previous footprint.
+                const t = map_knowledge.get(x, y).t;
+                if (t && (t.doll || t.mcache))
+                    for (let j = y - 1; j <= y + 1; ++j)
+                        for (let i = x - 1; i <= x + 1; ++i)
+                            add(i, j);
+            }
+            if (!dirty.size)
+                return;
+
+            const links = new Map();
+            for (const box of this.overhangs.values())
+            {
+                const group = [];
+                for (let y = Math.max(0, box.top); y <= Math.min(this.rows - 1, box.bottom); ++y)
+                    for (let x = Math.max(0, box.left); x <= Math.min(this.cols - 1, box.right); ++x)
+                    {
+                        const index = y * this.cols + x;
+                        group.push(index);
+                        if (!links.has(index))
+                            links.set(index, []);
+                        links.get(index).push(group);
+                    }
+            }
+            // Set iteration visits newly added neighbours as well.
+            for (const index of dirty)
+                if (links.has(index))
+                    for (const group of links.get(index))
+                        for (const neighbour of group)
+                            dirty.add(neighbour);
+
+            for (const index of Array.from(dirty).sort((a, b) => a - b))
+                this.render_grid_cell(this.view.x + index % this.cols,
+                                      this.view.y + Math.floor(index / this.cols));
+        },
+
+        animate: function (locations = [])
+        {
+            const frame = locations.slice();
             global_anim_counter++;
             if (global_anim_counter >= 65536) global_anim_counter = 0;
 
@@ -379,9 +474,10 @@ function ($, comm, cr, map_knowledge, options, dngn, util, view_data, enums,
                 if (map_knowledge.visible(map_cell) && cell_is_animated(cell))
                 {
                     animate_cell(cell);
-                    this.render_grid_cell(cx, cy, map_cell, cell);
+                    frame.push({x: cx, y: cy});
                 }
             }
+            this.render_batch(frame);
         },
 
         // This is mostly here so that it can inherit cell size

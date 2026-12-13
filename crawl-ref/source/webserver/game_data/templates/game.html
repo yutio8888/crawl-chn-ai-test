@@ -1,16 +1,59 @@
 <script>
+(function () {
   require.config({
     paths: { "game-{{ version }}": "/gamedata/{{ version }}" },
   });
-  require(["jquery", "client"], function ($, client) {
-    client.inhibit_messages();
-    window.game_loading = true;
-    require(["game-{{ version }}/game"], function (game) {
+
+  // The lobby disables RequireJS timeouts. Bound each module group here,
+  // including the bootstrap needed to run the image loader.
+  const batch = new AbortController();
+  function modules(names) {
+    var timer, cancel;
+    return new Promise(function (resolve, reject) {
+      cancel = function () { reject(new Error("Module load cancelled")); };
+      batch.signal.addEventListener("abort", cancel);
+      timer = setTimeout(function () {
+        reject(new Error("Module timeout: " + names.join(", ")));
+      }, 30000);
+      require(names, function () {
+        resolve(arguments);
+      }, reject);
+    }).finally(function () {
+      batch.signal.removeEventListener("abort", cancel);
+      clearTimeout(timer);
+    });
+  }
+
+  function failed(error) {
+    batch.abort();
+    console.error(error);
+    var loader = document.getElementById("loader_text");
+    var retry = document.createElement("button");
+    retry.type = "button";
+    retry.textContent = "↻";
+    retry.onclick = function () { window.location.reload(); };
+    loader.textContent = "";
+    loader.appendChild(retry);
+    loader.style.display = "inline";
+  }
+
+  modules(["jquery", "client"]).then(function (bootstrap) {
+    var $ = bootstrap[0], client = bootstrap[1];
+    // Older lobby clients also wait for this flag before releasing their barrier.
+    if (!client.atlas_loader) {
+      client.inhibit_messages();
+      window.game_loading = true;
+    }
+    var atlases = modules(["game-{{ version }}/atlas_loader"]).then(function (loaded) {
+      return loaded[0](document.querySelectorAll("#game img[data-png]"), batch);
+    });
+    return Promise.all([atlases, modules(["game-{{ version }}/game"])]).then(function () {
       $(document).trigger("game_preinit");
       $(document).trigger("game_init");
       client.uninhibit_messages();
     });
-  });
+  }).catch(failed);
+})();
 </script>
 <link
   rel="stylesheet"
@@ -480,11 +523,10 @@
 
 <!-- Tile images -->
 <div style="display: none">
-  <img id="floor" src="/gamedata/{{ version }}/floor.png" />
-  <img id="wall" src="/gamedata/{{ version }}/wall.png" />
-  <img id="feat" src="/gamedata/{{ version }}/feat.png" />
-  <img id="main" src="/gamedata/{{ version }}/main.png" />
-  <img id="player" src="/gamedata/{{ version }}/player.png" />
-  <img id="icons" src="/gamedata/{{ version }}/icons.png" />
-  <img id="gui" src="/gamedata/{{ version }}/gui.png" />
+  {% for page in ("floor", "wall", "feat", "main", "player", "icons", "gui") %}
+  {% set width, height, webp = globals().get("atlas_sources", {}).get(page, (0, 0, False)) %}
+  <img id="{{ page }}" data-png="/gamedata/{{ version }}/{{ page }}.png"
+       data-width="{{ width }}" data-height="{{ height }}"
+       {% if webp %}data-webp="/gamedata/{{ version }}/{{ page }}.webp"{% end %} />
+  {% end %}
 </div>

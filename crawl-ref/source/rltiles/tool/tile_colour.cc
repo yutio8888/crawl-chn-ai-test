@@ -1,4 +1,5 @@
 #include "tile_colour.h"
+#include "tilegen_config.h"
 #include <cassert>
 #include <vector>
 #include <stdlib.h>
@@ -265,6 +266,13 @@ bool write_png(const char *filename, tile_colour *pixels,
     }
 
     png_init_io(png_ptr, fp);
+    if (TILE_PNG_OPT)
+    {
+        // Repeated palette colours and transparent pixels compress better
+        // as exact byte sequences than as row-dependent differences.
+        png_set_filter(png_ptr, PNG_FILTER_TYPE_BASE, PNG_FILTER_NONE);
+        png_set_compression_level(png_ptr, 9);
+    }
 
     int bit_depth        = 8;
     int colour_type      = PNG_COLOR_TYPE_RGB_ALPHA;
@@ -283,7 +291,10 @@ bool write_png(const char *filename, tile_colour *pixels,
 
     int png_transforms = PNG_TRANSFORM_IDENTITY;
     png_write_png(png_ptr, info_ptr, png_transforms, nullptr);
-    png_write_end(png_ptr, info_ptr);
+    // png_write_png already emits IEND. Preserve legacy output byte-for-byte
+    // when compression is disabled.
+    if (!TILE_PNG_OPT)
+        png_write_end(png_ptr, info_ptr);
     png_destroy_write_struct(&png_ptr, &info_ptr);
 
     free(row_pointers);

@@ -33,6 +33,8 @@ tile::~tile()
 
 void tile::unload()
 {
+    m_layers.clear();
+    m_textures.clear();
     delete[] m_pixels;
     m_pixels = nullptr;
     m_width  = m_height = 0;
@@ -94,6 +96,8 @@ void tile::set_shrink(bool new_shrink)
 
 void tile::resize(int new_width, int new_height)
 {
+    m_layers = {""};
+    m_textures.clear();
     delete[] m_pixels;
     m_width  = new_width;
     m_height = new_height;
@@ -195,6 +199,8 @@ void tile::corpsify(int corpse_width, int corpse_height,
     tile orig(*this);
 
     resize(corpse_width, corpse_height);
+    m_layers = orig.m_layers;
+    m_textures = orig.m_textures;
     fill(tile_colour::transparent);
 
     // Track which pixels have been written to with valid image data
@@ -311,6 +317,8 @@ void tile::copy(const tile &img)
     m_width    = img.m_width;
     m_height   = img.m_height;
     m_filename = img.m_filename;
+    m_layers   = img.m_layers;
+    m_textures = img.m_textures;
     m_pixels   = new tile_colour[m_width * m_height];
     m_shrink   = img.m_shrink;
     memcpy(m_pixels, img.m_pixels, m_width * m_height * sizeof(tile_colour));
@@ -354,6 +362,9 @@ bool tile::compose(const tile &img)
     }
 #endif
 
+    m_layers.insert(m_layers.end(), img.m_layers.begin(), img.m_layers.end());
+    m_textures.insert(m_textures.end(), img.m_textures.begin(),
+                      img.m_textures.end());
     return true;
 }
 
@@ -389,6 +400,10 @@ bool tile::texture(const tile &img)
         // alpha is unchanged
     }
 
+    // Texture inputs replace RGB, not another source-over layer.
+    m_textures.insert(m_textures.end(), img.m_layers.begin(), img.m_layers.end());
+    m_textures.insert(m_textures.end(), img.m_textures.begin(),
+                      img.m_textures.end());
     return true;
 }
 
@@ -518,6 +533,7 @@ bool tile::load(const string &new_filename)
     m_pixels = new tile_colour[1];
 #endif
 
+    m_layers = {new_filename};
     return true;
 }
 
@@ -552,59 +568,30 @@ tile_colour &tile::get_pixel(int x, int y)
 
 void tile::get_bounding_box(int &x0, int &y0, int &w, int &h)
 {
+    // Scan the whole canvas, including both far edges. In particular a
+    // single opaque pixel can set two different extrema at once.
+    x0 = y0 = w = h = 0;
     if (!valid())
-    {
-        x0 = y0 = w = h = 0;
         return;
-    }
 
-    x0 = y0 = 0;
-    int x1 = m_width - 1;
-    int y1 = m_height - 1;
-    while (x0 <= x1)
+    int left = m_width, top = m_height;
+    int right = 0, bottom = 0;
+    for (int y = 0; y < m_height; ++y)
+        for (int x = 0; x < m_width; ++x)
+        {
+            if (!get_pixel(x, y).a)
+                continue;
+            left = min(left, x);
+            top = min(top, y);
+            right = max(right, x + 1);
+            bottom = max(bottom, y + 1);
+        }
+
+    if (right)
     {
-        bool found = false;
-        for (int y = y0; !found && y < y1; y++)
-            found |= (get_pixel(x0, y).a > 0);
-
-        if (found)
-            break;
-        x0++;
+        x0 = left;
+        y0 = top;
+        w = right - left;
+        h = bottom - top;
     }
-
-    while (x0 <= x1)
-    {
-        bool found = false;
-        for (int y = y0; !found && y < y1; y++)
-            found |= (get_pixel(x1, y).a > 0);
-
-        if (found)
-            break;
-        x1--;
-    }
-
-    while (y0 <= y1)
-    {
-        bool found = false;
-        for (int x = x0; !found && x < x1; x++)
-            found |= (get_pixel(x, y0).a > 0);
-
-        if (found)
-            break;
-        y0++;
-    }
-
-    while (y0 <= y1)
-    {
-        bool found = false;
-        for (int x = x0; !found && x < x1; x++)
-            found |= (get_pixel(x, y1).a > 0);
-
-        if (found)
-            break;
-        y1--;
-    }
-
-    w = x1 - x0 + 1;
-    h = y1 - y0 + 1;
 }

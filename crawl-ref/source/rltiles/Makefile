@@ -41,6 +41,14 @@ ifdef TILES
   CFLAGS += -DUSE_TILE
 endif
 
+# Keep layout identical in the -i, -c and -m passes. .cflags triggers
+# regeneration when switching in either direction, including rollback.
+TILE_GUTTER ?= 0
+TILE_DEDUP ?= 0
+TILE_PNG_OPT ?= 0
+CFLAGS += -DTILE_GUTTER=$(TILE_GUTTER) -DTILE_DEDUP=$(TILE_DEDUP) \
+          -DTILE_PNG_OPT=$(TILE_PNG_OPT)
+
 ifdef DEBUG
 CFLAGS += -O0 -DDEBUG -ggdb
 endif
@@ -95,6 +103,23 @@ OBJECTS := $(BASE_OBJECTS:%=$(TOOLDIR)/%)
 all: $(TILEGEN) $(HEADERS) $(SOURCE) $(JAVASCRIPT)
 ifdef TILES
 all: $(IMAGES)
+
+# Also exercise the direct build used by IDE projects, without the layout
+# definitions in CFLAGS. Run with make TILES=y check-tilegen.
+.PHONY: check-tilegen
+check-tilegen: $(TILEGEN)
+	$(HOSTCXX) $(STDFLAG) $(PNG_INCLUDE) -DUSE_TILE -fsyntax-only $(OBJECTS:.o=.cc)
+	python3 $(TOOLDIR)/test_tilegen.py
+
+# Optional audit artifacts, outside of the runtime distribution. Re-run the
+# parser even on a warm build so deleted manifests are always regenerated.
+ifdef TILE_MANIFEST
+MANIFESTS := $(INPUTS:%=manifest-%)
+.PHONY: $(MANIFESTS)
+all: $(MANIFESTS)
+$(MANIFESTS): manifest-%: dc-%.txt $(TILEGEN)
+	$(QUIET_GEN)$(TILEGEN) -m "$(TILE_MANIFEST)" $<
+endif
 endif
 
 %.png: dc-%.txt $(TILEGEN)

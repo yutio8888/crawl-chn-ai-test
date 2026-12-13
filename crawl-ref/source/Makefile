@@ -1434,11 +1434,23 @@ webserver/webtiles/version.txt: .ver
 webserver/game_data/static/%.js: $(RLTILES)/%.js
 	$(QUIET_COPY)$(COPY) $< webserver/game_data/static/
 
+WEB_TILE_DIR := webserver/game_data/static
+WEB_TILE_EXTRAS := $(TILEIMAGEFILES:%=$(WEB_TILE_DIR)/%.webp) $(WEB_TILE_DIR)/tile-webp.json
+
 clean-webserver:
-	$(RM) $(STATICFILES) webserver/*.pyc
+	$(RM) $(STATICFILES) $(WEB_TILE_EXTRAS) webserver/*.pyc
 
 ifdef WEBTILES
+ifeq ($(TILE_WEBP),y)
+$(WEB_TILE_DIR)/tile-webp.json: util/tile-webp.py $(TILEIMAGEFILES:%=$(WEB_TILE_DIR)/%.png)
+	$(QUIET_PYTHON)$(PYTHON) $< $(WEB_TILE_DIR) $(TILEIMAGEFILES)
+STATICFILES += $(WEB_TILE_DIR)/tile-webp.json
+else
+webserver:
+	@$(RM) $(WEB_TILE_EXTRAS)
+endif
 webserver: $(STATICFILES)
+install-data: webserver
 else
 webserver:
 endif
@@ -1723,6 +1735,7 @@ ifdef ANDROID
 endif
 ifdef WEBTILES
 	mkdir -p $(webdir_fp)
+	$(RM) $(WEB_TILE_EXTRAS:$(WEB_TILE_DIR)/%=$(webdir_fp)/static/%)
 	$(COPY_R) webserver/game_data/* $(webdir_fp)/
 endif
 ifneq ($(savedir_fp),)

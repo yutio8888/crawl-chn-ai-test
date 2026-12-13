@@ -13,6 +13,8 @@ public:
     tile_page();
     virtual ~tile_page();
 
+    int width() const { return m_width; }
+    int height() const { return m_height; }
     bool place_images();
     bool write_image(const char *filename);
 
@@ -29,6 +31,7 @@ public:
     vector<unsigned int> m_base_tiles;
 
 protected:
+    bool pack_images();
     int m_width;
     int m_height;
 };

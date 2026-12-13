@@ -2114,6 +2114,12 @@ tile_min_stat_width_characters = 42
 tile_sidebar_pixels = 32
         本地贴图版侧栏视图中图块的宽度和高度，单位为（逻辑）像素。
 
+tile_sampling = legacy
+        设为 pixel 时，本地贴图版和 WebTiles 会使用最近邻采样缩放图块，
+        使图像边缘更清晰。此设置会覆盖 tile_filter_scaling 的设置，本地
+        贴图版还会禁用整张图集的多级渐远纹理（mipmap）。地图缩小时，
+        锯齿可能更明显。更改此选项后请重启客户端。
+
 tile_filter_scaling = false
         与 tile_cell_pixels 或 tile_sidebar_pixels 配合使用。设为 true 时会
         对纹理进行过滤，使图像更平滑，但也更模糊。
