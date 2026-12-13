@@ -13,6 +13,27 @@ TOOL = Path(__file__).resolve().parent
 
 
 class TilegenTest(unittest.TestCase):
+    def test_manifest_layers(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ("body", "wing", "blood", "mud"):
+                Image.new("RGBA", (32, 32), (40, 60, 80, 128)).save(root / f"{name}.png")
+            (root / "dc-test.txt").write_text(
+                "%name test\nbody BODY\n%back blood mud\n%corpse 1\n"
+                "body CORPSE\n%start\n%compose wing\n%compose enum:BODY\n"
+                "%finish WINGED\n%corpse 0\n%back none\n%repeat WINGED COPY\n"
+                "%start\n%blank 32 32\n%finish BLANK\n"
+            )
+            subprocess.run([TOOL / "tilegen.elf", "-m", ".", "dc-test.txt"],
+                           cwd=root, check=True)
+            tiles = json.loads((root / "test.json").read_text())["tiles"]
+            self.assertEqual([t["source"] for t in tiles], ["body.png"] * 4 + [None])
+            self.assertEqual([t["background"] for t in tiles],
+                             [None, "mud.png", "blood.png", "blood.png", None])
+            self.assertEqual(tiles[2]["layers"], ["blood.png", "wing.png", "body.png"])
+            self.assertEqual(tiles[3]["layers"], tiles[2]["layers"])
+            self.assertEqual(tiles[4]["layers"], [None])
+
     def test_shrink(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

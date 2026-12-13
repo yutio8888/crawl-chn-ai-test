@@ -1188,6 +1188,10 @@ bool tile_list_processor::write_manifest(const string &dir, const string &page)
     for (size_t i = 0; i < m_page.m_tiles.size(); ++i)
     {
         auto &img = *m_page.m_tiles[i];
+        const auto &layers = img.layers();
+        const auto layer_name = [](const string &name) {
+            return name.empty() ? "null" : json_string(name);
+        };
         const origin &o = m_origins[i];
         const int *ofs = &m_page.m_offsets[i*4];
         const int *rect = &m_page.m_texcoords[i*4];
@@ -1211,8 +1215,14 @@ bool tile_list_processor::write_manifest(const string &dir, const string &page)
             << ",\"count\":" << m_page.m_counts[i]
             << ",\"weight\":" << o.weight
             << ",\"list\":" << json_string(o.list) << ",\"line\":" << o.line
-            << ",\"source\":" << json_string(img.filename())
-            << ",\"options\":{\"corpse\":" << o.corpse << ",\"rim\":" << o.rim
+            << ",\"source\":"
+            << (layers.empty() ? "null" : layer_name(layers.back()))
+            << ",\"background\":"
+            << (layers.size() > 1 ? layer_name(layers.front()) : "null")
+            << ",\"layers\":[";
+        for (size_t j = 0; j < layers.size(); ++j)
+            out << (j ? "," : "") << layer_name(layers[j]);
+        out << "],\"options\":{\"corpse\":" << o.corpse << ",\"rim\":" << o.rim
             << ",\"mirror\":" << o.mirror << ",\"compose\":" << o.compose
             << ",\"texture\":" << o.texture << ",\"recolour\":" << o.recolour
             << ",\"shrink\":" << img.shrink() << "}"

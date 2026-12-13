@@ -33,6 +33,7 @@ tile::~tile()
 
 void tile::unload()
 {
+    m_layers.clear();
     delete[] m_pixels;
     m_pixels = nullptr;
     m_width  = m_height = 0;
@@ -94,6 +95,7 @@ void tile::set_shrink(bool new_shrink)
 
 void tile::resize(int new_width, int new_height)
 {
+    m_layers = {""};
     delete[] m_pixels;
     m_width  = new_width;
     m_height = new_height;
@@ -195,6 +197,7 @@ void tile::corpsify(int corpse_width, int corpse_height,
     tile orig(*this);
 
     resize(corpse_width, corpse_height);
+    m_layers = orig.m_layers;
     fill(tile_colour::transparent);
 
     // Track which pixels have been written to with valid image data
@@ -311,6 +314,7 @@ void tile::copy(const tile &img)
     m_width    = img.m_width;
     m_height   = img.m_height;
     m_filename = img.m_filename;
+    m_layers   = img.m_layers;
     m_pixels   = new tile_colour[m_width * m_height];
     m_shrink   = img.m_shrink;
     memcpy(m_pixels, img.m_pixels, m_width * m_height * sizeof(tile_colour));
@@ -354,6 +358,7 @@ bool tile::compose(const tile &img)
     }
 #endif
 
+    m_layers.insert(m_layers.end(), img.m_layers.begin(), img.m_layers.end());
     return true;
 }
 
@@ -518,6 +523,7 @@ bool tile::load(const string &new_filename)
     m_pixels = new tile_colour[1];
 #endif
 
+    m_layers = {new_filename};
     return true;
 }
 
