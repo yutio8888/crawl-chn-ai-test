@@ -228,7 +228,7 @@ function ($, comm, cr, map_knowledge, options, dngn, util, view_data, enums,
             // The old bitmap also lacks clipped heads and weapons and may
             // contain fragments of sprites leaving the bottom/right edge.
             // Use what was painted, even if a map update removed the sprite.
-            if (this.overhangs.size || (x && this.grid_x.fractional)
+            if ((y && this.overhangs.size) || (x && this.grid_x.fractional)
                 || (y && this.grid_y.fractional))
             {
                 this.overhangs.clear();
@@ -281,6 +281,35 @@ function ($, comm, cr, map_knowledge, options, dngn, util, view_data, enums,
                 this.ctx.drawImage(this.element,
                     source.x, source.y, source.width, source.height,
                     dest.x, dest.y, dest.width, dest.height);
+            }
+
+            if (!y)
+            {
+                // Integer horizontal copies preserve even clipped heads.
+                // Translate old footprints before linking the exposed strip
+                // to any weapons which used to be clipped at its inner edge.
+                const exposed = [];
+                const start = x > 0 ? cw : 0;
+                const end = x > 0 ? this.cols : dx;
+                for (let row = 0; row < this.rows; ++row)
+                    for (let col = start; col < end; ++col)
+                        exposed.push({x: this.view.x + col, y: this.view.y + row});
+                for (const [key, box] of this.overhangs)
+                {
+                    box.left -= x;
+                    box.right -= x;
+                    box.col -= x;
+                    if (box.col < 0 || box.col >= this.cols)
+                    {
+                        // A departing owner may leave a fragment in the copy.
+                        this.overhangs.delete(key);
+                        for (let j = box.top; j <= box.bottom; ++j)
+                            for (let i = box.left; i <= box.right; ++i)
+                                exposed.push({x: this.view.x + i, y: this.view.y + j});
+                    }
+                }
+                this.render_batch(exposed);
+                return;
             }
 
             // Render cells that came into view
@@ -360,7 +389,10 @@ function ($, comm, cr, map_knowledge, options, dngn, util, view_data, enums,
             {
                 this.render_cell(cx, cy, scaled.x, scaled.y, map_cell, cell);
                 if (scaled.overhang)
+                {
+                    scaled.overhang.col = scaled.col;
                     this.overhangs.set(util.make_key(cx, cy), scaled.overhang);
+                }
                 else if (this.overhangs.size)
                     this.overhangs.delete(util.make_key(cx, cy));
             }

@@ -323,6 +323,29 @@ for (const size of [32, 33])
 }
 console.log(moves + " axial/diagonal shifts and animation redraws match full frames.");
 
+// Count calls, not elapsed time. A vertical overhang in the retained area
+// travels intact with a horizontal copy, even at fractional DPR.
+window.devicePixelRatio = 1.25;
+view.set_cell_size(32, 32);
+view.set_size(40, 23);
+view.view.x = view.view.y = 0;
+pixels = new Uint8Array(surface.width * surface.height);
+cells = new Map([["20,10", {t: {sprite: giant}}]]);
+full();
+let calls = 0;
+const draw = view.render_cell;
+view.render_cell = function(...args) { ++calls; draw.apply(this, args); };
+for (const dx of [1, -1])
+{
+    calls = 0;
+    view.view.x += dx;
+    view.shift(dx, 0);
+    console.log("40x23, 1 tall sprite, horizontal shift " + dx + ": " + calls + " cells");
+    assert.equal(calls, 23);
+    compareFull("retained vertical overhang");
+}
+view.render_cell = draw;
+
 // Read the real source alpha, not just the dimensions. One channel suffices
 // to expose repeated source-over on the opaque floor. Firefox checks all RGBA.
 const asmodeus = require("node:child_process").execFileSync("python3", [
