@@ -19,6 +19,18 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
                  && !!options.get("tile_filter_scaling");
     });
 
+    // At fractional zoom a destination pixel centre can lie exactly between
+    // two texels. Firefox can round this tie differently after translation,
+    // so a copied column then differs from a newly painted one. Bias ties
+    // towards the lower texel, inside the source rectangle. Non-ties are at
+    // least 1/(2 * dest) from a boundary. Leave integer scales untouched.
+    function nearest_span(src, dest)
+    {
+        if (!src || src % 2 || dest % src === 0)
+            return src;
+        return src - 1 / (4 * Math.max(64, dest));
+    }
+
     function determine_colours()
     {
         fg_term_colours = [];
@@ -1193,7 +1205,10 @@ function ($, view_data, gui, main, tileinfo_player, icons, dngn, enums,
 
             if (this.ctx.imageSmoothingEnabled !== smooth)
                 this.ctx.imageSmoothingEnabled = smooth;
-            this.ctx.drawImage(img, info.sx, info.sy + sy - pos_sy_adjust, w, h,
+            const snap = this.grid_cell && !smooth;
+            this.ctx.drawImage(img, info.sx, info.sy + sy - pos_sy_adjust,
+                               snap ? nearest_span(w, scaled_w) : w,
+                               snap ? nearest_span(h, scaled_h) : h,
                                x + dx, y + dy, scaled_w, scaled_h);
         },
 

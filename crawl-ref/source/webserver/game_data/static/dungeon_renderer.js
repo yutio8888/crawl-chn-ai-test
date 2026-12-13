@@ -283,66 +283,53 @@ function ($, comm, cr, map_knowledge, options, dngn, util, view_data, enums,
                     dest.x, dest.y, dest.width, dest.height);
             }
 
-            if (!y)
+            // Collect the complement of the copied rectangle in paint order.
+            // On diagonal moves the new rows own the corners. Inspect every
+            // incoming doll before drawing anything over the retained pixels.
+            const exposed = [];
+            const sideStart = x > 0 ? cw : 0;
+            const sideEnd = x > 0 ? this.cols : dx;
+            let overlaps = this.overhangs.size > 0;
+            for (let row = 0; row < this.rows; ++row)
             {
-                // Integer horizontal copies preserve even clipped heads.
-                // Translate old footprints before linking the exposed strip
-                // to any weapons which used to be clipped at its inner edge.
-                const exposed = [];
-                const start = x > 0 ? cw : 0;
-                const end = x > 0 ? this.cols : dx;
-                let overlaps = this.overhangs.size > 0;
-                for (let row = 0; row < this.rows; ++row)
-                    for (let col = start; col < end; ++col)
-                    {
-                        const cx = this.view.x + col, cy = this.view.y + row;
-                        const cell = map_knowledge.get(cx, cy);
-                        exposed.push({x: cx, y: cy, cell});
-                        if (cell.t && (cell.t.doll || cell.t.mcache))
-                            overlaps = true;
-                    }
-                // Plain strips are already in paint order, with no neighbours
-                // to restore. Avoid building a graph or looking cells up twice.
-                if (!overlaps)
+                const wholeRow = row < dy || row >= dy + ch;
+                const start = wholeRow ? 0 : sideStart;
+                const end = wholeRow ? this.cols : sideEnd;
+                for (let col = start; col < end; ++col)
                 {
-                    for (const loc of exposed)
-                        this.render_grid_cell(loc.x, loc.y, loc.cell);
-                    return;
+                    const cx = this.view.x + col, cy = this.view.y + row;
+                    const cell = map_knowledge.get(cx, cy);
+                    exposed.push({x: cx, y: cy, cell});
+                    if (cell.t && (cell.t.doll || cell.t.mcache))
+                        overlaps = true;
                 }
-                for (const [key, box] of this.overhangs)
-                {
-                    box.left -= x;
-                    box.right -= x;
-                    box.col -= x;
-                    if (box.col < 0 || box.col >= this.cols)
-                    {
-                        // A departing owner may leave a fragment in the copy.
-                        this.overhangs.delete(key);
-                        for (let j = box.top; j <= box.bottom; ++j)
-                            for (let i = box.left; i <= box.right; ++i)
-                                exposed.push({x: this.view.x + i, y: this.view.y + j});
-                    }
-                }
-                this.render_batch(exposed);
+            }
+
+            // Plain strips are already in paint order, with no neighbours
+            // to restore. Avoid building a graph or looking cells up twice.
+            if (!overlaps)
+            {
+                for (const loc of exposed)
+                    this.render_grid_cell(loc.x, loc.y, loc.cell);
                 return;
             }
 
-            // Render cells that came into view
-            for (var cy = 0; cy < dy; cy++)
-                for (var cx = 0; cx < this.cols; cx++)
-                    this.render_grid_cell(cx + this.view.x, cy + this.view.y);
-
-            for (var cy = dy; cy < this.rows - sy; cy++)
+            // Only horizontal copies can retain old overhangs (see above).
+            for (const [key, box] of this.overhangs)
             {
-                for (var cx = 0; cx < dx; cx++)
-                    this.render_grid_cell(cx + this.view.x, cy + this.view.y);
-                for (var cx = this.cols - sx; cx < this.cols; cx++)
-                    this.render_grid_cell(cx + this.view.x, cy + this.view.y);
+                box.left -= x;
+                box.right -= x;
+                box.col -= x;
+                if (box.col < 0 || box.col >= this.cols)
+                {
+                    // A departing owner may leave a fragment in the copy.
+                    this.overhangs.delete(key);
+                    for (let j = box.top; j <= box.bottom; ++j)
+                        for (let i = box.left; i <= box.right; ++i)
+                            exposed.push({x: this.view.x + i, y: this.view.y + j});
+                }
             }
-
-            for (var cy = this.rows - sy; cy < this.rows; cy++)
-                for (var cx = 0; cx < this.cols; cx++)
-                    this.render_grid_cell(cx + this.view.x, cy + this.view.y);
+            this.render_batch(exposed);
         },
 
         fit_to: function(width, height, min_diameter)

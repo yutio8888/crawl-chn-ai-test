@@ -213,7 +213,13 @@ for (const rock of rocks)
 {
     setup(size, ratio);
     view.ctx.drawImage = (img, sx, sy, sw, sh, x, y, w, h) => {
-        assert.equal(sw, rock.get_tile_info().w); // retain the entire source
+        const source = rock.get_tile_info().w;
+        assert.ok(sw <= source && sw >= source - 1 / 256);
+        // Every sample must select its original texel, taking the lower
+        // texel at exact ties. Both 32- and 33-column sources are covered.
+        for (let i = 0; i < w; ++i)
+            assert.equal(Math.floor((i + 0.5) * sw / w),
+                         Math.ceil((i + 0.5) * source / w) - 1);
         assert.equal(w, view.grid_cell.width);
         paint(x, y, w, h, sx);
     };
@@ -255,7 +261,7 @@ view.render_cell = function(cx, cy, x, y, map) {
           100 + (cx + cy * 11) % 90);
     if (!map.t) return;
     if (map.t.sprite)
-        this.draw_tile(0, x, y, map.t.sprite, map.t.offset);
+        this.draw_tile(0, x, y, map.t.sprite, map.t.offset, map.t.offsetY);
 };
 function compareFull(label)
 {
@@ -323,6 +329,42 @@ for (const size of [32, 33])
 }
 console.log(moves + " axial/diagonal shifts and animation redraws match full frames.");
 
+// Start with a plain frame every time. A previously visible overhang would
+// force a full repaint on vertical movement and hide first-entry errors.
+// Test each strip independently as well as their intersection on diagonals.
+const shield = sprite("player/hand2/tower_shield_long_red", "player", 243);
+const entrants = [
+    {sprite: shield, offset: 2, offsetY: 7, mcache: [[1, 2, 7]]},
+    {sprite: weapon, offset: -14, mcache: [[2, -14, 0]]},
+    {sprite: giant, doll: [[3, 0]]}
+];
+let entries = 0;
+for (const size of [32, 33])
+for (const ratio of [1, 1.25, 1.5, 2])
+for (const dx of [-1, 0, 1])
+for (const dy of [-1, 0, 1])
+{
+    const col = dx < 0 ? -1 : 7, row = dy < 0 ? -1 : 5;
+    const positions = [];
+    if (dx) positions.push([col, 2]);
+    if (dy) positions.push([3, row]);
+    if (dx && dy) positions.push([col, row]);
+    for (const [x, y] of positions)
+    for (const t of entrants)
+    {
+        setup(size, ratio);
+        view.overhangs.clear();
+        cells = new Map([[x + "," + y, {t}]]);
+        full();
+        assert.equal(view.overhangs.size, 0);
+        view.set_view_center(3 + dx, 2 + dy);
+        assert.equal(view.overhangs.size, 1);
+        compareFull("first entry " + [size, ratio, dx, dy, x, y, t.sprite.get_img()]);
+        entries++;
+    }
+}
+console.log(entries + " first entries across eight directions match full frames.");
+
 // Count calls, not elapsed time. A vertical overhang in the retained area
 // travels intact with a horizontal copy, even at fractional DPR.
 window.devicePixelRatio = 1.25;
@@ -382,7 +424,8 @@ view.ctx.drawImage = (img, sx, sy, sw, sh, x, y, w, h) => {
     {
         if (x+i < 0 || y+j < 0 || x+i >= surface.width || y+j >= surface.height)
             continue;
-        const src = 4 * (Math.floor(j * sh / h) * sw + Math.floor(i * sw / w));
+        const src = 4 * (Math.floor((j + 0.5) * sh / h) * Math.ceil(sw)
+                         + Math.floor((i + 0.5) * sw / w));
         const dest = (y+j) * surface.width + x+i;
         const alpha = sx === 241 ? asmodeus[src+3] : 128;
         const red = sx === 241 ? asmodeus[src] : 223;
