@@ -15102,3 +15102,233 @@ TEST_CASE("Tier B2b divine titles and long names render in both languages",
     CHECK(string(_god_name_en(GOD_FEDHAS)) == "Fedhas");
     CHECK(string(_god_name_en(GOD_XOM)) == "Xom");
 }
+
+TEST_CASE("Vault and derived monster name modifiers translate at display time only",
+          "[zh-translation][vault-mname]")
+{
+    init_monsters();
+    init_properties();
+    const lang_t language = GENERATE(lang_t::EN, lang_t::ZH);
+    const bool zh = language == lang_t::ZH;
+    TranslationFixture translation(language, zh ? "zh" : nullptr);
+
+    // 1. bog mummy: display translation, canonical identity, and description lookup
+    {
+        monster_info bog(MONS_MUMMY);
+        bog.mname = "bog";
+        bog.mb.set(MB_NAME_ADJECTIVE);
+        CHECK(bog.full_name(DESC_PLAIN) == (zh ? "沼泽木乃伊" : "bog mummy"));
+        CHECK(bog.mname == "bog");
+        CHECK(bog.db_name() == "mummy");
+
+        describe_info desc;
+        bool has_stats = false;
+        get_monster_db_desc(bog, desc, has_stats);
+        const string body = desc.body.str();
+        INFO(body);
+        CHECK(body.find(zh ? "沼泽的咸水" : "brackish waters of a bog")
+              != string::npos);
+    }
+
+    // 2. Representative MB_NAME_ADJECTIVE (including space-normalized and multi-word)
+    const struct
+    {
+        monster_type type;
+        const char* adj;
+        const char* en;
+        const char* zh;
+    } adj_cases[] = {
+        {MONS_STATUE, "fire elementalist", "fire elementalist statue", "火元素使雕像"},
+        {MONS_STATUE, "frost-covered", "frost-covered statue", "覆霜雕像"},
+        {MONS_BAT, "giga", "giga bat", "超巨型蝙蝠"},
+        {MONS_HUMAN, "emaciated", "emaciated human", "消瘦的人类"},
+        {MONS_ACID_BLOB, "sulphuric", "sulphuric acid blob", "含硫酸液团"},
+    };
+    for (const auto& row : adj_cases)
+    {
+        CAPTURE(row.adj, zh);
+        monster_info mi(row.type);
+        mi.mname = row.adj;
+        mi.mb.set(MB_NAME_ADJECTIVE);
+        CHECK(mi.full_name(DESC_PLAIN) == (zh ? row.zh : row.en));
+        CHECK(mi.mname == row.adj);
+    }
+
+    // C++-derived undead adjectives (Lernaean, Enchantress)
+    {
+        monster lerny_zombie;
+        lerny_zombie.type = MONS_ZOMBIE;
+        lerny_zombie.base_monster = MONS_LERNAEAN_HYDRA;
+        name_zombie_from_class(lerny_zombie, MONS_LERNAEAN_HYDRA, "Lernaean hydra");
+        REQUIRE(lerny_zombie.mname == "Lernaean");
+        REQUIRE(lerny_zombie.flags & MF_NAME_ADJECTIVE);
+        monster_info mi(&lerny_zombie, MILEV_NAME);
+        CHECK(mi.full_name(DESC_PLAIN)
+              == (zh ? "勒拿多头蛇丧尸" : "Lernaean hydra zombie"));
+        CHECK(lerny_zombie.mname == "Lernaean");
+    }
+    {
+        monster ench_zombie;
+        ench_zombie.type = MONS_ZOMBIE;
+        ench_zombie.base_monster = MONS_ENCHANTRESS;
+        name_zombie_from_class(ench_zombie, MONS_ENCHANTRESS, "Enchantress");
+        REQUIRE(ench_zombie.mname == "Enchantress");
+        REQUIRE(ench_zombie.flags & MF_NAME_ADJECTIVE);
+        monster_info mi(&ench_zombie, MILEV_NAME);
+        CHECK(mi.full_name(DESC_PLAIN)
+              == (zh ? "妖术女王小精灵丧尸" : "Enchantress spriggan zombie"));
+        CHECK(ench_zombie.mname == "Enchantress");
+    }
+
+    // 3. Representative MB_NAME_SUFFIX (vault + existing shaped suffix)
+    const struct
+    {
+        monster_type type;
+        const char* suf;
+        const char* en;
+        const char* zh;
+    } suf_cases[] = {
+        {MONS_GOBLIN, "sharper", "goblin sharper", "地精老千"},
+        {MONS_SPRIGGAN, "baker", "spriggan baker", "小精灵烘焙师"},
+        {MONS_VAULT_GUARD, "captain", "vault guard captain", "宝库守卫队长"},
+        {MONS_OKLOB_PLANT, "shifter", "oklob plant shifter", "奥克罗布植物移位者"},
+        {MONS_YAK, "shaped Royal Jelly", "yak shaped Royal Jelly", "变成牦牛模样的果冻王"},
+    };
+    for (const auto& row : suf_cases)
+    {
+        CAPTURE(row.suf, zh);
+        monster_info mi(row.type);
+        mi.mname = row.suf;
+        mi.mb.set(MB_NAME_SUFFIX);
+        CHECK(mi.full_name(DESC_PLAIN) == (zh ? row.zh : row.en));
+        CHECK(mi.mname == row.suf);
+    }
+
+    // 4. Representative MB_NAME_REPLACE (vault + C++-derived Royal Jelly)
+    const struct
+    {
+        monster_type type;
+        const char* rpl;
+        const char* en;
+        const char* zh;
+    } rpl_cases[] = {
+        {MONS_BAT, "megabat", "megabat", "大蝙蝠"},
+        {MONS_ORANGE_STATUE, "Statue of Wucad Mu",
+         "Statue of Wucad Mu", "吴卡德·穆雕像"},
+        {MONS_IRON_GOLEM, "flesh golem", "flesh golem", "血肉魔像"},
+        {MONS_MUTANT_BEAST, "Cigotuvi's Monster",
+         "Cigotuvi's Monster", "西格图维的怪物"},
+        {MONS_DISPATER, "The Meatlord", "The Meatlord", "「肉之领主」"},
+    };
+    for (const auto& row : rpl_cases)
+    {
+        CAPTURE(row.rpl, zh);
+        monster_info mi(row.type);
+        mi.mname = row.rpl;
+        mi.mb.set(MB_NAME_REPLACE);
+        CHECK(mi.full_name(DESC_PLAIN) == (zh ? row.zh : row.en));
+        CHECK(mi.mname == row.rpl);
+    }
+    {
+        monster trj_zombie;
+        trj_zombie.type = MONS_ZOMBIE;
+        trj_zombie.base_monster = MONS_ROYAL_JELLY;
+        name_zombie_from_class(trj_zombie, MONS_ROYAL_JELLY, "Royal Jelly");
+        REQUIRE(trj_zombie.mname == "Royal Jelly");
+        REQUIRE((trj_zombie.flags & MF_NAME_MASK) == MF_NAME_REPLACE);
+        monster_info mi(&trj_zombie, MILEV_NAME);
+        CHECK(mi.full_name(DESC_PLAIN) == (zh ? "果冻王丧尸" : "Royal Jelly zombie"));
+        CHECK(trj_zombie.mname == "Royal Jelly");
+    }
+
+    // 5. Corpse & skeleton naming paths in item-name.cc
+    {
+        item_def corpse;
+        corpse.base_type = OBJ_CORPSES;
+        corpse.sub_type = CORPSE_BODY;
+        corpse.quantity = 1;
+        corpse.mon_type = MONS_SPRIGGAN;
+        corpse.props[CORPSE_NAME_KEY] = string("baked");
+        corpse.props[CORPSE_NAME_TYPE_KEY].get_int64() =
+            monster_flags_t(MF_NAME_ADJECTIVE | MF_NAME_SPECIES
+                            | MF_NAME_DESCRIPTOR).flags;
+        CHECK(corpse.name(DESC_PLAIN)
+              == (zh ? "烤熟的小精灵尸体" : "baked spriggan corpse"));
+        CHECK(get_corpse_name(corpse) == "baked");
+        CHECK(corpse.name(DESC_DBNAME).find("baked") != string::npos);
+    }
+    {
+        item_def corpse;
+        corpse.base_type = OBJ_CORPSES;
+        corpse.sub_type = CORPSE_BODY;
+        corpse.quantity = 1;
+        corpse.mon_type = MONS_BAT;
+        corpse.props[CORPSE_NAME_KEY] = string("megabat");
+        corpse.props[CORPSE_NAME_TYPE_KEY].get_int64() =
+            monster_flags_t(MF_NAME_REPLACE | MF_NAME_SPECIES
+                            | MF_NAME_DESCRIPTOR).flags;
+        CHECK(corpse.name(DESC_PLAIN) == (zh ? "大蝙蝠尸体" : "megabat corpse"));
+        CHECK(get_corpse_name(corpse) == "megabat");
+        CHECK(corpse.name(DESC_DBNAME).find("megabat") != string::npos);
+        corpse.sub_type = CORPSE_SKELETON;
+        CHECK(corpse.name(DESC_PLAIN) == (zh ? "大蝙蝠骷髅" : "megabat skeleton"));
+    }
+    {
+        item_def corpse;
+        corpse.base_type = OBJ_CORPSES;
+        corpse.sub_type = CORPSE_BODY;
+        corpse.quantity = 1;
+        corpse.mon_type = MONS_SPRIGGAN;
+        corpse.props[CORPSE_NAME_KEY] = string("baker");
+        corpse.props[CORPSE_NAME_TYPE_KEY].get_int64() =
+            monster_flags_t(MF_NAME_SUFFIX).flags;
+        CHECK(corpse.name(DESC_PLAIN)
+              == (zh ? "小精灵烘焙师尸体" : "spriggan baker corpse"));
+    }
+    {
+        item_def corpse;
+        corpse.base_type = OBJ_CORPSES;
+        corpse.sub_type = CORPSE_BODY;
+        corpse.quantity = 1;
+        corpse.mon_type = MONS_IRON_GOLEM;
+        corpse.props[CORPSE_NAME_KEY] = string("flesh golem");
+        corpse.props[CORPSE_NAME_TYPE_KEY].get_int64() =
+            monster_flags_t(MF_NAME_REPLACE).flags;
+        CHECK(corpse.name(DESC_PLAIN)
+              == (zh ? "血肉魔像的铁魔像尸体" : "iron golem corpse of flesh golem"));
+    }
+
+    // 6. Unregistered custom mname falls back safely without mis-translation
+    {
+        monster_info adj_custom(MONS_MUMMY);
+        adj_custom.mname = "mysticcustom";
+        adj_custom.mb.set(MB_NAME_ADJECTIVE);
+        CHECK(adj_custom.full_name(DESC_PLAIN)
+              == (zh ? "mysticcustom 木乃伊" : "mysticcustom mummy"));
+        CHECK(adj_custom.mname == "mysticcustom");
+
+        monster_info suf_custom(MONS_GOBLIN);
+        suf_custom.mname = "customsuffix";
+        suf_custom.mb.set(MB_NAME_SUFFIX);
+        CHECK(suf_custom.full_name(DESC_PLAIN)
+              == (zh ? "地精 customsuffix" : "goblin customsuffix"));
+        CHECK(suf_custom.mname == "customsuffix");
+
+        monster_info rpl_custom(MONS_BAT);
+        rpl_custom.mname = "WizardCustom %s";
+        rpl_custom.mb.set(MB_NAME_REPLACE);
+        CHECK(rpl_custom.full_name(DESC_PLAIN) == "WizardCustom %s");
+        CHECK(rpl_custom.mname == "WizardCustom %s");
+
+        item_def custom_corpse;
+        custom_corpse.base_type = OBJ_CORPSES;
+        custom_corpse.sub_type = CORPSE_BODY;
+        custom_corpse.quantity = 1;
+        custom_corpse.mon_type = MONS_SPRIGGAN;
+        custom_corpse.props[CORPSE_NAME_KEY] = string("customadj");
+        custom_corpse.props[CORPSE_NAME_TYPE_KEY].get_int64() =
+            monster_flags_t(MF_NAME_ADJECTIVE | MF_NAME_SPECIES).flags;
+        CHECK(custom_corpse.name(DESC_PLAIN)
+              == (zh ? "customadj 小精灵尸体" : "customadj spriggan corpse"));
+    }
+}

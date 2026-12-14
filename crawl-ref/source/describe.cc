@@ -7985,7 +7985,23 @@ void get_monster_db_desc(const monster_info& mi, describe_info &inf,
     if (mi.props.exists(DBNAME_KEY))
         db_name = mi.props[DBNAME_KEY].get_string();
     else
+    {
         db_name = mi.db_name();
+        if (!mi.mname.empty()
+            && (mi.is(MB_NAME_REPLACE) || mi.is(MB_NAME_ADJECTIVE)
+                || mi.is(MB_NAME_SUFFIX)))
+        {
+            string en_name;
+            if (mi.is(MB_NAME_REPLACE))
+                en_name = mi.mname;
+            else if (mi.is(MB_NAME_ADJECTIVE))
+                en_name = mi.mname + " " + db_name;
+            else
+                en_name = db_name + " " + mi.mname;
+            if (!getLongDescription(en_name).empty())
+                db_name = en_name;
+        }
+    }
 
     if (mons_species(mi.type) == MONS_SERPENT_OF_HELL)
         db_name += " " + serpent_of_hell_flavour(mi.type);
