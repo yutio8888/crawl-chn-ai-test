@@ -55559,7 +55559,7 @@ monster name suffix|conjurer
 咒法师
 %%%%
 monster name suffix|demonologist
-恶魔学者
+恶魔学家
 %%%%
 monster name suffix|meteorologist
 天象师

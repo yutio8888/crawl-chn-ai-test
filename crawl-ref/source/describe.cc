@@ -7975,24 +7975,39 @@ static string _desc_splinterfrost_dam(const monster_info &mi)
 void get_monster_db_desc(const monster_info& mi, describe_info &inf,
                          bool &has_stat_desc, bool mark_spells)
 {
+    const bool has_replace_identity = mi.is(MB_NAME_REPLACE)
+        && !mi.mname.empty()
+        && mi.type != MONS_GOD_WRATH_AVATAR
+        && (!mons_class_is_derived(mi.type) || mi.is(MB_NAME_ZOMBIE));
+
     if (inf.title.empty())
-        inf.title = getMiscString(mi.db_name() + " title");
+    {
+        const string title_key = has_replace_identity ? mi.mname : mi.db_name();
+        inf.title = getMiscString(title_key + " title");
+    }
     if (inf.title.empty())
         inf.title = uppercase_first(mi.full_name(DESC_A)) + ".";
 
+    const bool has_explicit_dbname = mi.props.exists(DBNAME_KEY)
+        && !(has_replace_identity
+             && mons_class_is_derived(mi.type)
+             && mi.props[DBNAME_KEY].get_string() == mons_class_name(mi.type));
+
     string db_name;
 
-    if (mi.props.exists(DBNAME_KEY))
+    if (has_explicit_dbname)
         db_name = mi.props[DBNAME_KEY].get_string();
     else
     {
-        db_name = mi.db_name();
+        db_name = mi.props.exists(DBNAME_KEY)
+            ? mi.props[DBNAME_KEY].get_string()
+            : mi.db_name();
         if (!mi.mname.empty()
-            && (mi.is(MB_NAME_REPLACE) || mi.is(MB_NAME_ADJECTIVE)
+            && (has_replace_identity || mi.is(MB_NAME_ADJECTIVE)
                 || mi.is(MB_NAME_SUFFIX)))
         {
             string en_name;
-            if (mi.is(MB_NAME_REPLACE))
+            if (has_replace_identity)
                 en_name = mi.mname;
             else if (mi.is(MB_NAME_ADJECTIVE))
                 en_name = mi.mname + " " + db_name;
