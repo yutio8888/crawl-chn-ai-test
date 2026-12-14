@@ -1308,7 +1308,7 @@ Disguised status
 %%%%
 Plink status
 
-你正朝火线上的所有敌人投掷砂砾。
+你正朝射击路径畅通的所有敌人投掷砂砾。
 %%%%
 -2ndWind status
 

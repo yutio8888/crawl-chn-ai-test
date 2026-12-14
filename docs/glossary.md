@@ -2211,7 +2211,7 @@ Ashenzari 装备绑定统一使用“束缚”。物品长名前缀 **bound → 
 | Kinetic Grapnel | 动力抓钩 | ✅ |
 | Kiss of Death | 死亡之吻 | ✅；衰竭目标并暂时降低施法者生命值 |
 | Landbreaker | 裂地 | ✅ |
-| Launch Bomblet | 发射小型爆弹 | ✅；弹道无视火线并将爆弹部署在目标附近 |
+| Launch Bomblet | 发射小型爆弹 | ✅；弹道不受路径阻挡并将爆弹部署在目标附近 |
 | Launch Clockwork Bee | 发射发条蜂 | ✅；制造、上紧发条并放出机械蜜蜂 |
 | Launch Sporangium | 发射孢子囊 | ✅；追踪目标并以酸液爆炸生成原生质体 |
 | Legendary Destruction | 传奇毁灭 | ✅；立刻连续产生两种爆炸法术效果 |

@@ -1,8 +1,8 @@
 # Issue #24 怪物翻译全量复审结果
 
 - 基线：`7e7e7e78f5ab7c7fc5f5ee458a205850510ad15c`
-- 术语表 SHA-256：`dbf5e62d9b3bddf1d8dccdcd7bb694c0c47c32e63c94a4625b28da08ee9d15eb`
-- 清单 SHA-256：`9922ad3acbe8419cd19c8d2584a95bde39fe5f9e2942d572c262b4b2b520c66d`
+- 术语表 SHA-256：`8cf23ee9bce263c9cf7c7cd1dc6e2afeaeef2f1c7dd70acbfc4fe14ecb9de970`
+- 清单 SHA-256：`e82ebea99ee54265c063d96c4300087604ef1eb1e22b2f82d13d56b754c68636`
 - 身份总数：816（现行 692；兼容枚举 124）
 - 证据规则：每行绑定 enum 身份、生命周期、暴露类型、现行中英名称、genus/species、生产数据文件及描述存在性；完整原始字段由同一清单命令生成的 JSON 提供。
 - 历史终态比较截止于 `4caef7517f0a7364b62d217498d037e91254ec7e`，现行证据随候选版本更新。
