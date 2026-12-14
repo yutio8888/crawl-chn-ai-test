@@ -909,7 +909,7 @@ lance "Wyrmbane"	「屠龙者」骑枪	domain=items; source=EN/ZH; Scope / comme
 Landbreaker	裂地	domain=spells; source=EN/ZH; 备注=✅
 large bone plates	大型骨板	domain=mutations; source=EN/ZH; Scope / comment=mutation; source=mutations.txt
 laughs	笑道	domain=dialogue; source=EN/ZH; 适用角色=Xom、小恶魔
-Launch Bomblet	发射小型爆弹	domain=spells; source=EN/ZH; 备注=✅；弹道无视火线并将爆弹部署在目标附近
+Launch Bomblet	发射小型爆弹	domain=spells; source=EN/ZH; 备注=✅；抛射且无需畅通的射击路径，并将爆弹部署在目标附近
 Launch Clockwork Bee	发射发条蜂	domain=spells; source=EN/ZH; 备注=✅；制造、上紧发条并放出机械蜜蜂
 Launch Sporangium	发射孢子囊	domain=spells; source=EN/ZH; 备注=✅；追踪目标并以酸液爆炸生成原生质体
 Leda's Liquefaction	勒达之液化	domain=spells; source=EN/ZH; 备注=✅；液化施法者周围地面
