@@ -49,7 +49,7 @@ Animate Dead spell
 %%%%
 Antimagic Gaze spell
 
-使目标的魔力泄入空气，如同被反魔法武器击中，不受路径阻挡。
+使目标的魔力泄入空气，如同被反魔法武器击中，无需畅通的射击路径。
 %%%%
 Apportation spell
 
@@ -186,7 +186,7 @@ Borgnjor's Vile Clutch spell
 %%%%
 Brain Bite spell
 
-令视野中的一个敌人流失少量心智和一定比例的法力，不受路径阻挡。如果敌人的法力储备几近耗尽，则会受到双倍伤害。
+令视野中的一个敌人流失少量心智和一定比例的法力，无需畅通的射击路径。如果敌人的法力储备几近耗尽，则会受到双倍伤害。
 %%%%
 Brom's Barrelling Boulder spell
 
@@ -212,11 +212,11 @@ Call Canine Familiar spell
 %%%%
 Call Down Damnation spell
 
-以天谴轰击指定敌人，不受路径阻挡。这股不洁力量会伤害目标及与其相邻的所有生物，且不受护甲、抗性等任何防护手段影响。不过，某些生物（通常是自身也能降下天谴的生物）完全不会受到天谴伤害。
+以天谴轰击指定敌人，无需畅通的射击路径。这股不洁力量会伤害目标及与其相邻的所有生物，且不受护甲、抗性等任何防护手段影响。不过，某些生物（通常是自身也能降下天谴的生物）完全不会受到天谴伤害。
 %%%%
 Call Down Lightning spell
 
-用闪电轰击指定敌人，不受路径阻挡。瞄准魔法必须在一定距离外才能生效，因此无法击中相邻或几乎相邻的敌人。
+用闪电轰击指定敌人，无需畅通的射击路径。瞄准魔法必须在一定距离外才能生效，因此无法击中相邻或几乎相邻的敌人。
 %%%%
 Call Imp spell
 
@@ -293,7 +293,7 @@ Confusing Touch spell
 %%%%
 Confusion Gaze spell
 
-使一个生物的心智陷入迷茫与混乱，不受路径阻挡。
+使一个生物的心智陷入迷茫与混乱，需要视线，无需畅通的射击路径。
 %%%%
 Conjure Ball Lightning spell
 
@@ -460,7 +460,7 @@ Ensorcelled Hibernation spell
 %%%%
 Entropic Weave spell
 
-腐蚀目标，不受路径阻挡。
+腐蚀目标，无需畅通的射击路径。
 %%%%
 Eringya's Noxious Bog spell
 
@@ -957,7 +957,7 @@ Paralyse spell
 %%%%
 Paralysis Gaze spell
 
-不可抵抗地使一个生物短时间无法采取任何行动。该凝视需要多次充能，但不受路径阻挡。
+不可抵抗地使一个生物短时间无法采取任何行动。该凝视需要多次充能和视线，但无需畅通的射击路径。
 %%%%
 Passage of Golubria spell
 
@@ -1155,7 +1155,7 @@ Slug Dart spell
 %%%%
 Smiting spell
 
-惩击视线内的指定敌人，不受路径阻挡。
+惩击视线内的指定敌人，无需畅通的射击路径。
 %%%%
 Spawn Tentacles spell
 
@@ -1500,7 +1500,7 @@ Vitrify spell
 %%%%
 Vitrifying Gaze spell
 
-不可抵抗地使一个生物的身体结构变得如玻璃般易碎，使其承受的所有伤害增加。该法术需要视线，但不受路径阻挡。
+不可抵抗地使一个生物的身体结构变得如玻璃般易碎，使其承受的所有伤害增加。该法术需要视线，但无需畅通的射击路径。
 %%%%
 Volley of Thorns spell
 
@@ -1517,7 +1517,7 @@ Waterstrike spell
 %%%%
 Weakening Gaze spell
 
-不可抵抗地使一个生物的近战攻击暂时变弱。该法术需要视线，但不受路径阻挡。
+不可抵抗地使一个生物的近战攻击暂时变弱。该法术需要视线，但无需畅通的射击路径。
 %%%%
 Wind Blast spell
 
@@ -1634,7 +1634,7 @@ Doomsaying spell
 %%%%
 Draining Gaze spell
 
-以负能量充斥一个活物，使其按最大生命值的一定比例陷入衰竭。该法术需要视线，但不受路径阻挡。
+以负能量充斥一个活物，使其按最大生命值的一定比例陷入衰竭。该法术需要视线，但无需畅通的射击路径。
 %%%%
 Eringya's Surprising Crocodile spell
 
@@ -1770,7 +1770,7 @@ Landbreaker spell
 %%%%
 Launch Bomblet spell
 
-沿不受路径阻挡的弹道发射一枚小型爆弹，对射程内的单个目标造成少量伤害，并将爆弹部署在其附近。
+抛射一枚小型爆弹，无需畅通的射击路径。爆弹会对射程内的单个目标造成少量伤害，并部署在其附近。
 
 无法以紧邻施法者的敌人为目标；若目标附近没有空间供爆弹落下，也无法以其为目标。
 %%%%
@@ -1823,7 +1823,7 @@ Mutagenic Gaze spell
 
 使目标体内积累诱变能量，最终达到足以造成有害变异或不稳定魔法能量爆炸的程度。
 
-该法术需要视线，但不受路径阻挡。
+该法术需要视线，但无需畅通的射击路径。
 %%%%
 Nazja's All-Purpose Tempering spell
 
