@@ -751,6 +751,7 @@ enum { WHITE = 15, YELLOW = 14 };
 enum { LAYER_NORMAL = 0, LAYER_CRT = 1 };
 enum { MOUSE_MODE_COMMAND = 1, MOUSE_MODE_NORMAL = 2, MOUSE_MODE_TARGET = 3 };
 enum { CK_NO_KEY = -1, CK_MOUSE_CMD = -2 };
+enum cursor_type { CURSOR_MOUSE = 0 };
 enum command_type {
     CMD_NO_CMD = 0,
     CMD_DISPLAY_MAP,
@@ -802,8 +803,12 @@ struct FontWrapper {
 };
 struct GL { void reset_transform() {} } gl_inst, *glmanager = &gl_inst;
 int drawn_cards = 0;
-static void _draw_android_card(int x1, int y1, int x2, int y2, const VColour &, const VColour &) {
-    assert(x2 > x1 && y2 > y1);
+int last_card_x1 = 0, last_card_y1 = 0, last_card_x2 = 0, last_card_y2 = 0, last_card_bw = 0;
+static void _draw_android_card(int x1, int y1, int x2, int y2, const VColour &, const VColour &,
+                               int border_w = 1) {
+    assert(x2 > x1 && y2 > y1 && border_w >= 1);
+    last_card_x1 = x1; last_card_y1 = y1; last_card_x2 = x2; last_card_y2 = y2;
+    last_card_bw = border_w;
     ++drawn_cards;
 }
 
@@ -887,7 +892,14 @@ struct TabbedRegion {
     bool is_tab_panel_open() const { return open; }
 };
 struct StatRegion { int ey = 100; };
-struct DungeonRegion { int dx = 32; };
+struct DungeonRegion {
+    int dx = 32;
+    coord_def mouse_cursor = NO_CURSOR;
+    void place_cursor(cursor_type type, const coord_def &gc) {
+        if (type == CURSOR_MOUSE)
+            mouse_cursor = gc;
+    }
+};
 struct MessageRegion {
     int sy = 600;
     bool has_hist = true;
@@ -912,6 +924,7 @@ struct MonsterRegion {
     size_t snapshot_mons = 0;
     int renders = 0, updates = 0, clears = 0, mouse_calls = 0, mouse_ret = CK_MOUSE_CMD;
     coord_def cursor{0, 0};
+    DungeonRegion *dgn = nullptr;
     void place(int x, int y, int) { sx = x; sy = y; }
     void resize(int x, int y) { mx = x; my = y; }
     void clear() { snapshot_mons = 0; ++clears; }
@@ -921,6 +934,17 @@ struct MonsterRegion {
     void place_cursor(const coord_def &c) { cursor = c; }
     int handle_mouse(wm_mouse_event &ev) {
         ++mouse_calls;
+        const int occ = min(mx, static_cast<int>(snapshot_mons));
+        if (occ <= 0 || my <= 0
+            || int(ev.px) < sx || int(ev.px) >= sx + occ * dx
+            || int(ev.py) < sy || int(ev.py) >= sy + my * dy)
+        {
+            place_cursor(NO_CURSOR);
+            return 0;
+        }
+        place_cursor(coord_def((int(ev.px) - sx) / dx, (int(ev.py) - sy) / dy));
+        if (dgn)
+            dgn->place_cursor(CURSOR_MOUSE, coord_def(7, 8));
         return ev.event == wm_mouse_event::PRESS ? mouse_ret : 0;
     }
 };
@@ -943,6 +967,10 @@ struct TilesFramework {
     AndroidHudOverlayLayout m_android_hud_layout;
     int redraws = 0;
     void set_need_redraw() { ++redraws; }
+    void place_cursor(cursor_type type, const coord_def &gc) {
+        if (!in_headless_mode() && m_region_tile)
+            m_region_tile->place_cursor(type, gc);
+    }
 
     bool android_hud_overlays_data_eligible() const
 ''' + eligible_body + r'''
@@ -981,6 +1009,7 @@ int main() {
     tf.m_region_tile = &dgn;
     tf.m_msg_font = &font;
     tf.m_region_android_map = &map_reg;
+    mon_reg.dgn = &dgn;
     tf.m_region_android_mon = &mon_reg;
 
     // B1: Monster updates happen during MOUSE_MODE_NORMAL (turn processing),
@@ -1000,22 +1029,121 @@ int main() {
     assert(mon_reg.updates == 1);
 
     // Returning to MOUSE_MODE_COMMAND renders & hit-tests ONLY the 2 occupied cells,
-    // resets cursor to NO_CURSOR, and lets taps beyond occupied cells pass through.
+    // frames them with a non-zero padded card so opaque tiles cannot overwrite the border,
+    // resets cursor to NO_CURSOR, captures frame-gutter taps, and lets taps beyond pass through.
     current_mouse_mode = MOUSE_MODE_COMMAND;
     drawn_cards = 0; mon_reg.renders = 0;
     tf.render_android_hud_overlays();
     assert(mon_reg.renders == 1 && drawn_cards == 2);
+    const int mon_pad = tf.m_android_hud_layout.mon_pad;
+    assert(mon_pad == 3);
+    assert(last_card_bw == 1);
+    assert(last_card_x1 == mon_reg.sx - mon_pad);
+    assert(last_card_y1 == mon_reg.sy - mon_pad);
+    assert(last_card_x2 == mon_reg.sx + 2 * mon_reg.dx + mon_pad);
+    assert(last_card_y2 == mon_reg.sy + mon_reg.dy + mon_pad);
+    assert(last_card_x1 >= tf.m_android_hud_layout.minimap_box.ex);
     wm_mouse_event ev{wm_mouse_event::PRESS, wm_mouse_event::LEFT,
                       unsigned(mon_reg.sx + mon_reg.dx + 4), unsigned(mon_reg.sy + 4)};
     mon_reg.mouse_calls = 0;
     assert(tf.handle_android_hud_overlay_mouse(ev) == CK_MOUSE_CMD);
     assert(mon_reg.mouse_calls == 1);
     assert(mon_reg.cursor.x == NO_CURSOR.x && mon_reg.cursor.y == NO_CURSOR.y);
+    assert(dgn.mouse_cursor.x == 7 && dgn.mouse_cursor.y == 8);
     ev.event = wm_mouse_event::RELEASE;
     assert(tf.handle_android_hud_overlay_mouse(ev) == CK_NO_KEY);
-    // Tap beyond the 2 occupied monster cells falls through as 0.
+
+    // Moving or pressing onto any of the 4 padded card gutters (left/right/top/bottom)
+    // must NOT invoke MonsterRegion::handle_mouse and must clear BOTH the strip cursor
+    // and any stale dungeon CURSOR_MOUSE placed while hovering an occupied monster cell.
+    const pair<int, int> gutters[4] = {
+        {mon_reg.sx - 1, mon_reg.sy + 4},
+        {mon_reg.sx + 2 * mon_reg.dx + 1, mon_reg.sy + 4},
+        {mon_reg.sx + 4, mon_reg.sy - 1},
+        {mon_reg.sx + 4, mon_reg.sy + mon_reg.dy + 1},
+    };
+    for (const auto &g : gutters) {
+        // Hover occupied cell first so CURSOR_MOUSE is placed on the monster's dungeon tile.
+        ev = {wm_mouse_event::MOVE, wm_mouse_event::LEFT,
+              unsigned(mon_reg.sx + 4), unsigned(mon_reg.sy + 4)};
+        const int before_hover = mon_reg.mouse_calls;
+        assert(tf.handle_android_hud_overlay_mouse(ev) == CK_NO_KEY);
+        assert(mon_reg.mouse_calls == before_hover + 1);
+        assert(dgn.mouse_cursor.x == 7 && dgn.mouse_cursor.y == 8);
+
+        // Move onto gutter -> clears CURSOR_MOUSE & strip cursor without calling handle_mouse.
+        ev = {wm_mouse_event::MOVE, wm_mouse_event::LEFT, unsigned(g.first), unsigned(g.second)};
+        const int before_gutter = mon_reg.mouse_calls;
+        assert(tf.handle_android_hud_overlay_mouse(ev) == CK_NO_KEY);
+        assert(mon_reg.mouse_calls == before_gutter);
+        assert(mon_reg.cursor.x == NO_CURSOR.x && mon_reg.cursor.y == NO_CURSOR.y);
+        assert(dgn.mouse_cursor.x == NO_CURSOR.x && dgn.mouse_cursor.y == NO_CURSOR.y);
+
+        // Press + release on gutter -> captured cleanly without leaking movement or CURSOR_MOUSE.
+        dgn.mouse_cursor = coord_def(7, 8);
+        ev = {wm_mouse_event::PRESS, wm_mouse_event::LEFT, unsigned(g.first), unsigned(g.second)};
+        assert(tf.handle_android_hud_overlay_mouse(ev) == CK_NO_KEY);
+        assert(mon_reg.mouse_calls == before_gutter);
+        assert(dgn.mouse_cursor.x == NO_CURSOR.x && dgn.mouse_cursor.y == NO_CURSOR.y);
+        ev.event = wm_mouse_event::RELEASE;
+        assert(tf.handle_android_hud_overlay_mouse(ev) == CK_NO_KEY);
+
+        // Captured drag: PRESS occupied cell -> captured MOVE onto gutter -> RELEASE on gutter
+        // must clear BOTH strip cursor and dungeon CURSOR_MOUSE while preserving capture semantics.
+        ev = {wm_mouse_event::PRESS, wm_mouse_event::MIDDLE,
+              unsigned(mon_reg.sx + 4), unsigned(mon_reg.sy + 4)};
+        const int before_cap = mon_reg.mouse_calls;
+        assert(tf.handle_android_hud_overlay_mouse(ev) == CK_MOUSE_CMD);
+        assert(mon_reg.mouse_calls == before_cap + 1);
+        assert(tf.m_android_overlay_captured);
+        assert(dgn.mouse_cursor.x == 7 && dgn.mouse_cursor.y == 8);
+
+        ev = {wm_mouse_event::MOVE, wm_mouse_event::MIDDLE, unsigned(g.first), unsigned(g.second)};
+        assert(tf.handle_android_hud_overlay_mouse(ev) == CK_NO_KEY);
+        assert(mon_reg.mouse_calls == before_cap + 1);
+        assert(tf.m_android_overlay_captured);
+        assert(mon_reg.cursor.x == NO_CURSOR.x && mon_reg.cursor.y == NO_CURSOR.y);
+        assert(dgn.mouse_cursor.x == NO_CURSOR.x && dgn.mouse_cursor.y == NO_CURSOR.y);
+
+        ev.event = wm_mouse_event::RELEASE;
+        assert(tf.handle_android_hud_overlay_mouse(ev) == CK_NO_KEY);
+        assert(!tf.m_android_overlay_captured);
+        assert(dgn.mouse_cursor.x == NO_CURSOR.x && dgn.mouse_cursor.y == NO_CURSOR.y);
+
+        // Direct occupied-cell PRESS -> immediate RELEASE on gutter (no MOVE) also clears CURSOR_MOUSE.
+        ev = {wm_mouse_event::PRESS, wm_mouse_event::MIDDLE,
+              unsigned(mon_reg.sx + 4), unsigned(mon_reg.sy + 4)};
+        assert(tf.handle_android_hud_overlay_mouse(ev) == CK_MOUSE_CMD);
+        assert(tf.m_android_overlay_captured);
+        assert(dgn.mouse_cursor.x == 7 && dgn.mouse_cursor.y == 8);
+        ev = {wm_mouse_event::RELEASE, wm_mouse_event::MIDDLE, unsigned(g.first), unsigned(g.second)};
+        assert(tf.handle_android_hud_overlay_mouse(ev) == CK_NO_KEY);
+        assert(!tf.m_android_overlay_captured);
+        assert(mon_reg.cursor.x == NO_CURSOR.x && mon_reg.cursor.y == NO_CURSOR.y);
+        assert(dgn.mouse_cursor.x == NO_CURSOR.x && dgn.mouse_cursor.y == NO_CURSOR.y);
+    }
+
+    // High-density regime (touch >= 96 -> mon_pad >= 4) selects 2px crimson-bronze border.
+    Options.game_scale = 1;
+    display_density.game_scale = 1;
+    tf.m_windowsz = coord_def(1080, 1680);
+    stat.ey = 140; msg.sy = 1400;
+    msg.hist_s = coord_def(820, 1300); msg.hist_e = coord_def(1080, 1400);
+    tf.place_android_hud_overlays();
+    tf.render_android_hud_overlays();
+    assert(tf.m_android_hud_layout.mon_pad >= 4);
+    assert(last_card_bw == 2);
+    // Restore default scale/geometry.
+    Options.game_scale = 2;
+    display_density.game_scale = 2;
+    tf.m_windowsz = coord_def(540, 840);
+    stat.ey = 100; msg.sy = 600;
+    msg.hist_s = coord_def(400, 550); msg.hist_e = coord_def(540, 600);
+    tf.place_android_hud_overlays();
+
+    // Tap beyond the padded 2-cell monster card falls through as 0.
     ev = {wm_mouse_event::PRESS, wm_mouse_event::LEFT,
-          unsigned(mon_reg.sx + 2 * mon_reg.dx + 4), unsigned(mon_reg.sy + 4)};
+          unsigned(mon_reg.sx + 2 * mon_reg.dx + mon_pad + 4), unsigned(mon_reg.sy + 4)};
     assert(tf.handle_android_hud_overlay_mouse(ev) == 0);
 
     // Monster dies during MOUSE_MODE_NORMAL -> strip immediately drops to 0.
@@ -1163,6 +1291,94 @@ int main() {
     tf.place_android_hud_overlays();
     assert(!tf.m_android_hud_layout.active);
     assert(!tf.android_interact_pill_bounds(ps, pe, pl, act));
+}
+''')
+
+
+    def test_draw_android_card_quad_geometry(self) -> None:
+        # Compiles REAL _draw_android_card() from tilesdl.cc and verifies exact pixel
+        # coverage with zero overlapping quads across degenerate, tiny, and normal rects.
+        draw_card_body = body("tilesdl.cc", "static void _draw_android_card(")
+        self.run_cpp(r'''
+#include <algorithm>
+#include <cassert>
+#include <vector>
+using namespace std;
+
+struct VColour {
+    int r, g, b, a;
+    bool operator==(const VColour &o) const {
+        return r == o.r && g == o.g && b == o.b && a == o.a;
+    }
+};
+struct Quad { int x1, y1, x2, y2; VColour c; };
+vector<Quad> last_quads;
+struct GL { int resets = 0; void reset_transform() { ++resets; } } gl_inst, *glmanager = &gl_inst;
+struct ShapeBuffer {
+    vector<Quad> qs;
+    void add(int x1, int y1, int x2, int y2, const VColour &c) {
+        qs.push_back({x1, y1, x2, y2, c});
+    }
+    void draw() { last_quads = qs; }
+};
+
+static void _draw_android_card(int x1, int y1, int x2, int y2,
+                               const VColour &fill, const VColour &border,
+                               int border_w = 1)
+''' + draw_card_body + r'''
+
+int main() {
+    const VColour fill{14, 16, 24, 228};
+    const VColour border{196, 108, 86, 235};
+
+    // Degenerate rects emit nothing.
+    for (int bw = 0; bw <= 3; ++bw) {
+        last_quads.clear();
+        _draw_android_card(10, 10, 10, 20, fill, border, bw);
+        assert(last_quads.empty());
+        _draw_android_card(10, 10, 20, 10, fill, border, bw);
+        assert(last_quads.empty());
+        _draw_android_card(15, 15, 10, 10, fill, border, bw);
+        assert(last_quads.empty());
+    }
+
+    // Exhaustively verify widths/heights 1..10 and 20x20 across border_w 0..4.
+    const int sizes[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20};
+    for (int w : sizes) {
+        for (int h : sizes) {
+            for (int req_bw = 0; req_bw <= 4; ++req_bw) {
+                last_quads.clear();
+                const int x1 = 5, y1 = 7, x2 = x1 + w, y2 = y1 + h;
+                _draw_android_card(x1, y1, x2, y2, fill, border, req_bw);
+                assert(!last_quads.empty());
+                const int eff_bw = max(1, min(req_bw, min(w, h) / 2));
+
+                vector<int> cover(w * h, 0);
+                vector<int> is_fill(w * h, 0);
+                for (const auto &q : last_quads) {
+                    assert(q.x2 > q.x1 && q.y2 > q.y1);
+                    assert(q.x1 >= x1 && q.x2 <= x2 && q.y1 >= y1 && q.y2 <= y2);
+                    for (int y = q.y1; y < q.y2; ++y) {
+                        for (int x = q.x1; x < q.x2; ++x) {
+                            const int idx = (y - y1) * w + (x - x1);
+                            ++cover[idx];
+                            is_fill[idx] = (q.c == fill) ? 1 : 0;
+                        }
+                    }
+                }
+                for (int y = 0; y < h; ++y) {
+                    for (int x = 0; x < w; ++x) {
+                        const int idx = y * w + x;
+                        assert(cover[idx] == 1);
+                        const bool expect_fill = (w > 2 * eff_bw && h > 2 * eff_bw
+                                                  && x >= eff_bw && x < w - eff_bw
+                                                  && y >= eff_bw && y < h - eff_bw);
+                        assert((is_fill[idx] == 1) == expect_fill);
+                    }
+                }
+            }
+        }
+    }
 }
 ''')
 

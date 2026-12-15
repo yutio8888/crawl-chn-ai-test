@@ -194,6 +194,7 @@ struct AndroidHudOverlayLayout
     bool minimap_collapsed = false;
     AndroidOverlayRect minimap_box;
     int mon_cell = 0;
+    int mon_pad = 0;
     int mon_max_cells = 0;
     int mon_sx = 0;
     int mon_sy = 0;
