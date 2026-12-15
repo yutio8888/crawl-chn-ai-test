@@ -63,6 +63,10 @@ void MapRegion::init_colours()
     m_colours[MF_TRANSPORTER]   = Options.tile_transporter_col;
     m_colours[MF_TRANSPORTER_LANDING] = Options.tile_transporter_landing_col;
     m_colours[MF_EXPLORE_HORIZON] = Options.tile_explore_horizon_col;
+#ifdef __ANDROID__
+    if (m_android_overlay)
+        m_dirty = true;
+#endif
 }
 
 void MapRegion::pack_buffers()
@@ -74,10 +78,30 @@ void MapRegion::pack_buffers()
         for (int y = m_min_gy; y <= m_max_gy; y++)
         {
             map_feature f = (map_feature)m_buf[x + y * GXM];
+#ifdef __ANDROID__
+            if (m_android_overlay && f == MF_UNSEEN)
+                continue;
+#endif
 
             float pos_x = x - m_min_gx;
             float pos_y = y - m_min_gy;
-            m_buf_map.add(pos_x, pos_y, pos_x + 1, pos_y + 1, m_colours[f]);
+            VColour col = m_colours[f];
+#ifdef __ANDROID__
+            if (m_android_overlay)
+            {
+                const bool high_contrast =
+                    f == MF_PLAYER
+                    || f == MF_MONS_HOSTILE || f == MF_MONS_FRIENDLY
+                    || f == MF_MONS_PEACEFUL || f == MF_MONS_NEUTRAL
+                    || f == MF_STAIR_UP || f == MF_STAIR_DOWN
+                    || f == MF_STAIR_BRANCH || f == MF_PORTAL
+                    || f == MF_TRANSPORTER;
+                const unsigned char max_alpha = high_contrast ? 250 : 210;
+                if (col.a > max_alpha)
+                    col.a = max_alpha;
+            }
+#endif
+            m_buf_map.add(pos_x, pos_y, pos_x + 1, pos_y + 1, col);
         }
 
     // Draw window box.
@@ -118,6 +142,45 @@ void MapRegion::render()
 
 void MapRegion::recenter()
 {
+#ifdef __ANDROID__
+    if (m_android_overlay && m_min_gx <= m_max_gx && m_min_gy <= m_max_gy
+        && dx > 0 && dy > 0)
+    {
+        const int span_w = dx * (m_max_gx - m_min_gx + 1);
+        const int span_h = dy * (m_max_gy - m_min_gy + 1);
+        int focus_x = (m_min_gx + m_max_gx) / 2;
+        int focus_y = (m_min_gy + m_max_gy) / 2;
+        if (m_android_focus.x >= 0 && m_android_focus.y >= 0)
+        {
+            focus_x = m_android_focus.x;
+            focus_y = m_android_focus.y;
+        }
+        else if (m_win_start.x >= 0 && m_win_end.x >= 0)
+        {
+            focus_x = (m_win_start.x + m_win_end.x) / 2;
+            focus_y = (m_win_start.y + m_win_end.y) / 2;
+        }
+        focus_x = max(m_min_gx, min(m_max_gx, focus_x));
+        focus_y = max(m_min_gy, min(m_max_gy, focus_y));
+
+        if (span_w <= wx)
+            ox = (wx - span_w) / 2;
+        else
+        {
+            const int desired_ox = wx / 2 - (focus_x - m_min_gx) * dx - dx / 2;
+            ox = max(wx - span_w, min(0, desired_ox));
+        }
+
+        if (span_h <= wy)
+            oy = (wy - span_h) / 2;
+        else
+        {
+            const int desired_oy = wy / 2 - (focus_y - m_min_gy) * dy - dy / 2;
+            oy = max(wy - span_h, min(0, desired_oy));
+        }
+        return;
+    }
+#endif
     // adjust offsets to center map.
     ox = (wx - dx * (m_max_gx - m_min_gx)) / 2;
     oy = (wy - dy * (m_max_gy - m_min_gy)) / 2;
@@ -127,6 +190,14 @@ void MapRegion::set(const coord_def &gc, map_feature f)
 {
     ASSERT((unsigned int)f <= (unsigned char)~0);
     m_buf[gc.x + gc.y * GXM] = f;
+#ifdef __ANDROID__
+    if (m_android_overlay)
+    {
+        if (f == MF_PLAYER)
+            m_android_focus = gc;
+        m_dirty = true;
+    }
+#endif
 
     if (f == MF_UNSEEN)
         return;
@@ -166,6 +237,10 @@ void MapRegion::update_bounds()
         }
 
     recenter();
+#ifdef __ANDROID__
+    if (m_android_overlay)
+        m_dirty = true;
+#endif
 }
 
 void MapRegion::set_window(const coord_def &start, const coord_def &end)
@@ -177,6 +252,24 @@ void MapRegion::set_window(const coord_def &start, const coord_def &end)
 }
 
 #ifdef __ANDROID__
+void MapRegion::set_android_overlay(bool overlay)
+{
+    if (m_android_overlay == overlay)
+        return;
+    m_android_overlay = overlay;
+    recenter();
+    m_dirty = true;
+}
+
+void MapRegion::set_android_focus(const coord_def &focus)
+{
+    if (m_android_focus == focus)
+        return;
+    m_android_focus = focus;
+    if (m_android_overlay)
+        recenter();
+}
+
 void MapRegion::set_android_bounds(int _sx, int _sy, int _wx, int _wy, int pixsz)
 {
     const int clamped_pixsz = max(1, pixsz);
@@ -213,6 +306,11 @@ void MapRegion::clear()
     m_win_start.y = -1;
     m_win_end.x = -1;
     m_win_end.y = -1;
+#ifdef __ANDROID__
+    m_android_focus = coord_def(-1, -1);
+    if (m_android_overlay)
+        m_dirty = true;
+#endif
 
     recenter();
 

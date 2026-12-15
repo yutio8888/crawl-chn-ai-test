@@ -386,6 +386,7 @@ protected:
     void render_quick_row();
     int handle_quick_row_mouse(wm_mouse_event &event);
 #ifdef __ANDROID__
+    bool android_hud_overlays_data_eligible() const;
     bool android_hud_overlays_active() const;
     void place_android_hud_overlays();
     void update_android_hud_overlays();
@@ -422,6 +423,7 @@ protected:
     bool m_in_quick_row_relayout = false;
 #ifdef __ANDROID__
     bool m_android_minimap_collapsed = false;
+    bool m_android_overlay_captured = false;
     AndroidHudOverlayLayout m_android_hud_layout;
 #endif
 

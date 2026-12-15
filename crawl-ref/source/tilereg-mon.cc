@@ -30,6 +30,14 @@ MonsterRegion::MonsterRegion(const TileRegionInit &init) : GridRegion(init)
 {
 }
 
+#ifdef __ANDROID__
+void MonsterRegion::clear()
+{
+    m_mon_info.clear();
+    GridRegion::clear();
+}
+#endif
+
 void MonsterRegion::update()
 {
     m_items.clear();
@@ -41,7 +49,24 @@ void MonsterRegion::update()
     if (max_mons == 0)
         return;
 
+#ifdef __ANDROID__
+    if (m_visible_only)
+    {
+        vector<monster_info> invis_unused;
+        get_nearby_monster_info(m_mon_info, &invis_unused);
+        m_mon_info.erase(
+            remove_if(m_mon_info.begin(), m_mon_info.end(),
+                      [](const monster_info &mi)
+                      {
+                          return !you.see_cell(mi.pos);
+                      }),
+            m_mon_info.end());
+    }
+    else
+        get_nearby_monster_info(m_mon_info);
+#else
     get_nearby_monster_info(m_mon_info);
+#endif
     sort(m_mon_info.begin(), m_mon_info.end(),
               monster_info::less_than_wrapper);
 

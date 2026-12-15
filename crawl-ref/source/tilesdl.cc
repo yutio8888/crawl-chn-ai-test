@@ -228,6 +228,7 @@ void TilesFramework::shutdown()
     m_region_android_map = nullptr;
     m_region_android_mon = nullptr;
     m_android_minimap_collapsed = false;
+    m_android_overlay_captured = false;
     m_android_hud_layout = AndroidHudOverlayLayout();
 #endif
     m_region_mem   = nullptr;
@@ -363,6 +364,10 @@ void TilesFramework::calculate_default_options()
 #undef AUTO
 
     m_tab_margin = Options.tile_font_lbl_size + 4;
+#ifdef __ANDROID__
+    if (m_region_android_map)
+        m_region_android_map->init_colours();
+#endif
 }
 
 bool TilesFramework::initialise()
@@ -447,7 +452,9 @@ bool TilesFramework::initialise()
     m_region_quick_abl = new AbilityRegion(m_init, true);
 #ifdef __ANDROID__
     m_region_android_map = new MapRegion(max(1, m_map_pixels));
+    m_region_android_map->set_android_overlay(true);
     m_region_android_mon = new MonsterRegion(m_init);
+    m_region_android_mon->set_visible_only(true);
 #endif
     m_region_mem  = new MemoriseRegion(m_init);
     m_region_abl  = new AbilityRegion(m_init);
@@ -574,7 +581,10 @@ void TilesFramework::load_dungeon(const crawl_view_buffer &vbuf,
             m_region_map->set_window(win_start, win_end);
 #ifdef __ANDROID__
         if (m_region_android_map)
+        {
+            m_region_android_map->set_android_focus(gc);
             m_region_android_map->set_window(win_start, win_end);
+        }
 #endif
     }
 }
@@ -1557,18 +1567,21 @@ static void _draw_android_card(int x1, int y1, int x2, int y2,
 static AndroidInteractAction _android_interact_action_for_tile(
     dungeon_feature_type feat, bool has_visible_item)
 {
-    const command_type stair_cmd = feat_stair_direction(feat);
     if (feat_is_altar(feat))
         return { CMD_GO_DOWNSTAIRS, "Religion" };
-    if (stair_cmd != CMD_NO_CMD)
+    if (feat != DNGN_PURIFIED_MUTATION_CATALYST)
     {
-        if (feat == DNGN_ENTER_SHOP)
-            return { stair_cmd, "Enter Shop" };
-        if (feat_is_gate(feat) || feat == DNGN_TRANSPORTER)
-            return { stair_cmd, "Enter" };
-        if (stair_cmd == CMD_GO_UPSTAIRS)
-            return { stair_cmd, "Go Upstairs" };
-        return { stair_cmd, "Go Downstairs" };
+        const command_type stair_cmd = feat_stair_direction(feat);
+        if (stair_cmd != CMD_NO_CMD)
+        {
+            if (feat == DNGN_ENTER_SHOP)
+                return { stair_cmd, "Enter Shop" };
+            if (feat_is_gate(feat) || feat == DNGN_TRANSPORTER)
+                return { stair_cmd, "Enter" };
+            if (stair_cmd == CMD_GO_UPSTAIRS)
+                return { stair_cmd, "Go Upstairs" };
+            return { stair_cmd, "Go Downstairs" };
+        }
     }
     if (has_visible_item)
         return { CMD_PICKUP, "Pick Up" };
@@ -1578,7 +1591,8 @@ static AndroidInteractAction _android_interact_action_for_tile(
 static AndroidHudOverlayLayout _compute_android_hud_overlay_layout(
     int win_w, int tab_ox, int stat_ey, int msg_sy,
     int touch, int pad, int tile_dx,
-    bool minimap_collapsed, int collapsed_chip_w)
+    bool minimap_collapsed, int collapsed_chip_w,
+    int collapsed_chip_h, bool collapsed_chip_fits)
 {
     AndroidHudOverlayLayout out;
     out.minimap_collapsed = minimap_collapsed;
@@ -1593,9 +1607,14 @@ static AndroidHudOverlayLayout _compute_android_hud_overlay_layout(
     const int map_y = stat_ey + pad;
     if (minimap_collapsed)
     {
-        const int max_chip_w = max(touch, dgn_w / 3);
-        const int chip_w = min(max_chip_w, max(touch, collapsed_chip_w));
-        out.minimap_box = { map_x, map_y, map_x + chip_w, map_y + touch };
+        if (collapsed_chip_fits)
+        {
+            const int max_chip_w = max(touch, dgn_w / 3);
+            const int max_chip_h = max(touch, dgn_h - 2 * pad);
+            const int chip_w = min(max_chip_w, max(touch, collapsed_chip_w));
+            const int chip_h = min(max_chip_h, max(touch, collapsed_chip_h));
+            out.minimap_box = { map_x, map_y, map_x + chip_w, map_y + chip_h };
+        }
     }
     else
     {
@@ -1605,7 +1624,7 @@ static AndroidHudOverlayLayout _compute_android_hud_overlay_layout(
     }
 
     const int cell = max(32, min(touch, tile_dx > 0 ? tile_dx : touch));
-    const int strip_x = out.minimap_box.ex + pad;
+    const int strip_x = out.minimap_box.valid() ? out.minimap_box.ex + pad : map_x;
     const int strip_y = stat_ey + pad;
     const int max_x = dgn_w - pad;
     int max_cells = min(6, max(0, (max_x - strip_x) / cell));
@@ -1619,30 +1638,37 @@ static AndroidHudOverlayLayout _compute_android_hud_overlay_layout(
     return out;
 }
 
-bool TilesFramework::android_hud_overlays_active() const
+bool TilesFramework::android_hud_overlays_data_eligible() const
 {
-    return m_active_layer == LAYER_NORMAL
-           && mouse_control::current_mode() == MOUSE_MODE_COMMAND
-           && !in_headless_mode()
+    return !in_headless_mode()
            && !crawl_state.game_is_arena()
            && species::is_valid(you.species)
+           && in_bounds(you.pos())
            && m_layout_policy
            && m_layout_policy->uses_top_hud()
            && m_layout_policy->uses_overlay_sidebar()
-           && !m_map_mode_enabled
-           && !(m_region_tab && m_region_tab->is_tab_panel_open())
            && m_region_stat && m_region_msg && m_region_tile;
+}
+
+bool TilesFramework::android_hud_overlays_active() const
+{
+    return android_hud_overlays_data_eligible()
+           && m_active_layer == LAYER_NORMAL
+           && mouse_control::current_mode() == MOUSE_MODE_COMMAND
+           && !m_map_mode_enabled
+           && !(m_region_tab && m_region_tab->is_tab_panel_open());
 }
 
 void TilesFramework::place_android_hud_overlays()
 {
-    if (!android_hud_overlays_active())
+    if (!android_hud_overlays_data_eligible())
     {
         m_android_hud_layout = AndroidHudOverlayLayout();
         if (m_region_android_mon && (m_region_android_mon->mx != 0
                                      || m_region_android_mon->my != 0))
         {
             m_region_android_mon->resize(0, 0);
+            m_region_android_mon->clear();
         }
         return;
     }
@@ -1650,19 +1676,52 @@ void TilesFramework::place_android_hud_overlays()
     const int touch = _android_dp(48);
     const int pad = _android_dp(4);
     const int tab_ox = m_region_tab ? m_region_tab->ox : 0;
+    const int dgn_w = m_windowsz.x - max(0, tab_ox);
+    const int dgn_h = m_region_msg->sy - m_region_stat->ey;
     int collapsed_chip_w = touch;
-    if (m_msg_font)
+    int collapsed_chip_h = touch;
+    bool collapsed_chip_fits = true;
+    if (m_android_minimap_collapsed && m_msg_font)
     {
         const int text_pad = max(2, static_cast<int>(m_msg_font->char_height()) / 4);
-        const formatted_string map_fs(_android_menu_label("Map"), WHITE);
-        collapsed_chip_w = static_cast<int>(m_msg_font->string_width(map_fs))
-                           + 2 * text_pad;
+        const int max_chip_w = max(0, min(dgn_w - 2 * pad, max(touch, dgn_w / 3)));
+        const int max_chip_h = max(0, dgn_h - 2 * pad);
+        if (max_chip_w <= 2 * text_pad
+            || max_chip_h <= 2 * text_pad
+            || max_chip_h - 2 * text_pad < static_cast<int>(m_msg_font->char_height()))
+        {
+            collapsed_chip_fits = false;
+        }
+        else
+        {
+            const formatted_string map_fs = m_msg_font->split(
+                formatted_string(_android_menu_label("Map"), WHITE),
+                max_chip_w - 2 * text_pad,
+                max_chip_h - 2 * text_pad);
+            if (map_fs.empty())
+                collapsed_chip_fits = false;
+            else
+            {
+                const int lw = static_cast<int>(m_msg_font->string_width(map_fs))
+                               + 2 * text_pad;
+                const int lh = static_cast<int>(m_msg_font->string_height(map_fs))
+                               + 2 * text_pad;
+                if (lw > max_chip_w || lh > max_chip_h)
+                    collapsed_chip_fits = false;
+                else
+                {
+                    collapsed_chip_w = max(touch, lw);
+                    collapsed_chip_h = max(touch, lh);
+                }
+            }
+        }
     }
 
     m_android_hud_layout = _compute_android_hud_overlay_layout(
         m_windowsz.x, tab_ox, m_region_stat->ey, m_region_msg->sy,
         touch, pad, m_region_tile->dx,
-        m_android_minimap_collapsed, collapsed_chip_w);
+        m_android_minimap_collapsed, collapsed_chip_w,
+        collapsed_chip_h, collapsed_chip_fits);
 
     if (m_android_hud_layout.active && !m_android_minimap_collapsed
         && m_region_android_map)
@@ -1693,18 +1752,30 @@ void TilesFramework::place_android_hud_overlays()
             m_region_android_mon->place(m_android_hud_layout.mon_sx,
                                         m_android_hud_layout.mon_sy, 0);
             m_region_android_mon->resize(target_mx, target_my);
-            m_region_android_mon->update();
+            if (target_mx > 0 && you.on_current_level)
+                m_region_android_mon->update();
+            else
+                m_region_android_mon->clear();
         }
     }
 }
 
 void TilesFramework::update_android_hud_overlays()
 {
-    if (!android_hud_overlays_active())
+    if (!android_hud_overlays_data_eligible() || !you.on_current_level)
+    {
+        if (m_region_android_mon)
+            m_region_android_mon->clear();
         return;
+    }
     place_android_hud_overlays();
-    if (m_region_android_mon && m_region_android_mon->mx > 0)
-        m_region_android_mon->update();
+    if (m_region_android_mon)
+    {
+        if (m_region_android_mon->mx > 0 && m_region_android_mon->my > 0)
+            m_region_android_mon->update();
+        else
+            m_region_android_mon->clear();
+    }
 }
 
 bool TilesFramework::android_interact_pill_bounds(
@@ -1843,7 +1914,22 @@ void TilesFramework::render_android_hud_overlays()
 int TilesFramework::handle_android_hud_overlay_mouse(wm_mouse_event &event)
 {
     if (!android_hud_overlays_active())
+    {
+        m_android_overlay_captured = false;
         return 0;
+    }
+
+    if (m_android_overlay_captured)
+    {
+        if (event.event == wm_mouse_event::RELEASE)
+        {
+            m_android_overlay_captured = false;
+            return CK_NO_KEY;
+        }
+        if (event.event == wm_mouse_event::MOVE)
+            return CK_NO_KEY;
+        m_android_overlay_captured = false;
+    }
 
     place_android_hud_overlays();
 
@@ -1855,6 +1941,7 @@ int TilesFramework::handle_android_hud_overlay_mouse(wm_mouse_event &event)
     {
         if (event.event == wm_mouse_event::PRESS)
         {
+            m_android_overlay_captured = true;
             if (!m_android_minimap_collapsed)
             {
                 if (event.button == wm_mouse_event::LEFT)
@@ -1898,6 +1985,8 @@ int TilesFramework::handle_android_hud_overlay_mouse(wm_mouse_event &event)
             };
             if (strip_box.contains(mouse_x, mouse_y))
             {
+                if (event.event == wm_mouse_event::PRESS)
+                    m_android_overlay_captured = true;
                 const int key = m_region_android_mon->handle_mouse(event);
                 m_region_android_mon->place_cursor(NO_CURSOR);
                 return key ? key : CK_NO_KEY;
@@ -1913,9 +2002,13 @@ int TilesFramework::handle_android_hud_overlay_mouse(wm_mouse_event &event)
         && AndroidOverlayRect(pill_start.x, pill_start.y,
                               pill_end.x, pill_end.y).contains(mouse_x, mouse_y))
     {
-        return event.event == wm_mouse_event::PRESS
-               && event.button == wm_mouse_event::LEFT
-               ? encode_command_as_key(action.cmd) : CK_NO_KEY;
+        if (event.event == wm_mouse_event::PRESS)
+        {
+            m_android_overlay_captured = true;
+            if (event.button == wm_mouse_event::LEFT)
+                return encode_command_as_key(action.cmd);
+        }
+        return CK_NO_KEY;
     }
 
     return 0;
@@ -2419,6 +2512,8 @@ void TilesFramework::clear_minimap()
 #ifdef __ANDROID__
     if (m_region_android_map)
         m_region_android_map->clear();
+    if (m_region_android_mon)
+        m_region_android_mon->clear();
 #endif
 }
 
@@ -2428,7 +2523,10 @@ void TilesFramework::update_minimap_bounds()
         m_region_map->update_bounds();
 #ifdef __ANDROID__
     if (m_region_android_map)
+    {
+        m_region_android_map->init_colours();
         m_region_android_map->update_bounds();
+    }
 #endif
 }
 
