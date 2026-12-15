@@ -98,12 +98,15 @@
 ## 原生页面动作
 
 菜单、物品/法术/地形/神祇描述、瞄准、地图、确认提示、`--more--`、喊叫、图层、
-使用物品、商店、旅行、箭袋和技能页面都登记了页面动作；当前登记点可用
-`git grep -n -E 'InputActionScope|keyboard_actions' -- crawl-ref/source` 查找。菜单子类通过
+使用物品、商店、旅行、箭袋、技能以及施法/能力文字回退提示都登记了页面动作；当前登记点可用
+`git grep -n -E 'InputActionScope|keyboard_actions' -- crawl-ref/source` 查找。Android
+默认开启 `spell_menu`（与 `prompt_menu`、`ability_menu` 一致）；升级属性加点、装备栏满
+替换、哥萨戈祝福/商人选择、尼姆雷斯三选一抽牌、未知神祇的褪色祭坛以及惠普利亚卡纳先祖性别提示在
+Android 上均以原生触控 `Menu` 呈现。菜单子类通过
 `keyboard_screen()`、`keyboard_actions()`、`keyboard_more()` 提供动作，分类菜单在情境槽中
 提供上一类/下一类；没有专属按键的菜单保持空行。瞄准页的“更多”包含终点确认、强制动作等
-高级操作；地图页的“更多”包含排除区域和路径点，其编号提示在 Android 上用
-`TextInputScope` 展开输入键盘。技能页设置目标时先列出常用预设、“自定义目标……”与“清除目标”；自定义经
+高级操作；地图页的“更多”包含排除区域和路径点，其中排除半径用 `TextInputScope(true)`
+展开数字键盘，路径点用 `TextInputScope` 展开输入键盘。技能页设置目标时先列出常用预设、“自定义目标……”与“清除目标”；自定义经
 `msgwin_get_line` 的数字弹窗输入不超过 27.0、最多一位小数的值（0 清除），无效输入原样保留并
 提示重填。目标种类与桌面端相同，由 `_shown_target_is_base()` 决定基础或加成后目标。
 

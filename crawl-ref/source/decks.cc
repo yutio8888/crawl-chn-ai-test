@@ -1025,11 +1025,82 @@ spret deck_triple_draw(bool fail, int piety_cost, int mp_cost, int hp_cost)
     return run_ability_uncancel(UNC_DRAW_THREE, piety_cost, mp_cost, hp_cost);
 }
 
+#ifdef __ANDROID__
+class TripleDrawMenu : public Menu
+{
+public:
+    TripleDrawMenu(CrawlVector& d)
+        : Menu(MF_SINGLESELECT | MF_ARROWS_SELECT | MF_INIT_HOVER | MF_UNCANCEL),
+          draws(d)
+    {
+        set_title(new MenuEntry(
+            T_("You draw... (choose one card, ? for their descriptions)"),
+            MEL_TITLE));
+        for (int i = 0; i < draws.size(); ++i)
+        {
+            MenuEntry *me = new MenuEntry(
+                card_name((card_type)draws[i].get_int()),
+                MEL_ITEM, 1, 'a' + i);
+            me->add_hotkey('A' + i);
+            add_entry(me);
+        }
+    }
+
+protected:
+    CrawlVector& draws;
+
+    command_type get_command(int keyin) override
+    {
+        if (keyin == '?')
+            return CMD_MENU_HELP;
+        return Menu::get_command(keyin);
+    }
+
+    bool process_command(command_type cmd) override
+    {
+        if (cmd == CMD_MENU_HELP || cmd == CMD_MENU_EXAMINE)
+        {
+            _describe_cards(draws);
+            return true;
+        }
+        return Menu::process_command(cmd);
+    }
+
+    std::array<ui::InputAction, 6> keyboard_actions() override
+    {
+        auto actions = Menu::keyboard_actions();
+        actions[2] = {T_("describe"), '?'};
+        return actions;
+    }
+};
+#endif
+
 bool draw_three()
 {
     auto& draws = you.props[NEMELEX_TRIPLE_DRAW_KEY].get_vector();
 
     int selected = -1;
+#ifdef __ANDROID__
+    while (selected < 0)
+    {
+        if (crawl_state.seen_hups)
+            return false;
+
+        TripleDrawMenu menu(draws);
+        menu.show();
+
+        if (crawl_state.seen_hups)
+            return false;
+
+        auto entries = menu.selected_entries();
+        if (!entries.empty() && !entries[0]->hotkeys.empty())
+        {
+            const int idx = entries[0]->hotkeys[0] - 'a';
+            if (idx >= 0 && idx < draws.size())
+                selected = idx;
+        }
+    }
+#else
     bool need_prompt_redraw = true;
     while (true)
     {
@@ -1064,6 +1135,7 @@ bool draw_three()
         else
             canned_msg(MSG_HUH);
     }
+#endif
 
     card_effect((card_type) draws[selected].get_int());
 
