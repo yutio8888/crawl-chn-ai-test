@@ -1742,7 +1742,11 @@ void Popup::_allocate_region()
     m_buf.add(region.x - m_padding + 3, region.y - m_padding + 3,
             region.x + region.width + m_padding - 3,
             region.y + region.height + m_padding - 3,
+#ifdef __ANDROID__
+            VColour(14, 16, 22));
+#else
             VColour(4, 2, 4));
+#endif
 #else
     SizeReq hsr = m_child->get_preferred_size(HORZ, -1);
     region.width = max(hsr.min, min(region.width, hsr.nat));

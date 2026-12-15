@@ -4,7 +4,7 @@
         android:id="@+id/main_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/black"
+        android:background="@drawable/kb_panel_bg"
         android:orientation="vertical"
         android:baselineAligned="false">
 
@@ -34,7 +34,9 @@
                 android:padding="0dp"
                 android:tag="layout"
                 android:text="@string/keyboard_system"
+                android:textColor="@color/kb_magic_text"
                 android:textSize="12sp"
+                android:background="@drawable/kb_btn_magic"
                 android:visibility="invisible"/>
 
         </LinearLayout>

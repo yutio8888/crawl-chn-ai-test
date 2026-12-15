@@ -30,6 +30,12 @@ public:
     void deactivate_tab();
     int active_tab() const;
     int num_tabs() const;
+#ifdef __ANDROID__
+    bool is_tab_panel_open() const
+    {
+        return m_enabled && !m_is_deactivated && active_is_valid();
+    }
+#endif
     int min_height_for_items() const;
     void enable_tab(int idx);
     void disable_tab(int idx);

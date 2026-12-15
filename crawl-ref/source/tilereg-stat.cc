@@ -225,7 +225,16 @@ void StatRegion::render()
         _clear_buffers();
         // black-out part of screen that stats are written on to
         //  - double up area to cover behind where tabs are drawn
+#ifdef __ANDROID__
+        m_shape_buf.add(sx, sy, ex + (ex - sx), ey, VColour(14, 16, 22, 245));
+        if (ey > sy)
+        {
+            m_shape_buf.add(sx, ey - 1, ex + (ex - sx), ey,
+                            VColour(125, 98, 60, 220));
+        }
+#else
         m_shape_buf.add(sx,sy,ex+(ex-sx),ey,VColour(0,0,0,255));
+#endif
         // DungeonRegion leaves its tile transform active. Draw this backing
         // rectangle in screen coordinates so it cannot cover the map.
         glmanager->reset_transform();

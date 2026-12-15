@@ -21,6 +21,9 @@ public:
     void set(const coord_def &gc, map_feature f);
     void set_window(const coord_def &start, const coord_def &end);
     void update_bounds();
+#ifdef __ANDROID__
+    void set_android_bounds(int _sx, int _sy, int _wx, int _wy, int pixsz);
+#endif
 
 protected:
     virtual void on_resize() override;

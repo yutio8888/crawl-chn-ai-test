@@ -20,6 +20,9 @@ public:
     virtual bool update_alt_text(string &alt) override;
 
     virtual const string name() const override { return "Monsters"; }
+#ifdef __ANDROID__
+    size_t num_monsters() const { return m_mon_info.size(); }
+#endif
 
 protected:
     const monster_info* get_monster(unsigned int idx) const;

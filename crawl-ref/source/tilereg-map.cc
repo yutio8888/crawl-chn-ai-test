@@ -176,6 +176,32 @@ void MapRegion::set_window(const coord_def &start, const coord_def &end)
     m_dirty = true;
 }
 
+#ifdef __ANDROID__
+void MapRegion::set_android_bounds(int _sx, int _sy, int _wx, int _wy, int pixsz)
+{
+    const int clamped_pixsz = max(1, pixsz);
+    const int clamped_wx = max(0, _wx);
+    const int clamped_wy = max(0, _wy);
+    if (sx == _sx && sy == _sy && wx == clamped_wx && wy == clamped_wy
+        && dx == clamped_pixsz && dy == clamped_pixsz)
+    {
+        return;
+    }
+    sx = _sx;
+    sy = _sy;
+    wx = clamped_wx;
+    wy = clamped_wy;
+    ex = sx + wx;
+    ey = sy + wy;
+    dx = clamped_pixsz;
+    dy = clamped_pixsz;
+    mx = wx / dx;
+    my = wy / dy;
+    recenter();
+    m_dirty = true;
+}
+#endif
+
 void MapRegion::clear()
 {
     m_min_gx = GXM;
