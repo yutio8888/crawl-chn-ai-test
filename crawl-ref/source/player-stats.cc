@@ -11,6 +11,9 @@
 #include "hints.h"
 #include "libutil.h"
 #include "macro.h"
+#ifdef __ANDROID__
+#include "menu.h"
+#endif
 #include "message.h"
 #include "monster.h"
 #include "notes.h"
@@ -114,11 +117,46 @@ bool attribute_increase()
         }
         else
         {
+#ifdef __ANDROID__
+            Menu stat_menu(MF_SINGLESELECT | MF_ARROWS_SELECT
+                           | MF_INIT_HOVER | MF_UNCANCEL);
+            const string title = trimmed_string(need_caps
+                ? C_("uppercase stat prompt",
+                     "Increase (S)trength, (I)ntelligence, or (D)exterity? ")
+                : T_("Increase (s)trength, (i)ntelligence, or (d)exterity? "));
+            stat_menu.set_title(new MenuEntry(title, MEL_TITLE));
+            const struct { stat_type stat; char key; } stat_choices[] =
+            {
+                { STAT_STR, 'S' },
+                { STAT_INT, 'I' },
+                { STAT_DEX, 'D' },
+            };
+            for (const auto &choice : stat_choices)
+            {
+                const int base = innate_stat(choice.stat);
+                const string stat_name =
+                    uppercase_first(stat_desc(choice.stat, SD_NAME));
+                const string label = make_stringf("%s (%d -> %d)",
+                                                  stat_name.c_str(),
+                                                  base, base + statgain);
+                MenuEntry *me = new MenuEntry(label, MEL_ITEM, 1, choice.key);
+                if (!need_caps)
+                    me->add_hotkey(toalower(choice.key));
+                stat_menu.add_entry(me);
+            }
+            stat_menu.show();
+            auto selected = stat_menu.selected_entries();
+            if (selected.empty() || selected[0]->hotkeys.empty())
+                keyin = CK_ESCAPE;
+            else
+                keyin = selected[0]->hotkeys[0];
+#else
             while ((keyin = getchm()) == CK_REDRAW)
             {
                 redraw_screen();
                 update_screen();
             }
+#endif
         }
         tried_lua = true;
 

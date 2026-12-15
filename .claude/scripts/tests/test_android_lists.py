@@ -1401,5 +1401,434 @@ int main() {
             self.assertIn("\n" + key + "\n", zh)
 
 
+class AndroidTouchPromptsTests(unittest.TestCase):
+    @staticmethod
+    def _android_branch(block: str) -> str:
+        start = block.index("#ifdef __ANDROID__")
+        end = block.find("#else", start)
+        if end == -1:
+            end = block.index("#endif", start)
+        return block[start:end]
+
+    def test_spell_menu_defaults_true_on_android_and_fallbacks_publish_actions(self):
+        initfile = (ROOT / "crawl-ref/source/initfile.cc").read_text()
+        self.assertRegex(
+            initfile,
+            r"SIMPLE_NAME\(spell_menu\),\s*#ifdef __ANDROID__\s*true\s*#else\s*false\s*#endif")
+
+        spl_cast = (ROOT / "crawl-ref/source/spl-cast.cc").read_text()
+        cast_fn = regression.block_after(spl_cast, "spret cast_a_spell(")
+        fallback = regression.block_after(cast_fn, "if (keyin == 0 && !Options.spell_menu)")
+        android_fallback = self._android_branch(fallback)
+        self.assertIn("mouse_control mc(MOUSE_MODE_PROMPT);", android_fallback)
+        self.assertIn("ui::InputActionScope keyboard_scope(ui::InputScreen::DEFAULT", android_fallback)
+        self.assertIn('ui::InputAction("", CK_ENTER)', android_fallback)
+        self.assertIn('{"", CK_ESCAPE}', android_fallback)
+        self.assertIn('{T_("All spells"), \'?\'}', android_fallback)
+        self.assertLess(fallback.index("ui::InputActionScope keyboard_scope"),
+                        fallback.index("keyin = numpad_to_regular(get_ch());"))
+
+        # Preserving Lua c_choose_spell selection when Options.spell_menu defaults true.
+        self.assertRegex(
+            cast_fn,
+            r"#ifdef __ANDROID__\s*if \(keyin == '\?' \|\| keyin == '\*' \|\| \(keyin == 0 && Options\.spell_menu\)\)\s*"
+            r"#else\s*if \(keyin == '\?' \|\| keyin == '\*' \|\| Options\.spell_menu\)\s*#endif")
+
+        ability = (ROOT / "crawl-ref/source/ability.cc").read_text()
+        abil_fn = regression.block_after(ability, "bool activate_ability()")
+        abil_loop = regression.block_after(abil_fn, "while (selected < 0)")
+        android_abil = self._android_branch(abil_loop)
+        self.assertIn("mouse_control mc(MOUSE_MODE_PROMPT);", android_abil)
+        self.assertIn("ui::InputActionScope keyboard_scope(ui::InputScreen::DEFAULT", android_abil)
+        self.assertIn('{"", CK_ESCAPE}', android_abil)
+        self.assertIn('{T_("All abilities"), \'?\'}', android_abil)
+        self.assertLess(android_abil.index("ui::InputActionScope keyboard_scope"),
+                        android_abil.index("keyin = get_ch();"))
+
+        zh = (ROOT / "crawl-ref/source/dat/i18n/zh/source.txt").read_text()
+        self.assertIn("\nAll spells\n", zh)
+        self.assertIn("\nAll abilities\n", zh)
+
+    def test_android_list_spells_hover_handles_non_contiguous_letters_and_lua_choice(self):
+        spl_cast = (ROOT / "crawl-ref/source/spl-cast.cc").read_text()
+        list_fn = regression.block_after(spl_cast, "int list_spells(")
+        loop = regression.block_after(list_fn, "for (int i = 0; i < 52; ++i)")
+        # Execute the real spell-list loop under __ANDROID__ with a forgotten slot ('b').
+        regression.TargetingSafetyTests.run_cpp(self, r'''
+#define __ANDROID__
+#include <cassert>
+#include <string>
+#include <vector>
+using namespace std;
+enum spell_type { SPELL_NO_SPELL = 0, SPELL_A = 1, SPELL_C = 3, SPELL_D = 4 };
+enum { MEL_ITEM = 1, COL_UNKNOWN = 0 };
+char index_to_letter(int i) { return i < 26 ? char('a' + i) : char('A' + i - 26); }
+bool is_valid_spell(spell_type s) { return s != SPELL_NO_SPELL; }
+spell_type get_spell_by_letter(char l) {
+    if (l == 'a') return SPELL_A;
+    if (l == 'c') return SPELL_C;
+    if (l == 'd') return SPELL_D;
+    return SPELL_NO_SPELL;
+}
+struct { spell_type last_cast_spell = SPELL_C; } you;
+string _spell_base_description(spell_type, bool) { return ""; }
+string _spell_extra_description(spell_type, bool) { return ""; }
+int spell_highlight_by_utility(spell_type, int, bool) { return 0; }
+int tileidx_spell(spell_type) { return 0; }
+struct tile_def { explicit tile_def(int) {} };
+struct SpellMenuEntry {
+    int colour = 0;
+    bool preselected = false;
+    char hotkey;
+    SpellMenuEntry(string, string, int, int, char h) : hotkey(h) {}
+    void add_tile(tile_def) {}
+};
+struct SpellMenu {
+    vector<SpellMenuEntry*> entries;
+    ~SpellMenu() { for (auto *e : entries) delete e; }
+    size_t item_count() const { return entries.size(); }
+    void add_entry(SpellMenuEntry *e) { entries.push_back(e); }
+} spell_menu;
+int main() {
+    const bool allow_preselect = true;
+    const bool transient = false;
+    int initial_hover = 0;
+    for (int i = 0; i < 52; ++i)
+''' + loop + r'''
+    // Spells are [a (row 0), c (row 1), d (row 2)]. Recasting 'c' must hover row 1, not letter index 2!
+    assert(spell_menu.item_count() == 3);
+    assert(initial_hover == 1);
+    assert(spell_menu.entries[initial_hover]->hotkey == 'c');
+    assert(spell_menu.entries[initial_hover]->preselected);
+}
+''')
+
+    def test_android_attribute_increase_preserves_lua_hook_and_hup_safety(self):
+        source = (ROOT / "crawl-ref/source/player-stats.cc").read_text()
+        fn = regression.block_after(source, "bool attribute_increase()")
+        # Lua hook stays ahead of the Android touch menu fallback.
+        self.assertLess(fn.index('clua.callfn("choose_stat_gain", 0, 1)'),
+                        fn.index("#ifdef __ANDROID__"))
+        android_block = self._android_branch(fn)
+        self.assertIn("MF_SINGLESELECT | MF_ARROWS_SELECT", android_block)
+        self.assertIn("MF_INIT_HOVER | MF_UNCANCEL", android_block)
+        # Concise title avoids duplicating stat_gain_message or base-attribute lines already in the log.
+        self.assertNotIn("stat_gain_message", android_block)
+        self.assertNotIn("Your base attributes are", android_block)
+        self.assertIn("stat_desc(choice.stat, SD_NAME)", android_block)
+        self.assertIn("innate_stat(choice.stat)", android_block)
+        self.assertIn("if (!need_caps)\n                    me->add_hotkey(toalower(choice.key));", android_block)
+        self.assertIn("stat_menu.show();", android_block)
+        # HUP exit returns CK_ESCAPE into the existing CASE_ESCAPE seen_hups path.
+        self.assertIn("if (selected.empty() || selected[0]->hotkeys.empty())\n                keyin = CK_ESCAPE;", android_block)
+        self.assertIn("if (crawl_state.seen_hups)\n                return false;", fn)
+
+    def test_android_item_swap_prompt_always_uses_menu(self):
+        source = (ROOT / "crawl-ref/source/item-use.cc").read_text()
+        self.assertRegex(source, r"#ifndef __ANDROID__\s*static char _item_swap_keys\[\]")
+        fn = regression.block_after(source, "static item_def* _item_swap_prompt(")
+        # Identical-item auto-selection still runs before the Android menu branch.
+        self.assertLess(fn.index("if (!found_non_match && !candidates.empty())"),
+                        fn.index("#ifdef __ANDROID__"))
+        android_block = self._android_branch(fn)
+        self.assertIn("return _item_swap_menu(candidates);", android_block)
+
+    def test_android_gozag_and_hepliaklqana_touch_menus(self):
+        source = (ROOT / "crawl-ref/source/god-abil.cc").read_text()
+        # Gozag Purchase Blessing (Potion Petition)
+        pet_fn = regression.block_after(source, "bool gozag_purchase_blessing()")
+        android_pet = self._android_branch(pet_fn)
+        self.assertIn('T_("Purchase which blessing?")', android_pet)
+        self.assertIn("MF_INIT_HOVER | MF_UNCANCEL", android_pet)
+        self.assertIn('make_stringf("%d %s - %s",\n                                             prices[i], T_("gold"),', android_pet)
+        self.assertIn("me->add_hotkey('A' + i);", android_pet)
+        self.assertIn("if (you.gold < prices[i])\n                me->colour = DARKGREY;", android_pet)
+        self.assertIn("petition_menu.show();", android_pet)
+        self.assertIn("if (crawl_state.seen_hups)\n            return false;", android_pet)
+        self.assertIn('mpr(T_("You don\'t have enough gold for that!"));', pet_fn)
+
+        # Gozag Call Merchant
+        desc_fn = regression.block_after(source, "static string _describe_gozag_shop(int index)")
+        android_desc = self._android_branch(desc_fn)
+        self.assertNotIn("[%c]", android_desc)
+        self.assertIn('T_("gold")', android_desc)
+
+        shop_fn = regression.block_after(source, "static int _gozag_choose_shop()")
+        android_shop = self._android_branch(shop_fn)
+        self.assertIn("while (true)", android_shop)
+        self.assertIn('T_("Fund which merchant?")', android_shop)
+        self.assertIn("MF_INIT_HOVER | MF_UNCANCEL", android_shop)
+        self.assertIn("if (you.gold < _gozag_shop_price(i))\n                me->colour = DARKGREY;", android_shop)
+        self.assertIn("shop_menu.show();", android_shop)
+        self.assertIn("if (crawl_state.seen_hups)\n            return -1;", android_shop)
+        self.assertIn("if (you.gold < _gozag_shop_price(shop_index))", android_shop)
+        self.assertIn('mpr(T_("You don\'t have enough gold to fund that merchant!"));', android_shop)
+        self.assertIn("more();", android_shop)
+
+        # Hepliaklqana Ancestor Gender
+        hep_fn = regression.block_after(source, "static void _hepliaklqana_choose_gender()")
+        android_hep = self._android_branch(hep_fn)
+        self.assertIn("Menu gender_menu(MF_SINGLESELECT | MF_ARROWS_SELECT | MF_INIT_HOVER);", android_hep)
+        self.assertNotIn("MF_UNCANCEL", android_hep)
+        self.assertIn('C_("ancestor gender", opt_desc->c_str())', android_hep)
+        self.assertIn("gender_menu.show();", android_hep)
+
+        zh = (ROOT / "crawl-ref/source/dat/i18n/zh/source.txt").read_text()
+        self.assertIn("\ngold\n", zh)
+
+    def test_android_nemelex_triple_draw_menu_behavior(self):
+        source = (ROOT / "crawl-ref/source/decks.cc").read_text()
+        cls = regression.block_after(source, "class TripleDrawMenu : public Menu")
+        draw_fn = regression.block_after(source, "bool draw_three()")
+        android_draw = self._android_branch(draw_fn)
+        self.assertIn("TripleDrawMenu menu(draws);", android_draw)
+        self.assertIn("menu.show();", android_draw)
+        self.assertIn("if (crawl_state.seen_hups)\n            return false;", android_draw)
+        zh = (ROOT / "crawl-ref/source/dat/i18n/zh/source.txt").read_text()
+        self.assertIn("\ndescribe\n", zh)
+
+        regression.TargetingSafetyTests.run_cpp(self, r'''
+#include <array>
+#include <cassert>
+#include <string>
+#include <vector>
+using namespace std;
+#define T_(s) (s)
+enum command_type { CMD_NO_CMD, CMD_MENU_HELP, CMD_MENU_EXAMINE, CMD_MENU_SELECT };
+enum { MF_SINGLESELECT=1, MF_ARROWS_SELECT=2, MF_INIT_HOVER=4, MF_UNCANCEL=8, MEL_TITLE=0, MEL_ITEM=1 };
+enum card_type { CARD_A = 1, CARD_B = 2, CARD_C = 3 };
+string card_name(card_type c) { return string("card_") + to_string((int)c); }
+struct CrawlStoreValue { int v; int get_int() const { return v; } };
+struct CrawlVector {
+    vector<CrawlStoreValue> data;
+    int size() const { return (int)data.size(); }
+    const CrawlStoreValue& operator[](int i) const { return data[i]; }
+};
+int described_count = 0;
+void _describe_cards(CrawlVector&) { ++described_count; }
+namespace ui {
+struct InputAction {
+    string label;
+    int key = 0;
+    InputAction(string l = "", int k = 0) : label(l), key(k) {}
+};
+}
+struct MenuEntry {
+    string text;
+    int level, qty;
+    vector<int> hotkeys;
+    MenuEntry(string t, int l, int q = 0, int h = 0) : text(t), level(l), qty(q) {
+        if (h) hotkeys.push_back(h);
+    }
+    void add_hotkey(int h) { hotkeys.push_back(h); }
+};
+struct Menu {
+    int flags;
+    MenuEntry *title = nullptr;
+    vector<MenuEntry*> items;
+    explicit Menu(int f) : flags(f) {}
+    virtual ~Menu() { delete title; for (auto *p : items) delete p; }
+    void set_title(MenuEntry *t) { title = t; }
+    void add_entry(MenuEntry *e) { items.push_back(e); }
+    virtual command_type get_command(int) { return CMD_NO_CMD; }
+    virtual bool process_command(command_type) { return false; }
+    virtual array<ui::InputAction, 6> keyboard_actions() { return {}; }
+};
+class TripleDrawMenu : public Menu
+''' + cls + r''';
+struct TestTripleDrawMenu : TripleDrawMenu {
+    using TripleDrawMenu::TripleDrawMenu;
+    using TripleDrawMenu::get_command;
+    using TripleDrawMenu::process_command;
+    using TripleDrawMenu::keyboard_actions;
+};
+int main() {
+    CrawlVector draws{{{CARD_A}, {CARD_B}, {CARD_C}}};
+    TestTripleDrawMenu menu(draws);
+    assert(menu.flags == (MF_SINGLESELECT | MF_ARROWS_SELECT | MF_INIT_HOVER | MF_UNCANCEL));
+    assert(menu.items.size() == 3);
+    assert(menu.items[0]->hotkeys == (vector<int>{'a', 'A'}));
+    assert(menu.items[2]->hotkeys == (vector<int>{'c', 'C'}));
+    auto actions = menu.keyboard_actions();
+    assert(actions[2].key == '?' && actions[2].label == "describe");
+    assert(menu.get_command('?') == CMD_MENU_HELP);
+    assert(menu.process_command(CMD_MENU_HELP) == true);
+    assert(described_count == 1);
+    assert(menu.process_command(CMD_MENU_EXAMINE) == true);
+    assert(described_count == 2);
+}
+''')
+
+    def test_android_ecumenical_altar_menu_behavior(self):
+        source = (ROOT / "crawl-ref/source/god-prayer.cc").read_text()
+        cls = regression.block_after(source, "class EcuWorshipMenu : public Menu")
+        prompt_fn = regression.block_after(source, "static bool _prompt_ecu_worship(")
+        android_prompt = self._android_branch(prompt_fn)
+        # Uses only the first line of prompt (omits desktop-only key instructions).
+        self.assertIn("prompt.find('\\n')", android_prompt)
+        self.assertIn("prompt.substr(0, nl)", android_prompt)
+
+        regression.TargetingSafetyTests.run_cpp(self, r'''
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <functional>
+#include <string>
+#include <vector>
+using namespace std;
+#define T_(s) (s)
+enum { MF_SINGLESELECT=1, MF_ARROWS_SELECT=2, MF_INIT_HOVER=4, MEL_TITLE=0, MEL_ITEM=1 };
+enum { CK_ENTER=13, CK_ESCAPE=27, CK_MOUSE_B1=-100, CK_MOUSE_B2=-101 };
+enum god_type { GOD_OKAWARU = 1, GOD_MAKHLEB = 2, GOD_TROG = 3 };
+string god_name(god_type g) { return "god_" + to_string((int)g); }
+vector<god_type> described_gods;
+void describe_god(god_type g) { described_gods.push_back(g); }
+namespace ui {
+enum class InputScreen { DEFAULT, CONFIRM, GOD };
+struct InputAction {
+    string label;
+    int key = 0;
+    InputAction(string l = "", int k = 0) : label(l), key(k) {}
+};
+}
+struct MenuEntry {
+    string text;
+    int level, qty;
+    int selected_qty = 0;
+    vector<int> hotkeys;
+    function<bool(const MenuEntry&)> on_select;
+    MenuEntry(string t, int l, int q = 0, int h = 0) : text(t), level(l), qty(q) {
+        if (h) hotkeys.push_back(h);
+    }
+    void add_hotkey(int h) { hotkeys.push_back(h); }
+    bool selected() const { return selected_qty > 0; }
+    void select(int q) { selected_qty = q; }
+};
+struct Menu {
+    int flags;
+    int last_hovered = -1;
+    MenuEntry *title = nullptr;
+    vector<MenuEntry*> items;
+    explicit Menu(int f) : flags(f) {}
+    virtual ~Menu() { delete title; for (auto *p : items) delete p; }
+    void set_title(MenuEntry *t) { title = t; }
+    void add_entry(MenuEntry *e) { items.push_back(e); }
+    void set_hovered(int i) { last_hovered = i; }
+    void deselect_all() { for (auto *it : items) it->select(0); }
+    // Model Menu::process_selection(): toggle selection, run on_select, and
+    // clear selection if on_select returns true so repeated taps work.
+    bool select_and_process(MenuEntry *item) {
+        item->select(item->selected() ? 0 : item->qty);
+        if (!item->selected())
+            return true;
+        bool ret = item->on_select ? item->on_select(*item) : false;
+        if (ret)
+            deselect_all();
+        return ret;
+    }
+    virtual void keyboard_descriptor(ui::InputScreen&, array<ui::InputAction, 6>&, vector<ui::InputAction>&) {}
+    virtual bool examine_index(int) { return true; }
+    virtual bool process_key(int keyin) {
+        if ((keyin == CK_MOUSE_B1 || keyin == CK_ENTER)
+            && last_hovered >= 0 && last_hovered < (int)items.size())
+        {
+            return select_and_process(items[last_hovered]);
+        }
+        if (keyin == CK_MOUSE_B2 && last_hovered >= 0)
+            return examine_index(last_hovered);
+        for (auto *item : items)
+            if (find(item->hotkeys.begin(), item->hotkeys.end(), keyin) != item->hotkeys.end())
+                return select_and_process(item);
+        return true;
+    }
+};
+class EcuWorshipMenu : public Menu
+''' + cls + r''';
+struct TestEcuMenu : EcuWorshipMenu {
+    using EcuWorshipMenu::EcuWorshipMenu;
+    using EcuWorshipMenu::keyboard_descriptor;
+    using EcuWorshipMenu::process_key;
+};
+int main() {
+    const vector<god_type> gods = {GOD_OKAWARU, GOD_MAKHLEB, GOD_TROG};
+    TestEcuMenu menu(gods, "This altar belongs to ...");
+    // Initial hover is on the Yes row (index == gods.size()).
+    assert(menu.items.size() == 5);
+    assert(menu.last_hovered == 3);
+
+    ui::InputScreen screen = ui::InputScreen::DEFAULT;
+    array<ui::InputAction, 6> actions;
+    vector<ui::InputAction> more = {{"stale", 'x'}};
+    menu.keyboard_descriptor(screen, actions, more);
+    assert(screen == ui::InputScreen::CONFIRM);
+    assert(actions[0].key == 'Y' && actions[0].label == "Yes");
+    assert(actions[1].key == 'N' && actions[1].label == "No");
+    assert(more.empty());
+
+    // Tapping and repeated tapping on the same god row describe and stay open.
+    menu.set_hovered(0);
+    assert(menu.process_key(CK_MOUSE_B1) == true && !menu.confirmed);
+    assert(described_gods.size() == 1 && described_gods.back() == GOD_OKAWARU);
+    assert(!menu.items[0]->selected());
+    assert(menu.process_key(CK_MOUSE_B1) == true && !menu.confirmed);
+    assert(described_gods.size() == 2 && described_gods.back() == GOD_OKAWARU);
+    assert(menu.process_key('b') == true && !menu.confirmed);
+    assert(described_gods.back() == GOD_MAKHLEB);
+    assert(menu.process_key('C') == true && !menu.confirmed);
+    assert(described_gods.back() == GOD_TROG);
+    menu.set_hovered(1);
+    assert(menu.process_key(CK_MOUSE_B2) == true && !menu.confirmed);
+    assert(described_gods.back() == GOD_MAKHLEB);
+
+    // CK_ENTER follows whichever row is hovered.
+    menu.set_hovered(0);
+    const size_t before_enter = described_gods.size();
+    assert(menu.process_key(CK_ENTER) == true && !menu.confirmed);
+    assert(described_gods.size() == before_enter + 1 && described_gods.back() == GOD_OKAWARU);
+    menu.set_hovered(3); // Yes row
+    assert(menu.process_key(CK_ENTER) == false && menu.confirmed);
+    menu.deselect_all();
+    menu.set_hovered(4); // No row
+    assert(menu.process_key(CK_ENTER) == false && !menu.confirmed);
+    menu.deselect_all();
+
+    // Slot 0 ('Y') always confirms regardless of hovered row; slot 1 ('N') and
+    // CK_ESCAPE always cancel regardless of hovered row.
+    for (int hover : {0, 1, 2, 3, 4}) {
+        menu.confirmed = false;
+        menu.set_hovered(hover);
+        assert(menu.process_key(actions[0].key) == false && menu.confirmed);
+        menu.set_hovered(hover);
+        assert(menu.process_key(actions[1].key) == false && !menu.confirmed);
+        menu.confirmed = true;
+        menu.set_hovered(hover);
+        assert(menu.process_key(CK_ESCAPE) == false && !menu.confirmed);
+    }
+
+    // Direct touch on Yes/No rows and lowercase y/n.
+    menu.confirmed = false;
+    menu.set_hovered(3);
+    assert(menu.process_key(CK_MOUSE_B1) == false && menu.confirmed);
+    menu.deselect_all();
+    menu.set_hovered(4);
+    assert(menu.process_key(CK_MOUSE_B1) == false && !menu.confirmed);
+    menu.deselect_all();
+    assert(menu.process_key('y') == false && menu.confirmed);
+    assert(menu.process_key('n') == false && !menu.confirmed);
+}
+''')
+
+    def test_android_map_exclude_radius_uses_numeric_input_scope(self):
+        source = (ROOT / "crawl-ref/source/viewmap.cc").read_text()
+        case_start = source.index("case CMD_MAP_EXCLUDE_RADIUS:")
+        case_end = source.index("case CMD_MAP_MOVE_DOWN_LEFT:", case_start)
+        android_block = self._android_branch(source[case_start:case_end])
+        self.assertIn("const ui::TextInputScope text_input(true);", android_block)
+        self.assertIn("NUMBER", android_block)
+        # Scope must be constructed before getchm() in the same block so it stays live during input.
+        self.assertLess(android_block.index("const ui::TextInputScope text_input(true);"),
+                        android_block.index("getchm()"))
+
+
 if __name__ == "__main__":
     unittest.main()
