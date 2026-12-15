@@ -188,7 +188,11 @@ void MessageRegion::render()
     {
         glmanager->reset_transform();
         ShapeBuffer button;
+#ifdef __ANDROID__
+        button.add(start.x, start.y, end.x, end.y, VColour(24, 27, 36, 232));
+#else
         button.add(start.x, start.y, end.x, end.y, VColour(40, 55, 70, 255));
+#endif
         button.draw();
         const int x = start.x + (end.x - start.x - m_font->string_width(label)) / 2;
         const int y = start.y + (end.y - start.y - m_font->string_height(label)) / 2;

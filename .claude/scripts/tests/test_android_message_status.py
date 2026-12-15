@@ -342,6 +342,7 @@ struct TilesFramework {
     int m_active_layer = 0;
     vector<Layer> m_layers = vector<Layer>(1);
     int handle_quick_row_mouse(wm_mouse_event &) { return 0; }
+    int handle_android_hud_overlay_mouse(wm_mouse_event &) { return 0; }
     int handle_mouse(wm_mouse_event &event);
 };
 int TilesFramework::handle_mouse(wm_mouse_event &event)
