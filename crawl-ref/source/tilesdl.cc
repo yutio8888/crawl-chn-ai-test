@@ -582,7 +582,8 @@ void TilesFramework::load_dungeon(const crawl_view_buffer &vbuf,
 #ifdef __ANDROID__
         if (m_region_android_map)
         {
-            m_region_android_map->set_android_focus(gc);
+            m_region_android_map->set_android_focus(
+                you.on_current_level && in_bounds(you.pos()) ? you.pos() : gc);
             m_region_android_map->set_window(win_start, win_end);
         }
 #endif
@@ -1592,7 +1593,8 @@ static AndroidHudOverlayLayout _compute_android_hud_overlay_layout(
     int win_w, int tab_ox, int stat_ey, int msg_sy,
     int touch, int pad, int tile_dx,
     bool minimap_collapsed, int collapsed_chip_w,
-    int collapsed_chip_h, bool collapsed_chip_fits)
+    int collapsed_chip_h, bool collapsed_chip_fits,
+    const AndroidOverlayRect &pill_box)
 {
     AndroidHudOverlayLayout out;
     out.minimap_collapsed = minimap_collapsed;
@@ -1605,27 +1607,34 @@ static AndroidHudOverlayLayout _compute_android_hud_overlay_layout(
     out.active = true;
     const int map_x = pad;
     const int map_y = stat_ey + pad;
+    const int max_top_h = pill_box.valid()
+                          ? max(0, pill_box.sy - stat_ey - 2 * pad)
+                          : max(0, dgn_h - 2 * pad);
     if (minimap_collapsed)
     {
-        if (collapsed_chip_fits)
+        if (collapsed_chip_fits && max_top_h >= touch)
         {
             const int max_chip_w = max(touch, dgn_w / 3);
-            const int max_chip_h = max(touch, dgn_h - 2 * pad);
             const int chip_w = min(max_chip_w, max(touch, collapsed_chip_w));
-            const int chip_h = min(max_chip_h, max(touch, collapsed_chip_h));
-            out.minimap_box = { map_x, map_y, map_x + chip_w, map_y + chip_h };
+            const int chip_h = min(max_top_h, max(touch, collapsed_chip_h));
+            if (chip_h >= collapsed_chip_h)
+                out.minimap_box = { map_x, map_y, map_x + chip_w, map_y + chip_h };
         }
     }
-    else
+    else if (max_top_h >= touch)
     {
         const int map_w = min(max(touch, dgn_w * 28 / 100), max(touch, dgn_w / 3));
-        const int map_h = min(max(touch, dgn_h * 20 / 100), max(touch, dgn_h / 4));
-        out.minimap_box = { map_x, map_y, map_x + map_w, map_y + map_h };
+        const int pref_h = min(max(touch, dgn_h * 20 / 100), max(touch, dgn_h / 4));
+        const int map_h = min(max_top_h, pref_h);
+        if (map_h >= touch)
+            out.minimap_box = { map_x, map_y, map_x + map_w, map_y + map_h };
     }
 
     const int cell = max(32, min(touch, tile_dx > 0 ? tile_dx : touch));
-    const int strip_x = out.minimap_box.valid() ? out.minimap_box.ex + pad : map_x;
+    int strip_x = out.minimap_box.valid() ? out.minimap_box.ex + pad : map_x;
     const int strip_y = stat_ey + pad;
+    if (pill_box.valid() && strip_y + cell + pad > pill_box.sy)
+        strip_x = max(strip_x, pill_box.ex + pad);
     const int max_x = dgn_w - pad;
     int max_cells = min(6, max(0, (max_x - strip_x) / cell));
     if (strip_y + cell > msg_sy)
@@ -1659,7 +1668,7 @@ bool TilesFramework::android_hud_overlays_active() const
            && !(m_region_tab && m_region_tab->is_tab_panel_open());
 }
 
-void TilesFramework::place_android_hud_overlays()
+void TilesFramework::place_android_hud_overlays(bool refresh_monsters)
 {
     if (!android_hud_overlays_data_eligible())
     {
@@ -1678,6 +1687,16 @@ void TilesFramework::place_android_hud_overlays()
     const int tab_ox = m_region_tab ? m_region_tab->ox : 0;
     const int dgn_w = m_windowsz.x - max(0, tab_ox);
     const int dgn_h = m_region_msg->sy - m_region_stat->ey;
+
+    AndroidOverlayRect pill_box;
+    {
+        coord_def pill_start, pill_end;
+        formatted_string pill_label;
+        AndroidInteractAction pill_action;
+        if (android_interact_pill_bounds(pill_start, pill_end, pill_label, pill_action))
+            pill_box = AndroidOverlayRect(pill_start.x, pill_start.y, pill_end.x, pill_end.y);
+    }
+
     int collapsed_chip_w = touch;
     int collapsed_chip_h = touch;
     bool collapsed_chip_fits = true;
@@ -1685,8 +1704,11 @@ void TilesFramework::place_android_hud_overlays()
     {
         const int text_pad = max(2, static_cast<int>(m_msg_font->char_height()) / 4);
         const int max_chip_w = max(0, min(dgn_w - 2 * pad, max(touch, dgn_w / 3)));
-        const int max_chip_h = max(0, dgn_h - 2 * pad);
+        const int max_chip_h = pill_box.valid()
+                               ? max(0, pill_box.sy - m_region_stat->ey - 2 * pad)
+                               : max(0, dgn_h - 2 * pad);
         if (max_chip_w <= 2 * text_pad
+            || max_chip_h < touch
             || max_chip_h <= 2 * text_pad
             || max_chip_h - 2 * text_pad < static_cast<int>(m_msg_font->char_height()))
         {
@@ -1721,10 +1743,10 @@ void TilesFramework::place_android_hud_overlays()
         m_windowsz.x, tab_ox, m_region_stat->ey, m_region_msg->sy,
         touch, pad, m_region_tile->dx,
         m_android_minimap_collapsed, collapsed_chip_w,
-        collapsed_chip_h, collapsed_chip_fits);
+        collapsed_chip_h, collapsed_chip_fits, pill_box);
 
     if (m_android_hud_layout.active && !m_android_minimap_collapsed
-        && m_region_android_map)
+        && m_android_hud_layout.minimap_box.valid() && m_region_android_map)
     {
         const AndroidOverlayRect &box = m_android_hud_layout.minimap_box;
         const int inner_w = max(1, box.width() - 2);
@@ -1752,10 +1774,13 @@ void TilesFramework::place_android_hud_overlays()
             m_region_android_mon->place(m_android_hud_layout.mon_sx,
                                         m_android_hud_layout.mon_sy, 0);
             m_region_android_mon->resize(target_mx, target_my);
-            if (target_mx > 0 && you.on_current_level)
-                m_region_android_mon->update();
-            else
-                m_region_android_mon->clear();
+            if (refresh_monsters)
+            {
+                if (target_mx > 0 && you.on_current_level)
+                    m_region_android_mon->update();
+                else
+                    m_region_android_mon->clear();
+            }
         }
     }
 }
@@ -1768,7 +1793,7 @@ void TilesFramework::update_android_hud_overlays()
             m_region_android_mon->clear();
         return;
     }
-    place_android_hud_overlays();
+    place_android_hud_overlays(false);
     if (m_region_android_mon)
     {
         if (m_region_android_mon->mx > 0 && m_region_android_mon->my > 0)
@@ -1933,9 +1958,53 @@ int TilesFramework::handle_android_hud_overlay_mouse(wm_mouse_event &event)
 
     place_android_hud_overlays();
 
-    // 1. Portrait corner minimap hit-test.
+    // Hit-test in strict reverse render order (topmost drawn overlay wins):
+    // 1. Contextual ground / tile interact pill.
     const int mouse_x = static_cast<int>(event.px);
     const int mouse_y = static_cast<int>(event.py);
+    coord_def pill_start, pill_end;
+    formatted_string pill_label;
+    AndroidInteractAction action;
+    if (android_interact_pill_bounds(pill_start, pill_end, pill_label, action)
+        && AndroidOverlayRect(pill_start.x, pill_start.y,
+                              pill_end.x, pill_end.y).contains(mouse_x, mouse_y))
+    {
+        if (event.event == wm_mouse_event::PRESS)
+        {
+            m_android_overlay_captured = true;
+            if (event.button == wm_mouse_event::LEFT)
+                return encode_command_as_key(action.cmd);
+        }
+        return CK_NO_KEY;
+    }
+
+    // 2. Nearby visible monsters strip (only occupied cells).
+    if (m_android_hud_layout.active && m_region_android_mon
+        && m_region_android_mon->mx > 0)
+    {
+        const int visible_count = min(
+            static_cast<int>(m_region_android_mon->num_monsters()),
+            m_region_android_mon->mx);
+        if (visible_count > 0)
+        {
+            const AndroidOverlayRect strip_box = {
+                m_region_android_mon->sx,
+                m_region_android_mon->sy,
+                m_region_android_mon->sx + visible_count * m_region_android_mon->dx,
+                m_region_android_mon->sy + m_region_android_mon->dy
+            };
+            if (strip_box.contains(mouse_x, mouse_y))
+            {
+                if (event.event == wm_mouse_event::PRESS)
+                    m_android_overlay_captured = true;
+                const int key = m_region_android_mon->handle_mouse(event);
+                m_region_android_mon->place_cursor(NO_CURSOR);
+                return key ? key : CK_NO_KEY;
+            }
+        }
+    }
+
+    // 3. Portrait corner minimap (expanded card or collapsed chip).
     if (m_android_hud_layout.active
         && m_android_hud_layout.minimap_box.contains(mouse_x, mouse_y))
     {
@@ -1964,49 +2033,6 @@ int TilesFramework::handle_android_hud_overlay_mouse(wm_mouse_event &event)
                 if (event.button == wm_mouse_event::RIGHT)
                     return encode_command_as_key(CMD_DISPLAY_MAP);
             }
-        }
-        return CK_NO_KEY;
-    }
-
-    // 2. Nearby visible monsters strip hit-test (only occupied cells).
-    if (m_android_hud_layout.active && m_region_android_mon
-        && m_region_android_mon->mx > 0)
-    {
-        const int visible_count = min(
-            static_cast<int>(m_region_android_mon->num_monsters()),
-            m_region_android_mon->mx);
-        if (visible_count > 0)
-        {
-            const AndroidOverlayRect strip_box = {
-                m_region_android_mon->sx,
-                m_region_android_mon->sy,
-                m_region_android_mon->sx + visible_count * m_region_android_mon->dx,
-                m_region_android_mon->sy + m_region_android_mon->dy
-            };
-            if (strip_box.contains(mouse_x, mouse_y))
-            {
-                if (event.event == wm_mouse_event::PRESS)
-                    m_android_overlay_captured = true;
-                const int key = m_region_android_mon->handle_mouse(event);
-                m_region_android_mon->place_cursor(NO_CURSOR);
-                return key ? key : CK_NO_KEY;
-            }
-        }
-    }
-
-    // 3. Contextual ground / tile interact pill hit-test.
-    coord_def pill_start, pill_end;
-    formatted_string pill_label;
-    AndroidInteractAction action;
-    if (android_interact_pill_bounds(pill_start, pill_end, pill_label, action)
-        && AndroidOverlayRect(pill_start.x, pill_start.y,
-                              pill_end.x, pill_end.y).contains(mouse_x, mouse_y))
-    {
-        if (event.event == wm_mouse_event::PRESS)
-        {
-            m_android_overlay_captured = true;
-            if (event.button == wm_mouse_event::LEFT)
-                return encode_command_as_key(action.cmd);
         }
         return CK_NO_KEY;
     }

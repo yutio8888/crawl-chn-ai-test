@@ -53,18 +53,9 @@ def wcag_contrast(hex1: str, hex2: str) -> float:
             s = s[2:]
         rgb = [int(s[i:i + 2], 16) / 255.0 for i in (0, 2, 4)]
         lin = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
-        return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.7220 * 0.1 * lin[2]  # exact 0.0722
-
-    def rel_lum_exact(h: str) -> float:
-        s = h.lstrip("#")
-        if len(s) == 8:
-            s = s[2:]
-        rgb = [int(s[i:i + 2], 16) / 255.0 for i in (0, 2, 4)]
-        lin = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
         return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
 
-    del rel_lum
-    l1, l2 = rel_lum_exact(hex1), rel_lum_exact(hex2)
+    l1, l2 = rel_lum(hex1), rel_lum(hex2)
     if l1 < l2:
         l1, l2 = l2, l1
     return (l1 + 0.05) / (l2 + 0.05)
@@ -338,6 +329,17 @@ class AndroidNativeIsolationTests(unittest.TestCase):
         mouse = body("tilesdl.cc", "int TilesFramework::handle_mouse")
         self.assertLess(mouse.index("handle_android_hud_overlay_mouse(event)"),
                         mouse.index("m_layers[m_active_layer]"))
+        # R2-B1: hit-test order strictly reverses render order (pill -> monsters -> minimap).
+        render_ov = body("tilesdl.cc", "void TilesFramework::render_android_hud_overlays()")
+        mouse_ov = body("tilesdl.cc", "int TilesFramework::handle_android_hud_overlay_mouse(")
+        self.assertLess(render_ov.index("m_android_hud_layout.minimap_box"),
+                        render_ov.index("m_region_android_mon->render()"))
+        self.assertLess(render_ov.index("m_region_android_mon->render()"),
+                        render_ov.index("android_interact_pill_bounds("))
+        self.assertLess(mouse_ov.index("android_interact_pill_bounds("),
+                        mouse_ov.index("m_region_android_mon->handle_mouse(event)"))
+        self.assertLess(mouse_ov.index("m_region_android_mon->handle_mouse(event)"),
+                        mouse_ov.index("m_android_hud_layout.minimap_box.contains("))
 
     def test_overlay_textdb_keys_exist_in_en_and_zh(self) -> None:
         needed = {
@@ -540,15 +542,18 @@ int main() {
 
     def test_map_region_translucent_overlay_and_four_corner_focus(self) -> None:
         # Compiles REAL MapRegion pack_buffers, recenter, set, update_bounds,
-        # clear, set_android_overlay, set_android_focus, set_android_bounds (B4/N3).
+        # clear, set_window, set_android_overlay, set_android_focus,
+        # set_android_bounds, plus TilesFramework::load_dungeon() (B4/N3/R2-B2).
         pack_body = body("tilereg-map.cc", "void MapRegion::pack_buffers()")
         recenter_body = body("tilereg-map.cc", "void MapRegion::recenter()")
         set_body = body("tilereg-map.cc", "void MapRegion::set(const coord_def &gc, map_feature f)")
         bounds_body = body("tilereg-map.cc", "void MapRegion::update_bounds()")
+        window_body = body("tilereg-map.cc", "void MapRegion::set_window(")
         clear_body = body("tilereg-map.cc", "void MapRegion::clear()")
         overlay_body = body("tilereg-map.cc", "void MapRegion::set_android_overlay(bool overlay)")
         focus_body = body("tilereg-map.cc", "void MapRegion::set_android_focus(const coord_def &focus)")
         abounds_body = body("tilereg-map.cc", "void MapRegion::set_android_bounds(")
+        load_dungeon_body = body("tilesdl.cc", "void TilesFramework::load_dungeon(const crawl_view_buffer &vbuf,")
 
         self.run_cpp(r'''
 #define __ANDROID__
@@ -560,6 +565,7 @@ using namespace std;
 #define ASSERT(x) assert(x)
 static const int GXM = 80;
 static const int GYM = 70;
+enum { LAYER_NORMAL = 0 };
 enum map_feature {
     MF_UNSEEN = 0, MF_FLOOR, MF_WALL, MF_PLAYER,
     MF_MONS_HOSTILE, MF_MONS_FRIENDLY, MF_MONS_PEACEFUL, MF_MONS_NEUTRAL,
@@ -571,6 +577,17 @@ struct coord_def {
     coord_def(int x_ = 0, int y_ = 0) : x(x_), y(y_) {}
     bool operator==(const coord_def &o) const { return x == o.x && y == o.y; }
     bool operator!=(const coord_def &o) const { return !(*this == o); }
+};
+bool in_bounds(const coord_def &p) { return p.x >= 0 && p.x < GXM && p.y >= 0 && p.y < GYM; }
+struct {
+    bool on_current_level = true;
+    coord_def p{40, 58};
+    coord_def pos() const { return p; }
+} you;
+struct crawl_view_buffer {};
+struct DungeonRegion {
+    int mx = 17, my = 17;
+    void load_dungeon(const crawl_view_buffer &, const coord_def &) {}
 };
 struct VColour {
     unsigned char r, g, b, a;
@@ -620,6 +637,8 @@ struct MapRegion {
 ''' + set_body + r'''
     void update_bounds()
 ''' + bounds_body + r'''
+    void set_window(const coord_def &start, const coord_def &end)
+''' + window_body + r'''
     void clear()
 ''' + clear_body + r'''
     void set_android_overlay(bool overlay)
@@ -628,6 +647,14 @@ struct MapRegion {
 ''' + focus_body + r'''
     void set_android_bounds(int _sx, int _sy, int _wx, int _wy, int pixsz)
 ''' + abounds_body + r'''
+};
+struct TilesFramework {
+    int m_active_layer = LAYER_NORMAL;
+    DungeonRegion *m_region_tile = nullptr;
+    MapRegion *m_region_map = nullptr;
+    MapRegion *m_region_android_map = nullptr;
+    void load_dungeon(const crawl_view_buffer &vbuf, const coord_def &gc)
+''' + load_dungeon_body + r'''
 };
 
 int main() {
@@ -641,7 +668,6 @@ int main() {
     overlay.set({79, 69}, MF_WALL);
     overlay.set({40, 35}, MF_PLAYER);
     overlay.pack_buffers();
-    // Only 3 seen cells out of 80*70 = 5600 cells should emit quads (0 MF_UNSEEN quads!).
     assert(overlay.m_buf_map.quads.size() == 3);
     int player_quads = 0, terrain_quads = 0;
     for (const auto &q : overlay.m_buf_map.quads) {
@@ -661,7 +687,21 @@ int main() {
         assert(py0 >= 0 && py0 + overlay.dy <= overlay.wy);
     }
 
-    // 3. update_bounds() and clear() mark m_dirty on Android overlay.
+    // 3. R2-B2: Unlocked camera (view_lock_y = false): camera at Y=34 while
+    // player is at Y=58 inside 46px interior must keep player inside [0, 46).
+    DungeonRegion dgn;
+    TilesFramework tf;
+    tf.m_region_tile = &dgn;
+    tf.m_region_android_map = &overlay;
+    you.on_current_level = true;
+    you.p = coord_def(40, 58);
+    crawl_view_buffer vbuf;
+    tf.load_dungeon(vbuf, coord_def(40, 34));
+    assert(overlay.m_android_focus == coord_def(40, 58));
+    const int player_y = overlay.oy + (you.p.y - overlay.m_min_gy) * overlay.dy;
+    assert(player_y >= 0 && player_y + overlay.dy <= overlay.wy);
+
+    // 4. update_bounds() and clear() mark m_dirty on Android overlay.
     overlay.m_dirty = false;
     overlay.update_bounds();
     assert(overlay.m_dirty);
@@ -669,7 +709,7 @@ int main() {
     overlay.clear();
     assert(overlay.m_dirty);
 
-    // 4. Desktop MapRegion (m_android_overlay == false) still emits MF_UNSEEN quads.
+    // 5. Desktop MapRegion (m_android_overlay == false) still emits MF_UNSEEN quads.
     MapRegion desktop;
     desktop.set({0, 0}, MF_FLOOR);
     desktop.set({2, 2}, MF_WALL);
@@ -687,7 +727,7 @@ int main() {
         compute_body = body("tilesdl.cc", "static AndroidHudOverlayLayout _compute_android_hud_overlay_layout(")
         eligible_body = body("tilesdl.cc", "bool TilesFramework::android_hud_overlays_data_eligible() const")
         active_body = body("tilesdl.cc", "bool TilesFramework::android_hud_overlays_active() const")
-        place_body = body("tilesdl.cc", "void TilesFramework::place_android_hud_overlays()")
+        place_body = body("tilesdl.cc", "void TilesFramework::place_android_hud_overlays(bool refresh_monsters)")
         update_body = body("tilesdl.cc", "void TilesFramework::update_android_hud_overlays()")
         clear_minimap_body = body("tilesdl.cc", "void TilesFramework::clear_minimap()")
         pill_bounds_body = body("tilesdl.cc", "bool TilesFramework::android_interact_pill_bounds(")
@@ -832,7 +872,8 @@ static AndroidHudOverlayLayout _compute_android_hud_overlay_layout(
     int win_w, int tab_ox, int stat_ey, int msg_sy,
     int touch, int pad, int tile_dx,
     bool minimap_collapsed, int collapsed_chip_w,
-    int collapsed_chip_h, bool collapsed_chip_fits)
+    int collapsed_chip_h, bool collapsed_chip_fits,
+    const AndroidOverlayRect &pill_box)
 ''' + compute_body + r'''
 
 struct LayoutPolicy {
@@ -907,7 +948,7 @@ struct TilesFramework {
 ''' + eligible_body + r'''
     bool android_hud_overlays_active() const
 ''' + active_body + r'''
-    void place_android_hud_overlays()
+    void place_android_hud_overlays(bool refresh_monsters = true)
 ''' + place_body + r'''
     void update_android_hud_overlays()
 ''' + update_body + r'''
@@ -942,22 +983,40 @@ int main() {
     tf.m_region_android_map = &map_reg;
     tf.m_region_android_mon = &mon_reg;
 
-    // B1: Monster updates happen during MOUSE_MODE_NORMAL (turn processing)!
+    // B1: Monster updates happen during MOUSE_MODE_NORMAL (turn processing),
+    // and update_android_hud_overlays() only calls update() once (no double update).
     current_mouse_mode = MOUSE_MODE_NORMAL;
     live_visible_monsters = 0;
+    mon_reg.updates = 0;
     tf.update_android_hud_overlays();
     assert(mon_reg.num_monsters() == 0);
+    assert(mon_reg.updates == 1);
 
     // Monster enters sight during MOUSE_MODE_NORMAL -> strip refreshes immediately!
     live_visible_monsters = 2;
+    mon_reg.updates = 0;
     tf.update_android_hud_overlays();
     assert(mon_reg.num_monsters() == 2);
+    assert(mon_reg.updates == 1);
 
-    // Returning to MOUSE_MODE_COMMAND renders the 2 monsters without needing a resize.
+    // Returning to MOUSE_MODE_COMMAND renders & hit-tests ONLY the 2 occupied cells,
+    // resets cursor to NO_CURSOR, and lets taps beyond occupied cells pass through.
     current_mouse_mode = MOUSE_MODE_COMMAND;
     drawn_cards = 0; mon_reg.renders = 0;
     tf.render_android_hud_overlays();
     assert(mon_reg.renders == 1 && drawn_cards == 2);
+    wm_mouse_event ev{wm_mouse_event::PRESS, wm_mouse_event::LEFT,
+                      unsigned(mon_reg.sx + mon_reg.dx + 4), unsigned(mon_reg.sy + 4)};
+    mon_reg.mouse_calls = 0;
+    assert(tf.handle_android_hud_overlay_mouse(ev) == CK_MOUSE_CMD);
+    assert(mon_reg.mouse_calls == 1);
+    assert(mon_reg.cursor.x == NO_CURSOR.x && mon_reg.cursor.y == NO_CURSOR.y);
+    ev.event = wm_mouse_event::RELEASE;
+    assert(tf.handle_android_hud_overlay_mouse(ev) == CK_NO_KEY);
+    // Tap beyond the 2 occupied monster cells falls through as 0.
+    ev = {wm_mouse_event::PRESS, wm_mouse_event::LEFT,
+          unsigned(mon_reg.sx + 2 * mon_reg.dx + 4), unsigned(mon_reg.sy + 4)};
+    assert(tf.handle_android_hud_overlay_mouse(ev) == 0);
 
     // Monster dies during MOUSE_MODE_NORMAL -> strip immediately drops to 0.
     current_mouse_mode = MOUSE_MODE_NORMAL;
@@ -984,13 +1043,19 @@ int main() {
     you.on_current_level = true;
     live_visible_monsters = 0;
 
-    // N1: Right-press collapse captures matching RELEASE even outside the new chip!
+    // Expanded minimap left-tap opens CMD_DISPLAY_MAP; right-press collapses & captures RELEASE (N1).
     current_mouse_mode = MOUSE_MODE_COMMAND;
     tf.place_android_hud_overlays();
     const auto expanded_box = tf.m_android_hud_layout.minimap_box;
+    ev = {wm_mouse_event::PRESS, wm_mouse_event::LEFT,
+          unsigned(expanded_box.sx + 4), unsigned(expanded_box.sy + 4)};
+    assert(tf.handle_android_hud_overlay_mouse(ev) == encode_command_as_key(CMD_DISPLAY_MAP));
+    ev.event = wm_mouse_event::RELEASE;
+    assert(tf.handle_android_hud_overlay_mouse(ev) == CK_NO_KEY);
+
     const unsigned far_x = unsigned(expanded_box.ex - 3);
     const unsigned far_y = unsigned(expanded_box.ey - 3);
-    wm_mouse_event ev{wm_mouse_event::PRESS, wm_mouse_event::RIGHT, far_x, far_y};
+    ev = {wm_mouse_event::PRESS, wm_mouse_event::RIGHT, far_x, far_y};
     assert(tf.handle_android_hud_overlay_mouse(ev) == CK_NO_KEY);
     assert(tf.m_android_minimap_collapsed);
     assert(tf.m_android_overlay_captured);
@@ -1005,7 +1070,21 @@ int main() {
     ev = {wm_mouse_event::PRESS, wm_mouse_event::LEFT, far_x, far_y};
     assert(tf.handle_android_hud_overlay_mouse(ev) == 0);
 
+    // Collapsed chip: right-press opens CMD_DISPLAY_MAP; left-press expands back.
+    ev = {wm_mouse_event::PRESS, wm_mouse_event::RIGHT,
+          unsigned(collapsed_box.sx + 2), unsigned(collapsed_box.sy + 2)};
+    assert(tf.handle_android_hud_overlay_mouse(ev) == encode_command_as_key(CMD_DISPLAY_MAP));
+    ev.event = wm_mouse_event::RELEASE;
+    assert(tf.handle_android_hud_overlay_mouse(ev) == CK_NO_KEY);
+    ev = {wm_mouse_event::PRESS, wm_mouse_event::LEFT,
+          unsigned(collapsed_box.sx + 2), unsigned(collapsed_box.sy + 2)};
+    assert(tf.handle_android_hud_overlay_mouse(ev) == CK_NO_KEY);
+    assert(!tf.m_android_minimap_collapsed);
+    ev.event = wm_mouse_event::RELEASE;
+    assert(tf.handle_android_hud_overlay_mouse(ev) == CK_NO_KEY);
+
     // N4: Large reading font expands collapsed chip height instead of truncating.
+    tf.m_android_minimap_collapsed = true;
     font.ch = 64; font.cw = 20;
     tf.place_android_hud_overlays();
     const auto tall_chip = tf.m_android_hud_layout.minimap_box;
@@ -1014,6 +1093,35 @@ int main() {
     font.render_calls = 0;
     tf.render_android_hud_overlays();
     assert(font.render_calls == 1);
+
+    // R2-B1: Large font (64px) on short surface (540x308, dgn_h=144) with collapsed
+    // minimap and underfoot item -> zero overlap with pill & tapping pill dispatches CMD_PICKUP.
+    tf.m_windowsz = coord_def(540, 308);
+    stat.ey = 80; msg.sy = 224; // dgn_h = 144 == 3 * touch
+    msg.hist_s = coord_def(400, 176); msg.hist_e = coord_def(540, 224);
+    env.feat = DNGN_FLOOR;
+    you.underfoot_item = 1;
+    tf.place_android_hud_overlays();
+    coord_def ps, pe;
+    formatted_string pl;
+    AndroidInteractAction act;
+    assert(tf.android_interact_pill_bounds(ps, pe, pl, act));
+    assert(act.cmd == CMD_PICKUP);
+    assert(pe.y - ps.y >= 48 && pe.x - ps.x >= 48);
+    if (tf.m_android_hud_layout.minimap_box.valid()) {
+        assert(tf.m_android_hud_layout.minimap_box.ey + _android_dp(4) <= ps.y);
+    }
+    ev = {wm_mouse_event::PRESS, wm_mouse_event::LEFT,
+          unsigned(ps.x + 2), unsigned(ps.y + 2)};
+    assert(tf.handle_android_hud_overlay_mouse(ev) == encode_command_as_key(CMD_PICKUP));
+    ev.event = wm_mouse_event::RELEASE;
+    assert(tf.handle_android_hud_overlay_mouse(ev) == CK_NO_KEY);
+
+    // Restore tall portrait geometry.
+    tf.m_windowsz = coord_def(540, 840);
+    stat.ey = 100; msg.sy = 600;
+    msg.hist_s = coord_def(400, 550); msg.hist_e = coord_def(540, 600);
+    you.underfoot_item = NON_ITEM;
 
     // Huge font that cannot fit hides the collapsed chip cleanly (never blank box).
     font.ch = 500; font.cw = 200;
@@ -1025,19 +1133,28 @@ int main() {
     font.ch = 16; font.cw = 8;
     tf.m_android_minimap_collapsed = false;
 
-    // N2: Out-of-bounds player disables overlays cleanly.
+    // Tab panel open, targeting mode, and out-of-bounds player (N2) suppress overlays.
+    tab.open = true;
+    assert(!tf.android_hud_overlays_active());
+    tab.open = false;
+    current_mouse_mode = MOUSE_MODE_TARGET;
+    assert(!tf.android_hud_overlays_active());
+    current_mouse_mode = MOUSE_MODE_COMMAND;
     you.p = coord_def(-1, -1);
     assert(!tf.android_hud_overlays_data_eligible());
     assert(!tf.android_hud_overlays_active());
     you.p = coord_def(5, 5);
 
-    // History button overlap avoidance & cramped surface auto-hide.
+    // Interact pill dispatch, history button overlap avoidance & cramped surface auto-hide.
     env.feat = DNGN_STONE_STAIRS_DOWN_I;
-    coord_def ps, pe;
-    formatted_string pl;
-    AndroidInteractAction act;
     assert(tf.android_interact_pill_bounds(ps, pe, pl, act));
+    assert(act.cmd == CMD_GO_DOWNSTAIRS);
     assert(pe.x + _android_dp(4) <= msg.hist_s.x);
+    ev = {wm_mouse_event::PRESS, wm_mouse_event::LEFT,
+          unsigned(ps.x + 2), unsigned(ps.y + 2)};
+    assert(tf.handle_android_hud_overlay_mouse(ev) == encode_command_as_key(CMD_GO_DOWNSTAIRS));
+    ev.event = wm_mouse_event::RELEASE;
+    assert(tf.handle_android_hud_overlay_mouse(ev) == CK_NO_KEY);
     msg.hist_s.x = 40;
     assert(!tf.android_interact_pill_bounds(ps, pe, pl, act));
     msg.hist_s.x = 400;
