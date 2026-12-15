@@ -28,7 +28,7 @@
         <item name="colorButtonNormal">@color/dark_purple</item>
     </style>
     <style name="ButtonColor5" parent="CrawlTheme">
-        <item name="colorButtonNormal">@color/error</item>
+        <item name="colorButtonNormal">@color/button_danger</item>
     </style>
     <dimen name="key_height">40dp</dimen>
 
@@ -39,11 +39,13 @@
     <color name="gray">#222430</color>
     <color name="light_purple">#352b48</color>
     <color name="dark_purple">#231d32</color>
-    <color name="light_green">#2a6e5c</color>
-    <color name="light_green_focused">#388772</color>
+    <color name="light_green">#1c4f43</color>
+    <color name="light_green_focused">#276a5a</color>
     <color name="dark_green">#141821</color>
     <color name="dark_green_focused">#252936</color>
-    <color name="error">#b65143</color>
+    <color name="button_danger">#5a221d</color>
+    <color name="status_ok">#7ee2b8</color>
+    <color name="error">#ff8a80</color>
 
     <!-- Polished Crawl semantic keyboard & chrome tokens -->
     <color name="kb_panel_bg">#0a0c10</color>

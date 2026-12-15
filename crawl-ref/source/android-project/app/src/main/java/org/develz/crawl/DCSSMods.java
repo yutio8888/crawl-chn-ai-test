@@ -112,7 +112,7 @@ public class DCSSMods extends AppCompatActivity implements DCSSModsAdapter.OnMod
 
     private void setOkText(int resource) {
         status.setText(resource);
-        status.setTextColor(getResources().getColor(R.color.light_green));
+        status.setTextColor(getResources().getColor(R.color.status_ok));
     }
 
     private void setErrorText(int resource) {
