@@ -1157,8 +1157,10 @@ static int _get_item_slot_maybe_with_move(const item_def &item)
     return ret;
 }
 
+#ifndef __ANDROID__
 static char _item_swap_keys[] =
 {'<', '>', '^', '1', '2', '3', '4', '5', '6', '7', '8'};
+#endif
 
 static item_def* _item_swap_menu(const vector<item_def*>& candidates)
 {
@@ -1231,6 +1233,9 @@ static item_def* _item_swap_prompt(const vector<item_def*>& candidates)
     if (!found_non_match && !candidates.empty())
         return candidates[0];
 
+#ifdef __ANDROID__
+    return _item_swap_menu(candidates);
+#else
     // Default to a menu for larger choices
     if (candidates.size() > 3 || ui::has_layout())
         return _item_swap_menu(candidates);
@@ -1287,6 +1292,7 @@ static item_def* _item_swap_prompt(const vector<item_def*>& candidates)
         return candidates[chosen];
     else
         return nullptr;
+#endif
 }
 
 // Choose which of a set of removable items to unequip to make room for another.

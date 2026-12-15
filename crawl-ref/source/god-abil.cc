@@ -58,6 +58,9 @@
 #include "map-knowledge.h"
 #include "mapmark.h"
 #include "maps.h"
+#ifdef __ANDROID__
+#include "menu.h"
+#endif
 #include "message.h"
 #include "mon-act.h"
 #include "mon-behv.h"
@@ -3551,6 +3554,37 @@ bool gozag_purchase_blessing()
         if (crawl_state.seen_hups)
             return false;
 
+#ifdef __ANDROID__
+        Menu petition_menu(MF_SINGLESELECT | MF_ARROWS_SELECT
+                           | MF_INIT_HOVER | MF_UNCANCEL);
+        petition_menu.set_title(
+            new MenuEntry(T_("Purchase which blessing?"), MEL_TITLE));
+        for (int i = 0; i < GOZAG_MAX_POTIONS; i++)
+        {
+            vector<string> pot_names;
+            for (const CrawlStoreValue& store : *pots[i])
+                pot_names.emplace_back(potion_type_name(store.get_int()));
+            const string pots_str = comma_separated_line(
+                pot_names.begin(), pot_names.end(),
+                Options.language == lang_t::ZH ? T_(",") : T_(" and "),
+                Options.language == lang_t::ZH ? T_(",") : ", ");
+            const string line = make_stringf("%d %s - %s",
+                                             prices[i], T_("gold"),
+                                             pots_str.c_str());
+            MenuEntry *me = new MenuEntry(line, MEL_ITEM, 1, 'a' + i);
+            me->add_hotkey('A' + i);
+            if (you.gold < prices[i])
+                me->colour = DARKGREY;
+            petition_menu.add_entry(me);
+        }
+        petition_menu.show();
+        if (crawl_state.seen_hups)
+            return false;
+        auto selected = petition_menu.selected_entries();
+        if (selected.empty() || selected[0]->hotkeys.empty())
+            continue;
+        keyin = selected[0]->hotkeys[0] - 'a';
+#else
         clear_messages();
         for (int i = 0; i < GOZAG_MAX_POTIONS; i++)
         {
@@ -3567,6 +3601,7 @@ bool gozag_purchase_blessing()
         }
         mprf(MSGCH_PROMPT, T_("Purchase which blessing?"));
         keyin = toalower(get_ch()) - 'a';
+#endif
         if (keyin < 0 || keyin > GOZAG_MAX_POTIONS - 1)
             continue;
 
@@ -3732,7 +3767,9 @@ static string _describe_gozag_shop(int index)
 {
     const int cost = _gozag_shop_price(index);
 
+#ifndef __ANDROID__
     const char offer_letter = 'a' + index;
+#endif
     const string shop_name =
         apostrophise(you.props[make_stringf(GOZAG_SHOPKEEPER_NAME_KEY,
                                             index)].get_string());
@@ -3744,6 +3781,14 @@ static string _describe_gozag_shop(int index)
                                      ? C_("shop name suffix", "Shop")
                                      : T_(suffix.c_str());
 
+#ifdef __ANDROID__
+    return make_stringf("%d %s - %s %s %s",
+                        cost,
+                        T_("gold"),
+                        shop_name.c_str(),
+                        type_name.c_str(),
+                        translated_suffix.c_str());
+#else
     return make_stringf(
                 T_("  [%c] %5d gold - %s %s %s"),
                 offer_letter,
@@ -3751,6 +3796,7 @@ static string _describe_gozag_shop(int index)
                 shop_name.c_str(),
                 type_name.c_str(),
                 translated_suffix.c_str());
+#endif
 }
 
 /**
@@ -3761,6 +3807,47 @@ static string _describe_gozag_shop(int index)
  */
 static int _gozag_choose_shop()
 {
+#ifdef __ANDROID__
+    while (true)
+    {
+        if (crawl_state.seen_hups)
+            return -1;
+
+        Menu shop_menu(MF_SINGLESELECT | MF_ARROWS_SELECT
+                       | MF_INIT_HOVER | MF_UNCANCEL);
+        shop_menu.set_title(
+            new MenuEntry(T_("Fund which merchant?"), MEL_TITLE));
+        for (int i = 0; i < GOZAG_MAX_SHOPS; i++)
+        {
+            MenuEntry *me = new MenuEntry(_describe_gozag_shop(i),
+                                          MEL_ITEM, 1, 'a' + i);
+            me->add_hotkey('A' + i);
+            if (you.gold < _gozag_shop_price(i))
+                me->colour = DARKGREY;
+            shop_menu.add_entry(me);
+        }
+        shop_menu.show();
+        if (crawl_state.seen_hups)
+            return -1;
+
+        auto selected = shop_menu.selected_entries();
+        if (selected.empty() || selected[0]->hotkeys.empty())
+            continue;
+
+        const int shop_index = selected[0]->hotkeys[0] - 'a';
+        if (shop_index < 0 || shop_index > GOZAG_MAX_SHOPS - 1)
+            continue;
+
+        if (you.gold < _gozag_shop_price(shop_index))
+        {
+            mpr(T_("You don't have enough gold to fund that merchant!"));
+            more();
+            continue;
+        }
+
+        return shop_index;
+    }
+#else
     if (crawl_state.seen_hups)
         return -1;
 
@@ -3781,6 +3868,7 @@ static int _gozag_choose_shop()
     }
 
     return shop_index;
+#endif
 }
 
 /**
@@ -6420,19 +6508,43 @@ static void _hepliaklqana_choose_gender()
     const string* desc = map_find(gender_map, current_gender);
     ASSERT(desc);
 
+    static const gender_type gender_options[] = { GENDER_MALE,
+                                                  GENDER_FEMALE,
+                                                  GENDER_NEUTRAL };
+
+#ifdef __ANDROID__
+    Menu gender_menu(MF_SINGLESELECT | MF_ARROWS_SELECT | MF_INIT_HOVER);
+    const string prompt = make_stringf(
+        T_("Was %s a) male, b) female, or c) neither? (Currently %s.)"),
+        hepliaklqana_ally_name().c_str(),
+        C_("ancestor gender", desc->c_str()));
+    gender_menu.set_title(new MenuEntry(prompt, MEL_TITLE));
+    for (size_t i = 0; i < ARRAYSZ(gender_options); ++i)
+    {
+        const string *opt_desc = map_find(gender_map, gender_options[i]);
+        ASSERT(opt_desc);
+        MenuEntry *me = new MenuEntry(
+            C_("ancestor gender", opt_desc->c_str()),
+            MEL_ITEM, 1, 'a' + i);
+        me->add_hotkey('A' + i);
+        gender_menu.add_entry(me);
+    }
+    gender_menu.show();
+    auto selected = gender_menu.selected_entries();
+    const int keyin = (!selected.empty() && !selected[0]->hotkeys.empty())
+                      ? selected[0]->hotkeys[0]
+                      : CK_ESCAPE;
+#else
     mprf(T_("Was %s a) male, b) female, or c) neither? (Currently %s.)"), hepliaklqana_ally_name().c_str(),
              C_("ancestor gender", desc->c_str()));
 
     int keyin = toalower(get_ch());
+#endif
     if (!isaalpha(keyin))
     {
         canned_msg(MSG_OK);
         return;
     }
-
-    static const gender_type gender_options[] = { GENDER_MALE,
-                                                  GENDER_FEMALE,
-                                                  GENDER_NEUTRAL };
 
     const uint32_t choice = keyin - 'a';
     if (choice >= ARRAYSZ(gender_options))

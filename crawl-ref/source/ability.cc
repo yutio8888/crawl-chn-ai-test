@@ -1835,7 +1835,20 @@ bool activate_ability()
         {
             msg::streams(MSGCH_PROMPT) << (T_("Use which ability? (? or * to list) ")) << endl;
 
+#ifdef __ANDROID__
+            int keyin;
+            {
+                mouse_control mc(MOUSE_MODE_PROMPT);
+                ui::InputActionScope keyboard_scope(ui::InputScreen::DEFAULT, {{
+                    {},
+                    {"", CK_ESCAPE},
+                    {T_("All abilities"), '?'},
+                }});
+                keyin = get_ch();
+            }
+#else
             const int keyin = get_ch();
+#endif
 
             if (keyin == '?' || keyin == '*')
             {

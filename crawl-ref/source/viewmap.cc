@@ -1282,8 +1282,8 @@ map_control_state process_map_command(command_type cmd, const map_control_state&
 #ifdef __ANDROID__
         {
             // This command reads one digit, without a line editor. Publish
-            // TEXT explicitly so the compact keyboard exposes number input.
-            const ui::TextInputScope text_input;
+            // NUMBER explicitly so the compact keyboard exposes number input.
+            const ui::TextInputScope text_input(true);
             const string label = get_command_description(CMD_MAP_EXCLUDE_RADIUS, true);
             mprf(MSGCH_PROMPT, "%s (0-9)", label.c_str());
             const int key = getchm();

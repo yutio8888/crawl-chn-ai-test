@@ -542,7 +542,13 @@ const vector<GameOption*> game_options::build_options_list()
 #endif
             ),
         new BoolGameOption(SIMPLE_NAME(ability_menu), true),
-        new BoolGameOption(SIMPLE_NAME(spell_menu), false),
+        new BoolGameOption(SIMPLE_NAME(spell_menu),
+#ifdef __ANDROID__
+            true
+#else
+            false
+#endif
+            ),
         new BoolGameOption(SIMPLE_NAME(easy_floor_use), false),
         new StringGameOption(ON_SET_NAME(sort_menus), "default", false,
             [this]() {

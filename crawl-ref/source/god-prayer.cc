@@ -17,6 +17,9 @@
 #include "invent.h"
 #include "item-use.h"
 #include "makeitem.h"
+#ifdef __ANDROID__
+#include "menu.h"
+#endif
 #include "message.h"
 #include "notes.h"
 #include "player-equip.h"
@@ -54,6 +57,94 @@ string god_prayer_reaction()
                         god.c_str(), reaction);
 }
 
+#ifdef __ANDROID__
+class EcuWorshipMenu : public Menu
+{
+public:
+    EcuWorshipMenu(const vector<god_type> &candidate_gods, const string &prompt)
+        : Menu(MF_SINGLESELECT | MF_ARROWS_SELECT | MF_INIT_HOVER),
+          confirmed(false),
+          gods(candidate_gods)
+    {
+        set_title(new MenuEntry(prompt, MEL_TITLE));
+        for (size_t i = 0; i < gods.size(); ++i)
+        {
+            const god_type god = gods[i];
+            MenuEntry *me = new MenuEntry(god_name(god), MEL_ITEM, 1, 'a' + i);
+            me->add_hotkey('A' + i);
+            me->on_select = [god](const MenuEntry&)
+            {
+                describe_god(god);
+                return true;
+            };
+            add_entry(me);
+        }
+
+        MenuEntry *yes_me = new MenuEntry(T_("Yes"), MEL_ITEM, 1, 'Y');
+        yes_me->add_hotkey('y');
+        yes_me->on_select = [this](const MenuEntry&)
+        {
+            confirmed = true;
+            return false;
+        };
+        add_entry(yes_me);
+
+        MenuEntry *no_me = new MenuEntry(T_("No"), MEL_ITEM, 1, 'N');
+        no_me->add_hotkey('n');
+        no_me->on_select = [this](const MenuEntry&)
+        {
+            confirmed = false;
+            return false;
+        };
+        add_entry(no_me);
+
+        set_hovered(static_cast<int>(gods.size()));
+    }
+
+    bool confirmed;
+
+protected:
+    const vector<god_type> &gods;
+
+    void keyboard_descriptor(ui::InputScreen &screen,
+                             std::array<ui::InputAction, 6> &actions,
+                             vector<ui::InputAction> &more) override
+    {
+        screen = ui::InputScreen::CONFIRM;
+        actions = {};
+        actions[0] = {T_("Yes"), 'Y'};
+        actions[1] = {T_("No"), 'N'};
+        more.clear();
+    }
+
+    bool examine_index(int i) override
+    {
+        if (i >= 0 && i < static_cast<int>(gods.size()))
+            describe_god(gods[i]);
+        return true;
+    }
+
+    bool process_key(int keyin) override
+    {
+        switch (keyin)
+        {
+        case 'y':
+        case 'Y':
+            confirmed = true;
+            return false;
+        case 'n':
+        case 'N':
+        case CK_ESCAPE:
+            confirmed = false;
+            return false;
+        default:
+            break;
+        }
+        return Menu::process_key(keyin);
+    }
+};
+#endif
+
 static bool _prompt_ecu_worship(const vector<god_type> &gods)
 {
     vector<string> god_name_list;
@@ -66,13 +157,21 @@ static bool _prompt_ecu_worship(const vector<god_type> &gods)
                                                   god_name_list.end(),
                                                   C_("god choice list", " or "),
                                                   C_("god choice list", ", "));
+    const string prompt = make_stringf(
+        T_("This altar belongs to %s, but you can't tell which.\n"
+           "Press the corresponding letter to learn more about a god, "
+           "or press enter to convert or escape to cancel."),
+        god_names.c_str());
+#ifdef __ANDROID__
+    const size_t nl = prompt.find('\n');
+    const string title = nl == string::npos ? prompt : prompt.substr(0, nl);
+    EcuWorshipMenu menu(gods, title);
+    menu.show();
+    return menu.confirmed;
+#else
     // This should be a proper menu, but I absolutely cannot be bothered with
     // webtiles menu code.
-    mprf(MSGCH_PROMPT, "%s",
-         make_stringf(T_("This altar belongs to %s, but you can't tell which.\n"
-                         "Press the corresponding letter to learn more about a god, "
-                         "or press enter to convert or escape to cancel."),
-                      god_names.c_str()).c_str());
+    mprf(MSGCH_PROMPT, "%s", prompt.c_str());
     while (true) {
         flush_prev_message();
         int ch = getch_ck();
@@ -94,6 +193,7 @@ static bool _prompt_ecu_worship(const vector<god_type> &gods)
         if (god_idx >= 0 && god_idx < int(gods.size()))
             describe_god(gods[god_idx]);
     }
+#endif
 }
 
 static bool _pray_ecumenical_altar()
