@@ -388,7 +388,7 @@ protected:
 #ifdef __ANDROID__
     bool android_hud_overlays_data_eligible() const;
     bool android_hud_overlays_active() const;
-    void place_android_hud_overlays();
+    void place_android_hud_overlays(bool refresh_monsters = true);
     void update_android_hud_overlays();
     void render_android_hud_overlays();
     int handle_android_hud_overlay_mouse(wm_mouse_event &event);
