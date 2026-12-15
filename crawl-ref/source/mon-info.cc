@@ -1166,12 +1166,8 @@ string monster_info::_core_name() const
     {
         if (type == MONS_GOD_WRATH_AVATAR)
             s = god_wrath_display_name(mname);
-        else if (mname == "master elementalist")
-            s = T_("master elementalist");
-        else if (mname == "grandmaster elementalist")
-            s = T_("grandmaster elementalist");
         else
-            s = mname;
+            s = mons_name_replace(mname);
     }
     else if (invalid_monster_type(nametype) && nametype != MONS_PROGRAM_BUG)
         s = "INVALID MONSTER";
@@ -1345,7 +1341,7 @@ string monster_info::_core_name() const
         s = mons_name_with_suffix(s, mname);
     }
     else if (is(MB_NAME_ADJECTIVE))
-        s = mname + " " + s;
+        s = mons_name_with_adjective(s, mname);
 
     return s;
 }

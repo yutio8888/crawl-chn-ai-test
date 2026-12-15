@@ -2397,12 +2397,8 @@ string item_def::name_aux(description_level_type desc, bool terse, bool ident,
         const monster_flags_t name_type = name_flags & MF_NAME_MASK;
         string corpse_species;
 
-        if (!_name.empty() && name_type == MF_NAME_ADJECTIVE)
-            buff << _name << separator;
-
-        if ((name_flags & MF_NAME_SPECIES) && name_type == MF_NAME_REPLACE)
-            buff << _name << separator;
-        else if (!dbname && !starts_with(_name, "the "))
+        if (!((name_flags & MF_NAME_SPECIES) && name_type == MF_NAME_REPLACE)
+            && !dbname && !starts_with(_name, "the "))
         {
             const monster_type mc = mon_type;
             if (!(mons_is_unique(mc) && mons_species(mc) == mc))
@@ -2410,12 +2406,22 @@ string item_def::name_aux(description_level_type desc, bool terse, bool ident,
         }
 
         if (!dbname && !corpse_species.empty()
-            && !_name.empty() && name_type == MF_NAME_SUFFIX)
+            && !_name.empty() && name_type == MF_NAME_ADJECTIVE)
+        {
+            buff << mons_name_with_adjective(corpse_species, _name)
+                 << separator;
+        }
+        else if (!dbname && !corpse_species.empty()
+                 && !_name.empty() && name_type == MF_NAME_SUFFIX)
         {
             buff << mons_name_with_suffix(corpse_species, _name) << separator;
         }
         else
         {
+            if (!_name.empty() && name_type == MF_NAME_ADJECTIVE)
+                buff << _name << separator;
+            if ((name_flags & MF_NAME_SPECIES) && name_type == MF_NAME_REPLACE)
+                buff << (!dbname ? mons_name_replace(_name) : _name) << separator;
             if (!corpse_species.empty())
                 buff << corpse_species << separator;
             if (!_name.empty() && name_type == MF_NAME_SUFFIX)
@@ -2448,7 +2454,9 @@ string item_def::name_aux(description_level_type desc, bool terse, bool ident,
                 {
                     translated = zh_monster_name(_name.substr(4));
                 }
-                const string display_name = translated ? translated : _name;
+                const string display_name = translated ? string(translated)
+                    : name_type == MF_NAME_REPLACE ? mons_name_replace(_name)
+                    : _name;
                 const string body = buff.str();
                 buff.str(make_stringf_p(C_("named corpse", "%1$s of %2$s"),
                                        body.c_str(), display_name.c_str()));

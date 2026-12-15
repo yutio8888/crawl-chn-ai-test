@@ -6205,8 +6205,55 @@ const char* zh_monster_name(const string& en)
     return it != zh_names.end() ? it->second : nullptr;
 }
 
-// These suffixes are saved English identities produced by monster_polymorph.
-// Translate only their display templates; arbitrary custom names stay literal.
+// Vault and C++-derived monster name modifiers remain canonical English in
+// monster::mname and corpse props. Translate only known fixed entries at
+// display time; arbitrary custom names fall back verbatim.
+string mons_name_with_adjective(const string& base, const string& adj)
+{
+    if (Options.language == lang_t::ZH)
+    {
+        static const char* const adjectives[] = {
+            // Mainline vault adjectives (n_adj / name_adjective)
+            NC_("monster name adj", "archer"),
+            NC_("monster name adj", "baked"),
+            NC_("monster name adj", "bog"),
+            NC_("monster name adj", "charred"),
+            NC_("monster name adj", "conjurer"),
+            NC_("monster name adj", "emaciated"),
+            NC_("monster name adj", "febrile"),
+            NC_("monster name adj", "frost-covered"),
+            NC_("monster name adj", "garbled"),
+            NC_("monster name adj", "giga"),
+            NC_("monster name adj", "mangled"),
+            NC_("monster name adj", "phase"),
+            NC_("monster name adj", "sickly"),
+            NC_("monster name adj", "twisted"),
+            // Sprint vault adjectives
+            NC_("monster name adj", "air elementalist"),
+            NC_("monster name adj", "dire"),
+            NC_("monster name adj", "drunken"),
+            NC_("monster name adj", "earth elementalist"),
+            NC_("monster name adj", "fire elementalist"),
+            NC_("monster name adj", "giant"),
+            NC_("monster name adj", "greater"),
+            NC_("monster name adj", "pristine"),
+            NC_("monster name adj", "sulphuric"),
+            NC_("monster name adj", "water elementalist"),
+            NC_("monster name adj", "zot"),
+            // C++-derived undead adjectives (name_zombie_from_class)
+            NC_("monster name adj", "Enchantress"),
+            NC_("monster name adj", "Lernaean"),
+        };
+        for (const char* entry : adjectives)
+            if (adj == entry)
+                return string(C_("monster name adj", entry)) + base;
+    }
+    return adj + " " + base;
+}
+
+// These suffixes are saved English identities produced by monster_polymorph
+// and vault definitions. Translate only known entries; arbitrary custom names
+// stay literal.
 string mons_name_with_suffix(const string& base, const string& suffix)
 {
     if (Options.language == lang_t::ZH)
@@ -6219,8 +6266,90 @@ string mons_name_with_suffix(const string& base, const string& suffix)
             return make_stringf(T_("%s shaped Enchantress"), base.c_str());
         if (suffix == "shaped Serpent of Hell")
             return make_stringf(T_("%s shaped Serpent of Hell"), base.c_str());
+
+        static const char* const suffixes[] = {
+            // Mainline vault suffixes (n_suf / name_suffix)
+            NC_("monster name suffix", "baker"),
+            NC_("monster name suffix", "sharper"),
+            // Sprint vault suffixes
+            NC_("monster name suffix", "annihilator"),
+            NC_("monster name suffix", "captain"),
+            NC_("monster name suffix", "conjurer"),
+            NC_("monster name suffix", "demonologist"),
+            NC_("monster name suffix", "meteorologist"),
+            NC_("monster name suffix", "priest"),
+            NC_("monster name suffix", "shifter"),
+            NC_("monster name suffix", "summoner"),
+            NC_("monster name suffix", "wizard"),
+        };
+        for (const char* entry : suffixes)
+            if (suffix == entry)
+                return base + string(C_("monster name suffix", entry));
     }
     return base + " " + suffix;
+}
+
+string mons_name_replace(const string& name)
+{
+    if (Options.language == lang_t::ZH)
+    {
+        if (name == "master elementalist")
+            return T_("master elementalist");
+        if (name == "grandmaster elementalist")
+            return T_("grandmaster elementalist");
+        if (name == "Royal Jelly")
+            if (const char* zh = zh_monster_name(name))
+                return zh;
+
+        static const char* const replacements[] = {
+            // Mainline & tutorial vault replacement names (n_rpl / name_replace)
+            NC_("monster name", "Cigotuvi's Monster"),
+            NC_("monster name", "Statue of Wucad Mu"),
+            NC_("monster name", "flesh golem"),
+            NC_("monster name", "ghost-faced bat"),
+            NC_("monster name", "ice bat"),
+            NC_("monster name", "lunar statue"),
+            NC_("monster name", "megabat"),
+            NC_("monster name", "microbat"),
+            NC_("monster name", "rotten bat"),
+            NC_("monster name", "skeletal bat"),
+            NC_("monster name", "wizard"),
+            NC_("monster name", "worm"),
+            // Sprint vault replacement names
+            NC_("monster name", "Master Blaster"),
+            NC_("monster name", "The Captor"),
+            NC_("monster name", "The Defiler"),
+            NC_("monster name", "The Meatlord"),
+            NC_("monster name", "The Servant"),
+            NC_("monster name", "The Unspeakable"),
+            NC_("monster name", "accursed"),
+            NC_("monster name", "bag of meat"),
+            NC_("monster name", "destroyer"),
+            NC_("monster name", "dimme"),
+            NC_("monster name", "dread"),
+            NC_("monster name", "flame-cult kobold"),
+            NC_("monster name", "fleshlord"),
+            NC_("monster name", "greater orb of eyes"),
+            NC_("monster name", "large bag of meat"),
+            NC_("monster name", "meat beast"),
+            NC_("monster name", "meat berserker"),
+            NC_("monster name", "meat hydra"),
+            NC_("monster name", "naga warlord"),
+            NC_("monster name", "observer"),
+            NC_("monster name", "orb golem"),
+            NC_("monster name", "phase spider"),
+            NC_("monster name", "scourge"),
+            NC_("monster name", "sculptor of flesh"),
+            NC_("monster name", "tyrant"),
+            NC_("monster name", "vile"),
+            NC_("monster name", "witch"),
+            NC_("monster name", "wretched soul"),
+        };
+        for (const char* entry : replacements)
+            if (name == entry)
+                return C_("monster name", entry);
+    }
+    return name;
 }
 
 bool mons_is_rider(monster_type mc)
