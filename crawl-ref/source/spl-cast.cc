@@ -414,7 +414,11 @@ int list_spells(bool toggle_with_I, bool transient, bool viewing,
         // no last cast one?
         if (allow_preselect && you.last_cast_spell == spell)
         {
+#ifdef __ANDROID__
+            initial_hover = static_cast<int>(spell_menu.item_count());
+#else
             initial_hover = i;
+#endif
             me->preselected = true;
         }
 
@@ -1088,10 +1092,25 @@ spret cast_a_spell(bool check_range, spell_type spell, dist *_target,
                          T_("Confirm with . or Enter, or press ? or * to list all spells."));
                 }
 
+#ifdef __ANDROID__
+                const bool can_recast = you.last_cast_spell != SPELL_NO_SPELL
+                                        && Options.enable_recast_spell;
+                mouse_control mc(MOUSE_MODE_PROMPT);
+                ui::InputActionScope keyboard_scope(ui::InputScreen::DEFAULT, {{
+                    can_recast ? ui::InputAction("", CK_ENTER)
+                               : ui::InputAction(),
+                    {"", CK_ESCAPE},
+                    {T_("All spells"), '?'},
+                }});
+#endif
                 keyin = numpad_to_regular(get_ch());
             }
 
+#ifdef __ANDROID__
+            if (keyin == '?' || keyin == '*' || (keyin == 0 && Options.spell_menu))
+#else
             if (keyin == '?' || keyin == '*' || Options.spell_menu)
+#endif
             {
                 keyin = list_spells(true, true, false);
                 if (!keyin)
