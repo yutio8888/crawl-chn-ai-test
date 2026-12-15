@@ -1545,22 +1545,24 @@ static string _android_menu_label(const char *key)
 }
 
 static void _draw_android_card(int x1, int y1, int x2, int y2,
-                               const VColour &fill, const VColour &border)
+                               const VColour &fill, const VColour &border,
+                               int border_w = 1)
 {
     if (x2 <= x1 || y2 <= y1)
         return;
     glmanager->reset_transform();
     ShapeBuffer buf;
-    if (x2 - x1 > 2 && y2 - y1 > 2)
-        buf.add(x1 + 1, y1 + 1, x2 - 1, y2 - 1, fill);
-    buf.add(x1, y1, x2, y1 + 1, border);
-    if (y2 - y1 > 1)
-        buf.add(x1, y2 - 1, x2, y2, border);
-    if (y2 - y1 > 2)
+    const int bw = max(1, min(border_w, min(x2 - x1, y2 - y1) / 2));
+    if (x2 - x1 > 2 * bw && y2 - y1 > 2 * bw)
+        buf.add(x1 + bw, y1 + bw, x2 - bw, y2 - bw, fill);
+    buf.add(x1, y1, x2, y1 + bw, border);
+    if (y2 - y1 > bw)
+        buf.add(x1, max(y1 + bw, y2 - bw), x2, y2, border);
+    if (y2 - y1 > 2 * bw)
     {
-        buf.add(x1, y1 + 1, x1 + 1, y2 - 1, border);
-        if (x2 - x1 > 1)
-            buf.add(x2 - 1, y1 + 1, x2, y2 - 1, border);
+        buf.add(x1, y1 + bw, x1 + bw, y2 - bw, border);
+        if (x2 - x1 > bw)
+            buf.add(max(x1 + bw, x2 - bw), y1 + bw, x2, y2 - bw, border);
     }
     buf.draw();
 }
@@ -1631,19 +1633,22 @@ static AndroidHudOverlayLayout _compute_android_hud_overlay_layout(
     }
 
     const int cell = max(32, min(touch, tile_dx > 0 ? tile_dx : touch));
-    int strip_x = out.minimap_box.valid() ? out.minimap_box.ex + pad : map_x;
-    const int strip_y = stat_ey + pad;
-    if (pill_box.valid() && strip_y + cell + pad > pill_box.sy)
-        strip_x = max(strip_x, pill_box.ex + pad);
+    const int mon_pad = max(3, min(6, touch / 24));
+    const int strip_h = cell + 2 * mon_pad;
+    int card_x = out.minimap_box.valid() ? out.minimap_box.ex + pad : map_x;
+    const int card_y = stat_ey + pad;
+    if (pill_box.valid() && card_y + strip_h + pad > pill_box.sy)
+        card_x = max(card_x, pill_box.ex + pad);
     const int max_x = dgn_w - pad;
-    int max_cells = min(6, max(0, (max_x - strip_x) / cell));
-    if (strip_y + cell > msg_sy)
+    int max_cells = min(6, max(0, (max_x - card_x - 2 * mon_pad) / cell));
+    if (card_y + strip_h > msg_sy)
         max_cells = 0;
 
     out.mon_cell = cell;
+    out.mon_pad = mon_pad;
     out.mon_max_cells = max_cells;
-    out.mon_sx = strip_x;
-    out.mon_sy = strip_y;
+    out.mon_sx = card_x + mon_pad;
+    out.mon_sy = card_y + mon_pad;
     return out;
 }
 
@@ -1908,10 +1913,14 @@ void TilesFramework::render_android_hud_overlays()
             const int strip_x = m_region_android_mon->sx;
             const int strip_y = m_region_android_mon->sy;
             const int cell = m_region_android_mon->dx;
-            _draw_android_card(strip_x, strip_y,
-                               strip_x + visible_count * cell, strip_y + cell,
-                               VColour(10, 12, 18, 195),
-                               VColour(182, 101, 81, 200));
+            const int mon_pad = m_android_hud_layout.mon_pad;
+            const int border_w = mon_pad >= 4 ? 2 : 1;
+            _draw_android_card(strip_x - mon_pad, strip_y - mon_pad,
+                               strip_x + visible_count * cell + mon_pad,
+                               strip_y + cell + mon_pad,
+                               VColour(14, 16, 24, 228),
+                               VColour(196, 108, 86, 235),
+                               border_w);
             m_region_android_mon->render();
         }
     }
@@ -1946,13 +1955,16 @@ int TilesFramework::handle_android_hud_overlay_mouse(wm_mouse_event &event)
 
     if (m_android_overlay_captured)
     {
-        if (event.event == wm_mouse_event::RELEASE)
+        if (event.event == wm_mouse_event::RELEASE
+            || event.event == wm_mouse_event::MOVE)
         {
-            m_android_overlay_captured = false;
+            if (m_region_android_mon)
+                m_region_android_mon->place_cursor(NO_CURSOR);
+            place_cursor(CURSOR_MOUSE, NO_CURSOR);
+            if (event.event == wm_mouse_event::RELEASE)
+                m_android_overlay_captured = false;
             return CK_NO_KEY;
         }
-        if (event.event == wm_mouse_event::MOVE)
-            return CK_NO_KEY;
         m_android_overlay_captured = false;
     }
 
@@ -1978,7 +1990,7 @@ int TilesFramework::handle_android_hud_overlay_mouse(wm_mouse_event &event)
         return CK_NO_KEY;
     }
 
-    // 2. Nearby visible monsters strip (only occupied cells).
+    // 2. Nearby visible monsters strip (occupied cells + padded card gutter).
     if (m_android_hud_layout.active && m_region_android_mon
         && m_region_android_mon->mx > 0)
     {
@@ -1987,16 +1999,29 @@ int TilesFramework::handle_android_hud_overlay_mouse(wm_mouse_event &event)
             m_region_android_mon->mx);
         if (visible_count > 0)
         {
-            const AndroidOverlayRect strip_box = {
+            const AndroidOverlayRect cells_box = {
                 m_region_android_mon->sx,
                 m_region_android_mon->sy,
                 m_region_android_mon->sx + visible_count * m_region_android_mon->dx,
                 m_region_android_mon->sy + m_region_android_mon->dy
             };
+            const int mon_pad = m_android_hud_layout.mon_pad;
+            const AndroidOverlayRect strip_box = {
+                cells_box.sx - mon_pad,
+                cells_box.sy - mon_pad,
+                cells_box.ex + mon_pad,
+                cells_box.ey + mon_pad
+            };
             if (strip_box.contains(mouse_x, mouse_y))
             {
                 if (event.event == wm_mouse_event::PRESS)
                     m_android_overlay_captured = true;
+                if (!cells_box.contains(mouse_x, mouse_y))
+                {
+                    m_region_android_mon->place_cursor(NO_CURSOR);
+                    place_cursor(CURSOR_MOUSE, NO_CURSOR);
+                    return CK_NO_KEY;
+                }
                 const int key = m_region_android_mon->handle_mouse(event);
                 m_region_android_mon->place_cursor(NO_CURSOR);
                 return key ? key : CK_NO_KEY;
