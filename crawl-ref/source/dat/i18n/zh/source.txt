@@ -55461,3 +55461,237 @@ Xom the Elder Chaos God
 %%%%
 topbar status|Nightfall
 夜幕
+%%%%
+monster name adj|archer
+射手
+%%%%
+monster name adj|baked
+烤熟的
+%%%%
+monster name adj|bog
+沼泽
+%%%%
+monster name adj|charred
+焦黑
+%%%%
+monster name adj|conjurer
+咒法师
+%%%%
+monster name adj|emaciated
+消瘦的
+%%%%
+monster name adj|febrile
+高热的
+%%%%
+monster name adj|frost-covered
+覆霜
+%%%%
+monster name adj|garbled
+错乱的
+%%%%
+monster name adj|giga
+超巨型
+%%%%
+monster name adj|mangled
+残破的
+%%%%
+monster name adj|phase
+相位
+%%%%
+monster name adj|sickly
+病弱的
+%%%%
+monster name adj|twisted
+扭曲的
+%%%%
+monster name adj|air elementalist
+气元素使
+%%%%
+monster name adj|dire
+恐
+%%%%
+monster name adj|drunken
+醉酒
+%%%%
+monster name adj|earth elementalist
+土元素使
+%%%%
+monster name adj|fire elementalist
+火元素使
+%%%%
+monster name adj|giant
+巨型
+%%%%
+monster name adj|greater
+高阶
+%%%%
+monster name adj|pristine
+无瑕
+%%%%
+monster name adj|sulphuric
+含硫
+%%%%
+monster name adj|water elementalist
+水元素使
+%%%%
+monster name adj|zot
+佐特
+%%%%
+monster name adj|Enchantress
+妖术女王
+%%%%
+monster name adj|Lernaean
+勒拿
+%%%%
+monster name suffix|baker
+烘焙师
+%%%%
+monster name suffix|sharper
+老千
+%%%%
+monster name suffix|annihilator
+湮灭者
+%%%%
+monster name suffix|captain
+队长
+%%%%
+monster name suffix|conjurer
+咒法师
+%%%%
+monster name suffix|demonologist
+恶魔学家
+%%%%
+monster name suffix|meteorologist
+天象师
+%%%%
+monster name suffix|priest
+祭司
+%%%%
+monster name suffix|shifter
+移位者
+%%%%
+monster name suffix|summoner
+召唤师
+%%%%
+monster name suffix|wizard
+巫师
+%%%%
+monster name|Cigotuvi's Monster
+西格图维的怪物
+%%%%
+monster name|Statue of Wucad Mu
+吴卡德·穆雕像
+%%%%
+monster name|flesh golem
+血肉魔像
+%%%%
+monster name|ghost-faced bat
+鬼面蝙蝠
+%%%%
+monster name|ice bat
+寒冰蝙蝠
+%%%%
+monster name|lunar statue
+月之雕像
+%%%%
+monster name|megabat
+大蝙蝠
+%%%%
+monster name|microbat
+小蝙蝠
+%%%%
+monster name|rotten bat
+腐烂蝙蝠
+%%%%
+monster name|skeletal bat
+骷髅蝙蝠
+%%%%
+monster name|wizard
+巫师
+%%%%
+monster name|worm
+蠕虫
+%%%%
+monster name|Master Blaster
+爆破大师
+%%%%
+monster name|The Captor
+囚禁者
+%%%%
+monster name|The Defiler
+亵渎者
+%%%%
+monster name|The Meatlord
+肉之领主
+%%%%
+monster name|The Servant
+仆从
+%%%%
+monster name|The Unspeakable
+不可言说者
+%%%%
+monster name|accursed
+被诅咒者
+%%%%
+monster name|bag of meat
+肉袋
+%%%%
+monster name|destroyer
+毁灭者
+%%%%
+monster name|dimme
+迪梅
+%%%%
+monster name|dread
+恐魇
+%%%%
+monster name|flame-cult kobold
+焰教狗头人
+%%%%
+monster name|fleshlord
+血肉领主
+%%%%
+monster name|greater orb of eyes
+高阶巨眼之球
+%%%%
+monster name|large bag of meat
+大肉袋
+%%%%
+monster name|meat beast
+血肉巨兽
+%%%%
+monster name|meat berserker
+血肉狂战士
+%%%%
+monster name|meat hydra
+血肉多头蛇
+%%%%
+monster name|naga warlord
+纳迦军阀
+%%%%
+monster name|observer
+观察者
+%%%%
+monster name|orb golem
+宝珠魔像
+%%%%
+monster name|phase spider
+相位蜘蛛
+%%%%
+monster name|scourge
+天灾
+%%%%
+monster name|sculptor of flesh
+肉雕师
+%%%%
+monster name|tyrant
+暴君
+%%%%
+monster name|vile
+污秽者
+%%%%
+monster name|witch
+女巫
+%%%%
+monster name|wretched soul
+悲惨之魂
