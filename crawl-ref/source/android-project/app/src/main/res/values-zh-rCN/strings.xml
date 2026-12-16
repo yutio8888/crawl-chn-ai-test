@@ -40,6 +40,7 @@
     <string name="full_screen">全屏</string>
     <string name="keyboard_explore">探索</string>
     <string name="keyboard_autofight">自动战斗</string>
+    <string name="keyboard_autofire">自动射击</string>
     <string name="keyboard_menu">游戏菜单</string>
     <string name="keyboard_inventory">背包</string>
     <string name="keyboard_pickup">拾取</string>

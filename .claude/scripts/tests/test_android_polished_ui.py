@@ -200,6 +200,25 @@ class AndroidPolishedThemeTests(unittest.TestCase):
             r"retarget\(R\.id\.key_mobile_5,\s*gameplay \? "
             r"KeyEvent\.KEYCODE_PERIOD : KeyEvent\.KEYCODE_NUMPAD_5,",
         )
+        # Compact autofire button: keycode P (44), combat styling, hold repeat,
+        # and hidden outside gameplay just like autofight.
+        self.assertIn("initKey(R.id.key_mobile_autofire);", java)
+        self.assertIn("initRepeatButton(R.id.key_mobile_autofight);", java)
+        self.assertIn("initRepeatButton(R.id.key_mobile_autofire);", java)
+        self.assertIn("R.id.key_mobile_autofire", quickbar.block_after(java, "public void setInputContext("))
+        mobile_root = ET.parse(LAYOUTS / "keyboard_mobile.xml").getroot()
+        autofire_btns = [b for b in mobile_root.iter("Button")
+                         if b.attrib.get(ANDROID_NS + "id") == "@+id/key_mobile_autofire"]
+        self.assertEqual(1, len(autofire_btns))
+        af = autofire_btns[0]
+        self.assertEqual("44", af.attrib.get(ANDROID_NS + "tag"))
+        self.assertEqual("48dp", af.attrib.get(ANDROID_NS + "minWidth"))
+        self.assertEqual("@drawable/kb_btn_combat", af.attrib.get(ANDROID_NS + "background"))
+        self.assertEqual("@color/kb_combat_text", af.attrib.get(ANDROID_NS + "textColor"))
+        for qualifier in ("values", "values-zh", "values-zh-rCN"):
+            sroot = ET.parse(ANDROID_RES / qualifier / "strings.xml").getroot()
+            smap = {n.attrib["name"]: (n.text or "") for n in sroot.findall("string")}
+            self.assertTrue(smap.get("keyboard_autofire"), qualifier)
 
 
 class AndroidNativeIsolationTests(unittest.TestCase):

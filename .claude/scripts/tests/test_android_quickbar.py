@@ -369,6 +369,7 @@ class AndroidFirstRunTests(unittest.TestCase):
             "keyboard_size": "Keyboard size",
             "keyboard_explore": "Explore",
             "keyboard_autofight": "Auto-fight",
+            "keyboard_autofire": "Auto-fire",
             "keyboard_rest": "Rest",
             "keyboard_wait": "Wait",
             "keyboard_inventory": "Inventory",
@@ -383,6 +384,7 @@ class AndroidFirstRunTests(unittest.TestCase):
         expected = {
             "key_mobile_explore": "@string/keyboard_explore",
             "key_mobile_autofight": "@string/keyboard_autofight",
+            "key_mobile_autofire": "@string/keyboard_autofire",
             "key_mobile_5": "@string/keyboard_wait",
             "key_mobile_inventory": "@string/keyboard_inventory",
             "key_mobile_pickup": "@string/keyboard_pickup",
@@ -1000,12 +1002,17 @@ class QuickRowTests(unittest.TestCase):
             layout,
             r"m_quick_row_shown\s*=\s*use_top_bar\s*&&\s*"
             r"quick_row_h > 0")
-        # A live list must also yield when it would shrink the full LOS.
+        # A live list yields on cramped surfaces where full LOS would fall
+        # below the readable tile floor, then restores the message budget.
         self.assertRegex(
             layout,
-            r"if \(m_windowsz.y - min_top_bar_h - msg_min_h - quick_row_h"
-            r"\s*< ENV_SHOW_DIAMETER \* m_region_tile->dy\)"
-            r"\s*\{\s*quick_row_h = 0;")
+            r"const int min_quick_tile_dy = min\(m_region_tile->dy, 14\);")
+        self.assertRegex(
+            layout,
+            r"if \(quick_row_h > 0"
+            r"\s*&& m_windowsz\.y - min_top_bar_h - msg_min_h - quick_row_h"
+            r"\s*< ENV_SHOW_DIAMETER \* min_quick_tile_dy\)"
+            r"\s*\{\s*quick_row_h = 0;\s*msg_min_h = top_bar_message_height\(0\);")
         # Empty lists or insufficient space leave no drawable/hittable cells.
         self.assertRegex(layout, r"m_region_quick_spl->resize\(0, 0\)")
         self.assertRegex(layout, r"m_region_quick_abl->resize\(0, 0\)")
