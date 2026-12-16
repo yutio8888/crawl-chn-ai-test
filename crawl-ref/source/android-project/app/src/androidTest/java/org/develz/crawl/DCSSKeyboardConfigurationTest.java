@@ -146,6 +146,7 @@ public class DCSSKeyboardConfigurationTest {
                                 assertVisibleLabelsFit(keyboard);
                                 assertTextSp(keyboard.findViewById(R.id.key_q), 12);
                                 assertTextSp(keyboard.findViewById(R.id.key_mobile_autofight), 12);
+                                assertTextSp(keyboard.findViewById(R.id.key_mobile_autofire), 12);
                                 assertTextSp(keyboard.findViewById(R.id.key_context_0), 12);
                                 for (int id : new int[] {R.id.key_mobile_1, R.id.key_mobile_2,
                                         R.id.key_mobile_3, R.id.key_mobile_4, R.id.key_mobile_5,
@@ -154,6 +155,13 @@ public class DCSSKeyboardConfigurationTest {
                                         R.id.key_mobile_explore, R.id.key_mobile_expand,
                                         R.id.key_context_0, R.id.key_context_1}) {
                                     assertTouchTarget(keyboard.findViewById(id));
+                                }
+                                if (i == 0) {
+                                    for (int id : new int[] {R.id.key_mobile_autofight,
+                                            R.id.key_mobile_autofire, R.id.key_mobile_inventory,
+                                            R.id.key_mobile_pickup, R.id.key_mobile_menu}) {
+                                        assertTouchTarget(keyboard.findViewById(id));
+                                    }
                                 }
                             }
                             keyboard.setInputContext(DCSSKeyboard.CONTEXT_TEXT, 0,

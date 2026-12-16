@@ -39,6 +39,7 @@
     <string name="full_screen">Full screen</string>
     <string name="keyboard_explore">Explore</string>
     <string name="keyboard_autofight">Auto-fight</string>
+    <string name="keyboard_autofire">Auto-fire</string>
     <string name="keyboard_menu">Game menu</string>
     <string name="keyboard_inventory">Inventory</string>
     <string name="keyboard_pickup">Pick up</string>

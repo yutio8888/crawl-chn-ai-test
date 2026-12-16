@@ -1028,8 +1028,10 @@ void TilesFramework::do_layout()
     if (m_region_quick_spl && m_region_quick_abl)
     {
         const int pixels = (int) ceil(48 * jni_get_display_density());
-        const int cell = max(Options.tile_sidebar_pixels,
+        int cell = max(Options.tile_sidebar_pixels,
             display_density.apply_game_scale(pixels + Options.game_scale - 1));
+        if (m_windowsz.y > 0)
+            cell = min(cell, max(Options.tile_sidebar_pixels, m_windowsz.y / 6));
         m_region_quick_spl->dx = m_region_quick_spl->dy = cell;
         m_region_quick_abl->dx = m_region_quick_abl->dy = cell;
     }
@@ -1043,13 +1045,14 @@ void TilesFramework::do_layout()
     const int top_bar_top_padding = max(2, m_region_stat->dy / 4);
     const int min_top_bar_h = top_bar_top_padding
                               + m_region_stat->dy * min_top_bar_text_rows;
-    const auto top_bar_message_height = [this, min_top_bar_h]()
+    const auto top_bar_message_height = [this, min_top_bar_h](int reserved_extra)
     {
         const int preferred =
             m_region_msg->grid_height_to_pixels(Options.msg_min_height);
         const int one_row = m_region_msg->grid_height_to_pixels(1);
         return top_bar_message_height_limit(m_windowsz.x, m_windowsz.y,
-                                            min_top_bar_h, preferred, one_row);
+                                            min_top_bar_h + reserved_extra,
+                                            preferred, one_row);
     };
 
     // Extremely short windows (Android split-screen or a visible soft
@@ -1058,16 +1061,19 @@ void TilesFramework::do_layout()
     // negative tile sizes and pass them to round_up_to_multiple().
     if (use_top_bar)
     {
-        const int msg_min_h = top_bar_message_height();
-        // Reserve the optional quick row only when the full LOS fits at the
-        // configured tile size. Otherwise it would shrink the dungeon merely
-        // to duplicate actions already available through the command drawer.
-        // do_layout() restores the configured tile size above on every call,
-        // so a taller surface can show the row again after a resize.
-        if (m_windowsz.y - min_top_bar_h - msg_min_h - quick_row_h
-            < ENV_SHOW_DIAMETER * m_region_tile->dy)
+        int msg_min_h = top_bar_message_height(quick_row_h);
+        // Reserve the optional quick row whenever a readable full-LOS dungeon
+        // still fits (at least min(configured, 14) game pixels per tile).
+        // Yield the row on cramped landscape or split-screen surfaces so the
+        // dungeon stays visible; do_layout() restores the configured tile size
+        // above on every call, so a taller surface can show the row again.
+        const int min_quick_tile_dy = min(m_region_tile->dy, 14);
+        if (quick_row_h > 0
+            && m_windowsz.y - min_top_bar_h - msg_min_h - quick_row_h
+               < ENV_SHOW_DIAMETER * min_quick_tile_dy)
         {
             quick_row_h = 0;
+            msg_min_h = top_bar_message_height(0);
         }
         const int min_tile_h = m_windowsz.y - min_top_bar_h - msg_min_h
                                - quick_row_h;
@@ -1091,7 +1097,7 @@ void TilesFramework::do_layout()
     {
         // Portrait top bar: stat region at top as compact horizontal bar,
         // dungeon view below (full width), messages overlay at bottom.
-        const int msg_min_h = top_bar_message_height();
+        const int msg_min_h = top_bar_message_height(quick_row_h);
         int top_bar_text_rows = min_top_bar_text_rows;
         const int expanded_top_bar_h = top_bar_top_padding
                                        + m_region_stat->dy
@@ -1488,6 +1494,19 @@ void TilesFramework::render_quick_row()
     {
         return;
     }
+
+#ifdef __ANDROID__
+    if (m_region_quick_spl->mx > 0 || m_region_quick_abl->mx > 0)
+    {
+        const int row_y = m_region_quick_spl->sy;
+        glmanager->reset_transform();
+        ShapeBuffer bg;
+        bg.add(0, row_y, m_windowsz.x, m_windowsz.y, VColour(16, 18, 24, 240));
+        bg.add(0, row_y, m_windowsz.x, min(m_windowsz.y, row_y + 1),
+               VColour(74, 62, 42, 255));
+        bg.draw();
+    }
+#endif
 
     if (m_region_quick_spl->mx > 0)
         m_region_quick_spl->render();

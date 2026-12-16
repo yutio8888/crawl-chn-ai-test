@@ -50,6 +50,7 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
     public static final int CONTEXT_NUMBER = 3;
     private int inputContext = -1;
     private final Handler autofightHandler = new Handler(Looper.getMainLooper());
+    private Button repeatingButton;
     private int autofightRepeats;
     private int keyboardMode;
     private boolean transparentMode;
@@ -281,6 +282,7 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         initKey(R.id.key_mobile_6);
         initKey(R.id.key_mobile_inventory);
         initKey(R.id.key_mobile_pickup);
+        initKey(R.id.key_mobile_autofire);
         initKey(R.id.key_mobile_1);
         initKey(R.id.key_mobile_2);
         initKey(R.id.key_mobile_3);
@@ -300,20 +302,28 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         initAutofightRepeat();
     }
 
-    // Auto-fight is the one compact action a player repeats many times in a
-    // row, so let a long press hold it down instead of tapping per attack.
-    @SuppressLint("ClickableViewAccessibility")
+    // Auto-fight and auto-fire are the compact actions a player repeats many
+    // times in a row, so let a long press hold either down instead of tapping
+    // per attack.
     private void initAutofightRepeat() {
-        Button autofight = findViewById(R.id.key_mobile_autofight);
-        autofight.setOnLongClickListener(v -> {
+        initRepeatButton(R.id.key_mobile_autofight);
+        initRepeatButton(R.id.key_mobile_autofire);
+    }
+
+    @SuppressLint("ClickableViewAccessibility")
+    private void initRepeatButton(int id) {
+        Button button = findViewById(id);
+        button.setOnLongClickListener(v -> {
             v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+            stopAutofightRepeat();
+            repeatingButton = button;
             autofightRepeats = 0;
             repeatAutofight();
             return true;
         });
         // Returning false leaves the click and long-click handling intact;
         // this only observes the release that ends a repeat.
-        autofight.setOnTouchListener((v, event) -> {
+        button.setOnTouchListener((v, event) -> {
             int action = event.getActionMasked();
             if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
                 stopAutofightRepeat();
@@ -322,11 +332,14 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         });
     }
 
-    // Send one auto-fight key and schedule the next one, unless the hold has
+    // Send one auto-attack key and schedule the next one, unless the hold has
     // reached the cap.
     private void repeatAutofight() {
-        Button autofight = findViewById(R.id.key_mobile_autofight);
-        onClick(autofight);
+        Button button = repeatingButton;
+        if (button == null) {
+            return;
+        }
+        onClick(button);
         long delay = autofightRepeatDelayMs(++autofightRepeats);
         if (delay >= 0) {
             autofightHandler.postDelayed(this::repeatAutofight, delay);
@@ -340,6 +353,7 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
     }
 
     private void stopAutofightRepeat() {
+        repeatingButton = null;
         autofightHandler.removeCallbacksAndMessages(null);
     }
 
@@ -910,8 +924,8 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
                 gameplay ? getResources().getString(R.string.keyboard_wait) : "5");
         applySemanticStyle(findViewById(R.id.key_mobile_5),
                 gameplay ? STYLE_BRONZE : STYLE_DPAD);
-        for (int id : new int[] {R.id.key_mobile_autofight, R.id.key_mobile_inventory,
-                R.id.key_mobile_pickup, R.id.key_mobile_menu}) {
+        for (int id : new int[] {R.id.key_mobile_autofight, R.id.key_mobile_autofire,
+                R.id.key_mobile_inventory, R.id.key_mobile_pickup, R.id.key_mobile_menu}) {
             // Keep grid geometry stable while removing gameplay-only actions.
             findViewById(id).setVisibility(gameplay ? View.VISIBLE : View.INVISIBLE);
         }
@@ -967,7 +981,7 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
     // Swap keyboards
     @Override
     protected void updateLayout(View v) {
-        if (v.getId() != R.id.key_mobile_autofight) {
+        if (v != repeatingButton) {
             stopAutofightRepeat();
         }
         Log.i("AndroidKeyboard", "updateLayout key=" + v.getId()
