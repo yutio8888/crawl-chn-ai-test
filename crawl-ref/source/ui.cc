@@ -1739,14 +1739,15 @@ void Popup::_allocate_region()
             region.x + region.width + m_padding - 2,
             region.y + region.height + m_padding - 2,
             VColour(0, 0, 0));
+#ifdef __ANDROID__
+    const VColour popup_bg = VColour(14, 16, 22);
+#else
+    const VColour popup_bg = VColour(4, 2, 4);
+#endif
     m_buf.add(region.x - m_padding + 3, region.y - m_padding + 3,
             region.x + region.width + m_padding - 3,
             region.y + region.height + m_padding - 3,
-#ifdef __ANDROID__
-            VColour(14, 16, 22));
-#else
-            VColour(4, 2, 4));
-#endif
+            popup_bg);
 #else
     SizeReq hsr = m_child->get_preferred_size(HORZ, -1);
     region.width = max(hsr.min, min(region.width, hsr.nat));
