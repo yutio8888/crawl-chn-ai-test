@@ -945,20 +945,22 @@ int main() {
 
     const Case matrix[] = {
         // 20:9 1080x2400 portrait (game_scale=2)
-        {"20:9 portrait + compact kb (100% font)",   540,  840, 16, 26, 1.00, 2.625f, 2,  7, true,  7,  7, 32, false},
-        {"20:9 portrait + compact kb (tall CJK)",    540,  820, 18, 30, 1.00, 2.625f, 2,  7, true,  7,  7, 29, false},
-        {"20:9 portrait + full kb (100% font)",      540,  680, 16, 26, 1.00, 2.625f, 2,  7, true,  7,  7, 23, false},
-        {"20:9 portrait + full kb (tall CJK)",       540,  650, 18, 30, 1.00, 2.625f, 2,  7, true,  7,  7, 19, false},
+        {"20:9 portrait + compact kb (100% font)",   540,  840, 16, 26, 1.00, 2.625f, 2,  7, true,  7,  7, 29, true},
+        {"20:9 portrait + compact kb (tall CJK)",    540,  820, 18, 30, 1.00, 2.625f, 2,  7, true,  7,  7, 25, true},
+        {"20:9 portrait + full kb (100% font)",      540,  680, 16, 26, 1.00, 2.625f, 2,  7, true,  7,  7, 19, true},
+        {"20:9 portrait + full kb (tall CJK)",       540,  650, 18, 30, 1.00, 2.625f, 2,  7, true,  7,  7, 15, true},
         {"20:9 portrait + no kb",                    540, 1140, 16, 28, 1.00, 2.625f, 2,  7, true,  7,  7, 32, true},
         // 16:9 1080x1920 portrait (game_scale=2)
-        {"16:9 portrait + compact kb",               540,  610, 16, 28, 1.00, 3.000f, 2,  7, true,  7,  7, 18, false},
+        {"16:9 portrait + compact kb",               540,  610, 16, 28, 1.00, 3.000f, 2,  7, true,  7,  7, 14, true},
         {"16:9 portrait + full kb (win_h < win_w)",  540,  480, 16, 28, 1.00, 3.000f, 2,  7, true,  5,  5, 12, false},
         {"16:9 portrait + full kb (tall CJK)",       540,  475, 18, 30, 1.00, 3.000f, 2,  7, true,  5,  5, 12, false},
         // 720p 720x1280 portrait (game_scale=1)
-        {"720p portrait + compact kb",               720,  760, 20, 35, 1.32, 2.000f, 1,  7, true,  7,  7, 22, false},
+        {"720p portrait + compact kb",               720,  760, 20, 35, 1.32, 2.000f, 1,  7, true,  7,  7, 17, true},
         {"720p portrait + full kb",                  720,  640, 20, 35, 1.32, 2.000f, 1,  7, true,  6,  6, 17, false},
+        // 912x1728 portrait (Waydroid 2x scale, game_scale=1)
+        {"912x1728 portrait + compact kb",           912, 1200, 22, 36, 1.60, 2.250f, 1,  7, true,  7,  7, 41, true},
         // Landscape phones keep compact 1/8 cap so dungeon stays visible
-        {"20:9 landscape + no kb",                  1200,  540, 16, 28, 1.00, 2.625f, 2,  7, true,  2,  2, 21, false},
+        {"20:9 landscape + no kb",                  1200,  540, 16, 28, 1.00, 2.625f, 2,  7, true,  2,  2, 18, true},
         {"20:9 landscape + soft kb",                1200,  270, 16, 28, 1.00, 2.625f, 2,  7, true,  1,  1,  8, false},
         {"16:9 landscape + soft kb",                 960,  250, 16, 28, 1.00, 3.000f, 2,  7, true,  1,  1,  7, false},
         {"16:9 landscape + tall kb",                 960,  200, 16, 28, 1.00, 3.000f, 2,  7, true,  1,  1,  4, false},
@@ -969,7 +971,7 @@ int main() {
         // Custom user msg_min_height values
         {"custom smaller msg_min_height=4",          540,  820, 16, 28, 1.00, 2.625f, 2,  4, true,  4,  4, 32, true},
         {"custom larger msg_min_height=12 (tall)",   540, 1140, 16, 28, 1.00, 2.625f, 2, 12, true, 12, 12, 32, true},
-        {"custom huge msg_min_height=30 (capped)",   540,  820, 16, 28, 1.00, 2.625f, 2, 30, true,  9,  9, 26, false},
+        {"custom huge msg_min_height=30 (capped)",   540,  820, 16, 28, 1.00, 2.625f, 2, 30, true,  9,  9, 22, true},
     };
 
     for (const Case &c : matrix) {

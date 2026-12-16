@@ -1,6 +1,9 @@
 package org.develz.crawl;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
 import android.content.ComponentName;
@@ -16,6 +19,7 @@ import android.graphics.drawable.Drawable;
 import android.text.Layout;
 import android.util.TypedValue;
 import android.view.ContextThemeWrapper;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.KeyEvent;
@@ -146,6 +150,7 @@ public class DCSSKeyboardConfigurationTest {
                                 assertVisibleLabelsFit(keyboard);
                                 assertTextSp(keyboard.findViewById(R.id.key_q), 12);
                                 assertTextSp(keyboard.findViewById(R.id.key_mobile_autofight), 12);
+                                assertTextSp(keyboard.findViewById(R.id.key_mobile_autofire), 12);
                                 assertTextSp(keyboard.findViewById(R.id.key_context_0), 12);
                                 for (int id : new int[] {R.id.key_mobile_1, R.id.key_mobile_2,
                                         R.id.key_mobile_3, R.id.key_mobile_4, R.id.key_mobile_5,
@@ -154,6 +159,13 @@ public class DCSSKeyboardConfigurationTest {
                                         R.id.key_mobile_explore, R.id.key_mobile_expand,
                                         R.id.key_context_0, R.id.key_context_1}) {
                                     assertTouchTarget(keyboard.findViewById(id));
+                                }
+                                if (i == 0) {
+                                    for (int id : new int[] {R.id.key_mobile_autofight,
+                                            R.id.key_mobile_autofire, R.id.key_mobile_inventory,
+                                            R.id.key_mobile_pickup, R.id.key_mobile_menu}) {
+                                        assertTouchTarget(keyboard.findViewById(id));
+                                    }
                                 }
                             }
                             keyboard.setInputContext(DCSSKeyboard.CONTEXT_TEXT, 0,
@@ -281,6 +293,110 @@ public class DCSSKeyboardConfigurationTest {
                 }
             }
         });
+    }
+
+    @Test
+    public void contextualActionCancelsHeldAutofireWhileRemainingInGameplay() {
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+            Context target = InstrumentationRegistry.getInstrumentation().getTargetContext();
+            Context context = new ContextThemeWrapper(target, R.style.CrawlTheme);
+            DCSSKeyboard keyboard = new DCSSKeyboard(context);
+            keyboard.initKeyboard(4, 0);
+            StringBuilder committed = new StringBuilder();
+            keyboard.setInputConnection(new BaseInputConnection(keyboard, true) {
+                @Override
+                public boolean sendKeyEvent(KeyEvent event) {
+                    return true;
+                }
+
+                @Override
+                public boolean commitText(CharSequence text, int position) {
+                    committed.append(text);
+                    return true;
+                }
+            });
+            keyboard.setInputContext(DCSSKeyboard.CONTEXT_GAME, 0,
+                    new String[] {"Rest", "Quaff", "Read", "Fire", "Cast", "Ability"},
+                    new int[] {'5', 'q', 'r', 'f', 'z', 'a'});
+            measureKeyboard(keyboard, 360);
+
+            Button autofire = keyboard.findViewById(R.id.key_mobile_autofire);
+            Button contextRest = keyboard.findViewById(R.id.key_context_0);
+            assertTrue(autofire.performLongClick());
+            assertEquals("p", committed.toString());
+            assertSame(autofire, keyboard.activeRepeatingButton());
+            assertTrue(keyboard.hasPendingAutofightRepeat());
+
+            assertTrue(contextRest.performClick());
+            assertEquals("p5", committed.toString());
+            assertNull(keyboard.activeRepeatingButton());
+            assertFalse(keyboard.hasPendingAutofightRepeat());
+        });
+    }
+
+    @Test
+    public void releasingPreviousRepeatButtonPreservesCurrentRepeatOwner() {
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+            Context target = InstrumentationRegistry.getInstrumentation().getTargetContext();
+            Context context = new ContextThemeWrapper(target, R.style.CrawlTheme);
+            DCSSKeyboard keyboard = new DCSSKeyboard(context);
+            keyboard.initKeyboard(4, 0);
+            List<Integer> sentKeys = new ArrayList<>();
+            StringBuilder committed = new StringBuilder();
+            keyboard.setInputConnection(new BaseInputConnection(keyboard, true) {
+                @Override
+                public boolean sendKeyEvent(KeyEvent event) {
+                    if (event.getAction() == KeyEvent.ACTION_DOWN) {
+                        sentKeys.add(event.getKeyCode());
+                    }
+                    return true;
+                }
+
+                @Override
+                public boolean commitText(CharSequence text, int position) {
+                    committed.append(text);
+                    return true;
+                }
+            });
+            keyboard.setInputContext(DCSSKeyboard.CONTEXT_GAME, 0,
+                    new String[6], new int[6]);
+            measureKeyboard(keyboard, 360);
+
+            Button autofight = keyboard.findViewById(R.id.key_mobile_autofight);
+            Button autofire = keyboard.findViewById(R.id.key_mobile_autofire);
+
+            assertTrue(autofight.performLongClick());
+            assertEquals(Arrays.asList(KeyEvent.KEYCODE_TAB), sentKeys);
+            assertSame(autofight, keyboard.activeRepeatingButton());
+            assertTrue(keyboard.hasPendingAutofightRepeat());
+
+            assertTrue(autofire.performLongClick());
+            assertEquals("p", committed.toString());
+            assertSame(autofire, keyboard.activeRepeatingButton());
+            assertTrue(keyboard.hasPendingAutofightRepeat());
+
+            dispatchTouchAction(autofight, MotionEvent.ACTION_UP);
+            assertSame(autofire, keyboard.activeRepeatingButton());
+            assertTrue(keyboard.hasPendingAutofightRepeat());
+
+            dispatchTouchAction(autofight, MotionEvent.ACTION_CANCEL);
+            assertSame(autofire, keyboard.activeRepeatingButton());
+            assertTrue(keyboard.hasPendingAutofightRepeat());
+
+            dispatchTouchAction(autofire, MotionEvent.ACTION_UP);
+            assertNull(keyboard.activeRepeatingButton());
+            assertFalse(keyboard.hasPendingAutofightRepeat());
+        });
+    }
+
+    private static void dispatchTouchAction(View view, int action) {
+        MotionEvent event = MotionEvent.obtain(0, 0, action,
+                view.getWidth() / 2f, view.getHeight() / 2f, 0);
+        try {
+            view.dispatchTouchEvent(event);
+        } finally {
+            event.recycle();
+        }
     }
 
     private static void measureKeyboard(DCSSKeyboard keyboard, int widthDp) {
