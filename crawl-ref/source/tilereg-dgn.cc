@@ -69,6 +69,8 @@ static VColour _alpha_flash_colour(int index, int alpha)
 }
 DungeonRegion::DungeonRegion(const TileRegionInit &init) :
     TileRegion(init),
+    tile_iw(0),
+    tile_ih(0),
     m_cx_to_gx(0),
     m_cy_to_gy(0),
     m_last_clicked_grid(coord_def()),
@@ -379,7 +381,11 @@ void DungeonRegion::recalculate()
 }
 bool DungeonRegion::inside(int x, int y)
 {
-    return x >= 0 && y >= 0 && x <= tile_iw && y <= tile_ih;
+    const int clip_x = sx + (wx - tile_iw) / 2;
+    const int clip_y = sy + (wy - tile_ih) / 2;
+    return tile_iw > 0 && tile_ih > 0
+        && x >= clip_x && y >= clip_y
+        && x < clip_x + tile_iw && y < clip_y + tile_ih;
 }
 static bool _handle_distant_monster(monster* mon, unsigned char mod)
 {

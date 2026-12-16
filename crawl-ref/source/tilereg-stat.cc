@@ -74,21 +74,20 @@ int StatRegion::handle_mouse(wm_mouse_event &event)
     m_last_mouse_x = event.px;
     m_last_mouse_y = event.py;
 
-    if (event.event == wm_mouse_event::MOVE)
-        return 0; // don't consume move events
-
 #ifdef __ANDROID__
     if (tiles.is_using_small_layout())
     {
+        tiles.place_cursor(CURSOR_MOUSE, NO_CURSOR);
+
         if (event.event != wm_mouse_event::PRESS
             || event.button != wm_mouse_event::LEFT)
         {
-            return 0;
+            return CK_NO_KEY;
         }
 
         int cx, cy;
         if (!_text_mouse_pos(event.px, event.py, cx, cy))
-            return 0;
+            return CK_NO_KEY;
 
         for (const auto &hitbox : _status_hitboxes)
         {
@@ -102,10 +101,13 @@ int StatRegion::handle_mouse(wm_mouse_event &event)
         bool acted = false;
         const command_type command = show_topbar_command_menu(&acted);
         if (command == CMD_NO_CMD)
-            return acted ? CK_MOUSE_CMD : 0;
+            return acted ? CK_MOUSE_CMD : CK_NO_KEY;
         return encode_command_as_key(command);
     }
 #endif
+
+    if (event.event == wm_mouse_event::MOVE)
+        return 0; // don't consume move events
 
     if (event.event != wm_mouse_event::PRESS
         || event.button != wm_mouse_event::LEFT)
