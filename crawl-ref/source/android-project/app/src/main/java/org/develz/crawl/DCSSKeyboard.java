@@ -50,7 +50,18 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
     public static final int CONTEXT_NUMBER = 3;
     private int inputContext = -1;
     private final Handler autofightHandler = new Handler(Looper.getMainLooper());
-    private int autofightRepeats;
+    private final RepeatController<Button> autofightRepeat = new RepeatController<>(
+            new RepeatScheduler() {
+                @Override
+                public void schedule(long delayMs, Runnable task) {
+                    autofightHandler.postDelayed(task, delayMs);
+                }
+
+                @Override
+                public void cancel() {
+                    autofightHandler.removeCallbacksAndMessages(null);
+                }
+            });
     private int keyboardMode;
     private boolean transparentMode;
     private boolean manualFull;
@@ -281,6 +292,7 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         initKey(R.id.key_mobile_6);
         initKey(R.id.key_mobile_inventory);
         initKey(R.id.key_mobile_pickup);
+        initKey(R.id.key_mobile_autofire);
         initKey(R.id.key_mobile_1);
         initKey(R.id.key_mobile_2);
         initKey(R.id.key_mobile_3);
@@ -300,37 +312,99 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         initAutofightRepeat();
     }
 
-    // Auto-fight is the one compact action a player repeats many times in a
-    // row, so let a long press hold it down instead of tapping per attack.
-    @SuppressLint("ClickableViewAccessibility")
+    // Auto-fight and auto-fire are the compact actions a player repeats many
+    // times in a row, so let a long press hold either down instead of tapping
+    // per attack.
     private void initAutofightRepeat() {
-        Button autofight = findViewById(R.id.key_mobile_autofight);
-        autofight.setOnLongClickListener(v -> {
+        initRepeatButton(R.id.key_mobile_autofight);
+        initRepeatButton(R.id.key_mobile_autofire);
+    }
+
+    interface RepeatScheduler {
+        void schedule(long delayMs, Runnable task);
+        void cancel();
+    }
+
+    interface RepeatAction<T> {
+        void fire(T button);
+    }
+
+    static final class RepeatController<T> {
+        private final RepeatScheduler scheduler;
+        private T owner;
+        private int repeats;
+        private boolean scheduled;
+
+        RepeatController(RepeatScheduler scheduler) {
+            this.scheduler = scheduler;
+        }
+
+        void start(T button, RepeatAction<T> action) {
+            cancel();
+            owner = button;
+            repeats = 0;
+            tick(action);
+        }
+
+        private void tick(RepeatAction<T> action) {
+            scheduled = false;
+            T button = owner;
+            if (button == null) {
+                return;
+            }
+            action.fire(button);
+            if (owner != button) {
+                return;
+            }
+            long delay = autofightRepeatDelayMs(++repeats);
+            if (delay >= 0) {
+                scheduled = true;
+                scheduler.schedule(delay, () -> tick(action));
+            } else {
+                owner = null;
+            }
+        }
+
+        boolean onRelease(Object releasingView) {
+            if (owner != null && owner == releasingView) {
+                cancel();
+                return true;
+            }
+            return false;
+        }
+
+        void cancel() {
+            owner = null;
+            scheduled = false;
+            scheduler.cancel();
+        }
+
+        T owner() {
+            return owner;
+        }
+
+        boolean isScheduled() {
+            return scheduled;
+        }
+    }
+
+    @SuppressLint("ClickableViewAccessibility")
+    private void initRepeatButton(int id) {
+        Button button = findViewById(id);
+        button.setOnLongClickListener(v -> {
             v.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
-            autofightRepeats = 0;
-            repeatAutofight();
+            autofightRepeat.start(button, this::onClick);
             return true;
         });
         // Returning false leaves the click and long-click handling intact;
-        // this only observes the release that ends a repeat.
-        autofight.setOnTouchListener((v, event) -> {
+        // only the view that owns the active repeat ends it on release.
+        button.setOnTouchListener((v, event) -> {
             int action = event.getActionMasked();
             if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
-                stopAutofightRepeat();
+                autofightRepeat.onRelease(v);
             }
             return false;
         });
-    }
-
-    // Send one auto-fight key and schedule the next one, unless the hold has
-    // reached the cap.
-    private void repeatAutofight() {
-        Button autofight = findViewById(R.id.key_mobile_autofight);
-        onClick(autofight);
-        long delay = autofightRepeatDelayMs(++autofightRepeats);
-        if (delay >= 0) {
-            autofightHandler.postDelayed(this::repeatAutofight, delay);
-        }
     }
 
     // Delay before the repeat that follows `repeatsSoFar` sent keys, or -1
@@ -340,7 +414,15 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
     }
 
     private void stopAutofightRepeat() {
-        autofightHandler.removeCallbacksAndMessages(null);
+        autofightRepeat.cancel();
+    }
+
+    Button activeRepeatingButton() {
+        return autofightRepeat.owner();
+    }
+
+    boolean hasPendingAutofightRepeat() {
+        return autofightRepeat.isScheduled() && autofightHandler.hasMessages(0);
     }
 
     @Override
@@ -910,8 +992,8 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
                 gameplay ? getResources().getString(R.string.keyboard_wait) : "5");
         applySemanticStyle(findViewById(R.id.key_mobile_5),
                 gameplay ? STYLE_BRONZE : STYLE_DPAD);
-        for (int id : new int[] {R.id.key_mobile_autofight, R.id.key_mobile_inventory,
-                R.id.key_mobile_pickup, R.id.key_mobile_menu}) {
+        for (int id : new int[] {R.id.key_mobile_autofight, R.id.key_mobile_autofire,
+                R.id.key_mobile_inventory, R.id.key_mobile_pickup, R.id.key_mobile_menu}) {
             // Keep grid geometry stable while removing gameplay-only actions.
             findViewById(id).setVisibility(gameplay ? View.VISIBLE : View.INVISIBLE);
         }
@@ -948,12 +1030,21 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         updateTextToolbar();
     }
 
+    @Override
+    protected void sendContextKey(int key) {
+        stopAutofightRepeat();
+        super.sendContextKey(key);
+    }
+
     private void setTextAction(Button button, int label, Runnable action) {
         button.setText(label);
         button.setContentDescription(button.getText());
         button.setVisibility(View.VISIBLE);
         button.setEnabled(true);
-        button.setOnClickListener(v -> action.run());
+        button.setOnClickListener(v -> {
+            stopAutofightRepeat();
+            action.run();
+        });
     }
 
     // A fixed button whose key and label follow the input context.
@@ -967,7 +1058,7 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
     // Swap keyboards
     @Override
     protected void updateLayout(View v) {
-        if (v.getId() != R.id.key_mobile_autofight) {
+        if (v != autofightRepeat.owner()) {
             stopAutofightRepeat();
         }
         Log.i("AndroidKeyboard", "updateLayout key=" + v.getId()
