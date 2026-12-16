@@ -21,6 +21,11 @@ public:
     void set(const coord_def &gc, map_feature f);
     void set_window(const coord_def &start, const coord_def &end);
     void update_bounds();
+#ifdef __ANDROID__
+    void set_android_overlay(bool overlay);
+    void set_android_bounds(int _sx, int _sy, int _wx, int _wy, int pixsz);
+    void set_android_focus(const coord_def &focus);
+#endif
 
 protected:
     virtual void on_resize() override;
@@ -36,6 +41,10 @@ protected:
     ShapeBuffer m_buf_map;
     LineBuffer m_buf_lines;
     bool m_dirty;
+#ifdef __ANDROID__
+    bool m_android_overlay = false;
+    coord_def m_android_focus = coord_def(-1, -1);
+#endif
 };
 
 #endif

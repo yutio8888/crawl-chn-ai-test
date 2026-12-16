@@ -3,11 +3,11 @@
     <style name="CrawlTheme" parent="@style/Theme.AppCompat.NoActionBar">
         <item name="android:textSize">12sp</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:textColor">@color/white</item>
+        <item name="android:textColor">@color/kb_ink</item>
         <item name="colorButtonNormal">@color/gray</item>
         <item name="android:windowAnimationStyle">@style/CrawlActivityAnimation</item>
-        <item name="colorControlActivated">@color/light_green</item>
-        <item name="colorSwitchThumbNormal">@color/gray</item>
+        <item name="colorControlActivated">@color/kb_gold</item>
+        <item name="colorSwitchThumbNormal">@color/kb_ink_dim</item>
     </style>
     <style name="CrawlActivityAnimation" parent="@android:style/Animation.Activity">
         <item name="android:activityOpenEnterAnimation">@anim/slide_in_right</item>
@@ -28,18 +28,72 @@
         <item name="colorButtonNormal">@color/dark_purple</item>
     </style>
     <style name="ButtonColor5" parent="CrawlTheme">
-        <item name="colorButtonNormal">@color/error</item>
+        <item name="colorButtonNormal">@color/button_danger</item>
     </style>
     <dimen name="key_height">40dp</dimen>
-    <color name="black">#000000</color>
-    <color name="black_focused">#171717</color>
-    <color name="white">#ffffff</color>
-    <color name="gray">#404040</color>
-    <color name="light_purple">#8d42dc</color>
-    <color name="dark_purple">#490f57</color>
-    <color name="light_green">#268868</color>
-    <color name="light_green_focused">#40967a</color>
-    <color name="dark_green">#0c3941</color>
-    <color name="dark_green_focused">#2a5158</color>
-    <color name="error">#ff0000</color>
+
+    <!-- Core palette harmonized with Polished Crawl dark-stone & antique-gold -->
+    <color name="black">#0a0c10</color>
+    <color name="black_focused">#161822</color>
+    <color name="white">#e9e2d0</color>
+    <color name="gray">#222430</color>
+    <color name="light_purple">#352b48</color>
+    <color name="dark_purple">#231d32</color>
+    <color name="light_green">#1c4f43</color>
+    <color name="light_green_focused">#276a5a</color>
+    <color name="dark_green">#141821</color>
+    <color name="dark_green_focused">#252936</color>
+    <color name="button_danger">#5a221d</color>
+    <color name="status_ok">#7ee2b8</color>
+    <color name="error">#ff8a80</color>
+
+    <!-- Polished Crawl semantic keyboard & chrome tokens -->
+    <color name="kb_panel_bg">#0a0c10</color>
+    <color name="kb_panel_bg_alt">#0d0f15</color>
+    <color name="kb_ink">#e9e2d0</color>
+    <color name="kb_ink_dim">#9d9483</color>
+    <color name="kb_gold_border">#7d623c</color>
+    <color name="kb_gold">#d8b45f</color>
+    <color name="kb_gold_bright">#f3d98a</color>
+
+    <color name="kb_neutral_top">#222430</color>
+    <color name="kb_neutral_bottom">#12141c</color>
+    <color name="kb_neutral_border">#414455</color>
+    <color name="kb_neutral_text">#e9e2d0</color>
+
+    <color name="kb_dpad_top">#252836</color>
+    <color name="kb_dpad_bottom">#151822</color>
+    <color name="kb_dpad_border">#4d5266</color>
+    <color name="kb_dpad_text">#e9e2d0</color>
+
+    <color name="kb_pressed_top">#594929</color>
+    <color name="kb_pressed_bottom">#372c1d</color>
+    <color name="kb_pressed_border">#f3d98a</color>
+
+    <color name="kb_explore_top">#193d36</color>
+    <color name="kb_explore_bottom">#101f21</color>
+    <color name="kb_explore_border">#458e7d</color>
+    <color name="kb_explore_text">#a2efcf</color>
+
+    <color name="kb_combat_top">#512e28</color>
+    <color name="kb_combat_bottom">#29191b</color>
+    <color name="kb_combat_border">#b66551</color>
+    <color name="kb_combat_text">#ffc0a5</color>
+
+    <color name="kb_magic_top">#352b48</color>
+    <color name="kb_magic_bottom">#1c1928</color>
+    <color name="kb_magic_border">#806caa</color>
+    <color name="kb_magic_text">#e0cbff</color>
+
+    <color name="kb_bronze_top">#393226</color>
+    <color name="kb_bronze_bottom">#211d19</color>
+    <color name="kb_bronze_border">#947948</color>
+    <color name="kb_bronze_text">#ffe1a4</color>
+
+    <color name="kb_disabled_bg">#14161e</color>
+    <color name="kb_disabled_border">#262834</color>
+    <color name="kb_disabled_text">#66625a</color>
+
+    <color name="kb_transparent_border">#557d623c</color>
+    <color name="kb_transparent_border_pressed">#ccd8b45f</color>
 </resources>

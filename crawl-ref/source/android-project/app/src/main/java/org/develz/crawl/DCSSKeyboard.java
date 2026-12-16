@@ -17,6 +17,8 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 
+import androidx.core.content.ContextCompat;
+
 import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.Map;
@@ -36,6 +38,13 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
     // CK_F15 = -279 on every non-Windows build. Opens the native list of
     // the page's remaining actions.
     private static final int KEY_MORE = -274;
+    static final int INPUT_MORE_KEY = KEY_MORE;
+    static final int STYLE_NEUTRAL = 0;
+    static final int STYLE_DPAD = 1;
+    static final int STYLE_EXPLORE = 2;
+    static final int STYLE_COMBAT = 3;
+    static final int STYLE_MAGIC = 4;
+    static final int STYLE_BRONZE = 5;
     public static final int CONTEXT_NAVIGATION = 1;
     public static final int CONTEXT_TEXT = 2;
     public static final int CONTEXT_NUMBER = 3;
@@ -43,6 +52,7 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
     private final Handler autofightHandler = new Handler(Looper.getMainLooper());
     private int autofightRepeats;
     private int keyboardMode;
+    private boolean transparentMode;
     private boolean manualFull;
     private View layoutBeforeText;
     private boolean manualFullBeforeText;
@@ -343,6 +353,7 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
     @Override
     public void initKeyboard(int keyboardOption, int size) {
         keyboardMode = keyboardOption;
+        transparentMode = false;
         // The touch-first layout is the primary Android control surface, so
         // keep every target at least 48dp even when an older installation has
         // a smaller keyboard-size preference saved.
@@ -717,6 +728,128 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         return 0;
     }
 
+    // Semantic colour group for a context-row button. Pure helper so JVM tests
+    // can cover every screen/slot/key classification without Android inflation.
+    static int semanticGroupForContextKey(int screen, int slot, int key) {
+        if (key == INPUT_MORE_KEY) {
+            return STYLE_MAGIC;
+        }
+        switch (screen) {
+            case 18: // Ordinary dungeon commands (GAME)
+                switch (slot) {
+                    case 0: // Rest
+                    case 1: // Quaff
+                    case 2: // Read
+                        return STYLE_BRONZE;
+                    case 3: // Fire
+                        return STYLE_COMBAT;
+                    case 4: // Cast
+                    case 5: // Ability
+                        return STYLE_MAGIC;
+                }
+                break;
+            case 4: // Targeting
+                switch (slot) {
+                    case 0: return STYLE_COMBAT;
+                    case 1: return STYLE_NEUTRAL;
+                    case 2:
+                    case 3:
+                    case 4:
+                        return STYLE_BRONZE;
+                }
+                break;
+            case 5: // Confirmation
+                switch (slot) {
+                    case 0: return STYLE_BRONZE;
+                    case 1: return STYLE_NEUTRAL;
+                    case 2: return STYLE_COMBAT;
+                }
+                break;
+            case 1: // Inventory (including pickup)
+                if (slot == 0) return STYLE_BRONZE;
+                if (slot == 1) return STYLE_NEUTRAL;
+                break;
+            case 7: // Level map
+                if (slot == 0 && key == 13) return STYLE_BRONZE;
+                if (slot == 1 || key == 27) return STYLE_NEUTRAL;
+                if (key == '<' || key == '>' || key == 9 || key == '^'
+                        || (slot >= 2 && slot <= 4)) {
+                    return STYLE_EXPLORE;
+                }
+                break;
+            case 13: // Feature description
+                if (slot == 0 && key == 13) return STYLE_BRONZE;
+                if (slot == 1 || key == 27) return STYLE_NEUTRAL;
+                if (key == '<' || key == '>' || key == '[' || key == ']') {
+                    return STYLE_EXPLORE;
+                }
+                if (key == 'o' || key == 'c') return STYLE_BRONZE;
+                break;
+            case 15: // Interlevel travel prompt
+                if (slot == 0 && key == 13) return STYLE_BRONZE;
+                if (slot == 1 || key == 27) return STYLE_NEUTRAL;
+                if (key == 9 || key == '*' || key == '_') return STYLE_EXPLORE;
+                break;
+            case 12: // God description and join
+                if (key == 13) return STYLE_BRONZE;
+                break;
+            case 17: // Quiver action selection
+                if (key == '&' || key == '^') return STYLE_MAGIC;
+                break;
+            case 19: // Shout and ally orders prompt
+                if (key == 'a') return STYLE_COMBAT;
+                if (key == 'r') return STYLE_EXPLORE;
+                if (key != 0 && key != 27) return STYLE_BRONZE;
+                break;
+        }
+        if (slot == 0 && key == 13) {
+            return STYLE_BRONZE;
+        }
+        return STYLE_NEUTRAL;
+    }
+
+    private void applySemanticStyle(Button button, int style) {
+        if (transparentMode || button == null) {
+            return;
+        }
+        int backgroundRes;
+        int textColorRes;
+        switch (style) {
+            case STYLE_DPAD:
+                backgroundRes = R.drawable.kb_btn_dpad;
+                textColorRes = R.color.kb_dpad_text;
+                break;
+            case STYLE_EXPLORE:
+                backgroundRes = R.drawable.kb_btn_explore;
+                textColorRes = R.color.kb_explore_text;
+                break;
+            case STYLE_COMBAT:
+                backgroundRes = R.drawable.kb_btn_combat;
+                textColorRes = R.color.kb_combat_text;
+                break;
+            case STYLE_MAGIC:
+                backgroundRes = R.drawable.kb_btn_magic;
+                textColorRes = R.color.kb_magic_text;
+                break;
+            case STYLE_BRONZE:
+                backgroundRes = R.drawable.kb_btn_bronze;
+                textColorRes = R.color.kb_bronze_text;
+                break;
+            case STYLE_NEUTRAL:
+            default:
+                backgroundRes = R.drawable.kb_btn_neutral;
+                textColorRes = R.color.kb_neutral_text;
+                break;
+        }
+        int padLeft = button.getPaddingLeft();
+        int padTop = button.getPaddingTop();
+        int padRight = button.getPaddingRight();
+        int padBottom = button.getPaddingBottom();
+        button.setBackgroundResource(backgroundRes);
+        button.setPadding(padLeft, padTop, padRight, padBottom);
+        button.setTextColor(ContextCompat.getColor(getContext(), textColorRes));
+    }
+
     public void setInputContext(int context, int screen, String[] labels, int[] keys) {
         if (keyboardMode == 0 || keyboardMode == 3) {
             return;
@@ -743,11 +876,16 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
                     : more ? View.GONE : View.INVISIBLE);
             ((LinearLayout.LayoutParams) button.getLayoutParams()).weight = more && i == 1 ? 2 : 1;
             button.setOnClickListener(active ? v -> sendContextKey(key) : null);
+            applySemanticStyle(button, active
+                    ? semanticGroupForContextKey(screen, i, key) : STYLE_NEUTRAL);
         }
         if (text) {
             setTextAction(contextButtons[0], R.string.ok, () -> sendContextKey(13));
+            applySemanticStyle(contextButtons[0], STYLE_BRONZE);
             setTextAction(contextButtons[1], R.string.cancel, () -> sendContextKey(27));
+            applySemanticStyle(contextButtons[1], STYLE_NEUTRAL);
             setTextAction(contextButtons[2], R.string.keyboard_system, this::requestSystemKeyboard);
+            applySemanticStyle(contextButtons[2], STYLE_MAGIC);
         }
         boolean gameplay = context == CONTEXT_GAME;
         if (!gameplay) {
@@ -762,12 +900,16 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         retarget(R.id.key_mobile_explore,
                 gameplay ? KeyEvent.KEYCODE_O : KeyEvent.KEYCODE_ENTER,
                 getResources().getString(gameplay ? R.string.keyboard_explore : R.string.ok));
+        applySemanticStyle(findViewById(R.id.key_mobile_explore),
+                gameplay ? STYLE_EXPLORE : STYLE_BRONZE);
         // In the dungeon the centre of the pad waits one turn (CMD_WAIT via
         // '.'); resting lives in the action row. Every other context keeps
         // numpad 5 so menus, targeting and the level map see their usual key.
         retarget(R.id.key_mobile_5,
                 gameplay ? KeyEvent.KEYCODE_PERIOD : KeyEvent.KEYCODE_NUMPAD_5,
                 gameplay ? getResources().getString(R.string.keyboard_wait) : "5");
+        applySemanticStyle(findViewById(R.id.key_mobile_5),
+                gameplay ? STYLE_BRONZE : STYLE_DPAD);
         for (int id : new int[] {R.id.key_mobile_autofight, R.id.key_mobile_inventory,
                 R.id.key_mobile_pickup, R.id.key_mobile_menu}) {
             // Keep grid geometry stable while removing gameplay-only actions.
@@ -881,6 +1023,7 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
 
     // Turn keyboard transparent
     private void transparentKeyboard() {
+        transparentMode = true;
         RelativeLayout mainLayout = findViewById(R.id.main_layout);
         mainLayout.setBackgroundColor(Color.TRANSPARENT);
         for (Button button : buttonList) {

@@ -1147,8 +1147,13 @@ void UIMenu::pack_buffers()
     m_text_buf.clear();
     m_line_buf.clear();
 
+#ifdef __ANDROID__
+    const VColour selected_colour(67, 59, 43, 255);
+    const VColour header_div_colour(125, 98, 60, 190);
+#else
     const VColour selected_colour(50, 50, 10, 255);
     const VColour header_div_colour(64, 64, 64, 200);
+#endif
 
     if (!item_info.size())
         return;
@@ -1250,8 +1255,13 @@ void UIMenu::pack_buffers()
             else if (hovered)
             {
                 // draw the regular hover background
+#ifdef __ANDROID__
+                const VColour hover_bg = m_mouse_pressed ?
+                    VColour(89, 73, 41, 230) : VColour(216, 180, 95, 38);
+#else
                 const VColour hover_bg = m_mouse_pressed ?
                     VColour(0, 0, 0, 255) : VColour(255, 255, 255, 25);
+#endif
                 m_shape_buf.add(entry_x, entry.y,
                         entry_ex, entry.y+entry_h, hover_bg);
             }
@@ -1259,8 +1269,13 @@ void UIMenu::pack_buffers()
             // draw a line around any hovered entry
             if (hovered)
             {
+#ifdef __ANDROID__
+                const VColour mouse_colour = m_mouse_pressed ?
+                    VColour(243, 217, 138, 220) : VColour(198, 166, 107, 150);
+#else
                 const VColour mouse_colour = m_mouse_pressed ?
                     VColour(34, 34, 34, 255) : VColour(255, 255, 255, 51);
+#endif
                 m_line_buf.add_square(entry_x + 1, entry.y + 1,
                         entry_x+col_width, entry.y+entry_h, mouse_colour);
             }

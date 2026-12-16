@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <inset android:inset="1.5dp">
+            <shape android:shape="rectangle">
+                <corners android:radius="6dp"/>
+                <solid android:color="@color/kb_disabled_bg"/>
+                <stroke android:width="1dp" android:color="@color/kb_disabled_border"/>
+            </shape>
+        </inset>
+    </item>
+    <item android:state_pressed="true">
+        <inset android:inset="1.5dp">
+            <shape android:shape="rectangle">
+                <corners android:radius="6dp"/>
+                <gradient
+                    android:angle="270"
+                    android:startColor="@color/kb_pressed_top"
+                    android:endColor="@color/kb_pressed_bottom"/>
+                <stroke android:width="1dp" android:color="@color/kb_pressed_border"/>
+            </shape>
+        </inset>
+    </item>
+    <item>
+        <inset android:inset="1.5dp">
+            <shape android:shape="rectangle">
+                <corners android:radius="6dp"/>
+                <gradient
+                    android:angle="270"
+                    android:startColor="@color/kb_explore_top"
+                    android:endColor="@color/kb_explore_bottom"/>
+                <stroke android:width="1dp" android:color="@color/kb_explore_border"/>
+            </shape>
+        </inset>
+    </item>
+</selector>
