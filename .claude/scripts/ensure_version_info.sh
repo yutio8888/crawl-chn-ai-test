@@ -83,7 +83,7 @@ if [[ "${GITHUB_REF_TYPE:-}" == "tag" ]]; then
     [[ "$head_commit" == "$commit" ]] \
         || die "checkout HEAD is $head_commit, expected $commit"
 
-    described=$(git describe --exact-match "$commit" 2>/dev/null) \
+    described=$(git describe --exact-match --match "$tag" "$commit" 2>/dev/null) \
         || die "git describe cannot resolve $commit as an exact annotated tag"
     [[ "$described" == "$tag" ]] \
         || die "git describe resolved $described, expected $tag"
