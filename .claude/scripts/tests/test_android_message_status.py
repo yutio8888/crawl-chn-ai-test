@@ -122,7 +122,16 @@ struct { coord_def hudsz = coord_def(40, 6), hudp = coord_def(1, 1); } crawl_vie
 bool top_bar = true;
 bool _uses_top_bar() { return top_bar; }
 bool _uses_compact_hud() { return false; }
-struct { bool is_using_small_layout() { return top_bar; } } tiles;
+enum cursor_type { CURSOR_MOUSE = 0 };
+const coord_def NO_CURSOR(-1, -1);
+struct {
+    int clear_cursor_calls = 0;
+    bool is_using_small_layout() { return top_bar; }
+    void place_cursor(cursor_type type, const coord_def &gc) {
+        if (type == CURSOR_MOUSE && gc.x == NO_CURSOR.x && gc.y == NO_CURSOR.y)
+            ++clear_cursor_calls;
+    }
+} tiles;
 map<int, string> available_statuses;
 void _add_status_light_to_out(int status, vector<status_light> &out) {
     auto it = available_statuses.find(status);
@@ -212,10 +221,18 @@ static void _print_status_lights(int y)
 int opened_status = -999;
 void show_topbar_status_drawer(int status) { opened_status = status; }
 using command_type = int;
-command_type show_topbar_command_menu(bool *) { return CMD_NO_CMD; }
+command_type menu_return_cmd = CMD_NO_CMD;
+bool menu_return_acted = false;
+int menu_open_calls = 0;
+command_type show_topbar_command_menu(bool *acted) {
+    ++menu_open_calls;
+    if (acted) *acted = menu_return_acted;
+    return menu_return_cmd;
+}
 struct StatRegion {
     int m_last_mouse_x = 0, m_last_mouse_y = 0;
     coord_def m_mouse_cell;
+    bool allow_text_pos = true;
     bool inside(int x, int y) {
         return x >= 0 && x < crawl_view.hudsz.x && y >= 0 && y < crawl_view.hudsz.y;
     }
@@ -223,7 +240,7 @@ struct StatRegion {
         cx = x; cy = y; return inside(x, y);
     }
     bool _text_mouse_pos(int x, int y, int &cx, int &cy) {
-        return mouse_pos(x, y, cx, cy);
+        return allow_text_pos && mouse_pos(x, y, cx, cy);
     }
     int handle_mouse(wm_mouse_event &event);
 };
@@ -342,6 +359,7 @@ struct TilesFramework {
     int m_active_layer = 0;
     vector<Layer> m_layers = vector<Layer>(1);
     int handle_quick_row_mouse(wm_mouse_event &) { return 0; }
+    int handle_android_hud_overlay_mouse(wm_mouse_event &) { return 0; }
     int handle_mouse(wm_mouse_event &event);
 };
 int TilesFramework::handle_mouse(wm_mouse_event &event)
@@ -1016,6 +1034,145 @@ int main() {
 }
 ''')
 
+
+    def test_android_topbar_consumes_events_and_clears_dungeon_cursor(self) -> None:
+        self.run_cpp(status_fixture() + r'''
+int main() {
+    StatRegion region;
+    crawl_view.hudsz = coord_def(40, 6);
+    _print_status_lights(6);
+
+    // MOVE, RELEASE, and right-click inside top HUD must clear CURSOR_MOUSE
+    // and return CK_NO_KEY so events never leak into DungeonRegion below.
+    for (wm_mouse_event ev : vector<wm_mouse_event>{
+             {wm_mouse_event::MOVE, wm_mouse_event::LEFT, 35, 5},
+             {wm_mouse_event::RELEASE, wm_mouse_event::LEFT, 35, 5},
+             {wm_mouse_event::PRESS, wm_mouse_event::RIGHT, 35, 5},
+         }) {
+        tiles.clear_cursor_calls = 0;
+        menu_open_calls = 0;
+        opened_status = -999;
+        assert(region.handle_mouse(ev) == CK_NO_KEY);
+        assert(tiles.clear_cursor_calls == 1);
+        assert(menu_open_calls == 0);
+        assert(opened_status == -999);
+    }
+
+    // Padding inside StatRegion (outside _text_mouse_pos) still consumes event.
+    region.allow_text_pos = false;
+    tiles.clear_cursor_calls = 0;
+    {
+        wm_mouse_event ev{wm_mouse_event::PRESS, wm_mouse_event::LEFT, 39, 5};
+        assert(region.handle_mouse(ev) == CK_NO_KEY);
+        assert(tiles.clear_cursor_calls == 1);
+    }
+    region.allow_text_pos = true;
+
+    // Closing the command menu without acting must return CK_NO_KEY (not 0),
+    // preventing the tap from falling through to DungeonRegion.
+    tiles.clear_cursor_calls = 0;
+    menu_open_calls = 0;
+    menu_return_cmd = CMD_NO_CMD;
+    menu_return_acted = false;
+    {
+        wm_mouse_event ev{wm_mouse_event::PRESS, wm_mouse_event::LEFT, 10, 1};
+        assert(region.handle_mouse(ev) == CK_NO_KEY);
+        assert(menu_open_calls == 1);
+        assert(tiles.clear_cursor_calls == 1);
+    }
+
+    // Acting inside the drawer returns CK_MOUSE_CMD; selecting a command encodes it.
+    menu_return_acted = true;
+    {
+        wm_mouse_event ev{wm_mouse_event::PRESS, wm_mouse_event::LEFT, 10, 1};
+        assert(region.handle_mouse(ev) == CK_MOUSE_CMD);
+    }
+    menu_return_cmd = CMD_RESISTS_SCREEN;
+    menu_return_acted = false;
+    {
+        wm_mouse_event ev{wm_mouse_event::PRESS, wm_mouse_event::LEFT, 10, 1};
+        assert(region.handle_mouse(ev) == encode_command_as_key(CMD_RESISTS_SCREEN));
+    }
+
+    // Non-command modes (e.g. MORE/YESNO) still return 0 so global dismissal works.
+    current_mouse_mode = MOUSE_MODE_YESNO;
+    tiles.clear_cursor_calls = 0;
+    {
+        wm_mouse_event ev{wm_mouse_event::PRESS, wm_mouse_event::LEFT, 10, 1};
+        assert(region.handle_mouse(ev) == 0);
+        assert(tiles.clear_cursor_calls == 0);
+    }
+    current_mouse_mode = MOUSE_MODE_COMMAND;
+}
+''')
+
+    def test_dungeon_region_inside_matches_viewport_clip_bounds(self) -> None:
+        self.run_cpp(COMMON + r'''
+struct DungeonRegion {
+    int sx = 0, sy = 0, wx = 0, wy = 0;
+    int tile_iw = 0, tile_ih = 0;
+    bool inside(int x, int y);
+};
+bool DungeonRegion::inside(int x, int y)
+''' + body("tilereg-dgn.cc", "bool DungeonRegion::inside(int x, int y)") + r'''
+
+int main() {
+    // Uninitialized zero-sized viewport rejects all coordinates.
+    DungeonRegion zero;
+    assert(!zero.inside(0, 0));
+
+    // Desktop layout: clip_x = 0, clip_y = 0, visible [0, 800) x [0, 600).
+    DungeonRegion desktop;
+    desktop.tile_iw = 800;
+    desktop.tile_ih = 600;
+    desktop.wx = 864;
+    desktop.wy = 672;
+    desktop.sx = -(desktop.wx - desktop.tile_iw) / 2;
+    desktop.sy = -(desktop.wy - desktop.tile_ih) / 2;
+    assert(desktop.inside(0, 0));
+    assert(desktop.inside(799, 599));
+    assert(!desktop.inside(-1, 0));
+    assert(!desktop.inside(0, -1));
+    assert(!desktop.inside(800, 300));
+    assert(!desktop.inside(400, 600));
+
+    // Android portrait top-HUD layout: top_bar_h = 240, tile_ih = 760,
+    // visible dungeon [0, 1080) x [240, 1000).
+    DungeonRegion portrait;
+    portrait.tile_iw = 1080;
+    portrait.tile_ih = 760;
+    portrait.wx = 1152;
+    portrait.wy = 832;
+    portrait.sx = -(portrait.wx - portrait.tile_iw) / 2;
+    portrait.sy = 240 - (portrait.wy - portrait.tile_ih) / 2;
+    // Top HUD pixels (including top padding and status bar) must NOT be inside.
+    assert(!portrait.inside(500, 0));
+    assert(!portrait.inside(1050, 239));
+    // First pixel below top HUD and bottom visible strip [760..999] ARE inside.
+    assert(portrait.inside(0, 240));
+    assert(portrait.inside(1079, 240));
+    assert(portrait.inside(540, 850));
+    assert(portrait.inside(1079, 999));
+    // Message region below dungeon must NOT be inside.
+    assert(!portrait.inside(540, 1000));
+
+    // Short landscape centred viewport with horizontal margins:
+    // win_w = 1200, tile_iw = 900 -> clip_x = 150, clip_y = 120, tile_ih = 300.
+    DungeonRegion landscape;
+    landscape.tile_iw = 900;
+    landscape.tile_ih = 300;
+    landscape.wx = 960;
+    landscape.wy = 360;
+    landscape.sx = (1200 - landscape.tile_iw) / 2 - (landscape.wx - landscape.tile_iw) / 2;
+    landscape.sy = 120 - (landscape.wy - landscape.tile_ih) / 2;
+    assert(!landscape.inside(149, 200));
+    assert(landscape.inside(150, 120));
+    assert(landscape.inside(1049, 419));
+    assert(!landscape.inside(1050, 200));
+    assert(!landscape.inside(600, 119));
+    assert(!landscape.inside(600, 420));
+}
+''')
 
 if __name__ == "__main__":
     unittest.main()

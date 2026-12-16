@@ -73,7 +73,7 @@ public class DCSSTextViewer extends DCSSTextBase {
     @Override
     protected void onDownloadOk() {
         status.setText(R.string.download_ok);
-        status.setTextColor(getResources().getColor(R.color.light_green));
+        status.setTextColor(getResources().getColor(R.color.status_ok));
     }
 
     @Override

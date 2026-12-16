@@ -15,6 +15,9 @@
 #include "layout-policy.h"
 #include "text-tag-type.h"
 #include "tilereg.h"
+#ifdef __ANDROID__
+#include "command-type.h"
+#endif
 
 using std::vector;
 
@@ -153,6 +156,50 @@ private:
 
 class FontWrapper;
 class crawl_view_buffer;
+#ifdef __ANDROID__
+class formatted_string;
+
+struct AndroidInteractAction
+{
+    command_type cmd;
+    const char *label_key;
+
+    AndroidInteractAction(command_type c = CMD_NO_CMD,
+                          const char *k = nullptr)
+        : cmd(c), label_key(k) {}
+};
+
+struct AndroidOverlayRect
+{
+    int sx;
+    int sy;
+    int ex;
+    int ey;
+
+    AndroidOverlayRect(int x1 = 0, int y1 = 0, int x2 = 0, int y2 = 0)
+        : sx(x1), sy(y1), ex(x2), ey(y2) {}
+
+    bool valid() const { return ex > sx && ey > sy; }
+    int width() const { return ex - sx; }
+    int height() const { return ey - sy; }
+    bool contains(int px, int py) const
+    {
+        return valid() && px >= sx && px < ex && py >= sy && py < ey;
+    }
+};
+
+struct AndroidHudOverlayLayout
+{
+    bool active = false;
+    bool minimap_collapsed = false;
+    AndroidOverlayRect minimap_box;
+    int mon_cell = 0;
+    int mon_pad = 0;
+    int mon_max_cells = 0;
+    int mon_sx = 0;
+    int mon_sy = 0;
+};
+#endif
 
 class TilesFramework
 {
@@ -287,6 +334,12 @@ protected:
     // the row keeps its own grid, its own page and its own cast semantics.
     SpellRegion     *m_region_quick_spl;
     AbilityRegion   *m_region_quick_abl;
+#ifdef __ANDROID__
+    // Portrait HUD overlays: owned outside region layers so they never alter
+    // do_layout()'s ENV_SHOW_DIAMETER viewport calculation.
+    MapRegion       *m_region_android_map = nullptr;
+    MonsterRegion   *m_region_android_mon = nullptr;
+#endif
     MemoriseRegion  *m_region_mem;
     MonsterRegion   *m_region_mon;
     SkillRegion     *m_region_skl;
@@ -333,6 +386,17 @@ protected:
     void apply_quick_row_relayout();
     void render_quick_row();
     int handle_quick_row_mouse(wm_mouse_event &event);
+#ifdef __ANDROID__
+    bool android_hud_overlays_data_eligible() const;
+    bool android_hud_overlays_active() const;
+    void place_android_hud_overlays(bool refresh_monsters = true);
+    void update_android_hud_overlays();
+    void render_android_hud_overlays();
+    int handle_android_hud_overlay_mouse(wm_mouse_event &event);
+    bool android_interact_pill_bounds(coord_def &start, coord_def &end,
+                                      formatted_string &label,
+                                      AndroidInteractAction &action) const;
+#endif
     int calc_tab_lines(const int num_elements) const;
     int calc_min_tab_lines(int idx) const;
     bool place_tab(int idx);
@@ -358,6 +422,11 @@ protected:
     bool m_quick_row_shown = false;
     bool m_quick_row_relayout = false;
     bool m_in_quick_row_relayout = false;
+#ifdef __ANDROID__
+    bool m_android_minimap_collapsed = false;
+    bool m_android_overlay_captured = false;
+    AndroidHudOverlayLayout m_android_hud_layout;
+#endif
 
     string m_tooltip;
     bool m_show_tooltip = false;

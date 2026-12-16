@@ -74,21 +74,20 @@ int StatRegion::handle_mouse(wm_mouse_event &event)
     m_last_mouse_x = event.px;
     m_last_mouse_y = event.py;
 
-    if (event.event == wm_mouse_event::MOVE)
-        return 0; // don't consume move events
-
 #ifdef __ANDROID__
     if (tiles.is_using_small_layout())
     {
+        tiles.place_cursor(CURSOR_MOUSE, NO_CURSOR);
+
         if (event.event != wm_mouse_event::PRESS
             || event.button != wm_mouse_event::LEFT)
         {
-            return 0;
+            return CK_NO_KEY;
         }
 
         int cx, cy;
         if (!_text_mouse_pos(event.px, event.py, cx, cy))
-            return 0;
+            return CK_NO_KEY;
 
         for (const auto &hitbox : _status_hitboxes)
         {
@@ -102,10 +101,13 @@ int StatRegion::handle_mouse(wm_mouse_event &event)
         bool acted = false;
         const command_type command = show_topbar_command_menu(&acted);
         if (command == CMD_NO_CMD)
-            return acted ? CK_MOUSE_CMD : 0;
+            return acted ? CK_MOUSE_CMD : CK_NO_KEY;
         return encode_command_as_key(command);
     }
 #endif
+
+    if (event.event == wm_mouse_event::MOVE)
+        return 0; // don't consume move events
 
     if (event.event != wm_mouse_event::PRESS
         || event.button != wm_mouse_event::LEFT)
@@ -225,7 +227,16 @@ void StatRegion::render()
         _clear_buffers();
         // black-out part of screen that stats are written on to
         //  - double up area to cover behind where tabs are drawn
+#ifdef __ANDROID__
+        m_shape_buf.add(sx, sy, ex + (ex - sx), ey, VColour(14, 16, 22, 245));
+        if (ey > sy)
+        {
+            m_shape_buf.add(sx, ey - 1, ex + (ex - sx), ey,
+                            VColour(125, 98, 60, 220));
+        }
+#else
         m_shape_buf.add(sx,sy,ex+(ex-sx),ey,VColour(0,0,0,255));
+#endif
         // DungeonRegion leaves its tile transform active. Draw this backing
         // rectangle in screen coordinates so it cannot cover the map.
         glmanager->reset_transform();
