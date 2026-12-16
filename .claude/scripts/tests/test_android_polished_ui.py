@@ -206,6 +206,17 @@ class AndroidPolishedThemeTests(unittest.TestCase):
         self.assertIn("initRepeatButton(R.id.key_mobile_autofight);", java)
         self.assertIn("initRepeatButton(R.id.key_mobile_autofire);", java)
         self.assertIn("R.id.key_mobile_autofire", quickbar.block_after(java, "public void setInputContext("))
+        # Contextual key dispatch cancels any held repeat even when staying in
+        # GAME context, and release events only cancel if the view owns repeat.
+        ctx_key_block = quickbar.block_after(java, "protected void sendContextKey(int key)")
+        self.assertIn("stopAutofightRepeat();", ctx_key_block)
+        self.assertLess(
+            ctx_key_block.index("stopAutofightRepeat();"),
+            ctx_key_block.index("super.sendContextKey(key);"),
+        )
+        repeat_btn_block = quickbar.block_after(java, "private void initRepeatButton(int id)")
+        self.assertIn("autofightRepeat.onRelease(v);", repeat_btn_block)
+        self.assertNotIn("stopAutofightRepeat();", repeat_btn_block)
         mobile_root = ET.parse(LAYOUTS / "keyboard_mobile.xml").getroot()
         autofire_btns = [b for b in mobile_root.iter("Button")
                          if b.attrib.get(ANDROID_NS + "id") == "@+id/key_mobile_autofire"]
