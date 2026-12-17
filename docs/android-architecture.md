@@ -62,8 +62,9 @@
 
 - 中心键在 `GAME` 中发送 `.`（`CMD_WAIT`，单回合等待），其他上下文发送数字盘 5；
   休息（`CMD_REST`）位于情境槽 0。等待与休息不可互相替代。
-- 探索键在非 `GAME` 上下文变为确认；自动战斗、背包、拾取、菜单键在非 `GAME` 中隐藏
-  但保留网格位置。自动战斗支持长按连发，离开 `GAME` 即停止。
+- 探索键在非 `GAME` 上下文变为确认；自动战斗、自动射击（`p` / `CMD_AUTOFIRE`）、背包、
+  拾取、菜单键在非 `GAME` 中隐藏但保留网格位置。自动战斗与自动射击均支持长按连发，
+  离开 `GAME`、点击情境动作键或释放当前连发按键本身即停止（释放旧键时校验所有权）。
 - 菜单键发送 F1；在紧凑布局的 `GAME` 中由 `tilesdl.cc` 拦截并打开命令抽屉。
 - 所有自定义键盘的触控目标不小于 48dp；按实测文字宽度适配行高，情境标签过长时拆为
   两行三列。键盘总高度取紧凑与完整布局的较大值，切换布局或上下文不改变 SDL 画面
@@ -73,27 +74,31 @@
   键盘模式，离开文本上下文即结束。NUMBER 使用带小数的数字输入类型。
 - 模式 1/2 在 `GAME` 中显示完整键盘，在菜单等 NAVIGATION 上下文切换为方向盘加情境行。
   手动切换到完整键盘在上下文变化间保持，但不跨 Activity 重建持久化。
-- **语义视觉主题**：键盘面板使用暗石背景与古金顶线（`drawable/kb_panel_bg.xml`），按键按
+- **Polished Crawl 语义视觉主题**：键盘面板使用暗石背景与古金顶线（`drawable/kb_panel_bg.xml`），按键按
   功能分为中性石板、方向盘、探索（青绿）、战斗（砖红）、法术/能力/模式（靛紫）与
   青铜交互/确认六组圆角渐变 `drawable/kb_btn_*.xml`（按下高亮古金边框）；`DCSSKeyboard`
   通过纯函数 `semanticGroupForContextKey()` 在 `setInputContext()` 中按页面、槽位与键值
   动态着色，并在透明模式（`transparentMode`）下跳过覆写以保留 `transparent_button`。
-  原生 Android 侧同步在 `#ifdef __ANDROID__` 下统一了顶栏底色与古金底线、消息历史按钮、
-  菜单选中/悬停高亮及弹窗内底色。
+  原生 Android 侧同步在 `#ifdef __ANDROID__` 下统一了紧凑状态栏底色与顶边古金分隔线、
+  快捷行深色底色与顶边分隔线、消息历史按钮、菜单选中/悬停高亮及弹窗内底色。
 
 ## 顶栏、抽屉与快捷栏
 
-- `AndroidPortraitLayoutPolicy`（`layout-policy.cc`）使用顶部 HUD、浮层消息区和底部
-  弹窗，替代旧的竖屏 `TabbedRegion`（#9）。
+- `AndroidPortraitLayoutPolicy`（`layout-policy.cc`）使用竖屏地图置顶叠层布局，自上而下
+  依次为地牢地图、消息浮层、紧凑状态栏（带对称内边距）与可选法术/能力快捷行（紧贴虚拟键盘
+  上方），配合底部弹窗替代旧的竖屏 `TabbedRegion`（#9）。
 - 点击 HUD 状态灯打开状态详情抽屉（所选状态优先）；状态行末的“全部状态”按钮打开完整
   列表；点击 HUD 其他位置打开命令抽屉。抽屉用模态遮罩，Esc/返回或点外部关闭。
 - 命令抽屉（`topbar-drawer.cc` 的 `show_topbar_command_menu`）是单一滚动列表，按
   战斗与物品、探索与地图、角色与信息、系统四组排列，另有“全部法术”“全部能力”分区。
   不可用条目灰显并在点击时说明原因；长按显示详情。法术和能力在抽屉关闭后才执行。
-- 底部快捷栏为一行 48dp 图标，仅在完整视野仍能放下时显示；在法术与能力之间平衡分配，
-  溢出时最后一格打开抽屉中的完整列表。消息区有 48dp 的消息历史按钮。
+- 底部快捷栏为一行 48dp 图标（格高上限为 `max(tile_sidebar_pixels, m_windowsz.y / 6)`），
+  在仍能容纳可读完整视野（每格不小于 `min(configured, 14)` 游戏像素）时保留，在过矮的
+  横屏或分屏窗口中自动隐藏；绘制 Android 专属深色背景与顶边分隔线，在法术与能力之间平衡
+  分配，溢出时最后一格打开抽屉中的完整列表。消息区有 48dp 的消息历史按钮。
 - **竖屏地牢角标浮层**（仅 `#ifdef __ANDROID__`，位于 `tilesdl.cc` 的
-  `render_android_hud_overlays()` 与 `handle_android_hud_overlay_mouse()`，不修改
+  `render_android_hud_overlays()` 与 `handle_android_hud_overlay_mouse()`，顶部对齐地牢视口
+  起点 `dgn_top = 0`，处于 `SDLActivity` 保留的刘海安全区内；不修改
   `do_layout()` 的 `ENV_SHOW_DIAMETER` 视口计算，在无足够空间或右侧标签面板打开时自动隐藏）：
   - **左上角小地图**（`m_region_android_map`）：与 `m_region_map` 同步地牢格数据，点击打开
     完整地图（`CMD_DISPLAY_MAP`），长按（右键事件）折叠为不小于 48dp 的“地图”标签，再次点击展开。

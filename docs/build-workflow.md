@@ -96,7 +96,7 @@ The runner isolates each heavy build step through `run_isolated.sh` and reuses
 the dedicated detached build worktrees and caches. It refuses
 dirty or mismatched sources/submodules, locks the selected build worktrees,
 limits build concurrency, and checks the source state again after building.
-Logs remain under the existing `.claude/metrics/verify/` directory. Android's
+Logs remain under the gitignored `.claude/metrics/verify/` directory. Android's
 PR profile includes project preparation, launcher unit tests and the arm64
 `buildTest` APK; it does not establish four-ABI or release-signing coverage.
 
