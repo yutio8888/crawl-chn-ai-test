@@ -2,10 +2,10 @@
 .DS_Store
 .vscode/
 .vs
+.idea/
 
 # Agent runtime artifacts and worktrees (transient/generated — local only)
 .claude/worktrees/
-.pi-subagents/
 .worktrees/
 /.ccache/
 /.artifacts/

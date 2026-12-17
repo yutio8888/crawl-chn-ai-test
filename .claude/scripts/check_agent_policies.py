@@ -11,9 +11,8 @@ import sys
 
 
 SCRIPT_ROOT = Path(__file__).resolve().parents[2]
-CONFIG_ROOTS = [SCRIPT_ROOT / ".agents" / "skills",
-                SCRIPT_ROOT / ".pi" / "agents",
-                SCRIPT_ROOT / ".codex" / "agents"]
+CONFIG_ROOTS = [SCRIPT_ROOT / ".agents" / "policies",
+                SCRIPT_ROOT / ".agents" / "skills"]
 
 FORBIDDEN = {
     r"Double T_\(\) for Static Arrays": "obsolete persistent T_ pattern",
@@ -28,8 +27,7 @@ FORBIDDEN = {
 
 def config_files(root: Path) -> list[Path]:
     result: list[Path] = []
-    config_roots = [root / ".agents" / "skills", root / ".pi" / "agents",
-                    root / ".codex" / "agents"]
+    config_roots = [root / ".agents" / "policies", root / ".agents" / "skills"]
     for config_root in config_roots:
         result.extend(path for path in config_root.rglob("*") if path.is_file()
                       and path.suffix in {".md", ".toml"})
@@ -49,7 +47,16 @@ def main() -> int:
         cwd=root, text=True, capture_output=True,
     )
     if sync.returncode:
-        problems.extend(line for line in sync.stderr.splitlines() if line.startswith("- "))
+        sync_lines = [line for line in sync.stderr.splitlines() if line.startswith("- ")]
+        if sync_lines:
+            problems.extend(sync_lines)
+        else:
+            detail = (sync.stderr or sync.stdout).strip()
+            problems.append(
+                f"- sync_agent_policies.py failed (exit {sync.returncode}): {detail}"
+                if detail else
+                f"- sync_agent_policies.py failed (exit {sync.returncode})"
+            )
 
     for path in config_files(root):
         text = path.read_text()

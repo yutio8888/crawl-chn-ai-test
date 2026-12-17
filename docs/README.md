@@ -21,12 +21,6 @@
 共享入口为 [AGENTS.md](../AGENTS.md)、[配置权威映射](../.agents/README.md)
 和 [共享策略目录](../.agents/policies/)。本索引只链接入口，不复制策略正文。
 
-| Runtime | Adapter |
-|---|---|
-| Pi | [.pi/APPEND_SYSTEM.md](../.pi/APPEND_SYSTEM.md) |
-| Codex | [CODEX.md](../CODEX.md) |
-| DSH（实验性） | [DSH.md](../DSH.md) |
-
 ## 流程（canonical）
 
 | 文档 | 用途 |
