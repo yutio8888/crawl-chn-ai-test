@@ -26,7 +26,7 @@ MODULE = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = MODULE
 SPEC.loader.exec_module(MODULE)
 
-TAG = "0.34.1-zh5-1-001"
+TAG = "0.35.0-zh1-1-001"
 COMMIT = "a" * 40
 
 
@@ -327,6 +327,17 @@ class ReleaseArtifactTest(unittest.TestCase):
             for library in MODULE.ANDROID_LIBRARIES:
                 self.assertIn(f"lib/{abi}/{library}", android.required_files)
 
+    def test_stable_revisions_use_their_own_tiles_root(self) -> None:
+        for tag, major in (("0.34.1-zh5-1-021", "0.34"), ("0.35.2-zh2-7-999", "0.35")):
+            with self.subTest(tag=tag):
+                for artifact in self.artifacts.iterdir():
+                    artifact.unlink()
+                self.rules = MODULE.release_rules(tag, self.source_root)
+                self._write_valid_set()
+                self._validate(tag=tag)
+                win = next(rule for rule in self.rules if rule.filename.endswith("-tiles-win32.zip"))
+                self.assertEqual(f"stone_soup-tiles-{major}", win.root)
+
     def test_tag_and_commit_identity_are_strict(self) -> None:
         for tag in (
             "0.34.1",
@@ -335,7 +346,11 @@ class ReleaseArtifactTest(unittest.TestCase):
             "0.34.1-zh5-1-000",
             "0.34.1-zh5-1-1000",
             "v0.34.1-zh5-1-001",
-            "0.35.0-zh5-1-001",
+            "0.35.0-zh0-1-001",
+            "0.35.0-zh01-1-001",
+            "0.35.0-zh1-01-001",
+            "0.35.0-zh1-1-000",
+            "0.35.0-zh1-1-1000",
             "0.35-trunk-000",
             "0.35-trunk-1",
             "0.35-trunk-1000",
@@ -989,7 +1004,7 @@ class ReleaseArtifactTest(unittest.TestCase):
         )
         dmg.write_bytes(original_dmg)
 
-        other_tag = "0.34.1-zh5-1-002"
+        other_tag = "0.35.0-zh1-1-002"
         mutations = (
             ("evidence tag mismatch",
              valid.replace(f"Release tag: {TAG}", f"Release tag: {other_tag}")),

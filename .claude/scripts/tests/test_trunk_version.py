@@ -152,6 +152,15 @@ class TrunkVersionTest(unittest.TestCase):
         self.ensure(tag)
         self.assertEqual(tag + '\n', (self.util / 'release_ver').read_text())
 
+    def test_stable_zh_tag_accepts_upstream_035(self):
+        self.alpha()
+        self.tag('0.35.0')
+        self.commit()
+        tag = '0.35.0-zh1-1-001'
+        self.tag(tag)
+        self.ensure(tag)
+        self.assertEqual(tag + '\n', (self.util / 'release_ver').read_text())
+
     def test_stable_zh_tag_rejects_trunk_before_version_write(self):
         self.alpha()
         tag = '0.34.1-zh5-1-012'

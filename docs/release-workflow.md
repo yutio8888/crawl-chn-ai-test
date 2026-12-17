@@ -34,7 +34,7 @@ release issue 中；首个正式版的
 
 推送匹配当前分支 `.github/workflows/ci.yml` 标签规则的标签后（本分支用于发布
 `[0-9]*.[0-9]*-trunk-[0-9][0-9][0-9]` 预发布标签；稳定版 `X.Y.Z-zhA-B-CCC` 标签由对应稳定
-分支的工作流触发，本分支工作流当前仅保留历史 `0.34.1-zh*` 兼容匹配），
+分支的工作流触发，本分支工作流也已泛化匹配 `X.Y.Z-zhA-B-CCC`，但稳定版仍应在其对应稳定分支发布），
 `.github/workflows/ci.yml` 会先用严格正则拒绝不合法标签，再执行以下门禁：
 
 1. 运行工具测试、静态 ZH CI、Catch2、帮助系统运行时测试和完整 L1+L2+L3 运行时；
@@ -186,7 +186,7 @@ macOS trunk 的应用包为 `Dungeon Crawl Stone Soup Trunk - Tiles.app`，
 bundle identifier 为 `net.sourceforge.crawl-ref.trunk`，可与稳定版同时放入
 `/Applications`。通过 `APP_NAME` 和 `BUNDLE_IDENTIFIER` 构建参数生成名称和同一份 plist；
 两项默认值保持稳定版原样。本分支 CI 中 macOS 与 Windows 的隔离参数均以
-`GITHUB_REF != refs/tags/0.34.1-zh*` 判定：因此 Windows Tiles 在非标签构建（含 PR、
+`GITHUB_REF != refs/tags/*-zh*` 判定：因此 Windows Tiles 在非标签构建（含 PR、
 定时与手动运行）及 trunk 标签构建中都会传入 `SAVEDIR=~/crawl-trunk`，而
 `build_macos_tiles` 仅在发布标签触发（命中 `-trunk-` 标签时传入三项隔离参数）。稳定版
 请在其对应稳定分支发布。存读档及并存安装由测试玩家在发布后验证，并在发布说明中列为待验证项。
