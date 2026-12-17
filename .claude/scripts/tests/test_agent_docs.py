@@ -178,20 +178,23 @@ class AgentDocumentationTests(unittest.TestCase):
                     if "release-notes.md" in step.get("run", "")
                     and "# DCSS" in step["run"])
         with tempfile.TemporaryDirectory(dir="/tmp") as directory:
-            for tag in ("0.35-trunk-001", "0.34.1-zh5-1-001"):
-                env = dict(os.environ, GITHUB_REF_NAME=tag,
-                           GITHUB_SHA="a" * 40, RUNNER_TEMP=directory)
-                subprocess.run(["bash", "-eu", "-c", step["run"]],
-                               env=env, check=True, capture_output=True)
-                notes = (Path(directory) / "release-notes.md").read_text()
-                windows = next(line for line in notes.splitlines()
-                               if line.startswith("- Windows Tiles："))
-                if "trunk" in tag:
-                    self.assertIn(r"%APPDATA%\crawl-trunk", windows)
-                    self.assertNotIn("便携", windows)
-                else:
-                    self.assertEqual("- Windows Tiles：便携 ZIP，解压后运行 `crawl.exe`。",
-                                     windows)
+            for tag in ("0.35-trunk-001", "0.34.1-zh5-1-001", "0.35.0-zh1-1-001"):
+                with self.subTest(tag=tag):
+                    env = dict(os.environ, GITHUB_REF_NAME=tag,
+                               GITHUB_SHA="a" * 40, RUNNER_TEMP=directory)
+                    subprocess.run(["bash", "-eu", "-c", step["run"]],
+                                   env=env, check=True, capture_output=True)
+                    notes = (Path(directory) / "release-notes.md").read_text()
+                    windows = next(line for line in notes.splitlines()
+                                   if line.startswith("- Windows Tiles："))
+                    if "trunk" in tag:
+                        self.assertIn(r"%APPDATA%\crawl-trunk", windows)
+                        self.assertNotIn("便携", windows)
+                    else:
+                        upstream = tag.split("-zh", 1)[0]
+                        self.assertIn(f"基于上游 DCSS {upstream} 的中文版。", notes)
+                        self.assertEqual("- Windows Tiles：便携 ZIP，解压后运行 `crawl.exe`。",
+                                         windows)
 
     def test_chinese_deploy_contract_is_fail_closed(self) -> None:
         font = ROOT / "crawl-ref/source/dat/tiles/MapleMono-NF-CN-Regular.ttf"
@@ -299,8 +302,12 @@ class AgentDocumentationTests(unittest.TestCase):
         self.assertNotIn("gh release edit", release_run)
         # PyYAML's YAML 1.1 loader represents the unquoted `on` key as True.
         triggers = workflow[True]
-        self.assertIn("0.34.1-zh[0-9]*-[0-9]*-[0-9][0-9][0-9]",
+        self.assertIn("[0-9]*.[0-9]*.[0-9]*-zh[0-9]*-[0-9]*-[0-9][0-9][0-9]",
                       triggers["push"]["tags"])
+        self.assertEqual(
+            ["chn-0.34.1-base", "chn-0.35-base", "chn-trunk"],
+            triggers["pull_request"]["branches"],
+        )
 
         make_dry_run = subprocess.run(
             [
@@ -489,14 +496,14 @@ class AgentDocumentationTests(unittest.TestCase):
                 if "run" in step:
                     self.assertIn("set -euo pipefail", step["run"])
                 self.assertEqual(
-                    "${{ (startsWith(github.ref, 'refs/tags/0.34.1-zh') || "
-                    "(startsWith(github.ref, 'refs/tags/') && "
+                    "${{ (startsWith(github.ref, 'refs/tags/') && "
+                    "(contains(github.ref_name, '-zh') || "
                     "contains(github.ref_name, '-trunk-'))) }}",
                     step["if"],
                 )
 
             require_run = require["run"]
-            self.assertIn("^0\\.34\\.1-zh[1-9][0-9]*-", require_run)
+            self.assertIn(r"^[0-9]+\.[0-9]+\.[0-9]+-zh[1-9][0-9]*-", require_run)
             self.assertIn("base64 --decode", require_run)
             for secret in (
                 "ANDROID_KEYSTORE_BASE64",
@@ -626,6 +633,7 @@ class AgentDocumentationTests(unittest.TestCase):
             ("schedule", "refs/heads/chn-trunk", True, False, False),
             ("workflow_dispatch", "refs/heads/chn-0.34.1-base", True, False, False),
             ("push", "refs/tags/0.34.1-zh5-1-014", False, True, False),
+            ("push", "refs/tags/0.35.0-zh1-1-001", False, True, False),
             ("push", "refs/tags/0.35-trunk-004", False, True, False),
         )
         evaluate = r"""
