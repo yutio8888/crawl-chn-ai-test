@@ -16,8 +16,6 @@ ROOT = Path(__file__).resolve().parents[2]
 ROOT_DOCUMENTS = (
     ".dcss-paths.conf.example",
     "AGENTS.md",
-    "CODEX.md",
-    "DSH.md",
     "README.md",
 )
 
@@ -27,12 +25,6 @@ SCOPED_GLOBS = (
     ".claude/scripts/*.py",
     ".claude/scripts/*.sh",
     ".claude/scripts/lib/*.sh",
-    ".codex/**/*.md",
-    ".codex/**/*.toml",
-    ".pi/**/*.md",
-    ".pi/**/*.json",
-    ".pi/**/*.mjs",
-    ".pi/**/*.ts",
     "docs/**/*.md",
     "crawl-ref/source/util/build-console.sh",
     "crawl-ref/source/util/build-tiles.sh",

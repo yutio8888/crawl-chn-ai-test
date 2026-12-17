@@ -3,6 +3,9 @@
 from pathlib import Path
 import importlib.util
 import re
+import subprocess
+import sys
+import tempfile
 import unittest
 
 
@@ -22,80 +25,29 @@ assert CHECK_SPEC.loader is not None
 CHECK_SPEC.loader.exec_module(CHECK)
 
 
-def codex_role_body(role: str) -> str:
-    text = (ROOT / ".codex/agents" / f"{role}.toml").read_text()
-    match = re.search(r"developer_instructions = (?P<quote>'''|\"\"\")\n", text)
-    if match is None:
-        raise AssertionError(f"missing developer_instructions for {role}")
-    quote = match.group("quote")
-    suffix = f"\n{quote}\n"
-    if not text.endswith(suffix):
-        raise AssertionError(f"malformed developer_instructions for {role}")
-    return text[match.end():-len(suffix)].rstrip("\n")
-
-
-def pi_role_body(role: str) -> str:
-    text = (ROOT / ".pi/agents" / f"{role}.md").read_text()
-    separator = "\n---\n"
-    if not text.startswith("---\n") or separator not in text:
-        raise AssertionError(f"malformed Pi frontmatter for {role}")
-    return text.split(separator, 1)[1].lstrip("\n").rstrip("\n")
-
-
-def without_generated_blocks(text: str) -> str:
-    return re.sub(
-        r"<!-- BEGIN GENERATED: ([^ ]+) -->.*?<!-- END GENERATED: \1 -->",
-        "",
-        text,
-        flags=re.DOTALL,
-    )
-
-
 class PolicySyncTests(unittest.TestCase):
-    def test_active_runtime_agents_are_policy_targets(self) -> None:
-        self.assertIn(".codex/agents/crawl-coder.toml", SYNC.TARGETS["i18n-safety"])
-        self.assertIn(".codex/agents/translation-reviewer.toml",
-                      SYNC.TARGETS["review-contract"])
-        self.assertIn(".pi/agents/zh-translator.md", SYNC.TARGETS["asset-ownership"])
-        context_skill = ".agents/skills/dcss-translation-context/SKILL.md"
-        for policy in ("i18n-safety", "review-contract", "asset-ownership"):
-            self.assertNotIn(context_skill, SYNC.TARGETS[policy])
-        for targets in SYNC.TARGETS.values():
+    def test_canonical_policies_exist_and_no_retired_targets_remain(self) -> None:
+        expected_policies = {
+            "i18n-safety",
+            "review-contract",
+            "asset-ownership",
+            "verification-authoring",
+            "translation-integrity",
+        }
+        self.assertEqual(expected_policies, set(SYNC.TARGETS))
+        for policy, targets in SYNC.TARGETS.items():
+            self.assertTrue((ROOT / ".agents/policies" / f"{policy}.md").is_file())
+            self.assertEqual([], targets)
             self.assertFalse(any(path.startswith((".claude/agents/",
                                                   ".claude/skills/",
-                                                  ".opencode/"))
+                                                  ".opencode/",
+                                                  ".pi/",
+                                                  ".codex/"))
                                  for path in targets))
-
-    def test_verification_authoring_has_exact_role_scope(self) -> None:
-        self.assertEqual(
-            {
-                ".codex/agents/crawl-coder.toml",
-                ".codex/agents/zh-code-reviewer.toml",
-                ".pi/agents/crawl-coder.md",
-                ".pi/agents/zh-code-reviewer.md",
-            },
-            set(SYNC.TARGETS["verification-authoring"]),
-        )
-
-    def test_translation_integrity_has_exact_writer_scope(self) -> None:
-        self.assertEqual(
-            {
-                ".codex/agents/zh-translator.toml",
-                ".pi/agents/zh-translator.md",
-            },
-            set(SYNC.TARGETS["translation-integrity"]),
-        )
 
     def test_active_config_roots_are_scanned(self) -> None:
         relative_roots = {path.relative_to(ROOT).as_posix() for path in CHECK.CONFIG_ROOTS}
-        self.assertEqual({".agents/skills", ".pi/agents", ".codex/agents"},
-                         relative_roots)
-
-    def test_shared_project_role_bodies_match_across_runtimes(self) -> None:
-        for role in ("crawl-coder", "zh-translator", "translation-reviewer",
-                     "zh-code-reviewer"):
-            with self.subTest(role=role):
-                self.assertEqual(codex_role_body(role), pi_role_body(role))
+        self.assertEqual({".agents/policies", ".agents/skills"}, relative_roots)
 
     def test_replace_preserves_yaml_frontmatter(self) -> None:
         original = "---\nname: reviewer\n---\n\n# Title\n\n<!-- BEGIN GENERATED: p -->\nold\n<!-- END GENERATED: p -->\n"
@@ -127,6 +79,40 @@ class PolicySyncTests(unittest.TestCase):
         matches = [reason for pattern, reason in CHECK.FORBIDDEN.items()
                    if re.search(pattern, unsafe, re.MULTILINE | re.DOTALL)]
         self.assertIn("ban on required log interpretation", matches)
+
+
+    def test_checker_rejects_forbidden_pattern_in_canonical_policy(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            policies = root / ".agents/policies"
+            policies.mkdir(parents=True)
+            for name in SYNC.TARGETS:
+                (policies / f"{name}.md").write_text("# clean\n", encoding="utf-8")
+            (policies / "i18n-safety.md").write_text(
+                "Double T_() for Static Arrays\n", encoding="utf-8"
+            )
+            proc = subprocess.run(
+                [sys.executable, str(ROOT / ".claude/scripts/check_agent_policies.py"),
+                 "--root", str(root)],
+                text=True, capture_output=True, check=False,
+            )
+        self.assertNotEqual(0, proc.returncode, proc.stdout + proc.stderr)
+        self.assertIn(".agents/policies/i18n-safety.md", proc.stderr)
+
+    def test_checker_propagates_nonzero_sync_exit_on_missing_policy(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            policies = root / ".agents/policies"
+            policies.mkdir(parents=True)
+            for name in list(SYNC.TARGETS)[1:]:
+                (policies / f"{name}.md").write_text("# clean\n", encoding="utf-8")
+            proc = subprocess.run(
+                [sys.executable, str(ROOT / ".claude/scripts/check_agent_policies.py"),
+                 "--root", str(root)],
+                text=True, capture_output=True, check=False,
+            )
+        self.assertNotEqual(0, proc.returncode, proc.stdout + proc.stderr)
+        self.assertIn("sync_agent_policies.py failed", proc.stderr)
 
 
 if __name__ == "__main__":
