@@ -231,7 +231,7 @@ void StatRegion::render()
         m_shape_buf.add(sx, sy, ex + (ex - sx), ey, VColour(14, 16, 22, 245));
         if (ey > sy)
         {
-            m_shape_buf.add(sx, ey - 1, ex + (ex - sx), ey,
+            m_shape_buf.add(sx, sy, ex + (ex - sx), sy + 1,
                             VColour(125, 98, 60, 220));
         }
 #else

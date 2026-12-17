@@ -904,7 +904,7 @@ static AndroidInteractAction _android_interact_action_for_tile(
 ''' + detector_body + r'''
 
 static AndroidHudOverlayLayout _compute_android_hud_overlay_layout(
-    int win_w, int tab_ox, int stat_ey, int msg_sy,
+    int win_w, int tab_ox, int dgn_top, int msg_sy,
     int touch, int pad, int tile_dx,
     bool minimap_collapsed, int collapsed_chip_w,
     int collapsed_chip_h, bool collapsed_chip_fits,
@@ -921,7 +921,7 @@ struct TabbedRegion {
     bool open = false;
     bool is_tab_panel_open() const { return open; }
 };
-struct StatRegion { int ey = 100; };
+struct StatRegion { int ey = 840; };
 struct DungeonRegion {
     int dx = 32;
     coord_def mouse_cursor = NO_CURSOR;
@@ -1065,6 +1065,7 @@ int main() {
     drawn_cards = 0; mon_reg.renders = 0;
     tf.render_android_hud_overlays();
     assert(mon_reg.renders == 1 && drawn_cards == 2);
+    assert(tf.m_android_hud_layout.minimap_box.sy == _android_dp(4));
     const int mon_pad = tf.m_android_hud_layout.mon_pad;
     assert(mon_pad == 3);
     assert(last_card_bw == 1);
@@ -1157,8 +1158,8 @@ int main() {
     Options.game_scale = 1;
     display_density.game_scale = 1;
     tf.m_windowsz = coord_def(1080, 1680);
-    stat.ey = 140; msg.sy = 1400;
-    msg.hist_s = coord_def(820, 1300); msg.hist_e = coord_def(1080, 1400);
+    stat.ey = 1680; msg.sy = 1260;
+    msg.hist_s = coord_def(820, 1160); msg.hist_e = coord_def(1080, 1260);
     tf.place_android_hud_overlays();
     tf.render_android_hud_overlays();
     assert(tf.m_android_hud_layout.mon_pad >= 4);
@@ -1167,8 +1168,8 @@ int main() {
     Options.game_scale = 2;
     display_density.game_scale = 2;
     tf.m_windowsz = coord_def(540, 840);
-    stat.ey = 100; msg.sy = 600;
-    msg.hist_s = coord_def(400, 550); msg.hist_e = coord_def(540, 600);
+    stat.ey = 840; msg.sy = 500;
+    msg.hist_s = coord_def(400, 450); msg.hist_e = coord_def(540, 500);
     tf.place_android_hud_overlays();
 
     // Tap beyond the padded 2-cell monster card falls through as 0.
@@ -1255,8 +1256,8 @@ int main() {
     // R2-B1: Large font (64px) on short surface (540x308, dgn_h=144) with collapsed
     // minimap and underfoot item -> zero overlap with pill & tapping pill dispatches CMD_PICKUP.
     tf.m_windowsz = coord_def(540, 308);
-    stat.ey = 80; msg.sy = 224; // dgn_h = 144 == 3 * touch
-    msg.hist_s = coord_def(400, 176); msg.hist_e = coord_def(540, 224);
+    stat.ey = 308; msg.sy = 144; // dgn_top = 0, dgn_h = 144 == 3 * touch
+    msg.hist_s = coord_def(400, 96); msg.hist_e = coord_def(540, 144);
     env.feat = DNGN_FLOOR;
     you.underfoot_item = 1;
     tf.place_android_hud_overlays();
@@ -1277,8 +1278,8 @@ int main() {
 
     // Restore tall portrait geometry.
     tf.m_windowsz = coord_def(540, 840);
-    stat.ey = 100; msg.sy = 600;
-    msg.hist_s = coord_def(400, 550); msg.hist_e = coord_def(540, 600);
+    stat.ey = 840; msg.sy = 500;
+    msg.hist_s = coord_def(400, 450); msg.hist_e = coord_def(540, 500);
     you.underfoot_item = NON_ITEM;
 
     // Huge font that cannot fit hides the collapsed chip cleanly (never blank box).
@@ -1317,7 +1318,7 @@ int main() {
     assert(!tf.android_interact_pill_bounds(ps, pe, pl, act));
     msg.hist_s.x = 400;
     tf.m_windowsz = coord_def(120, 200);
-    stat.ey = 60; msg.sy = 140;
+    stat.ey = 200; msg.sy = 80;
     tf.place_android_hud_overlays();
     assert(!tf.m_android_hud_layout.active);
     assert(!tf.android_interact_pill_bounds(ps, pe, pl, act));

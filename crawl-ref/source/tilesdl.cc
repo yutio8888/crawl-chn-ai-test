@@ -1038,12 +1038,12 @@ void TilesFramework::do_layout()
 #endif
     int quick_row_h = m_quick_row_spells || m_quick_row_abilities
                       ? m_region_quick_spl->dy : 0;
-    // Leave the first glyph row clear of the top edge. CJK fallback glyphs can
-    // extend above the primary font's ascender, so a fixed two-pixel gap is
-    // insufficient at phone-scale font sizes. Scale the gap with the actual
-    // stat line height while retaining the previous minimum for tiny fonts.
-    const int top_bar_top_padding = max(2, m_region_stat->dy / 4);
-    const int min_top_bar_h = top_bar_top_padding
+    // Give the compact horizontal HUD small symmetric padding so CJK fallback
+    // glyphs stay clear of the divider and side text never clips on the edge.
+    const int top_bar_pad_y = max(2, m_region_stat->dy / 4);
+    const int top_bar_pad_x = max(0, min(max(4, m_region_stat->dy / 2),
+                                         (m_windowsz.x - m_region_stat->dx) / 2));
+    const int min_top_bar_h = 2 * top_bar_pad_y
                               + m_region_stat->dy * min_top_bar_text_rows;
     const auto top_bar_message_height = [this, min_top_bar_h](int reserved_extra)
     {
@@ -1095,11 +1095,12 @@ void TilesFramework::do_layout()
 
     if (use_top_bar)
     {
-        // Portrait top bar: stat region at top as compact horizontal bar,
-        // dungeon view below (full width), messages overlay at bottom.
+        // Compact touch layout (top to bottom): dungeon view at top, message
+        // overlay directly below it, compact horizontal stat bar, and optional
+        // quick spell/ability icon row along the very bottom above the keyboard.
         const int msg_min_h = top_bar_message_height(quick_row_h);
         int top_bar_text_rows = min_top_bar_text_rows;
-        const int expanded_top_bar_h = top_bar_top_padding
+        const int expanded_top_bar_h = 2 * top_bar_pad_y
                                        + m_region_stat->dy
                                          * max_top_bar_text_rows;
         const int expanded_tile_h = m_windowsz.y - expanded_top_bar_h
@@ -1112,7 +1113,7 @@ void TilesFramework::do_layout()
         {
             top_bar_text_rows = max_top_bar_text_rows;
         }
-        const int top_bar_h = top_bar_top_padding
+        const int top_bar_h = 2 * top_bar_pad_y
                               + m_region_stat->dy * top_bar_text_rows;
 
         // Ensure dungeon view fits ENV_SHOW_DIAMETER.
@@ -1123,12 +1124,11 @@ void TilesFramework::do_layout()
             m_region_tile->dx = m_region_tile->dy;
         }
 
-        // Stat bar at top, full width
-        m_region_stat->resize_to_fit(m_windowsz.x,
-                                     top_bar_h - top_bar_top_padding);
-        m_region_stat->place(0, top_bar_top_padding, 0);
+        const int quick_row_y = m_windowsz.y - quick_row_h;
+        const int stat_sy = quick_row_y - top_bar_h;
+        const int msg_sy = stat_sy - msg_min_h;
 
-        // Tile (dungeon) region below stat bar. In a very short landscape
+        // Tile (dungeon) region at the very top. In a very short landscape
         // window the cells are scaled down to preserve the full LOS height.
         // Letting that small cell size span the entire wide screen produces a
         // viewport wider than the dungeon grid, so keep the useful viewport
@@ -1143,28 +1143,37 @@ void TilesFramework::do_layout()
         m_region_tile->resize_to_fit(tile_ow, tile_oh);
         m_region_tile->place((m_windowsz.x - tile_iw) / 2
                              - (tile_ow - tile_iw) / 2,
-                             top_bar_h - (tile_oh - tile_ih) / 2, 0);
+                             -(tile_oh - tile_ih) / 2, 0);
         m_region_tile->tile_iw = tile_iw;
         m_region_tile->tile_ih = tile_ih;
 
-        // Message overlay at bottom
+        // Message overlay directly below the dungeon view, with matching
+        // horizontal padding so message text aligns with the stat bar below.
         VColour overlay_col = Options.tile_overlay_col;
         overlay_col.a = (255 * Options.tile_overlay_alpha_percent)/100;
         m_region_msg->set_overlay(true, overlay_col);
-        m_region_msg->place(0, m_windowsz.y - quick_row_h - msg_min_h, 0);
+        m_region_msg->place(0, msg_sy, 0);
+        m_region_msg->ox = max(0, min(top_bar_pad_x,
+                                      (m_windowsz.x - m_region_msg->dx) / 2));
         m_region_msg->resize_to_fit(m_windowsz.x, msg_min_h);
 
-        // Quick row along the very bottom, directly under the message overlay.
+        // Compact horizontal stat bar between messages and the quick row.
+        m_region_stat->place(0, stat_sy, 0);
+        m_region_stat->ox = top_bar_pad_x;
+        m_region_stat->oy = top_bar_pad_y;
+        m_region_stat->resize_to_fit(m_windowsz.x, top_bar_h);
+
+        // Quick row along the very bottom, directly above the keyboard.
         if (m_quick_row_shown)
         {
-            place_quick_row(m_windowsz.y - quick_row_h,
+            place_quick_row(quick_row_y,
                             m_quick_row_spells, m_quick_row_abilities);
         }
 
         // Tabs on right (overlay on dungeon)
         m_region_tab->set_small_layout(true, m_windowsz);
-        m_region_tab->resize_to_fit(m_windowsz.x, m_windowsz.y - top_bar_h);
-        m_region_tab->place(m_windowsz.x - m_region_tab->ox, top_bar_h);
+        m_region_tab->resize_to_fit(m_windowsz.x, tile_ih);
+        m_region_tab->place(m_windowsz.x - m_region_tab->ox, 0);
 
         // CRT overlay (full screen for text)
         m_region_crt->place(0, 0, 0);
@@ -1308,6 +1317,7 @@ void TilesFramework::do_layout()
     VColour overlay_col = Options.tile_overlay_col;
     overlay_col.a = (255 * Options.tile_overlay_alpha_percent)/100;
     m_region_msg->set_overlay(message_overlay, overlay_col);
+    m_region_msg->ox = m_region_msg->oy = 0;
     if (message_overlay)
     {
         m_region_msg->place(0, 0, 0); // TODO: Maybe add an option to place
@@ -1335,6 +1345,7 @@ void TilesFramework::do_layout()
     }
     else
         m_stat_col = m_stat_x_divider + map_stat_margin;
+    m_region_stat->ox = m_region_stat->oy = 0;
     m_region_stat->resize_to_fit(sidebar_pw, m_windowsz.y);
     m_region_stat->place(m_stat_col, 0, 0);
     m_region_stat->resize(m_region_stat->mx, min_stat_height);
@@ -1408,16 +1419,22 @@ void TilesFramework::quick_row_live_lists(bool &spells, bool &abilities) const
 void TilesFramework::place_quick_row(int row_y, bool spells, bool abilities)
 {
     const int cell = m_region_quick_spl->dx;
-    const int cells = cell > 0 ? m_windowsz.x / cell : 0;
+    int pad_x = 0;
+#ifdef __ANDROID__
+    if (cell > 0)
+        pad_x = max(0, min(max(4, cell / 8), (m_windowsz.x - cell) / 2));
+#endif
+    const int avail_w = max(0, m_windowsz.x - 2 * pad_x);
+    const int cells = cell > 0 ? avail_w / cell : 0;
     const int spell_count = spells ? min(23, (int)you.spell_no) : 0;
     const int ability_count = abilities ? (int)your_talents(true).size() : 0;
     int spell_cells = min(spell_count, abilities ? (cells + 1) / 2 : cells);
     const int ability_cells = min(ability_count, cells - spell_cells);
     spell_cells = min(spell_count, cells - ability_cells);
 
-    m_region_quick_spl->place(0, row_y, 0);
+    m_region_quick_spl->place(pad_x, row_y, 0);
     m_region_quick_spl->resize(spell_cells, spell_cells > 0 ? 1 : 0);
-    m_region_quick_abl->place(spell_cells * cell, row_y, 0);
+    m_region_quick_abl->place(pad_x + spell_cells * cell, row_y, 0);
     m_region_quick_abl->resize(ability_cells, ability_cells > 0 ? 1 : 0);
 
     m_region_quick_spl->update();
@@ -1611,7 +1628,7 @@ static AndroidInteractAction _android_interact_action_for_tile(
 }
 
 static AndroidHudOverlayLayout _compute_android_hud_overlay_layout(
-    int win_w, int tab_ox, int stat_ey, int msg_sy,
+    int win_w, int tab_ox, int dgn_top, int msg_sy,
     int touch, int pad, int tile_dx,
     bool minimap_collapsed, int collapsed_chip_w,
     int collapsed_chip_h, bool collapsed_chip_fits,
@@ -1621,15 +1638,15 @@ static AndroidHudOverlayLayout _compute_android_hud_overlay_layout(
     out.minimap_collapsed = minimap_collapsed;
 
     const int dgn_w = win_w - max(0, tab_ox);
-    const int dgn_h = msg_sy - stat_ey;
+    const int dgn_h = msg_sy - dgn_top;
     if (touch <= 0 || dgn_w < 3 * touch || dgn_h < 3 * touch)
         return out;
 
     out.active = true;
     const int map_x = pad;
-    const int map_y = stat_ey + pad;
+    const int map_y = dgn_top + pad;
     const int max_top_h = pill_box.valid()
-                          ? max(0, pill_box.sy - stat_ey - 2 * pad)
+                          ? max(0, pill_box.sy - dgn_top - 2 * pad)
                           : max(0, dgn_h - 2 * pad);
     if (minimap_collapsed)
     {
@@ -1655,7 +1672,7 @@ static AndroidHudOverlayLayout _compute_android_hud_overlay_layout(
     const int mon_pad = max(3, min(6, touch / 24));
     const int strip_h = cell + 2 * mon_pad;
     int card_x = out.minimap_box.valid() ? out.minimap_box.ex + pad : map_x;
-    const int card_y = stat_ey + pad;
+    const int card_y = dgn_top + pad;
     if (pill_box.valid() && card_y + strip_h + pad > pill_box.sy)
         card_x = max(card_x, pill_box.ex + pad);
     const int max_x = dgn_w - pad;
@@ -1709,8 +1726,9 @@ void TilesFramework::place_android_hud_overlays(bool refresh_monsters)
     const int touch = _android_dp(48);
     const int pad = _android_dp(4);
     const int tab_ox = m_region_tab ? m_region_tab->ox : 0;
+    const int dgn_top = 0;
     const int dgn_w = m_windowsz.x - max(0, tab_ox);
-    const int dgn_h = m_region_msg->sy - m_region_stat->ey;
+    const int dgn_h = m_region_msg->sy - dgn_top;
 
     AndroidOverlayRect pill_box;
     {
@@ -1729,7 +1747,7 @@ void TilesFramework::place_android_hud_overlays(bool refresh_monsters)
         const int text_pad = max(2, static_cast<int>(m_msg_font->char_height()) / 4);
         const int max_chip_w = max(0, min(dgn_w - 2 * pad, max(touch, dgn_w / 3)));
         const int max_chip_h = pill_box.valid()
-                               ? max(0, pill_box.sy - m_region_stat->ey - 2 * pad)
+                               ? max(0, pill_box.sy - dgn_top - 2 * pad)
                                : max(0, dgn_h - 2 * pad);
         if (max_chip_w <= 2 * text_pad
             || max_chip_h < touch
@@ -1764,7 +1782,7 @@ void TilesFramework::place_android_hud_overlays(bool refresh_monsters)
     }
 
     m_android_hud_layout = _compute_android_hud_overlay_layout(
-        m_windowsz.x, tab_ox, m_region_stat->ey, m_region_msg->sy,
+        m_windowsz.x, tab_ox, dgn_top, m_region_msg->sy,
         touch, pad, m_region_tile->dx,
         m_android_minimap_collapsed, collapsed_chip_w,
         collapsed_chip_h, collapsed_chip_fits, pill_box);
@@ -1844,8 +1862,9 @@ bool TilesFramework::android_interact_pill_bounds(
     const int pad = _android_dp(4);
     const int text_pad = max(2, static_cast<int>(m_msg_font->char_height()) / 4);
     const int tab_ox = m_region_tab ? m_region_tab->ox : 0;
+    const int dgn_top = 0;
     const int dgn_w = m_windowsz.x - tab_ox;
-    const int dgn_h = m_region_msg->sy - m_region_stat->ey;
+    const int dgn_h = m_region_msg->sy - dgn_top;
     if (dgn_w < 3 * touch || dgn_h < 3 * touch)
         return false;
 
@@ -2325,8 +2344,8 @@ void TilesFramework::layout_statcol()
         m_statcol_top = 0;
         if (m_layout_policy && m_layout_policy->uses_top_hud())
         {
-            // Top bar: stat region positioned by do_layout().
-            // Don't resize — it's a horizontal bar at the top.
+            // Compact HUD: stat region positioned by do_layout().
+            // Don't resize — it's a full-width horizontal bar.
             m_statcol_bottom = m_region_stat->ey - m_region_stat->sy;
         }
         else

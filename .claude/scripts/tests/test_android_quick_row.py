@@ -63,6 +63,49 @@ int main() {
 }
 ''')
 
+    def test_android_quick_row_adds_safe_horizontal_padding(self):
+        self.run_cpp(r'''
+#define __ANDROID__ 1
+#include <algorithm>
+#include <cassert>
+#include <vector>
+using namespace std;
+struct { int spell_no=0; } you;
+vector<int> talents;
+vector<int> your_talents(bool) { return talents; }
+struct Region {
+    int dx=64, sy=0, sx=0, mx=0, my=0, updates=0;
+    void place(int x,int y,int) { sx=x; sy=y; }
+    void resize(int x,int y) { mx=x; my=y; }
+    void update() { ++updates; }
+};
+struct TilesFramework {
+    Region *m_region_quick_spl, *m_region_quick_abl;
+    struct { int x=0; } m_windowsz;
+    void place_quick_row(int row_y,bool spells,bool abilities)
+''' + body("tilesdl.cc", "void TilesFramework::place_quick_row") + r'''
+};
+int main() {
+    Region spells, abilities;
+    TilesFramework tiles;
+    tiles.m_region_quick_spl=&spells; tiles.m_region_quick_abl=&abilities;
+    you.spell_no=3; talents.resize(2);
+    tiles.m_windowsz.x=540;
+    tiles.place_quick_row(776,true,true);
+    assert(spells.sx==8 && spells.sy==776);
+    assert(spells.mx==3 && abilities.mx==2);
+    assert(abilities.sx==8+3*64 && abilities.sy==776);
+    assert(abilities.sx+abilities.mx*64<=tiles.m_windowsz.x-8);
+    // Tiny width clamps padding to 0 without negative avail_w.
+    tiles.m_windowsz.x=64;
+    tiles.place_quick_row(100,true,false);
+    assert(spells.sx==0 && spells.mx==1);
+    tiles.m_windowsz.x=0;
+    tiles.place_quick_row(100,true,true);
+    assert(spells.sx==0 && spells.mx==0 && abilities.mx==0);
+}
+''')
+
     def test_real_item_identity_order_capacity_and_overflow(self):
         self.run_cpp(r'''
 #include <algorithm>
