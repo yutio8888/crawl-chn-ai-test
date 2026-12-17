@@ -1376,5 +1376,17 @@ int main() {
 }
 ''')
 
+    def test_android_top_bar_uses_deterministic_ev_and_defences(self) -> None:
+        # player::evasion() calls div_rand_round(), which causes fractional EV
+        # (e.g. DECJ starting EV) to flicker on redraw and consumes gameplay RNG.
+        # _render_top_bar() must match _print_stats_ev() / WebTiles and read the
+        # deterministic scaled defence helpers instead.
+        top_bar = body("output.cc", "static void _render_top_bar()")
+        self.assertGreaterEqual(top_bar.count("you.evasion_scaled(1)"), 2)
+        self.assertIn("you.armour_class_scaled(1)", top_bar)
+        self.assertIn("player_displayed_shield_class()", top_bar)
+        for forbidden in ("you.evasion(", "you.armour_class(", "you.shield_class("):
+            self.assertNotIn(forbidden, top_bar)
+
 if __name__ == "__main__":
     unittest.main()

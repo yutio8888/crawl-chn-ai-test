@@ -1911,7 +1911,7 @@ static void _render_top_bar()
     textcolour(HUD_CAPTION_COLOUR);
     CPRINTF("%s", T_("EV:"));
     textcolour(_colour_from_stat_mod(you.temp_ev_mod()));
-    CPRINTF("%d ", you.evasion());
+    CPRINTF("%d ", you.evasion_scaled(1));
     textcolour(HUD_CAPTION_COLOUR);
     CPRINTF("%s", T_("SH:"));
     textcolour(_colour_from_stat_mod(you.temp_sh_mod()));
@@ -1934,7 +1934,7 @@ static void _render_top_bar()
     // against the right edge and character-aware truncated if necessary.
     const int row2_left_width = strwidth(T_("AC:"))
         + strwidth(make_stringf("%d", you.armour_class_scaled(1))) + 1
-        + strwidth(T_("EV:")) + strwidth(make_stringf("%d", you.evasion())) + 1
+        + strwidth(T_("EV:")) + strwidth(make_stringf("%d", you.evasion_scaled(1))) + 1
         + strwidth(T_("SH:"))
         + strwidth(make_stringf("%d", player_displayed_shield_class())) + 1
         + strwidth(T_("Str:"))
