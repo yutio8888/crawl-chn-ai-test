@@ -4,7 +4,6 @@ import copy
 import json
 import os
 import tempfile
-import tomllib
 from pathlib import Path
 import re
 import shlex
@@ -17,9 +16,6 @@ ROOT = Path(__file__).resolve().parents[3]
 
 ENTRY_POINTS = [
     ROOT / "AGENTS.md",
-    ROOT / "CODEX.md",
-    ROOT / "DSH.md",
-    ROOT / ".pi/APPEND_SYSTEM.md",
 ]
 
 AUTHORITIES = [
@@ -76,9 +72,6 @@ class AgentDocumentationTests(unittest.TestCase):
     def test_entry_points_remain_thin(self) -> None:
         limits = {
             "AGENTS.md": 220,
-            "CODEX.md": 100,
-            "DSH.md": 100,
-            ".pi/APPEND_SYSTEM.md": 100,
         }
         for path in ENTRY_POINTS:
             with self.subTest(path=path.relative_to(ROOT)):
@@ -98,61 +91,7 @@ class AgentDocumentationTests(unittest.TestCase):
             with self.subTest(path=path.relative_to(ROOT)):
                 self.assertIsNone(model_pattern.search(path.read_text()))
 
-    def test_dsh_adapter_is_reference_driven_and_explicitly_experimental(self) -> None:
-        text = " ".join((ROOT / "DSH.md").read_text().split())
-        for fragment in (
-            "experimental, documentation-level adapter",
-            "docs/agent-routing.md",
-            ".agents/skills/<name>/SKILL.md",
-            "context_resolve.sh",
-            "sole-writer",
-            "not a registered native role",
-            "self-check is not an independent approval",
-            "translation assets are written sequentially by their single owner",
-            "run_in_background: true",
-            "authorized escalation path",
-            "do not themselves provide resource isolation",
-        ):
-            with self.subTest(fragment=fragment):
-                self.assertIn(fragment, text)
-        self.assertIn("| DSH | `DSH.md`", (ROOT / "AGENTS.md").read_text())
-        self.assertIn("`DSH.md`", (ROOT / ".agents/README.md").read_text())
-        self.assertIn("dsh/<topic>", (ROOT / "docs/dual-agent-workflow.md").read_text())
-        self.assertIn("dsh/<topic>", (ROOT / "AGENTS.md").read_text())
-        self.assertIn("DSH.md", (ROOT / "README.md").read_text())
-        self.assertIn(
-            '"DSH.md",',
-            (ROOT / ".claude/scripts/check_path_portability.py").read_text(),
-        )
-
-    def test_pi_runtime_configuration_is_native_and_guarded(self) -> None:
-        settings = json.loads((ROOT / ".pi/settings.json").read_text())
-        for key in ("defaultProvider", "defaultModel"):
-            self.assertIsInstance(settings[key], str)
-            self.assertTrue(settings[key].strip())
-        for path in (ROOT / ".codex/agents").glob("*.toml"):
-            config = tomllib.loads(path.read_text())
-            self.assertEqual(path.stem, config["name"])
-            self.assertTrue(config["developer_instructions"].strip())
-        self.assertTrue((ROOT / ".pi/prompts/goal.md").is_file())
-        guard = (ROOT / ".pi/extensions/enforce-worktree-path.ts").read_text()
-        self.assertIn('pi.on("tool_call"', guard)
-        self.assertIn('name: "project_worktree"', guard)
-        adapter = (ROOT / ".pi/APPEND_SYSTEM.md").read_text()
-        self.assertIn("Do not use `pi-subagents` `worktree: true`", adapter)
-        self.assertIn("project_worktree", adapter)
-        self.assertIn("returned absolute `cwd`", adapter)
-        self.assertIn(".pi-subagents/", (ROOT / ".gitignore").read_text())
-        expected_agents = {
-            "crawl-coder", "translation-reviewer", "zh-code-reviewer",
-            "zh-translator",
-        }
-        self.assertEqual(
-            expected_agents,
-            {path.stem for path in (ROOT / ".pi/agents").glob("*.md")},
-        )
-
-    def test_codex_pipeline_skill_is_present_and_reference_driven(self) -> None:
+    def test_translation_pipeline_skill_is_present_and_reference_driven(self) -> None:
         path = ROOT / ".agents/skills/translation-pipeline/SKILL.md"
         text = path.read_text()
         self.assertIn("$dcss-translation-context", text)
@@ -166,7 +105,7 @@ class AgentDocumentationTests(unittest.TestCase):
         self.assertNotIn('Agent(subagent_type=', text)
         self.assertNotIn('task(subagent_type=', text)
 
-    def test_batch_translation_review_skill_is_shared_with_pi(self) -> None:
+    def test_batch_translation_review_skill_is_present_and_reference_driven(self) -> None:
         skill = ROOT / ".agents/skills/batch-translation-review/SKILL.md"
         text = skill.read_text()
         self.assertIn("$dcss-translation-context", text)
@@ -176,11 +115,6 @@ class AgentDocumentationTests(unittest.TestCase):
         self.assertIn("docs/decisions.md", text)
         self.assertNotIn("review_prepare.sh", text)
         self.assertNotIn("review_final_gate.sh", text)
-
-        adapter = (ROOT / ".pi/APPEND_SYSTEM.md").read_text()
-        self.assertIn("/skill:batch-translation-review <task>", adapter)
-        self.assertIn("Do not create", adapter)
-        self.assertIn("Pi-only copy of the shared Skill", adapter)
 
         routing = (ROOT / "docs/agent-routing.md").read_text()
         self.assertIn("## Batch Translation Review", routing)
@@ -197,6 +131,10 @@ class AgentDocumentationTests(unittest.TestCase):
     def test_retired_runtime_adapters_are_absent(self) -> None:
         for path in (
             ROOT / "CLAUDE.md",
+            ROOT / "CODEX.md",
+            ROOT / "DSH.md",
+            ROOT / ".pi",
+            ROOT / ".codex",
             ROOT / ".opencode",
             ROOT / ".claude/agents",
             ROOT / ".claude/skills",
@@ -206,7 +144,6 @@ class AgentDocumentationTests(unittest.TestCase):
         ):
             with self.subTest(path=path.relative_to(ROOT)):
                 self.assertFalse(path.exists())
-        self.assertNotIn("External Pi Worker", (ROOT / "CODEX.md").read_text())
 
     def test_legacy_issue_repository_is_not_a_live_dependency(self) -> None:
         paths = (
@@ -228,32 +165,12 @@ class AgentDocumentationTests(unittest.TestCase):
             ROOT / "AGENTS.md",
             ROOT / "docs/translation-architecture.md",
             ROOT / ".agents/policies/asset-ownership.md",
-            *ROOT.glob(".pi/agents/*.md"),
-            *ROOT.glob(".codex/agents/*.toml"),
         ]
         for path in paths:
             text = path.read_text()
             with self.subTest(path=path.relative_to(ROOT)):
                 self.assertNotIn("`dat/database/zh/`", text)
                 self.assertNotIn("`dat/descript/zh/`", text)
-
-    def test_coder_templates_handoff_translation_assets(self) -> None:
-        paths = [
-            ROOT / ".pi/agents/crawl-coder.md",
-            ROOT / ".codex/agents/crawl-coder.toml",
-        ]
-        forbidden = (
-            "append to zh/source.txt",
-            "Add corresponding entries to crawl-ref/source/dat/i18n/zh/source.txt",
-            "Add all new keys to source.txt",
-            "T_() + source.txt entry in same commit",
-        )
-        for path in paths:
-            text = path.read_text()
-            with self.subTest(path=path.relative_to(ROOT)):
-                for phrase in forbidden:
-                    self.assertNotIn(phrase, text)
-                self.assertIn("zh-translator", text)
 
     def test_release_notes_use_stable_file_and_trunk_template(self) -> None:
         workflow = yaml.safe_load((ROOT / ".github/workflows/ci.yml").read_text())

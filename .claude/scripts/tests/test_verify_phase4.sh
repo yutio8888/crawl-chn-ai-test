@@ -151,7 +151,7 @@ PY
 }
 for path in docs/agent-routing.md docs/cjk-tiles-architecture.md \
     .agents/skills/example/SKILL.md \
-    .codex/agents/example.toml .claude/scripts/tests/test_agent_docs.py; do
+    .agents/README.md .claude/scripts/tests/test_agent_docs.py; do
     mkdir -p "$REPO/$(dirname "$path")"
     printf '%s\n' '# governance fixture' > "$REPO/$path"
     (cd "$REPO" && bash .claude/scripts/verify_zh.sh --profile code) >/dev/null

@@ -1,25 +1,12 @@
 # AGENTS.md — Shared Agent Entry Point
 
 > Status: **canonical shared instructions**. This file is intentionally
-> runtime-neutral. Runtime-specific tool syntax belongs in
-> `.pi/APPEND_SYSTEM.md`, `CODEX.md`, or `DSH.md`.
+> runtime-neutral. Runtime-specific tool syntax belongs in each runtime's own
+> session or user configuration.
 
 This repository contains the DCSS Chinese translation, i18n tooling, and CJK
 tiles work. Read this file first in every agent runtime. For the source-of-truth
 map and maintenance rules, see `.agents/README.md`.
-
-## Runtime Adapter
-
-After this file, read only the adapter for the active runtime:
-
-| Runtime | Adapter |
-|---|---|
-| Pi | `.pi/APPEND_SYSTEM.md` |
-| Codex | `CODEX.md` |
-| DSH | `DSH.md` (experimental compatibility contract) |
-
-Adapters translate tool syntax only. They must not weaken the shared policies
-in this file or `.agents/policies/`.
 
 The source map below is a lookup index, not a reading checklist. Read only the
 sections needed for the active task. Reuse already loaded, unchanged context;
@@ -116,8 +103,7 @@ git worktree add .worktrees/<name> <branch>
 ```
 
 Never create a worktree under an absolute path, `~`, `../`, or the deprecated
-`.claude/worktrees/`. Pi additionally enforces this with
-`.pi/extensions/enforce-worktree-path.ts`. Follow the complete shared policy in
+`.claude/worktrees/`. Follow the complete shared policy in
 `.agents/policies/worktree-policy.md`.
 
 Repository documentation and script defaults must not embed clone-specific
@@ -180,8 +166,9 @@ Authorship must match the runtime that actually produced the change. Follow the
 active runtime's declared identity policy; if no trailer is required, omit it
 rather than inventing or borrowing an identity.
 
-Branch names are an ownership signal: Pi uses `pi/<topic>`, Codex uses
-`codex/<topic>`, and DSH uses `dsh/<topic>` unless the user requests another name.
+Branch names are an ownership signal: use a descriptive prefix such as
+`feat/<topic>`, `fix/<topic>`, `chore/<topic>`, or `<runtime>/<topic>` unless
+the user requests another name.
 
 ## Task Completion and Cleanup
 
@@ -205,7 +192,7 @@ Branch names are an ownership signal: Pi uses `pi/<topic>`, Codex uses
 ## Configuration Maintenance
 
 Shared policy bodies live only in `.agents/policies/`. Generated copies inside
-Pi and Codex Agent files follow the maintenance procedure in
+any runtime-specific Agent files follow the maintenance procedure in
 `.agents/README.md`. Do not edit generated blocks directly. Before changing or
 removing a compatibility tree, update the source map, synchronizer, tests, and
 every runtime reference in the same change.

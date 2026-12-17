@@ -144,7 +144,7 @@ Android APK 同样使用专用的 `.worktrees/android-tiles` 构建，构建、�
 
 ### 开始一个任务
 
-1. 先阅读 [AGENTS.md](AGENTS.md)；使用 Codex 或 Pi 时，再读取对应的 runtime adapter。
+1. 先阅读 [AGENTS.md](AGENTS.md)，配置与策略来源索引见 [.agents/README.md](.agents/README.md)。
 2. 从仓库当前默认/集成分支创建任务分支，不要依赖 README 中的静态“活跃分支”清单。
 3. 开工前查看对应 GitHub Issue，确认验收标准、任务状态、文件所有权和已有分析。
 4. 若使用 Git worktree，只能从仓库根目录创建在 `.worktrees/<name>` 下；不要让 linked
@@ -245,11 +245,8 @@ bash .claude/scripts/run_isolated.sh bash .claude/scripts/verify_zh.sh --profile
 ```text
 .
 ├── AGENTS.md                         # 跨 runtime 的协作入口
-├── CODEX.md / .pi/APPEND_SYSTEM.md   # runtime adapter
-├── DSH.md                            # 实验性 DSH 兼容契约
 ├── .agents/                          # 共享 policy、角色路由与技能来源
 ├── .claude/scripts/                  # 验证、审查、部署和辅助脚本
-├── .codex/ / .pi/                    # 各 runtime 配置
 ├── .github/workflows/ci.yml          # 当前 CI 权威配置
 ├── docs/                             # 架构、术语、构建、测试与协作文档
 └── crawl-ref/
