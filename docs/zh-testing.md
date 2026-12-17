@@ -51,7 +51,7 @@ Agents that write or review verification controls follow
 tool's claimed guarantees, realistic fixtures, and blocking versus advisory
 behavior. No new end-to-end test is needed when existing coverage is sufficient.
 
-The report is written below `.claude/metrics/verify/`. Agents report the exact
+The report is written below the gitignored `.claude/metrics/verify/` directory. Agents report the exact
 command, exit code, blocking failure count, and relevant warnings rather than
 only saying that verification “passed”.
 
@@ -207,8 +207,11 @@ for job names and commands. Agent documentation should link to it instead of
 copying job inventories that drift.
 
 CI event routing, runner matrices, and commands are defined in
-[ci.yml](../.github/workflows/ci.yml). Generic verification scripts support
-macOS system `/bin/bash` (Bash 3.2) and BSD userland; target-specific helpers
+[ci.yml](../.github/workflows/ci.yml). Tooling tests and static CI gates
+(`zh_tooling_tests` and `zh_ci_gate`) run on `ubuntu-latest` only; `macos-latest`
+is reserved for release macOS DMG builds (`build_macos_tiles`). Generic
+verification scripts remain compatible with macOS system `/bin/bash` (Bash 3.2)
+and BSD userland; target-specific helpers
 use the dependencies documented by their build workflow.
 
 The exact Python version is defined once by the root `.python-version` file.

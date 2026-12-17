@@ -30,7 +30,7 @@
 | [issue-tracking.md](issue-tracking.md) | Issue、PR 与跨会话记录 |
 | [build-workflow.md](build-workflow.md) | 构建与部署 |
 | [zh-testing.md](zh-testing.md) | 验证 profile、运行时证据与领域审查 |
-| [release-workflow.md](release-workflow.md) | 发布流程与门禁 |
+| [release-workflow.md](release-workflow.md) | 发布流程与门禁（稳定版各版本发布说明位于 [releases/](releases/)） |
 
 脚本用法参考 [TOOLCHAIN.md](../.claude/scripts/TOOLCHAIN.md)，可用参数以脚本当前
 `--help` 输出为准。

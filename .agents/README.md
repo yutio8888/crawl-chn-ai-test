@@ -36,7 +36,12 @@ python3 .claude/scripts/sync_agent_policies.py --write
 python3 .claude/scripts/sync_agent_policies.py --check
 ```
 
-Never edit generated blocks directly.
+Never edit generated blocks directly. When no in-repo runtime adapter trees are
+active (all target lists in `TARGETS` are empty, while canonical policy keys
+remain registered in `.claude/scripts/sync_agent_policies.py`),
+`sync_agent_policies.py --check` still verifies that canonical policy source
+files exist, and `.claude/scripts/check_agent_policies.py` scans both
+`.agents/policies/` and `.agents/skills/` for forbidden policy drift.
 
 ## Stable References
 
