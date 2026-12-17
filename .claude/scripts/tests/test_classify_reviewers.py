@@ -81,8 +81,8 @@ class ReviewerRoutingTests(unittest.TestCase):
 
     def test_runtime_policy_and_zh_testing_route_only_code_reviewer(self):
         for path in (
-            "DSH.md",
-            ".pi/agents/translation-reviewer.md",
+            "AGENTS.md",
+            ".agents/README.md",
             "docs/zh-testing.md",
         ):
             with self.subTest(path=path):
@@ -164,7 +164,7 @@ class ReviewerRoutingTests(unittest.TestCase):
                 self.assertEqual(expected, proc.stdout)
 
     def test_explicit_absolute_and_parent_paths_fail_closed(self):
-        for path in ("/tmp/source.txt", "../source.txt", "docs/../CODEX.md", "C:/repo/file.cc"):
+        for path in ("/tmp/source.txt", "../source.txt", "docs/../AGENTS.md", "C:/repo/file.cc"):
             with self.subTest(path=path):
                 proc = subprocess.run(
                     ["python3", str(SCRIPT), "--files", path],

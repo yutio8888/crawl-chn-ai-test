@@ -11,14 +11,9 @@ defined per concern; no one monolithic file is authoritative for everything.
    safety summary.
 2. `.agents/policies/` contains normative shared policy bodies.
 3. `.agents/skills/` contains shared repository-scoped skills discovered by
-   Pi and Codex.
+   compatible runtimes.
 4. `docs/` contains stable architecture and operational reference material.
-5. `.pi/APPEND_SYSTEM.md`, `CODEX.md`, and `DSH.md` are thin syntax adapters.
-   DSH is an experimental documentation-level adapter; it reuses shared skills
-   through the exposed catalog or explicit file loading, without a new role tree.
-6. `.pi/agents/` and `.codex/agents/` contain runtime-specific role prompts.
-   Shared policy blocks in those files are generated copies.
-7. Scripts and runtime configuration are authoritative for command-line
+5. Scripts and runtime configuration are authoritative for command-line
    options, model selection, counts, current branches, and other volatile data.
 
 ## Canonical Policy Sources
@@ -30,7 +25,7 @@ defined per concern; no one monolithic file is authoritative for everything.
 | asset ownership | `.agents/policies/asset-ownership.md` | coder and translator roles |
 | verification authoring | `.agents/policies/verification-authoring.md` | coder and code-reviewer roles |
 | translation integrity | `.agents/policies/translation-integrity.md` | translator roles |
-| worktree policy | `.agents/policies/worktree-policy.md` | referenced by every runtime entry point; Pi adds a hard runtime guard |
+| worktree policy | `.agents/policies/worktree-policy.md` | referenced by the shared entry point |
 | path portability | `.agents/policies/path-portability.md` | referenced by the shared entry point and enforced by a repository checker |
 
 Generated blocks use `<!-- BEGIN GENERATED: name -->` and

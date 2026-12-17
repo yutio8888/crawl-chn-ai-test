@@ -37,14 +37,10 @@ LOCALIZED_OVERLAY_PREFIX = ".claude/data/message-overlay/monspell"
 POLICY_PREFIXES = (
     ".agents/",
     ".claude/",
-    ".codex/",
     ".github/",
-    ".pi/",
 )
 POLICY_FILES = {
     "AGENTS.md",
-    "CODEX.md",
-    "DSH.md",
     "docs/agent-routing.md",
     "docs/build-workflow.md",
     "docs/cjk-tiles-architecture.md",

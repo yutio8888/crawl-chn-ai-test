@@ -16,35 +16,14 @@ DEFAULT_ROOT = Path(__file__).resolve().parents[2]
 BEGIN = "<!-- BEGIN GENERATED: {name} -->"
 END = "<!-- END GENERATED: {name} -->"
 
-TARGETS = {
-    "i18n-safety": [
-        ".codex/agents/crawl-coder.toml",
-        ".codex/agents/zh-code-reviewer.toml",
-        ".pi/agents/crawl-coder.md",
-        ".pi/agents/zh-code-reviewer.md",
-    ],
-    "review-contract": [
-        ".codex/agents/zh-code-reviewer.toml",
-        ".codex/agents/translation-reviewer.toml",
-        ".pi/agents/zh-code-reviewer.md",
-        ".pi/agents/translation-reviewer.md",
-    ],
-    "asset-ownership": [
-        ".codex/agents/crawl-coder.toml",
-        ".codex/agents/zh-translator.toml",
-        ".pi/agents/crawl-coder.md",
-        ".pi/agents/zh-translator.md",
-    ],
-    "verification-authoring": [
-        ".codex/agents/crawl-coder.toml",
-        ".codex/agents/zh-code-reviewer.toml",
-        ".pi/agents/crawl-coder.md",
-        ".pi/agents/zh-code-reviewer.md",
-    ],
-    "translation-integrity": [
-        ".codex/agents/zh-translator.toml",
-        ".pi/agents/zh-translator.md",
-    ],
+# Runtime-specific adapter trees (.pi/, .codex/) have been retired; keep
+# canonical policy keys here so --check still verifies their source files exist.
+TARGETS: dict[str, list[str]] = {
+    "i18n-safety": [],
+    "review-contract": [],
+    "asset-ownership": [],
+    "verification-authoring": [],
+    "translation-integrity": [],
 }
 
 

@@ -208,9 +208,8 @@ if [[ -n "$CHANGED_FILES" ]]; then
                 GAME_STATIC=1
                 RISK_MESSAGE_OVERLAY=1
                 ;;
-            docs/*.md|docs/archive/*.md|docs/archive/*/*.md|AGENTS.md|CODEX.md|README*|\
-            .agents/*.md|.pi/*.md|.codex/*.md|.claude/*.md|\
-            .codex/agents/*.toml|.codex/config.toml|\
+            docs/*.md|docs/archive/*.md|docs/archive/*/*.md|AGENTS.md|README*|\
+            .agents/*.md|.claude/*.md|\
             .claude/scripts/check_agent_policies.py|\
             .claude/scripts/sync_agent_policies.py|\
             .claude/scripts/classify_reviewers.py|\
