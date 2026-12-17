@@ -10,15 +10,17 @@ release issue 中；首个正式版的
 
 ## 版本与平台范围
 
-- 上游内容基线：`0.34.1`。
-- 下游正式版标签：`0.34.1-zhA-B-CCC`。`A` 是中文版主版本，`B` 是该主版本下的
+- trunk 预发布线（`chn-trunk`）：持续跟进上游 `master`（`0.35` 之后开发线，当前已包含
+  `0.36-a0` 及后续提交），具体上游提交以 Git 为准，使用 `X.Y-trunk-NNN` 预发布标签
+  （详见下文“trunk 预发布”）。
+- 稳定线（当前为 `chn-0.35-base`，上游基线 `0.35.0`）：下游正式版标签格式为
+  `X.Y.Z-zhA-B-CCC`，其中 `X.Y.Z` 是上游版本。`A` 是中文版主版本，`B` 是该主版本下的
   发布系列，两者均从 1 开始且不补零；`CCC` 是系列内候选/修订序号，范围为
-  `001`–`999`，固定三位并单调递增。
-- 新规则的首个候选标签为 `0.34.1-zh5-1-001`。新候选使用同一系列中下一个未被
-  使用的 `CCC`（先 `git fetch --tags origin`，再以 `git tag -l '0.34.1-zh*'` 为准），
-  不得移动或复用任何已有标签；
-  旧规则下的 `0.34.1-zh1` 至 `0.34.1-zh4` 同样作为历史标签保留。
-- 正式平台：稳定线（`chn-0.34.1-base`）为 Windows Tiles、Windows Console（ASCII／字符版）、
+  `001`–`999`，固定三位并单调递增。0.35 线的首个候选标签为 `0.35.0-zh1-1-001`
+  （历史 0.34.1 线曾使用 `0.34.1-zh1` 至 `0.34.1-zh4` 及 `0.34.1-zh5-1-*`，均作为历史
+  标签保留）。新候选使用同一系列中下一个未被使用的 `CCC`（先 `git fetch --tags origin`，
+  再以对应系列的 `git tag -l` 为准），不得移动或复用任何已有标签。
+- 正式平台：稳定线（`chn-0.35-base`）为 Windows Tiles、Windows Console（ASCII／字符版）、
   Linux Console x86_64、macOS Tiles、Android（五平台、七项资产，以稳定线工作流为准）；
   trunk 预发布线（`chn-trunk`）当前分发 Windows Tiles、macOS Tiles、Android（三平台、
   五项资产），Linux Console 保留日常 CI 编译验证，不进入 trunk 资产范围。
@@ -30,12 +32,14 @@ release issue 中；首个正式版的
 
 ## 自动门禁
 
-推送匹配 Actions glob `0.34.1-zh[0-9]*-[0-9]*-[0-9][0-9][0-9]` 的标签后，
+推送匹配当前分支 `.github/workflows/ci.yml` 标签规则的标签后（本分支用于发布
+`[0-9]*.[0-9]*-trunk-[0-9][0-9][0-9]` 预发布标签；稳定版 `X.Y.Z-zhA-B-CCC` 标签由对应稳定
+分支的工作流触发，本分支工作流当前仅保留历史 `0.34.1-zh*` 兼容匹配），
 `.github/workflows/ci.yml` 会先用严格正则拒绝不合法标签，再执行以下门禁：
 
 1. 运行工具测试、静态 ZH CI、Catch2、帮助系统运行时测试和完整 L1+L2+L3 运行时；
 2. 构建对应分支范围的分发包（`chn-trunk` 为 Windows Tiles ZIP、macOS Tiles ad-hoc 签名 DMG
-   及四 ABI Android APK，Linux Console 作为独立 CI 质量信号；`chn-0.34.1-base` 另含
+   及四 ABI Android APK，Linux Console 作为独立 CI 质量信号；稳定线另含
    Windows Console ZIP 与 Linux Console x86_64 ZIP 且均阻塞草稿 Release）；
 3. `build_macos_tiles`（`macos-latest`）在上传前用 `--dmg-only` 对 DMG 完成全量校验：
    `hdiutil attach -readonly` 挂载，按标签提交的 `git archive` 干净源码树核对封闭目录、
@@ -181,8 +185,11 @@ Windows 上的 `~` 解析到 `%APPDATA%`；Linux/macOS 在运行时解析到用�
 macOS trunk 的应用包为 `Dungeon Crawl Stone Soup Trunk - Tiles.app`，
 bundle identifier 为 `net.sourceforge.crawl-ref.trunk`，可与稳定版同时放入
 `/Applications`。通过 `APP_NAME` 和 `BUNDLE_IDENTIFIER` 构建参数生成名称和同一份 plist；
-两项默认值保持稳定版原样。CI 仅在非 `0.34.1-zh*` 标签构建中传入 macOS/Windows
-隔离参数。存读档及并存安装由测试玩家在发布后验证，并在发布说明中列为待验证项。
+两项默认值保持稳定版原样。本分支 CI 中 macOS 与 Windows 的隔离参数均以
+`GITHUB_REF != refs/tags/0.34.1-zh*` 判定：因此 Windows Tiles 在非标签构建（含 PR、
+定时与手动运行）及 trunk 标签构建中都会传入 `SAVEDIR=~/crawl-trunk`，而
+`build_macos_tiles` 仅在发布标签触发（命中 `-trunk-` 标签时传入三项隔离参数）。稳定版
+请在其对应稳定分支发布。存读档及并存安装由测试玩家在发布后验证，并在发布说明中列为待验证项。
 
 ## 验收组织与故障处理建议
 
