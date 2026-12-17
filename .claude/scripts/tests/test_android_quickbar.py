@@ -1029,12 +1029,13 @@ class QuickRowTests(unittest.TestCase):
         # the dungeon still gets a full LOS out of what is left
         self.assertIn("tile_avail_h / m_region_tile->dy < ENV_SHOW_DIAMETER",
                       layout)
-        # message overlay sits directly above the row, which is at the bottom
-        self.assertRegex(
-            layout,
-            r"m_region_msg->place\(0, m_windowsz\.y - quick_row_h - msg_min_h, 0\)")
-        self.assertRegex(layout,
-                         r"place_quick_row\(m_windowsz\.y - quick_row_h,")
+        # layout stacks dungeon -> messages -> stat bar -> quick row at bottom
+        self.assertRegex(layout, r"const int quick_row_y = m_windowsz\.y - quick_row_h;")
+        self.assertRegex(layout, r"const int stat_sy = quick_row_y - top_bar_h;")
+        self.assertRegex(layout, r"const int msg_sy = stat_sy - msg_min_h;")
+        self.assertRegex(layout, r"m_region_msg->place\(0, msg_sy, 0\)")
+        self.assertRegex(layout, r"m_region_stat->place\(0, stat_sy, 0\)")
+        self.assertRegex(layout, r"place_quick_row\(quick_row_y,")
 
     def test_row_is_one_visual_row_split_by_which_lists_are_live(self) -> None:
         place = self.fn("void TilesFramework::place_quick_row")

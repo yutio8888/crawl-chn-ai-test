@@ -52,7 +52,7 @@ bool StatRegion::_text_mouse_pos(int mouse_x, int mouse_y, int &cx, int &cy)
     const int cell_width = max(1U, font().char_width(false));
     const int cell_height = max(1U, font().char_height(false));
     cx = glmanager->logical_to_device(x) / cell_width;
-    cy = (glmanager->logical_to_device(y) + cell_height / 2) / cell_height;
+    cy = glmanager->logical_to_device(y) / cell_height;
     return cx < mx && cy < my;
 }
 
@@ -231,7 +231,7 @@ void StatRegion::render()
         m_shape_buf.add(sx, sy, ex + (ex - sx), ey, VColour(14, 16, 22, 245));
         if (ey > sy)
         {
-            m_shape_buf.add(sx, ey - 1, ex + (ex - sx), ey,
+            m_shape_buf.add(sx, sy, ex + (ex - sx), sy + 1,
                             VColour(125, 98, 60, 220));
         }
 #else
