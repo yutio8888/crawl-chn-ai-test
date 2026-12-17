@@ -1,10 +1,11 @@
 # Dungeon Crawl Stone Soup 中文版
 
-*DCSS 0.34.1 Chinese localization and CJK Tiles support*
+*DCSS trunk Chinese localization and CJK Tiles support*
 
 [![中文项目 CI](https://github.com/yutio8888/crawl-chn-ai-test/actions/workflows/ci.yml/badge.svg)](https://github.com/yutio8888/crawl-chn-ai-test/actions/workflows/ci.yml)
 
-这是基于 Dungeon Crawl Stone Soup（DCSS）0.34.1 的中文本地化分支。项目同时维护
+这是基于 Dungeon Crawl Stone Soup（DCSS）上游 `trunk`（0.35 之后开发线，当前已合入
+`0.36-a0` 及后续提交）的中文本地化分支。项目同时维护
 中文界面与游戏文本、TextDB 中文数据，以及 Tiles 模式下的 CJK 字宽和字体渲染。
 
 > 上游说明见 [README.upstream.md](README.upstream.md)，上游构建细节见
@@ -12,16 +13,17 @@
 
 ## 版本基线与文档语境
 
-- 游戏内容和上游代码以仓库中的 annotated tag `0.34.1` 为基线；中文翻译、i18n
-  适配、测试和 CJK Tiles 支持是该标签之后的下游改动，因此默认分支不会与标签
-  逐字节相同。
-- 当前检出的具体版本以 Git 为准；不要在文档中写死默认分支的 commit 或
-  `git describe` 输出。可用 `git merge-base --is-ancestor 0.34.1 HEAD` 确认某个候选
-  仍建立在该基线上。
-- 正式版标签、平台范围、自动产物门禁和人工公开条件见
+- 游戏内容和上游代码跟进上游 `master`（`chn-trunk` 预发布开发线，当前建立在仓库中的
+  annotated tag `0.36-a0` 及其后合入的上游提交之上；0.35 稳定维护线位于 `chn-0.35-base`）。
+  中文翻译、i18n 适配、测试和 CJK Tiles 支持是下游改动。
+- 当前检出的具体版本以 Git 为准；不要在文档中写死分支的 commit 或 `git describe` 输出。
+  可用 `git merge-base --is-ancestor 0.36-a0 HEAD` 确认某个候选包含该 alpha 基线；
+  trunk 预发布标签的主版本号按可达的最高上游 `X.Y-aN` annotated tag 确定（而非
+  `git describe --abbrev=0`），详见 [docs/release-workflow.md](docs/release-workflow.md)。
+- 正式版与 trunk 预发布标签、平台范围、自动产物门禁和人工公开条件见
   [docs/release-workflow.md](docs/release-workflow.md)。
-- `crawl-ref/` 中未被本项目修改的上游文档保留 0.34.1 发布时的历史版本号、旧标签和
-  `trunk` 语境；这些文字不是本中文分支的支持矩阵或开发状态。
+- `crawl-ref/` 中未被本项目修改的上游文档保留上游历史版本号、旧标签和上游 `trunk` 语境；
+  这些文字不是本中文分支的支持矩阵或开发状态。
 - 标为“历史记录”“阶段快照”或“审查输入”的文档只保存当时证据。当前问题和进度以
   GitHub Issues 为准，当前架构、术语和流程以 `AGENTS.md` 中列出的权威文档为准；
   `docs/` 的分类索引见 [docs/README.md](docs/README.md)。
@@ -67,7 +69,10 @@ sudo apt install build-essential libncursesw5-dev bison flex liblua5.4-dev \
 Tiles 版还需要 SDL2、Freetype、libpng 和 MinGW 等目标相关依赖。其他发行版、macOS、
 MSYS2 和 Android 的依赖说明以 [crawl-ref/INSTALL.md](crawl-ref/INSTALL.md) 为准。
 
-中文验证工具链同时支持 Ubuntu 与 macOS 自带的 `/bin/bash`（3.2）。
+中文验证工具链同时支持 Ubuntu 与 macOS 自带的 `/bin/bash`（3.2）；CI 中的工具测试
+（`zh_tooling_tests`）与静态门禁（`zh_ci_gate`）仅在 `ubuntu-latest` 运行（仅
+`build_macos_tiles` 使用 `macos-latest`），具体以 [.github/workflows/ci.yml](.github/workflows/ci.yml)
+为准。
 静态门禁需要 Python 3、Node.js，以及
 `tree-sitter==0.26.0`、`tree-sitter-cpp==0.23.4`、`pyyaml`；通用脚本不要求
 GNU `timeout`、`flock`、`grep -P` 或 GNU `script`。Windows、Android 和各
@@ -136,16 +141,21 @@ TextDB 缓存以确保文本更新生效。运行中的游戏应先关闭。完�
 
 ## Android
 
-Android APK 同样使用专用的 `.worktrees/android-tiles` 构建，构建、签名、CI 测试包和部署见
-[docs/build-workflow.md](docs/build-workflow.md)。触控键盘、命令抽屉、生命周期处理以及
-模拟器/真机验证方法见 [docs/android-architecture.md](docs/android-architecture.md)。
+Android APK 同样使用专用的 `.worktrees/android-tiles` 构建，并包含以下触控与视觉特性：
+
+- **Polished Crawl 语义主题**：深石背景与古金分隔线，按功能分组为键盘按键动态着色（透明模式保留原样式），并同步协调原生状态栏、快捷行、消息历史按钮、菜单高亮与弹窗底色；
+- **竖屏地图置顶叠层 HUD**：自上而下依次为地牢地图、消息浮层、紧凑状态栏与可选法术/能力快捷行（紧贴虚拟键盘上方），地牢角标包含可点击打开/长按折叠的角落小地图、视野附近怪物条与脚下情境交互胶囊；
+- **紧凑键盘与原生触控菜单**：默认紧凑键盘提供八方向盘、游戏动作区（含支持长按连发的自动战斗与自动射击键）及六个情境槽，常用菜单与选择提示以原生触控 `Menu` 呈现。
+
+构建、签名与部署见 [docs/build-workflow.md](docs/build-workflow.md)：稳定线正式包（`-zh` 标签）使用 `org.develz.crawl` 与固定正式签名证书；trunk 预发布包及定时/手动触发的 CI 测试包使用 `org.develz.crawl.trunk`，可与正式版并存安装（其中 CI 测试包使用独立固定测试签名以支持覆盖升级，PR 构建使用临时 debug 签名，发布标签包使用正式发布签名）。`versionCode` 来自单调递增的 `GITHUB_RUN_NUMBER`，`versionName` 与发布标签及 `build.h` 长版本一致。触控键盘、命令抽屉、生命周期处理以及模拟器/真机验证方法见 [docs/android-architecture.md](docs/android-architecture.md)。
 
 ## 如何参与开发
 
 ### 开始一个任务
 
 1. 先阅读 [AGENTS.md](AGENTS.md)，配置与策略来源索引见 [.agents/README.md](.agents/README.md)。
-2. 从仓库当前默认/集成分支创建任务分支，不要依赖 README 中的静态“活跃分支”清单。
+2. 从仓库当前目标集成分支创建任务分支（不要依赖 README 中的静态“活跃分支”清单；若远端
+   `origin/HEAD` 仍指向旧维护线，请显式指定目标集成分支）。
 3. 开工前查看对应 GitHub Issue，确认验收标准、任务状态、文件所有权和已有分析。
 4. 若使用 Git worktree，只能从仓库根目录创建在 `.worktrees/<name>` 下；不要让 linked
    worktree 占用集成分支。
@@ -245,7 +255,7 @@ bash .claude/scripts/run_isolated.sh bash .claude/scripts/verify_zh.sh --profile
 ```text
 .
 ├── AGENTS.md                         # 跨 runtime 的协作入口
-├── .agents/                          # 共享 policy、角色路由与技能来源
+├── .agents/                          # 共享 policy 与技能来源
 ├── .claude/scripts/                  # 验证、审查、部署和辅助脚本
 ├── .github/workflows/ci.yml          # 当前 CI 权威配置
 ├── docs/                             # 架构、术语、构建、测试与协作文档

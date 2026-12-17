@@ -66,10 +66,12 @@ Parser (统一):
 | **统一 Catch2 运行时** | `bash .claude/scripts/post_zh_runtime.sh catch2` |
 | **运行工具测试** | `bash .claude/scripts/run_isolated.sh bash .claude/scripts/tests/run_all.sh` |
 | **隔离运行重 Python 测试/验证** | `bash .claude/scripts/run_isolated.sh python3 <test>` |
+| **检查 Agent/Skill 策略漂移** | `python3 .claude/scripts/check_agent_policies.py`（扫描 `.agents/policies/` 与 `.agents/skills/`，并校验 `sync_agent_policies.py --check`） |
+| **检查路径可移植性** | `python3 .claude/scripts/check_path_portability.py` |
 
 ### 支持平台与依赖
 
-通用验证入口支持 Ubuntu 和 macOS 系统 `/bin/bash`（包括 Bash 3.2），依赖
+通用验证入口支持 Ubuntu 和 macOS 系统 `/bin/bash`（包括 Bash 3.2；CI 中的工具测试与静态门禁仅在 `ubuntu-latest` 运行），依赖
 Python 3、Node.js、`tree-sitter==0.26.0`、`tree-sitter-cpp==0.23.4` 和
 PyYAML。仓库内的 `run_with_timeout.py` 负责跨平台超时与 PTY transcript，
 审阅证据锁由 Python `fcntl` 实现，因此无需额外安装 GNU `timeout`、`flock`、
@@ -776,7 +778,7 @@ stream builder 若直接以 `builder.str()` 进入 `mpr`/`mprf` 等高置信显�
 误认为已翻译。发现仍为 advisory，但扫描器输入、读取或解析失败按退出码 2 阻断。
 
 启用的静态阶段保留其原有阻断条件；阶段选择见上文。
-报告及 metadata 写入 `.claude/metrics/verify/`。
+报告及 metadata 写入 gitignored 的 `.claude/metrics/verify/`。
 
 底层保留 `post-coder.sh`、`post-translator.sh`，
 但它们通过 `verify_zh.sh` 统一调度。
