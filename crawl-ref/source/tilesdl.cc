@@ -567,11 +567,11 @@ void TilesFramework::load_dungeon(const crawl_view_buffer &vbuf,
     if (m_region_tile)
         m_region_tile->load_dungeon(vbuf, gc);
 
-    if (m_region_map
+    bool has_map = m_region_map != nullptr;
 #ifdef __ANDROID__
-        || m_region_android_map
+    has_map = has_map || m_region_android_map;
 #endif
-    )
+    if (has_map)
     {
         int ox = m_region_tile->mx/2;
         int oy = m_region_tile->my/2;
@@ -646,6 +646,9 @@ int TilesFramework::handle_mouse(wm_mouse_event &event)
         return quick_key;
 
 #ifdef __ANDROID__
+    if (m_content.sx && mouse_control::current_mode() != MOUSE_MODE_COMMAND
+        && !m_content.contains(event.px, event.py))
+        return 0;
     if (const int overlay_key = handle_android_hud_overlay_mouse(event))
         return overlay_key == CK_NO_KEY ? 0 : overlay_key;
 #endif
@@ -762,7 +765,12 @@ int TilesFramework::getch_ck()
                 // it through the same touch-first drawer as the top HUD, but
                 // only for normal dungeon commands so F1 keeps its usual
                 // meaning in other input contexts and larger layouts.
-                if (key == CK_F1
+                if (key == ui::INPUT_MORE_KEY)
+                {
+                    const auto *more = ui::input_more_actions();
+                    key = more ? show_more_actions_popup(*more) : 0;
+                }
+                else if (key == CK_F1
                     && is_using_small_layout()
                     && mouse_control::current_mode() == MOUSE_MODE_COMMAND)
                 {
@@ -962,12 +970,99 @@ static int top_bar_message_height_limit(int win_w, int win_h,
     return min(max(0, preferred_h), max(max(0, one_row_h), cap));
 }
 
+#ifdef __ANDROID__
+static int _android_dp(int dp);
+
+void TilesFramework::update_android_geometry()
+{
+    const auto &env = android_layout_env();
+    const int w = m_windowsz.x, h = m_windowsz.y;
+    const auto logical = [](int px) {
+        return display_density.apply_game_scale(px + Options.game_scale - 1);
+    };
+    int left = 0, right = 0;
+    if (env.window_landscape)
+    {
+        // With the controls hidden keep the HUD columns, leaving at least
+        // half the window for the dungeon on a small split screen.
+        left = env.left_w ? logical(env.left_w) : min(w / 4, _android_dp(148));
+        right = env.right_w ? logical(env.right_w) : min(w / 4, _android_dp(168));
+        if (left + right >= w) // stale snapshot during a Surface resize
+            left = right = w / 4;
+    }
+    const int bottom = max(1, h - logical(env.overlay_bottom_px));
+    m_left_hud = {0, 0, left, max(0, bottom - logical(env.left_h))};
+    m_right_hud = {w - right, 0, w, max(0, bottom - logical(env.right_h))};
+    m_content = {left, 0, w - right, bottom};
+    m_android_overlay_captured = false;
+    // Character creation and CRT screens can precede a valid player.
+    if (m_region_crt && m_content.valid())
+    {
+        m_region_crt->place(m_content.sx, m_content.sy, 0);
+        m_region_crt->resize_to_fit(m_content.width(), m_content.height());
+        crawl_view.termsz = coord_def(m_region_crt->mx, m_region_crt->my);
+    }
+}
+
+void TilesFramework::layout_android_side(int quick_height)
+{
+    const int width = m_content.width();
+    const int height = m_content.height();
+    const int message = min(max(m_region_msg->dy, _android_dp(48)),
+                            max(m_region_msg->dy, height - ENV_SHOW_DIAMETER));
+    const int minimum = _android_dp(14) * ENV_SHOW_DIAMETER;
+    if (min(width, height - message - quick_height) < minimum)
+        quick_height = 0;
+    m_quick_row_shown = quick_height > 0;
+    const int bottom = m_content.ey - quick_height;
+    const int available = max(1, bottom - message);
+    const int cell = max(1, min(m_region_tile->dx,
+                               min(width, available) / ENV_SHOW_DIAMETER));
+    m_region_tile->dx = m_region_tile->dy = cell;
+    // Odd grid dimensions keep the player centred. Clip the partial edge
+    // cells to the exact viewport, as DungeonRegion::inside() does for taps.
+    const int iw = min(width, min(Options.view_max_width, GXM - 2) * cell);
+    const int ih = min(available, (GYM - 2) * cell);
+    const int ow = round_up_to_multiple(iw, 2 * cell) + cell;
+    const int oh = round_up_to_multiple(ih, 2 * cell) + cell;
+    m_region_tile->resize_to_fit(ow, oh);
+    m_region_tile->place(m_content.sx + (width - iw) / 2 - (ow - iw) / 2,
+                         (available - ih) / 2 - (oh - ih) / 2, 0);
+    m_region_tile->tile_iw = iw;
+    m_region_tile->tile_ih = ih;
+
+    VColour colour = Options.tile_overlay_col;
+    colour.a = 255 * Options.tile_overlay_alpha_percent / 100;
+    m_region_msg->set_overlay(true, colour);
+    m_region_msg->place(m_content.sx, available, 0);
+    m_region_msg->resize_to_fit(width, message);
+    m_region_stat->place(m_right_hud.sx, 0, 0);
+    m_region_stat->ox = min(_android_dp(4), m_right_hud.width() / 8);
+    m_region_stat->resize_to_fit(m_right_hud.width(), m_right_hud.height());
+    if (m_quick_row_shown)
+        place_quick_row(bottom, m_quick_row_spells, m_quick_row_abilities);
+    else if (m_region_quick_spl && m_region_quick_abl)
+    {
+        m_region_quick_spl->resize(0, 0);
+        m_region_quick_abl->resize(0, 0);
+    }
+
+    crawl_view.viewsz = coord_def(m_region_tile->mx, m_region_tile->my);
+    crawl_view.msgsz = coord_def(m_region_msg->mx, m_region_msg->my);
+    crawl_view.hudsz = coord_def(m_region_stat->mx, m_region_stat->my);
+    crawl_view.init_view();
+}
+#endif
+
 /**
  * Calculates and sets the layout of the main game screen, based on the
  * available screen estate (window or screensize) and options.
  */
 void TilesFramework::do_layout()
 {
+#ifdef __ANDROID__
+    update_android_geometry();
+#endif
     /**
      * XXX: don't layout unless we're in a game / arena
      * this is to prevent layout code from accessing `you` while it's invalid.
@@ -1030,7 +1125,9 @@ void TilesFramework::do_layout()
         const int pixels = (int) ceil(48 * jni_get_display_density());
         int cell = max(Options.tile_sidebar_pixels,
             display_density.apply_game_scale(pixels + Options.game_scale - 1));
-        if (m_windowsz.y > 0)
+        if (m_layout_policy->hud() == LayoutPolicy::Hud::AndroidSide)
+            cell = _android_dp(48);
+        else if (m_windowsz.y > 0)
             cell = min(cell, max(Options.tile_sidebar_pixels, m_windowsz.y / 6));
         m_region_quick_spl->dx = m_region_quick_spl->dy = cell;
         m_region_quick_abl->dx = m_region_quick_abl->dy = cell;
@@ -1038,6 +1135,13 @@ void TilesFramework::do_layout()
 #endif
     int quick_row_h = m_quick_row_spells || m_quick_row_abilities
                       ? m_region_quick_spl->dy : 0;
+#ifdef __ANDROID__
+    if (m_layout_policy->hud() == LayoutPolicy::Hud::AndroidSide)
+    {
+        layout_android_side(quick_row_h);
+        return;
+    }
+#endif
     // Give the compact horizontal HUD small symmetric padding so CJK fallback
     // glyphs stay clear of the divider and side text never clips on the edge.
     const int top_bar_pad_y = max(2, m_region_stat->dy / 4);
@@ -1175,9 +1279,11 @@ void TilesFramework::do_layout()
         m_region_tab->resize_to_fit(m_windowsz.x, tile_ih);
         m_region_tab->place(m_windowsz.x - m_region_tab->ox, 0);
 
+#ifndef __ANDROID__
         // CRT overlay (full screen for text)
         m_region_crt->place(0, 0, 0);
         m_region_crt->resize_to_fit(m_windowsz.x, m_windowsz.y);
+#endif
 
         // crawl_view geometry
         crawl_view.viewsz.x = m_region_tile->mx;
@@ -1420,11 +1526,16 @@ void TilesFramework::place_quick_row(int row_y, bool spells, bool abilities)
 {
     const int cell = m_region_quick_spl->dx;
     int pad_x = 0;
+    int width = m_windowsz.x;
 #ifdef __ANDROID__
+    width = m_content.width();
     if (cell > 0)
-        pad_x = max(0, min(max(4, cell / 8), (m_windowsz.x - cell) / 2));
+        pad_x = max(0, min(max(4, cell / 8), (width - cell) / 2));
 #endif
-    const int avail_w = max(0, m_windowsz.x - 2 * pad_x);
+    const int avail_w = max(0, width - 2 * pad_x);
+#ifdef __ANDROID__
+    pad_x += m_content.sx;
+#endif
     const int cells = cell > 0 ? avail_w / cell : 0;
     const int spell_count = spells ? min(23, (int)you.spell_no) : 0;
     const int ability_count = abilities ? (int)your_talents(true).size() : 0;
@@ -1518,8 +1629,8 @@ void TilesFramework::render_quick_row()
         const int row_y = m_region_quick_spl->sy;
         glmanager->reset_transform();
         ShapeBuffer bg;
-        bg.add(0, row_y, m_windowsz.x, m_windowsz.y, VColour(16, 18, 24, 240));
-        bg.add(0, row_y, m_windowsz.x, min(m_windowsz.y, row_y + 1),
+        bg.add(m_content.sx, row_y, m_content.ex, m_content.ey, VColour(16, 18, 24, 240));
+        bg.add(m_content.sx, row_y, m_content.ex, min(m_content.ey, row_y + 1),
                VColour(74, 62, 42, 255));
         bg.draw();
     }
@@ -1787,7 +1898,34 @@ void TilesFramework::place_android_hud_overlays(bool refresh_monsters)
         m_android_minimap_collapsed, collapsed_chip_w,
         collapsed_chip_h, collapsed_chip_fits, pill_box);
 
-    if (m_android_hud_layout.active && !m_android_minimap_collapsed
+    if (m_left_hud.width() > 0)
+    {
+        auto &out = m_android_hud_layout;
+        out = AndroidHudOverlayLayout();
+        const int w = m_left_hud.width(), h = m_left_hud.height();
+        out.active = w >= touch && h >= touch;
+        out.minimap_collapsed = m_android_minimap_collapsed || h < _android_dp(108);
+        if (out.active)
+        {
+            const bool monsters = m_windowsz.x >= _android_dp(900)
+                && h >= _android_dp(108) + touch + 4 * pad;
+            const int map_w = out.minimap_collapsed ? touch : w - 2 * pad;
+            const int map_h = out.minimap_collapsed ? touch
+                : min(w, h - 2 * pad - (monsters ? touch + 2 * pad : 0));
+            const int x = (w - map_w) / 2, y = min(pad, h - map_h);
+            out.minimap_box = {x, y, x + map_w, y + map_h};
+            if (monsters)
+            {
+                out.mon_cell = touch;
+                out.mon_max_cells = (w - 2 * pad) / touch;
+                out.mon_sx = pad;
+                out.mon_sy = out.minimap_box.ey + 2 * pad;
+                out.mon_pad = pad;
+            }
+        }
+    }
+
+    if (m_android_hud_layout.active && !m_android_hud_layout.minimap_collapsed
         && m_android_hud_layout.minimap_box.valid() && m_region_android_map)
     {
         const AndroidOverlayRect &box = m_android_hud_layout.minimap_box;
@@ -1863,7 +2001,8 @@ bool TilesFramework::android_interact_pill_bounds(
     const int text_pad = max(2, static_cast<int>(m_msg_font->char_height()) / 4);
     const int tab_ox = m_region_tab ? m_region_tab->ox : 0;
     const int dgn_top = 0;
-    const int dgn_w = m_windowsz.x - tab_ox;
+    const int origin = m_content.sx;
+    const int dgn_w = origin ? m_content.width() : m_windowsz.x - tab_ox;
     const int dgn_h = m_region_msg->sy - dgn_top;
     if (dgn_w < 3 * touch || dgn_h < 3 * touch)
         return false;
@@ -1872,7 +2011,7 @@ bool TilesFramework::android_interact_pill_bounds(
     coord_def hist_start, hist_end;
     formatted_string hist_label;
     if (m_region_msg->history_button_bounds(hist_start, hist_end, hist_label))
-        max_w = min(max_w, hist_start.x - 2 * pad);
+        max_w = min(max_w, hist_start.x - origin - 2 * pad);
     const int max_h = max(0, dgn_h - pad);
     if (max_w < touch || max_w <= 2 * text_pad
         || max_h < touch
@@ -1896,8 +2035,8 @@ bool TilesFramework::android_interact_pill_bounds(
 
     const int width = min(max_w, max(touch, label_w));
     const int height = min(max_h, max(touch, label_h));
-    start = coord_def(pad, m_region_msg->sy - height);
-    end = coord_def(pad + width, m_region_msg->sy);
+    start = coord_def(origin + pad, m_region_msg->sy - height);
+    end = coord_def(origin + pad + width, m_region_msg->sy);
     return true;
 }
 
@@ -1915,7 +2054,7 @@ void TilesFramework::render_android_hud_overlays()
         _draw_android_card(box.sx, box.sy, box.ex, box.ey,
                            VColour(10, 12, 18, 195),
                            VColour(125, 98, 60, 185));
-        if (!m_android_minimap_collapsed)
+        if (!m_android_hud_layout.minimap_collapsed)
         {
             if (m_region_android_map)
                 m_region_android_map->render();
@@ -2074,6 +2213,14 @@ int TilesFramework::handle_android_hud_overlay_mouse(wm_mouse_event &event)
         if (event.event == wm_mouse_event::PRESS)
         {
             m_android_overlay_captured = true;
+            if (m_left_hud.valid() && event.button == wm_mouse_event::LEFT)
+                return encode_command_as_key(CMD_DISPLAY_MAP);
+            if (m_left_hud.valid() && event.button == wm_mouse_event::RIGHT)
+            {
+                m_android_minimap_collapsed = !m_android_minimap_collapsed;
+                set_need_redraw();
+                return CK_NO_KEY;
+            }
             if (!m_android_minimap_collapsed)
             {
                 if (event.button == wm_mouse_event::LEFT)
@@ -2127,8 +2274,17 @@ void TilesFramework::zoom_dungeon(bool in)
     // max zoom relative to to tile size that keeps LOS in view
     fixedp<> max_zoom = fixedp<>(m_windowsz.y) / Options.tile_cell_pixels
                                       / ENV_SHOW_DIAMETER;
+#ifdef __ANDROID__
+    if (m_layout_policy->hud() == LayoutPolicy::Hud::AndroidSide)
+        max_zoom = fixedp<>(min(m_content.width(), m_region_msg->sy))
+                   / Options.tile_cell_pixels / ENV_SHOW_DIAMETER;
+#endif
     current_scale = min(ceil(max_zoom*10)/10, max(0.2,
                     current_scale + (in ? ZOOM_INC : -ZOOM_INC)));
+#ifdef __ANDROID__
+    if (m_layout_policy->hud() == LayoutPolicy::Hud::AndroidSide)
+        current_scale = min(current_scale, max_zoom);
+#endif
     do_layout(); // recalculate the viewport setup
     redraw_screen(false);
     if (current_scale != orig)
@@ -2522,7 +2678,13 @@ void TilesFramework::redraw()
     glmanager->reset_view_for_redraw();
 
     for (Region *region : m_layers[m_active_layer].m_regions)
+    {
+#ifdef __ANDROID__
+        if (m_map_mode_enabled && m_content.sx && region == m_region_stat)
+            continue;
+#endif
         region->render();
+    }
 
     render_quick_row();
 #ifdef __ANDROID__
@@ -2556,7 +2718,13 @@ void TilesFramework::maybe_redraw_screen()
 void TilesFramework::render_current_regions()
 {
     for (Region *region : m_layers[m_active_layer].m_regions)
+    {
+#ifdef __ANDROID__
+        if (m_map_mode_enabled && m_content.sx && region == m_region_stat)
+            continue;
+#endif
         region->render();
+    }
 }
 
 void TilesFramework::update_minimap(const coord_def& gc)

@@ -28,6 +28,18 @@ int mkstemp(char *dummy);
 #endif
 
 #ifdef __ANDROID__
+// Physical Surface pixels. Values match SDLActivity's control modes.
+struct AndroidLayoutEnv
+{
+    enum Mode { NONE, BOTTOM_DOCK, SIDE_WINGS, OVERLAY_FULL_KB };
+    bool window_landscape;
+    int control_mode;
+    int left_w, left_h, right_w, right_h, overlay_bottom_px;
+    int context_direct_slots;
+};
+const AndroidLayoutEnv& android_layout_env();
+bool android_take_layout_change();
+string jni_action_label(int screen, int slot, int key);
 int jni_ref_display_size();
 bool jni_keyboard_control(int toggle);
 namespace ui { struct InputDescriptor; }

@@ -225,13 +225,12 @@ void StatRegion::render()
     if (tiles.is_using_small_layout())
     {
         _clear_buffers();
-        // black-out part of screen that stats are written on to
-        //  - double up area to cover behind where tabs are drawn
+        // Android has no legacy tab area beyond the stat rectangle.
 #ifdef __ANDROID__
-        m_shape_buf.add(sx, sy, ex + (ex - sx), ey, VColour(14, 16, 22, 245));
+        m_shape_buf.add(sx, sy, ex, ey, VColour(14, 16, 22, 245));
         if (ey > sy)
         {
-            m_shape_buf.add(sx, sy, ex + (ex - sx), sy + 1,
+            m_shape_buf.add(sx, sy, ex, sy + 1,
                             VColour(125, 98, 60, 220));
         }
 #else

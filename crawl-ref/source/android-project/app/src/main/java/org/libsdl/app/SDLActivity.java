@@ -270,11 +270,16 @@ public class SDLActivity extends AppCompatActivity {
         // explicit access to inset values for Surface sizing and future portrait layout.
         if (Build.VERSION.SDK_INT >= 21) {
             mLayout.setOnApplyWindowInsetsListener((v, insets) -> {
+                int bottomInset = insets.getSystemWindowInsetBottom();
+                if (Build.VERSION.SDK_INT >= 30)
+                    bottomInset = insets.getInsets(WindowInsets.Type.systemBars()).bottom;
                 int leftInset = insets.getSystemWindowInsetLeft();
                 int topInset = insets.getSystemWindowInsetTop();
                 int rightInset = insets.getSystemWindowInsetRight();
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
                         && insets.getDisplayCutout() != null) {
+                    bottomInset = Math.max(bottomInset,
+                            insets.getDisplayCutout().getSafeInsetBottom());
                     leftInset = Math.max(leftInset,
                             insets.getDisplayCutout().getSafeInsetLeft());
                     topInset = Math.max(topInset,
@@ -286,11 +291,12 @@ public class SDLActivity extends AppCompatActivity {
                 // cutout remains. Only drop the top inset on screens without
                 // a cutout safe area.
                 if (fullScreen && (Build.VERSION.SDK_INT < Build.VERSION_CODES.P
-                        || insets.getDisplayCutout() == null)) {
+                        || insets.getDisplayCutout() == null
+                        || insets.getDisplayCutout().getSafeInsetTop() == 0)) {
                     topInset = 0;
                 }
                 mSystemTopInset = topInset;
-                mSystemBottomInset = insets.getSystemWindowInsetBottom();
+                mSystemBottomInset = bottomInset;
                 if (Build.VERSION.SDK_INT >= 30) {
                     mImeBottomInset = insets.getInsets(WindowInsets.Type.ime()).bottom;
                     if (mTemporaryIme) {
@@ -302,13 +308,8 @@ public class SDLActivity extends AppCompatActivity {
                 } else {
                     mImeBottomInset = 0;
                 }
+                v.setPadding(leftInset, topInset, rightInset, bottomInset);
                 updateSurfaceSize();
-                v.setPadding(
-                    leftInset,
-                    topInset,
-                    rightInset,
-                    insets.getSystemWindowInsetBottom()
-                );
                 return insets.consumeSystemWindowInsets();
             });
         }
@@ -318,16 +319,10 @@ public class SDLActivity extends AppCompatActivity {
         mKeyboard.setVisibility(View.INVISIBLE);
         mKeyboard.initKeyboard(keyboardOption, keyboardSize);
         mKeyboard.setSystemKeyboardAction(SDLActivity::showTemporarySystemKeyboard);
-        // Reserve the initial measured height. Context and manual layout
-        // switches share the same configuration-dependent height.
-        mKeyboard.addOnLayoutChangeListener((view, left, top, right, bottom,
-                oldLeft, oldTop, oldRight, oldBottom) -> {
-            if (bottom - top != oldBottom - oldTop) {
-                view.post(() -> {
-                    if (mSingleton == this && keyboardsLayout != null && mSurface != null) {
-                        updateSurfaceSize();
-                    }
-                });
+        mKeyboard.setGeometryListener(() -> {
+            if (mSingleton == this) {
+                mSurface.cancelTouch();
+                updateSurfaceSize();
             }
         });
         mKeyboardExtra = new DCSSKeyboardExtra(this);
@@ -383,8 +378,12 @@ public class SDLActivity extends AppCompatActivity {
                         finishTemporaryIme();
                     }
                 }
-                updateSurfaceSize();
             }
+            if (right - left != oldRight - oldLeft || bottom - top != oldBottom - oldTop) {
+                mKeyboard.cancelTouches();
+                mSurface.cancelTouch();
+            }
+            updateSurfaceSize();
         });
         setContentView(mLayout);
         // The native deduplication cache survives an Activity recreation.
@@ -405,6 +404,8 @@ public class SDLActivity extends AppCompatActivity {
     // Events
     @Override
     protected void onPause() {
+        if (mKeyboard != null) mKeyboard.cancelTouches();
+        if (mSurface != null) mSurface.cancelTouch();
         Log.v(TAG, "onPause()");
 
         // CRAWL HACK: the pause save is requested from handleNativeState(),
@@ -749,32 +750,8 @@ public class SDLActivity extends AppCompatActivity {
                     } else {
                         mKeyboard.setVisibility(View.GONE);
                     }
-                    if (mScreenKeyboardShown && extraKeyboardOption > 0) {
-                        mKeyboardExtra.setVisibility(mTemporaryIme ? View.INVISIBLE : View.VISIBLE);
-                    } else {
-                        mKeyboardExtra.setVisibility(View.GONE);
-                    }
-                    // CRAWL HACK (Issue 57 phase 1+2): reserve Surface space above
-                    // the on-screen keyboard. Phase 1 made both option 1 and option 2
-                    // shrink the Surface (previously only option 1 did). Phase 2
-                    // unifies all resize paths through updateSurfaceSize() which:
-                    //   - On API 30+: reads IME inset height from WindowInsets for
-                    //     exact keyboard height (no manual measurement needed)
-                    //   - On pre-API 30: falls back to keyboardsLayout manual measurement
-                    // The post() runnable ensures a freshly-shown keyboard's measured
-                    // height is available before we calculate the reserved area.
-                    if (keyboardOption == 1 || keyboardOption == 2 || keyboardOption == 4) {
-                        if (mScreenKeyboardShown) {
-                            keyboardsLayout.post(new Runnable() {
-                                @Override
-                                public void run() {
-                                    updateSurfaceSize();
-                                }
-                            });
-                        } else {
-                            updateSurfaceSize();
-                        }
-                    }
+                    if (!mScreenKeyboardShown || mTemporaryIme) mKeyboard.cancelTouches();
+                    updateSurfaceSize();
                 }
                 break;
             }
@@ -1449,44 +1426,56 @@ public class SDLActivity extends AppCompatActivity {
         mClipboardHandler.clipboardSetText(string);
     }
 
-    // Phase 2: update SDL Surface size based on effective content rectangle.
-    // Accounts for system bars (nav bar, status bar, cutouts) and the on-screen
-    // keyboard (IME). On API 30+ the IME height comes directly from WindowInsets;
-    // on pre-API 30 we fall back to manual measurement of the keyboard layout.
-    protected static void updateSurfaceSize() {
-        boolean keyboardActive = mScreenKeyboardShown
-            && (keyboardOption == 1 || keyboardOption == 2 || keyboardOption == 4);
+    private static final int NONE = 0, BOTTOM_DOCK = 1, SIDE_WINGS = 2, OVERLAY_FULL_KB = 3;
+    private static native void nativeSetAndroidLayoutEnv(boolean landscape, int mode,
+            int leftWidth, int leftHeight, int rightWidth, int rightHeight,
+            int overlayBottomPx, int directSlots);
 
-        if (keyboardActive) {
-            int surfaceHeight;
-            // API 30+ IME path: WindowInsets.Type.ime() reports exact keyboard height
-            if (Build.VERSION.SDK_INT >= 30 && mImeBottomInset > 0) {
-                int totalHeight = Resources.getSystem().getDisplayMetrics().heightPixels;
-                surfaceHeight = totalHeight - mSystemTopInset
-                              - Math.max(mSystemBottomInset, mImeBottomInset);
-            } else {
-                // Pre-API 30 or IME insets unavailable: manual keyboard measurement.
-                // keyboardsLayout is already measured inside the nav-bar-padded parent,
-                // so this formula correctly accounts for the navigation bar.
-                // Keep the previous size until the opening IME has appeared;
-                // then adjustResize already supplies the pre-30 usable height.
-                if (mTemporaryIme && !mTemporaryImeSeen) return;
-                surfaceHeight = keyboardsLayout.getHeight()
-                        - (mTemporaryIme ? 0 : mKeyboard.getHeight());
-            }
-            surfaceHeight = Math.max(surfaceHeight, 100);
-            ViewGroup.LayoutParams lParams = mSurface.getLayoutParams();
-            if (lParams.height != surfaceHeight) {
-                lParams.height = surfaceHeight;
-                mSurface.setLayoutParams(lParams);
-            }
-        } else {
-            ViewGroup.LayoutParams lParams = mSurface.getLayoutParams();
-            if (lParams.height != ViewGroup.LayoutParams.MATCH_PARENT) {
-                lParams.height = ViewGroup.LayoutParams.MATCH_PARENT;
-                mSurface.setLayoutParams(lParams);
-            }
+    public static String jniActionLabel(int screen, int slot, int key) {
+        int id = DCSSKeyboard.contextLabelResource(screen, slot, key);
+        return id == 0 || mSingleton == null ? "" : mSingleton.getString(id);
+    }
+
+    protected static void updateSurfaceSize() {
+        if (mLayout == null || mSurface == null || keyboardsLayout == null
+                || mLayout.getWidth() <= 0 || mLayout.getHeight() <= 0) return;
+        int width = mLayout.getWidth() - mLayout.getPaddingLeft() - mLayout.getPaddingRight();
+        int height = mLayout.getHeight() - mSystemTopInset - mSystemBottomInset;
+        if (width <= 0 || height <= 0) return;
+        boolean landscape = mLayout.getWidth() > mLayout.getHeight();
+        boolean custom = mScreenKeyboardShown
+                && (keyboardOption == 1 || keyboardOption == 2 || keyboardOption == 4);
+        boolean extra = mScreenKeyboardShown && !landscape && extraKeyboardOption > 0;
+        mKeyboardExtra.setVisibility(!extra ? View.GONE : mTemporaryIme ? View.INVISIBLE : View.VISIBLE);
+        keyboardsLayout.setGravity(Gravity.BOTTOM);
+        int keyboardHeight = 0;
+        if (custom) {
+            mKeyboard.setWindowGeometry(landscape, mLayout.getPaddingLeft(), mLayout.getPaddingRight());
+            mKeyboard.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+            keyboardHeight = mKeyboard.getMeasuredHeight();
         }
+        int ime = Math.max(0, mImeBottomInset - mSystemBottomInset);
+        boolean wings = custom && !mTemporaryIme && mKeyboard.usingWings();
+        int overlay = landscape && custom && !wings && !mTemporaryIme ? keyboardHeight : 0;
+        if (landscape && (mTemporaryIme || keyboardOption == 3)) overlay = ime;
+        int mode = wings ? SIDE_WINGS : overlay > 0 ? OVERLAY_FULL_KB
+                : custom && !landscape ? BOTTOM_DOCK : NONE;
+        int surfaceHeight = ViewGroup.LayoutParams.MATCH_PARENT;
+        if (!landscape && custom) {
+            if (mTemporaryIme && !mTemporaryImeSeen && ime == 0) return;
+            int reserve = ime > 0 ? ime : mTemporaryIme ? 0 : keyboardHeight;
+            surfaceHeight = Math.max(100, height - reserve);
+        }
+        ViewGroup.LayoutParams params = mSurface.getLayoutParams();
+        if (params.height != surfaceHeight) {
+            params.height = surfaceHeight;
+            mSurface.setLayoutParams(params);
+        }
+        nativeSetAndroidLayoutEnv(landscape, mode,
+                wings ? mKeyboard.leftOccupation() : 0, wings ? keyboardHeight : 0,
+                wings ? mKeyboard.rightOccupation() : 0, wings ? keyboardHeight : 0,
+                overlay, wings ? mKeyboard.directSlots() : 6);
     }
 
 }
@@ -1543,7 +1532,7 @@ class SDLSurface extends SurfaceView implements SurfaceHolder.Callback,
         }
     };
 
-    private void cancelTouch() {
+    void cancelTouch() {
         removeCallbacks(longPressFeedback);
         touchStart = 0L;
         touchMoved = false;
@@ -1682,40 +1671,10 @@ class SDLSurface extends SurfaceView implements SurfaceHolder.Callback,
         SDLActivity.onNativeResize(width, height, sdlFormat, mDisplay.getRefreshRate());
         Log.v("SDL", "Window size: " + width + "x" + height);
 
-        boolean skip = false;
-        int requestedOrientation = SDLActivity.mSingleton.getRequestedOrientation();
-
-        if (requestedOrientation == ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED)
-        {
-            // Accept any
-        }
-        else if (requestedOrientation == ActivityInfo.SCREEN_ORIENTATION_PORTRAIT || requestedOrientation == ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT)
-        {
-            if (mWidth > mHeight) {
-               skip = true;
-            }
-        } else if (requestedOrientation == ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE || requestedOrientation == ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE) {
-            if (mWidth < mHeight) {
-               skip = true;
-            }
-        }
-
-        // Special Patch for Square Resolution: Black Berry Passport
-        if (skip) {
-           double min = Math.min(mWidth, mHeight);
-           double max = Math.max(mWidth, mHeight);
-
-           if (max / min < 1.20) {
-              Log.v("SDL", "Don't skip on such aspect-ratio. Could be a square resolution.");
-              skip = false;
-           }
-        }
-
-        if (skip) {
-           Log.v("SDL", "Skip .. Surface is not ready.");
-           SDLActivity.mIsSurfaceReady = false;
-           return;
-        }
+        // The Surface may be shorter than its portrait parent. Multi-window
+        // can also override a requested lock. Accept every valid Surface and
+        // let the outer layout decide which controls fit.
+        SDLActivity.updateSurfaceSize();
 
         /* Surface is ready */
         SDLActivity.mIsSurfaceReady = true;
@@ -1725,9 +1684,8 @@ class SDLSurface extends SurfaceView implements SurfaceHolder.Callback,
 
         SDLActivity.handleNativeState();
 
-        // CRAWL HACK: Update SDL Surface heigh
+        // Refresh custom keyboard visibility after Surface recreation.
         SDLActivity.mSingleton.sendCommand(SDLActivity.COMMAND_UPDATE_KEYBOARD_VISIBILITY, null);
-        SDLActivity.updateScreen();
     }
 
     // Key events

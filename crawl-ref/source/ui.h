@@ -1355,6 +1355,8 @@ private:
     InputActionScope* previous;
 };
 InputDescriptor input_descriptor();
+InputDescriptor project_input_actions(InputDescriptor page,
+                                       vector<InputAction>* overflow = nullptr);
 // Overflow actions of the innermost scope owning the top layout, else null.
 const vector<InputAction>* input_more_actions();
 // Fills slots from `first` with `candidates` in order. When they do not all

@@ -357,6 +357,7 @@ void MessageRegion::render()
 struct Layer { vector<Region *> m_regions; };
 struct TilesFramework {
     int m_active_layer = 0;
+    struct { int sx = 0; bool contains(int, int) const { return true; } } m_content;
     vector<Layer> m_layers = vector<Layer>(1);
     int handle_quick_row_mouse(wm_mouse_event &) { return 0; }
     int handle_android_hud_overlay_mouse(wm_mouse_event &) { return 0; }
@@ -377,7 +378,7 @@ def top_bar_layout_fixture() -> str:
 #include <cstdint>
 #define ASSERT(x) assert(x)
 static const int ENV_SHOW_DIAMETER = 17;
-static const int GXM = 80;
+static const int GXM = 80, GYM = 70;
 static const int map_stat_margin = 4;
 static const int min_stat_height = 13;
 static const int min_cjk_sidebar_cols = 14;
@@ -420,7 +421,7 @@ struct {
 } Options;
 
 struct {
-    coord_def viewsz, msgsz, hudsz;
+    coord_def viewsz, msgsz, hudsz, termsz;
     int init_calls = 0;
     void init_view() { ++init_calls; }
 } crawl_view;
@@ -434,7 +435,20 @@ struct LayoutFont {
     int max_width(int n) const { return cw * n; }
 };
 
+struct AndroidOverlayRect
+''' + body("tilesdl.h", "struct AndroidOverlayRect") + r''';
+struct AndroidLayoutEnv
+''' + body("syscalls.h", "struct AndroidLayoutEnv") + r''';
+AndroidLayoutEnv layout_env = {};
+const AndroidLayoutEnv& android_layout_env() { return layout_env; }
+static int _android_dp(int dp)
+''' + body("tilesdl.cc", "static int _android_dp(int dp)\n") + r'''
+
 struct LayoutPolicy {
+    enum class Hud { AndroidStacked, AndroidSide };
+    Hud hud() const {
+        return layout_env.window_landscape ? Hud::AndroidSide : Hud::AndroidStacked;
+    }
     bool top_hud = true;
     bool legacy_tabs = false;
     void update(int, int, int, int, int) {}
@@ -528,6 +542,12 @@ struct TilesFramework {
         m_region_quick_abl->resize(abilities ? 1 : 0, abilities ? 1 : 0);
     }
 
+    AndroidOverlayRect m_left_hud, m_content, m_right_hud;
+    bool m_android_overlay_captured = false;
+    void update_android_geometry()
+''' + body("tilesdl.cc", "void TilesFramework::update_android_geometry()") + r'''
+    void layout_android_side(int quick_height)
+''' + body("tilesdl.cc", "void TilesFramework::layout_android_side(") + r'''
     void do_layout()
 ''' + body("tilesdl.cc", "void TilesFramework::do_layout()") + r'''
 };
@@ -1028,6 +1048,44 @@ int main() {
             assert(msg.sy >= touch);
     }
 
+    // Surface-local physical pixels to game coordinates, including
+    // asymmetric safe areas and same-Surface switches to a floating IME.
+    you.species = 1;
+    for (int scale : {1, 2, 3}) {
+        display_dpi = 3;
+        Options.game_scale = display_density.game_scale = scale;
+        Options.tile_viewport_scale = 2;
+        layout_env = {true, AndroidLayoutEnv::SIDE_WINGS, 456, 576, 540, 588, 0, 6};
+        for (int dp : {360, 320}) {
+            tiles.m_windowsz = {2400 / scale, dp * 3 / scale};
+            tiles.do_layout();
+            const auto &content = tiles.m_content;
+            assert(content.sx == 456 / scale && content.ex == 1860 / scale);
+            assert(tiles.m_left_hud.ey == (dp * 3 - 576) / scale);
+            assert(stat.sx == content.ex && stat.ex == tiles.m_windowsz.x);
+            assert(stat.ey == (dp * 3 - 588) / scale);
+            assert(msg.sx == content.sx && msg.ex == content.ex);
+            assert(crt.sx == content.sx && crt.ex == content.ex);
+            assert(crawl_view.termsz.x == crt.mx && crawl_view.termsz.y == crt.my);
+            assert(tile.tile_iw >= 17 * tile.dx && tile.tile_ih >= 17 * tile.dy);
+            assert(tile.tile_ih <= msg.sy);
+            assert(tiles.m_quick_row_shown == (dp == 360));
+            if (tiles.m_quick_row_shown) {
+                assert(tile.dx * scale >= 42);
+                assert(qspl.dy * scale == 144 && msg.ey == tiles.quick_row_y);
+                assert(tiles.quick_row_y + qspl.dy == content.ey);
+            }
+        }
+        tiles.m_windowsz = {1500 / scale, 1080 / scale};
+        tiles.do_layout();
+        assert(!tiles.m_quick_row_shown && tile.dx * 17 <= tiles.m_content.width());
+        layout_env = {true, AndroidLayoutEnv::OVERLAY_FULL_KB, 0, 0, 0, 0, 720, 6};
+        you.species = 0;
+        tiles.do_layout();
+        assert(crt.ey == 360 / scale && crt.ey == tiles.m_content.ey);
+        you.species = 1;
+    }
+
     // Direct boundary, single-row floor, 3:2 transition, and overflow checks.
     assert(top_bar_message_height_limit(540, 360, 100, 196, 28) == 120); // exact 3:2 -> relaxed (360/3)
     assert(top_bar_message_height_limit(540, 359, 100, 196, 28) == 44);  // >3:2 -> compact (359/8)
@@ -1375,6 +1433,26 @@ int main() {
     check_scale(2, 1, 15, 31);
 }
 ''')
+
+    def test_side_hud_and_modal_bounds(self) -> None:
+        side = body("output.cc", "static void _render_landscape_side_hud()")
+        for field in ("you.hp_max", "you.max_magic_points", "ATTR_DOOM",
+                      "you.evasion_scaled(1)", "_level_description_string_hud()",
+                      "_print_status_lights(rows)", "chop_string(text, columns, false)"):
+            self.assertIn(field, side)
+        self.assertIn("LayoutPolicy::Hud::AndroidSide", body("output.cc", "void print_stats()"))
+        self.assertIn("_text_mouse_pos(event.px, event.py",
+                      body("tilereg-stat.cc", "int StatRegion::handle_mouse("))
+        self.assertIn("m_shape_buf.add(sx, sy, ex, ey,",
+                      body("tilereg-stat.cc", "void StatRegion::render()"))
+        root = body("ui.cc", "void UIRoot::layout()")
+        self.assertIn("tiles.android_content()", root)
+        self.assertIn("m_root.allocate_region(m_region)", root)
+        self.assertIn("scissor_stack.push(m_region)", body("ui.cc", "void UIRoot::render()"))
+        self.assertIn("m_region.contains_point", body("ui.cc", "bool UIRoot::on_event("))
+        self.assertIn("tiles.android_content().contains", body("viewmap.cc", "class UIMapView"))
+        self.assertIn("min(m_content.width(), m_region_msg->sy)",
+                      body("tilesdl.cc", "void TilesFramework::zoom_dungeon("))
 
     def test_android_top_bar_uses_deterministic_ev_and_defences(self) -> None:
         # player::evasion() calls div_rand_round(), which causes fractional EV

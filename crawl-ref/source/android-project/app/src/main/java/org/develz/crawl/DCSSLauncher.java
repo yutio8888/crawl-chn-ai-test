@@ -111,6 +111,14 @@ public class DCSSLauncher extends AppCompatActivity implements AdapterView.OnIte
         }
         keyboardSizePx = keyboardSizeDp * density;
 
+        Spinner orientation = findViewById(R.id.orientationSpinner);
+        ArrayAdapter<CharSequence> orientations = ArrayAdapter.createFromResource(
+                this, R.array.orientation_options, R.layout.settings_spinner_item);
+        orientations.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        orientation.setAdapter(orientations);
+        orientation.setSelection(preferences.getInt("screen_orientation", 0));
+        orientation.setOnItemSelectedListener(this);
+
         // Keyboard spinner
         Spinner keyboardSpinner = findViewById(R.id.keyboardSpinner);
         ArrayAdapter<CharSequence> arrayAdapter = ArrayAdapter.createFromResource(
@@ -288,6 +296,7 @@ public class DCSSLauncher extends AppCompatActivity implements AdapterView.OnIte
         Log.i("AndroidStartup", "start_game_click elapsed_realtime_ms=" + clickTime);
         Intent intent = new Intent(getBaseContext(), DungeonCrawlStoneSoup.class);
         intent.putExtra("startup_click_ms", clickTime);
+        intent.putExtra("screen_orientation", preferences.getInt("screen_orientation", 0));
         intent.putExtra("keyboard", keyboardOption);
         intent.putExtra("extra_keyboard", extraKeyboardOption);
         intent.putExtra("keyboard_size", Math.round(keyboardSizePx));
@@ -330,7 +339,9 @@ public class DCSSLauncher extends AppCompatActivity implements AdapterView.OnIte
     // Keyboard changed
     @Override
     public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-        if (parent.getId() == R.id.keyboardSpinner) {
+        if (parent.getId() == R.id.orientationSpinner) {
+            preferences.edit().putInt("screen_orientation", position).apply();
+        } else if (parent.getId() == R.id.keyboardSpinner) {
             keyboardOption = position;
             preferences.edit().putInt("keyboard", position).apply();
             if (ksizeEditText != null) {
