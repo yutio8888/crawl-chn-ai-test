@@ -41,6 +41,23 @@ public class DCSSKeyboardAutofightRepeatTest {
     }
 
     @Test
+    public void rotationCancelsQueuedFireAndFight() {
+        FakeScheduler scheduler = new FakeScheduler();
+        DCSSKeyboard.RepeatController<String> repeat = new DCSSKeyboard.RepeatController<>(scheduler);
+        List<String> fired = new ArrayList<>();
+        for (String key : Arrays.asList("fire", "fight")) {
+            repeat.start(key, fired::add);
+            Runnable queued = scheduler.pending;
+            repeat.cancel();
+            queued.run();
+            assertNull(repeat.owner());
+            assertFalse(repeat.isScheduled());
+            assertNull(scheduler.pending);
+        }
+        assertEquals(Arrays.asList("fire", "fight"), fired);
+    }
+
+    @Test
     public void heldKeyKeepsRepeatingUpToTheCap() {
         for (int sent = 0; sent < DCSSKeyboard.AUTOFIGHT_MAX_REPEATS; ++sent) {
             assertEquals(DCSSKeyboard.AUTOFIGHT_REPEAT_INTERVAL_MS,

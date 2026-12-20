@@ -194,6 +194,10 @@ class AndroidPolishedThemeTests(unittest.TestCase):
         self.assertIn("button.setPadding(padLeft, padTop, padRight, padBottom);", apply_fn)
         self.assertIn("static int semanticGroupForContextKey(int screen, int slot, int key)", java)
         self.assertIn("Math.max(mobileHeight, fullHeight + toolbarHeight);", java)
+        self.assertIn("systemKeyboard.getVisibility() == View.GONE ? 0", java)
+        self.assertIn("wingRowHeight(requestedKeyHeight, height, availableHeight)", java)
+        toolbar = quickbar.block_after(java, "private void updateTextToolbar()")
+        self.assertIn("configuredWidth = -1;", toolbar[toolbar.index("int visibility"):])
         self.assertIn("static final int MINIMUM_TOUCH_TARGET_DP = 48;", java)
         self.assertRegex(
             java,
@@ -499,7 +503,18 @@ int main() {
 #include <vector>
 using namespace std;
 
-struct coord_def { int x, y; };
+struct coord_def { int x, y; coord_def(int a, int b) : x(a), y(b) {} };
+const coord_def NO_CURSOR(-1, -1);
+enum { CURSOR_MOUSE, MOUSE_MODE_COMMAND, CK_MOUSE_CMD };
+namespace mouse_control { int current_mode() { return MOUSE_MODE_COMMAND; } }
+struct wm_mouse_event { enum { PRESS, LEFT, RIGHT }; int event, button, px, py, mod; };
+bool in_bounds(coord_def) { return true; }
+struct { void place_cursor(int, coord_def) {} } tiles;
+int descriptions = 0;
+void full_describe_square(coord_def) { ++descriptions; }
+void redraw_screen() {}
+void update_screen() {}
+int tile_click_cell(coord_def, int) { return 42; }
 struct monster_info {
     int id;
     coord_def pos;
@@ -536,6 +551,13 @@ struct MonsterRegion : GridRegion {
     bool m_visible_only = false;
     size_t num_monsters() const { return m_mon_info.size(); }
     void set_visible_only(bool v) { m_visible_only = v; }
+    int m_last_clicked_item = -1;
+    bool mouse_pos(int, int, int &x, int &y) { x = y = 0; return true; }
+    void place_cursor(coord_def) {}
+    int cursor_index() { return 0; }
+    const monster_info *get_monster(unsigned i) { return &m_mon_info.at(i); }
+    int handle_mouse(wm_mouse_event &event)
+''' + body("tilereg-mon.cc", "int MonsterRegion::handle_mouse(") + r'''
     void clear()
 ''' + mon_clear + r'''
     void update()
@@ -556,6 +578,8 @@ int main() {
     assert(strip.num_monsters() == 2);
     assert(strip.m_mon_info[0].id == 1 && strip.m_mon_info[1].id == 4);
     assert(strip.m_items.size() == 2);
+    wm_mouse_event tap{wm_mouse_event::PRESS, wm_mouse_event::LEFT, 1, 1, 0};
+    assert(strip.handle_mouse(tap) == CK_MOUSE_CMD && descriptions == 1);
 
     // clear() must clear both m_mon_info and m_items
     strip.clear();
@@ -567,6 +591,9 @@ int main() {
     sidebar.update();
     assert(sidebar.num_monsters() == 4);
     assert(sidebar.m_items.size() == 4);
+    assert(sidebar.handle_mouse(tap) == 42 && descriptions == 1);
+    tap.button = wm_mouse_event::RIGHT;
+    assert(sidebar.handle_mouse(tap) == CK_MOUSE_CMD && descriptions == 2);
 }
 ''')
 
@@ -818,6 +845,7 @@ struct VColour {
 struct formatted_string : string {
     formatted_string() = default;
     formatted_string(const string &s, int = WHITE) : string(s) {}
+    string tostring() const { return *this; }
 };
 struct FontWrapper {
     int ch = 16, cw = 8;
@@ -842,6 +870,8 @@ static void _draw_android_card(int x1, int y1, int x2, int y2, const VColour &, 
     ++drawn_cards;
 }
 
+struct { bool window_landscape = false; } geometry;
+const auto android_layout_env() -> decltype(geometry) { return geometry; }
 float dpi_val = 2.0f;
 float jni_get_display_density() { return dpi_val; }
 struct { int game_scale = 2; } Options;
@@ -992,7 +1022,9 @@ struct TilesFramework {
     MapRegion *m_region_map = nullptr;
     MapRegion *m_region_android_map = nullptr;
     MonsterRegion *m_region_android_mon = nullptr;
+    AndroidOverlayRect m_left_hud, m_content;
     bool m_android_minimap_collapsed = false;
+    bool m_android_minimap_user_toggled = false;
     bool m_android_overlay_captured = false;
     AndroidHudOverlayLayout m_android_hud_layout;
     int redraws = 0;
@@ -1322,6 +1354,47 @@ int main() {
     tf.place_android_hud_overlays();
     assert(!tf.m_android_hud_layout.active);
     assert(!tf.android_interact_pill_bounds(ps, pe, pl, act));
+
+    geometry.window_landscape = true;
+    tf.m_windowsz = coord_def(_android_dp(800), _android_dp(360));
+    tf.m_left_hud = {0, 0, _android_dp(152), _android_dp(100)};
+    tf.m_content = {tf.m_left_hud.ex, 0, _android_dp(610), tf.m_windowsz.y};
+    tf.place_android_hud_overlays();
+    const auto &layout = tf.m_android_hud_layout;
+    assert(layout.minimap_collapsed && layout.minimap_box.height() == _android_dp(48));
+    assert(layout.mon_max_cells == 0);
+    font.ch = 48; font.cw = 24;
+    tf.place_android_hud_overlays();
+    assert(layout.minimap_box.width() == 96 && layout.minimap_box.height() == 72);
+    font.ch = 96;
+    tf.place_android_hud_overlays();
+    assert(!layout.minimap_box.valid());
+    font.ch = 16; font.cw = 8;
+    tf.m_left_hud.ey = _android_dp(160);
+    tf.place_android_hud_overlays();
+    assert(!layout.minimap_collapsed && layout.mon_max_cells == 0);
+    tf.m_left_hud.ey = _android_dp(180);
+    tf.place_android_hud_overlays();
+    assert(layout.mon_max_cells >= 2); // 800dp with sufficient height
+    tf.m_left_hud.ey = _android_dp(100);
+    tf.place_android_hud_overlays();
+    ev = {wm_mouse_event::PRESS, wm_mouse_event::RIGHT,
+          unsigned(layout.minimap_box.sx + 2), unsigned(layout.minimap_box.sy + 2)};
+    assert(tf.handle_android_hud_overlay_mouse(ev) == CK_NO_KEY);
+    ev.event = wm_mouse_event::RELEASE;
+    assert(tf.handle_android_hud_overlay_mouse(ev) == CK_NO_KEY);
+    tf.place_android_hud_overlays();
+    assert(tf.m_android_minimap_user_toggled && !layout.minimap_collapsed);
+    tf.m_windowsz.x = _android_dp(1024);
+    tf.m_left_hud.ey = _android_dp(300);
+    tf.place_android_hud_overlays();
+    assert(!layout.minimap_collapsed && layout.mon_max_cells >= 2);
+    assert(layout.mon_cell >= _android_dp(48));
+    assert(layout.mon_sy + layout.mon_cell <= tf.m_left_hud.ey);
+    assert(layout.mon_sx + layout.mon_cell * layout.mon_max_cells <= tf.m_content.sx);
+    tf.m_left_hud = {};
+    tf.place_android_hud_overlays();
+    assert(!layout.active && !layout.minimap_box.valid() && !layout.mon_max_cells);
 }
 ''')
 

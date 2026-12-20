@@ -11,6 +11,9 @@
 #include <cwctype>
 
 #include "ui.h"
+#ifdef __ANDROID__
+# include "syscalls.h"
+#endif
 #include "cio.h"
 #include "macro.h"
 #include "state.h"
@@ -1731,6 +1734,12 @@ void Popup::_allocate_region()
     else
         region.y += pad + m_depth*m_depth_indent;
 
+#ifdef __ANDROID__
+    // Fixed-size children must keep their minimum allocation (Box checks
+    // this). Keep their origin inside the root clip even on short IME windows.
+    region.x = max(m_region.x, region.x);
+    region.y = max(m_region.y, region.y);
+#endif
     m_buf.add(region.x - m_padding, region.y - m_padding,
             region.x + region.width + m_padding,
             region.y + region.height + m_padding,
@@ -2506,8 +2515,13 @@ void UIRoot::pop_child()
 
 void UIRoot::resize(int w, int h)
 {
+#ifdef __ANDROID__
+    // The window can stay the same size when controls move.
+    m_changed_layout_since_click = true;
+#else
     if (w == m_w && h == m_h)
         return;
+#endif
 
     m_w = w;
     m_h = h;
@@ -2527,6 +2541,14 @@ void UIRoot::layout()
 
         // Find preferred size with height-for-width: we never allocate less than
         // the minimum size, but may allocate more than the natural size.
+#ifdef __ANDROID__
+        const auto &content = tiles.android_content();
+        m_region = content.valid()
+            ? Region(content.sx, content.sy, content.width(), content.height())
+            : Region(0, 0, m_w, m_h);
+        const auto minimum = m_root.get_preferred_size(Widget::HORZ, -1).min;
+        m_root.get_preferred_size(Widget::VERT, max(minimum, m_region.width));
+#else
         SizeReq sr_horz = m_root.get_preferred_size(Widget::HORZ, -1);
         int width = max(sr_horz.min, m_w);
         SizeReq sr_vert = m_root.get_preferred_size(Widget::VERT, width);
@@ -2537,9 +2559,14 @@ void UIRoot::layout()
 #else
         m_region = {0, 0, m_w, m_h};
 #endif
+#endif
         try
         {
+#ifdef __ANDROID__
+            m_root.allocate_region(m_region);
+#else
             m_root.allocate_region({0, 0, width, height});
+#endif
         }
         catch (const RestartAllocation&)
         {
@@ -2756,6 +2783,10 @@ void UIRoot::update_hover_path()
     /* Find current hover path */
     vector<Widget*> new_hover_path;
     shared_ptr<Widget> current = m_root.get_child_at_offset(mx, my);
+#ifdef __ANDROID__
+    if (!m_region.contains_point(mx, my))
+        current.reset();
+#endif
     while (current)
     {
         new_hover_path.emplace_back(current.get());
@@ -2853,6 +2884,14 @@ static Event::Type convert_event_type(const wm_event& event)
 
 bool UIRoot::on_event(wm_event& event)
 {
+#ifdef __ANDROID__
+    if ((event.type == WME_MOUSEBUTTONDOWN || event.type == WME_MOUSEBUTTONUP
+         || event.type == WME_MOUSEMOTION)
+        && !m_region.contains_point(event.mouse_event.px, event.mouse_event.py))
+    {
+        return true;
+    }
+#endif
     if (event_filter && event_filter(event))
         return true;
 
@@ -3254,14 +3293,60 @@ InputActionScope::InputActionScope(InputScreen screen,
     input_action_scope = this;
 }
 
+// Keep original slot identities (including holes) for Java labels.
+InputDescriptor project_input_actions(InputDescriptor page, vector<InputAction>* overflow)
+{
+    const int slots = android_layout_env().context_direct_slots;
+    if (slots != 4)
+        return page;
+
+    bool direct_more = false;
+    for (int i = 0; i < slots; ++i)
+        if (page.actions[i].key == INPUT_MORE_KEY)
+            direct_more = true;
+
+    const bool has_extra = input_action_scope && input_action_scope->owner == top_layout()
+                           && page.context == InputContext::NAVIGATION
+                           && !input_action_scope->more_actions.empty();
+    if (!page.actions[4].key && !page.actions[5].key && !has_extra)
+        return page;
+
+    for (int i = direct_more ? slots : slots - 1; i < 6; ++i)
+    {
+        auto &action = page.actions[i];
+        if (!action.key || action.key == INPUT_MORE_KEY)
+        {
+            action = InputAction();
+            continue;
+        }
+        if (overflow)
+        {
+            if (action.label.empty())
+                action.label = jni_action_label(int(page.screen), i, action.key);
+            if (action.label.empty())
+                action.label = keycode_to_name(action.key);
+            overflow->push_back(action);
+        }
+        action = InputAction();
+    }
+    if (!direct_more)
+        page.actions[slots - 1] = InputAction("", INPUT_MORE_KEY);
+    return page;
+}
+
 const vector<InputAction>* input_more_actions()
 {
+    static vector<InputAction> actions;
+    actions.clear();
+    auto page = input_descriptor();
+    project_input_actions(page, &actions);
     if (input_action_scope && input_action_scope->owner == top_layout()
-        && !input_action_scope->more_actions.empty())
+        && page.context == InputContext::NAVIGATION)
     {
-        return &input_action_scope->more_actions;
+        const auto &extra = input_action_scope->more_actions;
+        actions.insert(actions.end(), extra.begin(), extra.end());
     }
-    return nullptr;
+    return actions.empty() ? nullptr : &actions;
 }
 
 void spill_input_actions(std::array<InputAction, 6>& actions, size_t first,

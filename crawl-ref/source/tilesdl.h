@@ -225,6 +225,9 @@ public:
     int get_number_of_cols();
     bool is_using_small_layout();
     bool popups_anchor_bottom();
+#ifdef __ANDROID__
+    const AndroidOverlayRect &android_content() const { return m_content; }
+#endif
     LayoutPolicy &layout_policy() { return *m_layout_policy; }
     void zoom_dungeon(bool in);
 
@@ -423,7 +426,11 @@ protected:
     bool m_quick_row_relayout = false;
     bool m_in_quick_row_relayout = false;
 #ifdef __ANDROID__
+    AndroidOverlayRect m_left_hud, m_content, m_right_hud;
+    void update_android_geometry();
+    void layout_android_side(int quick_height);
     bool m_android_minimap_collapsed = false;
+    bool m_android_minimap_user_toggled = false;
     bool m_android_overlay_captured = false;
     AndroidHudOverlayLayout m_android_hud_layout;
 #endif

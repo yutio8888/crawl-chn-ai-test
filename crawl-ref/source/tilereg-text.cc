@@ -240,7 +240,12 @@ void TextRegion::render()
 #ifdef DEBUG_TILES_REDRAW
     cprintf("rendering TextRegion\n");
 #endif
-    if (this == TextRegion::cursor_region && cursor_x > 0 && cursor_y > 0)
+    bool draw_cursor = this == TextRegion::cursor_region && cursor_x > 0 && cursor_y > 0;
+#ifdef __ANDROID__
+    // A rotation can shrink the buffer before the next cursor update.
+    draw_cursor = draw_cursor && cursor_x < mx && cursor_y < my;
+#endif
+    if (draw_cursor)
     {
         int idx = cursor_x + mx * cursor_y;
 

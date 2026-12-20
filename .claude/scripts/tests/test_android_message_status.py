@@ -354,9 +354,12 @@ int MessageRegion::handle_mouse(wm_mouse_event &event)
 ''' + body("tilereg-msg.cc", "int MessageRegion::handle_mouse") + r'''
 void MessageRegion::render()
 ''' + body("tilereg-msg.cc", "void MessageRegion::render()") + r'''
+struct { bool window_landscape = false; } layout_env;
+const auto android_layout_env() -> decltype(layout_env) { return layout_env; }
 struct Layer { vector<Region *> m_regions; };
 struct TilesFramework {
     int m_active_layer = 0;
+    struct { int sx = 0; bool contains(int, int) const { return true; } } m_content;
     vector<Layer> m_layers = vector<Layer>(1);
     int handle_quick_row_mouse(wm_mouse_event &) { return 0; }
     int handle_android_hud_overlay_mouse(wm_mouse_event &) { return 0; }
@@ -377,7 +380,7 @@ def top_bar_layout_fixture() -> str:
 #include <cstdint>
 #define ASSERT(x) assert(x)
 static const int ENV_SHOW_DIAMETER = 17;
-static const int GXM = 80;
+static const int GXM = 80, GYM = 70;
 static const int map_stat_margin = 4;
 static const int min_stat_height = 13;
 static const int min_cjk_sidebar_cols = 14;
@@ -420,7 +423,7 @@ struct {
 } Options;
 
 struct {
-    coord_def viewsz, msgsz, hudsz;
+    coord_def viewsz, msgsz, hudsz, termsz;
     int init_calls = 0;
     void init_view() { ++init_calls; }
 } crawl_view;
@@ -434,7 +437,20 @@ struct LayoutFont {
     int max_width(int n) const { return cw * n; }
 };
 
+struct AndroidOverlayRect
+''' + body("tilesdl.h", "struct AndroidOverlayRect") + r''';
+struct AndroidLayoutEnv
+''' + body("syscalls.h", "struct AndroidLayoutEnv") + r''';
+AndroidLayoutEnv layout_env = {};
+const AndroidLayoutEnv& android_layout_env() { return layout_env; }
+static int _android_dp(int dp)
+''' + body("tilesdl.cc", "static int _android_dp(int dp)\n") + r'''
+
 struct LayoutPolicy {
+    enum class Hud { AndroidStacked, AndroidSide };
+    Hud hud() const {
+        return layout_env.window_landscape ? Hud::AndroidSide : Hud::AndroidStacked;
+    }
     bool top_hud = true;
     bool legacy_tabs = false;
     void update(int, int, int, int, int) {}
@@ -528,6 +544,12 @@ struct TilesFramework {
         m_region_quick_abl->resize(abilities ? 1 : 0, abilities ? 1 : 0);
     }
 
+    AndroidOverlayRect m_left_hud, m_content, m_right_hud;
+    bool m_android_overlay_captured = false;
+    void update_android_geometry()
+''' + body("tilesdl.cc", "void TilesFramework::update_android_geometry()") + r'''
+    void layout_android_side(int quick_height)
+''' + body("tilesdl.cc", "void TilesFramework::layout_android_side(") + r'''
     void do_layout()
 ''' + body("tilesdl.cc", "void TilesFramework::do_layout()") + r'''
 };
@@ -537,6 +559,108 @@ struct TilesFramework {
 class AndroidMessageStatusTests(unittest.TestCase):
     def run_cpp(self, source: str) -> None:
         quickbar.TargetingSafetyTests.run_cpp(self, source)
+
+    def test_message_resize_reserves_cursor_without_redrawing(self) -> None:
+        window = body("message.cc", "class message_window")
+        methods = ("void end_display_repeat()", "void advance_lines(int n)",
+                   "void resize()", "void scroll(int n)", "void place_cursor()", "void show()")
+        self.run_cpp(COMMON + r'''
+enum { GOTO_MSG, LIGHTGREY };
+int w = 40, h = 7, paints, x, y;
+void textcolour(int) {}
+void cgotoxy(int col, int row, int) {
+    assert(col > 0 && col <= w && row > 0 && row <= h);
+    x = col; y = row;
+}
+struct formatted_string {
+    int length;
+    int width() const { return length; }
+    void clear() { length = 0; }
+};
+struct Window {
+    vector<formatted_string> lines;
+    int next_line, temp_line, input_line, repeated_row;
+    int repeated_width = 40, repeated_height = 7;
+    int height() const { return h; }
+    int width() const { return w; }
+    int out_width() const { return w; }
+    void out_line(const formatted_string &, int row) {
+        assert(++paints <= h && row < h);
+    }
+''' + "\n".join(sig + quickbar.block_after(window, sig) for sig in methods) + r'''
+};
+int main() {
+    Window win;
+    for (int cycle = 0; cycle < 10; ++cycle) {
+        // small_more permits the last row to be occupied.
+        win.lines = {{1}, {2}, {3}, {4}, {5}, {6}, {30}};
+        win.next_line = 7; win.temp_line = 6; win.input_line = 4;
+        win.repeated_row = 6;
+        w = 12; h = 3; paints = 0;
+        win.show();
+        assert(paints == h && x == 1 && y == h);
+        assert(win.lines.size() == 3 && win.lines[0].length == 6);
+        assert(win.lines[1].length == 30 && !win.lines[2].length);
+        assert(win.next_line == 2 && win.temp_line == 1 && !win.input_line);
+        assert(win.repeated_row == -1);
+        w = 40; h = 7; paints = 0;
+        win.show();
+        assert(x == 31 && y == 2 && win.next_line == 2);
+        h = 2;
+        win.scroll(1);
+        assert(win.next_line == 1 && win.lines[0].length == 30);
+        w = 10; h = 1; paints = 0;
+        win.show();
+        assert(x == w && y == 1 && win.lines[0].length == 30);
+    }
+}
+''')
+
+    def test_empty_hud_does_not_clamp_crt_cursor(self) -> None:
+        goto = body("output.cc", "static void _cgotoxy_touchui(")
+        self.run_cpp(COMMON + r'''
+enum { TOUCH_S_TOPBAR, GOTO_STAT, GOTO_CRT };
+int TOUCH_UI_STATE, row;
+struct { coord_def hudsz; } crawl_view;
+void cgotoxy(int, int y, int) { assert(y > 0); row = y; }
+void move_cursor(int x, int y, int region)
+''' + quickbar.block_after(goto, "if (_uses_top_bar())") + r'''
+int main() {
+    move_cursor(1, 7, GOTO_CRT);
+    assert(row == 7);
+    move_cursor(1, 7, GOTO_STAT);
+    assert(row == 1);
+    crawl_view.hudsz.y = 3;
+    move_cursor(1, 7, GOTO_STAT);
+    assert(row == 3);
+}
+''')
+
+    def test_wheel_deltas_bypass_pointer_hit_test(self) -> None:
+        handler = body("ui.cc", "bool UIRoot::on_event(")
+        guard = handler[1:handler.index("    if (event_filter")]
+        self.run_cpp(COMMON + r'''
+enum { WME_MOUSEBUTTONDOWN, WME_MOUSEBUTTONUP, WME_MOUSEMOTION, WME_MOUSEWHEEL };
+struct Event { int type; struct { int px, py; } mouse_event; };
+struct {
+    int left;
+    bool contains_point(int x, int y) { return x >= left && y >= 0 && y < 250; }
+} m_region;
+bool blocked(Event event) {
+''' + guard + r'''
+    return false;
+}
+int main() {
+    for (int left : {0, 148}) {
+        m_region.left = left;
+        for (int dy : {-1, 1})
+            assert(!blocked({WME_MOUSEWHEEL, {0, dy}}));
+        assert(blocked({WME_MOUSEBUTTONDOWN, {left - 1, 10}}));
+        assert(!blocked({WME_MOUSEBUTTONUP, {left, 10}}));
+        assert(blocked({WME_MOUSEMOTION, {left, 250}}));
+    }
+}
+''')
 
     def test_compact_weapon_width_matches_printed_name(self) -> None:
         output = (SOURCE / "output.cc").read_text(encoding="utf-8")
@@ -1028,6 +1152,55 @@ int main() {
             assert(msg.sy >= touch);
     }
 
+    // Surface-local physical pixels to game coordinates, including
+    // asymmetric safe areas and same-Surface switches to a floating IME.
+    you.species = 1;
+    for (int scale : {1, 2, 3}) {
+        display_dpi = 3;
+        Options.game_scale = display_density.game_scale = scale;
+        Options.tile_viewport_scale = 2;
+        layout_env = {true, AndroidLayoutEnv::SIDE_WINGS, 456, 576, 540, 588, 0, 6};
+        for (int dp : {360, 320}) {
+            tiles.m_windowsz = {2400 / scale, dp * 3 / scale};
+            tiles.do_layout();
+            const auto &content = tiles.m_content;
+            assert(content.sx == 456 / scale && content.ex == 1860 / scale);
+            assert(tiles.m_left_hud.ey == (dp * 3 - 576) / scale);
+            assert(stat.sx == content.ex && stat.ex == tiles.m_windowsz.x);
+            assert(stat.ey == (dp * 3 - 588) / scale);
+            assert(msg.sx == content.sx && msg.ex == content.ex);
+            assert(crt.sx == content.sx && crt.ex == content.ex);
+            assert(crawl_view.termsz.x == crt.mx && crawl_view.termsz.y == crt.my);
+            assert(tile.tile_iw >= 17 * tile.dx && tile.tile_ih >= 17 * tile.dy);
+            assert(tile.tile_ih <= msg.sy);
+            assert(tiles.m_quick_row_shown == (dp == 360));
+            if (tiles.m_quick_row_shown) {
+                assert(tile.dx * scale >= 42);
+                assert(qspl.dy * scale == 144 && msg.ey == tiles.quick_row_y);
+                assert(tiles.quick_row_y + qspl.dy == content.ey);
+            }
+        }
+        tiles.m_windowsz = {1500 / scale, 1080 / scale};
+        tiles.do_layout();
+        assert(!tiles.m_quick_row_shown && tile.dx * 17 <= tiles.m_content.width());
+        layout_env = {true, AndroidLayoutEnv::OVERLAY_FULL_KB, 0, 0, 0, 0, 720, 6};
+        you.species = 0;
+        tiles.do_layout();
+        assert(crt.ey == 360 / scale && crt.ey == tiles.m_content.ey);
+        assert(crt.sx == 0 && crt.ex == tiles.m_windowsz.x);
+        assert(!tiles.m_left_hud.valid() && !tiles.m_right_hud.valid());
+        you.species = 1;
+        layout_env.overlay_bottom_px = 721;
+        tiles.do_layout();
+        assert(crt.ey == tiles.m_windowsz.y - (721 + scale - 1) / scale);
+        assert(msg.sx == 0 && msg.ex == tiles.m_windowsz.x && msg.ey == crt.ey);
+        assert(stat.mx == 0);
+        layout_env.control_mode = AndroidLayoutEnv::NONE;
+        tiles.do_layout();
+        assert(tiles.m_left_hud.valid() && tiles.m_right_hud.valid());
+        assert(crt.sx > 0 && crt.ey == tiles.m_windowsz.y);
+    }
+
     // Direct boundary, single-row floor, 3:2 transition, and overflow checks.
     assert(top_bar_message_height_limit(540, 360, 100, 196, 28) == 120); // exact 3:2 -> relaxed (360/3)
     assert(top_bar_message_height_limit(540, 359, 100, 196, 28) == 44);  // >3:2 -> compact (359/8)
@@ -1368,6 +1541,12 @@ int main() {
         // Bottom padding: [773, 776] -> ignored/consumed.
         assert(tap_kind(r, x, 773) == 0);
         assert(tap_kind(r, x, 776) == 0);
+        // Right-hand HUD: same status row, different origin and width.
+        r.sx = 640; r.sy = 0; r.ex = 800; r.ey = 104; r.mx = 18;
+        _status_hitboxes = {{7, 0, 5, 5}};
+        assert(tap_kind(r, 648, 84) == 2 && opened_status == 7);
+        assert(tap_kind(r, 696, 84) == 1);
+        assert(tap_kind(r, 648, 83) == 1);
     }
     // 2x HiDPI exact multiple, 1.5x fractional scale, and 2x odd cell size.
     check_scale(2, 1, 16, 32);
@@ -1375,6 +1554,26 @@ int main() {
     check_scale(2, 1, 15, 31);
 }
 ''')
+
+    def test_side_hud_and_modal_bounds(self) -> None:
+        side = body("output.cc", "static void _render_landscape_side_hud()")
+        for field in ("you.hp_max", "you.max_magic_points", "ATTR_DOOM",
+                      "you.evasion_scaled(1)", "_level_description_string_hud()",
+                      "_print_status_lights(rows)", "columns - strwidth(shield) - 1"):
+            self.assertIn(field, side)
+        self.assertIn("LayoutPolicy::Hud::AndroidSide", body("output.cc", "void print_stats()"))
+        self.assertIn("_text_mouse_pos(event.px, event.py",
+                      body("tilereg-stat.cc", "int StatRegion::handle_mouse("))
+        self.assertIn("m_shape_buf.add(sx, sy, ex, ey,",
+                      body("tilereg-stat.cc", "void StatRegion::render()"))
+        root = body("ui.cc", "void UIRoot::layout()")
+        self.assertIn("tiles.android_content()", root)
+        self.assertIn("m_root.allocate_region(m_region)", root)
+        self.assertIn("scissor_stack.push(m_region)", body("ui.cc", "void UIRoot::render()"))
+        self.assertIn("m_region.contains_point", body("ui.cc", "bool UIRoot::on_event("))
+        self.assertIn("tiles.android_content().contains", body("viewmap.cc", "class UIMapView"))
+        self.assertIn("min(m_content.width(), m_region_msg->sy)",
+                      body("tilesdl.cc", "void TilesFramework::zoom_dungeon("))
 
     def test_android_top_bar_uses_deterministic_ev_and_defences(self) -> None:
         # player::evasion() calls div_rand_round(), which causes fractional EV

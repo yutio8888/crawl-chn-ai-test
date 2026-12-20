@@ -8,6 +8,10 @@
 class LayoutPolicy
 {
 public:
+#ifdef __ANDROID__
+    enum class Hud { Desktop, AndroidStacked, AndroidSide };
+    virtual Hud hud() const { return Hud::Desktop; }
+#endif
     virtual ~LayoutPolicy() = default;
 
     /// Update policy state with current window metrics.
@@ -85,6 +89,9 @@ class AndroidPortraitLayoutPolicy : public LayoutPolicy
 
 public:
     AndroidPortraitLayoutPolicy();
+#ifdef __ANDROID__
+    Hud hud() const override;
+#endif
 
     void update(int window_width, int window_height,
                 int stat_cw, int msg_cw,

@@ -5,6 +5,9 @@
 #include "layout-policy.h"
 #include "libutil.h"      // for make_unique (C++11 compat)
 #include "options.h"
+#ifdef __ANDROID__
+#include "syscalls.h"
+#endif
 
 // -------------------------------------------------------------------
 // DesktopLayoutPolicy — preserves the existing width-threshold logic
@@ -79,9 +82,8 @@ bool DesktopLayoutPolicy::uses_bottom_popups() const
 
 // -------------------------------------------------------------------
 // AndroidPortraitLayoutPolicy — portrait-aware layout for Android.
-// Uses aspect-ratio detection (height > width * 1.25) to switch
-// between portrait and landscape semantics. In portrait mode
-// uses_compact_hud() is always true (independent of width threshold).
+// The Activity supplies the window orientation independently of the
+// Surface aspect ratio, which can change when a keyboard is docked.
 // -------------------------------------------------------------------
 
 AndroidPortraitLayoutPolicy::AndroidPortraitLayoutPolicy()
@@ -114,6 +116,14 @@ bool AndroidPortraitLayoutPolicy::is_portrait() const
         || m_window_width < 1280
         || m_window_height >= m_window_width;
 }
+
+#ifdef __ANDROID__
+LayoutPolicy::Hud AndroidPortraitLayoutPolicy::hud() const
+{
+    return android_layout_env().window_landscape ? Hud::AndroidSide
+                                                  : Hud::AndroidStacked;
+}
+#endif
 
 bool AndroidPortraitLayoutPolicy::uses_compact_hud() const
 {

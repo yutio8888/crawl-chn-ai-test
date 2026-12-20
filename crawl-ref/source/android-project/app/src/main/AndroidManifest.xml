@@ -39,7 +39,7 @@
         </activity>
         <activity
             android:name=".DungeonCrawlStoneSoup"
-            android:screenOrientation="portrait"
+            android:screenOrientation="user"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|fontScale|uiMode"
             android:windowSoftInputMode="adjustResize" />
         <activity
