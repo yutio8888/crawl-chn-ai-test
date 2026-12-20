@@ -1521,8 +1521,10 @@ public class SDLActivity extends AppCompatActivity {
             params.height = surfaceHeight;
             mSurface.setLayoutParams(params);
         }
+        // The restore button occupies only the bottom of the left HUD.
+        int restoreHeight = collapsed ? mRestoreWings.getLayoutParams().height : 0;
         nativeSetAndroidLayoutEnv(landscape, mode,
-                wings ? mKeyboard.leftOccupation() : 0, wings ? keyboardHeight : 0,
+                wings ? mKeyboard.leftOccupation() : 0, wings ? keyboardHeight : restoreHeight,
                 wings ? mKeyboard.rightOccupation() : 0, wings ? keyboardHeight : 0,
                 overlay, wings ? mKeyboard.directSlots() : 6);
     }

@@ -2651,6 +2651,8 @@ void UIRoot::render()
     // both HUDs once, without unclipping the popup or darkening the level map.
     if (should_render_current_regions && has_layout() && m_region.width < m_w)
     {
+        tiles.render_android_hud_overlays(true);
+        glmanager->reset_transform();
         ShapeBuffer sides;
         const VColour shade(0, 0, 0, 150);
         sides.add(0, 0, m_region.x, m_h, shade);

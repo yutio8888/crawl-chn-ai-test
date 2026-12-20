@@ -6,6 +6,7 @@
 #
 # Usage: test-android-landscape.sh [options]
 #   --apk PATH          Signed APK (default: local app-debug.apk)
+#   --package ID        Override APK application ID (fallback: org.develz.crawl)
 #   --serial SERIAL     adb device (default: ADB_SERIAL or the only device)
 #   --output-dir DIR    Screenshots and diagnostic logs
 #   --launcher-wait N   Seconds to settle after rotation (default: 3)
@@ -24,16 +25,17 @@ out="/tmp/dcss-landscape-$(date +%Y%m%d-%H%M%S)"
 launcher_wait=3
 game_wait=3
 stage_timeout=120
-package=org.develz.crawl
+package=""
 while (( $# )); do
     case "$1" in
         -h|--help) sed -n '2,/^$/s/^# *//p' "$0"; exit 0 ;;
-        --apk|--serial|--output-dir|--launcher-wait|--game-wait|--stage-timeout)
+        --apk|--package|--serial|--output-dir|--launcher-wait|--game-wait|--stage-timeout)
             [[ -n "${2:-}" ]] || die "$1 requires a value" ;;
         *) die "unknown option: $1" ;;
     esac
     case "$1" in
         --apk) apk=$2 ;;
+        --package) package=$2 ;;
         --serial) serial=$2 ;;
         --output-dir) out=$2 ;;
         --launcher-wait) launcher_wait=$2 ;;
@@ -45,6 +47,35 @@ done
 [[ "$launcher_wait" =~ ^[0-9]+$ && "$game_wait" =~ ^[0-9]+$ &&
    "$stage_timeout" =~ ^[1-9][0-9]*$ ]] || die "invalid wait or timeout"
 [[ -f "$apk" ]] || die "APK not found: $apk"
+
+apk_package()
+{
+    local tool id sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+    for tool in aapt2 aapt "${sdk}"/build-tools/*/aapt2; do
+        command -v "$tool" >/dev/null || continue
+        if id="$("$tool" dump badging "$apk" 2>/dev/null |
+                sed -n "s/^package: name='\([^']*\)'.*/\1/p")" && [[ -n "$id" ]]; then
+            echo "$id"
+            return
+        fi
+    done
+    apkanalyzer manifest application-id "$apk" 2>/dev/null
+}
+
+if [[ -z "$package" ]]; then
+    if ! package="$(apk_package)" || [[ -z "$package" ]]; then
+        package=org.develz.crawl
+        echo "Cannot read APK application ID, using $package" >&2
+    fi
+fi
+[[ "$package" =~ ^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$ ]] || die "invalid package: $package"
+# Activity classes stay in the Java namespace for suffixed application IDs.
+launcher="$package/org.develz.crawl.DCSSLauncher"
+game="$package/org.develz.crawl.DungeonCrawlStoneSoup"
+short_game="$game"
+if [[ "$package" == org.develz.crawl ]]; then
+    short_game="$package/.DungeonCrawlStoneSoup"
+fi
 python3 -c 'from PIL import Image'
 if [[ -z "$serial" ]]; then
     serial="$(adb devices | awk '$2=="device" {print $1}')"
@@ -55,6 +86,7 @@ shell() { device shell "$@"; }
 key() { shell input keyevent "$@"; sleep "$game_wait"; }
 mkdir -p "$out"
 log="$out/full-logcat.txt"
+app_log="$out/app-logcat.txt"
 xml="/sdcard/dcss-landscape-$$.xml"
 auto="$(shell settings get system accelerometer_rotation)"
 rotation="$(shell settings get system user_rotation)"
@@ -92,8 +124,16 @@ check_log()
 {
     device get-state >/dev/null || die "device disconnected"
     device logcat -b all -d -v threadtime > "$log"
-    if grep -E -e "FATAL EXCEPTION|Fatal signal|ANR in $package|am_(anr|crash).*$package" \
-            -e 'wm_(relaunch|on_destroy_called).*DungeonCrawlStoneSoup|SDL.*onDestroy\(' "$log"; then
+    # Threadtime column 3 is the emitting PID. System-server events
+    # identify the app by package or component instead.
+    awk -v pid="$app_pid" '$3 == pid' "$log" > "$app_log"
+    if grep -E 'FATAL EXCEPTION|Fatal signal|SDL.*onDestroy\(|wm_on_destroy_called.*DungeonCrawlStoneSoup' "$app_log" ||
+        awk -v pkg="$package" -v full="$game" -v short="$short_game" '
+        /am_(anr|crash)/ && index($0, "," pkg ",") ||
+        ($0 ~ /ANR in/ && $NF == pkg) ||
+        /wm_relaunch/ && (index($0, full) || index($0, short)) { print; failed = 1 }
+        END { exit !failed }
+    ' "$log"; then
         die "crash, ANR or Activity restart"
     fi
 }
@@ -103,7 +143,7 @@ wait_phase()
     local deadline=$((SECONDS + stage_timeout))
     while (( SECONDS < deadline )); do
         check_log
-        if grep -E "AndroidStartup.*phase=$1([[:space:]]|$)" "$log"; then return; fi
+        if grep -E "AndroidStartup.*phase=$1([[:space:]]|$)" "$app_log"; then return; fi
         sleep 1
     done
     die "timeout waiting for $1"
@@ -116,18 +156,23 @@ check_game()
 {
     local current pid
     check_log
-    pid="$(shell pidof "$package")"
+    pid="$(shell pidof "$package")" || die "game process exited"
+    [[ "$pid" == "$app_pid" ]] || die "game process restarted"
     shell dumpsys activity activities > "$out/activity.txt"
-    grep -Eq "(mResumedActivity|topResumedActivity).*$package/.DungeonCrawlStoneSoup" \
-        "$out/activity.txt" || die "dungeon is not resumed"
+    awk -v full="$game" -v short="$short_game" '
+        /mResumedActivity|topResumedActivity/ {
+            for (i = 1; i <= NF; ++i) if ($i == full || $i == short) found = 1
+        }
+        END { exit !found }
+    ' "$out/activity.txt" || die "dungeon is not resumed"
     shell dumpsys activity top > "$out/top.txt"
-    current="$(awk '
-        /ACTIVITY / { game = /org[.]develz[.]crawl\/.DungeonCrawlStoneSoup / }
-        game && /Local Activity .* State:/ { print $3; exit }
+    current="$(awk -v full="$game" -v short="$short_game" '
+        $1 == "ACTIVITY" { active = ($2 == full || $2 == short) }
+        active && /Local Activity .* State:/ { print $3; exit }
     ' "$out/top.txt")"
-    [[ -n "$current" && -n "$pid" ]] || die "missing Activity or PID"
+    [[ -n "$current" ]] || die "missing Activity"
     local window
-    window="$(awk '/SDL .*Window size:/ { size=$NF } END {print size}' "$log")"
+    window="$(awk '/SDL .*Window size:/ { size=$NF } END {print size}' "$app_log")"
     echo "$1 pid=$pid activity=$current surface=$window" | tee -a "$out/continuity.txt"
     [[ -z "$identity" || "$identity" == "$pid:$current" ]] || die "game restarted"
     identity="$pid:$current"
@@ -214,17 +259,18 @@ if size == "2560x1600":
             sys.exit("blank tablet map or status panel")
 if before:
     original = Image.open(before).convert("L")
-    for x in (0, image.width - 320):
-        box = (x, 0, x + 320, 300)
+    # Exclude the system cutout gutter, which stays lit even with a missing HUD.
+    for x in (140, image.width - 320):
+        box = (x, 0, x + 180, 300)
         lit = ImageStat.Stat(original.crop(box)).mean[0]
         dim = ImageStat.Stat(gray.crop(box)).mean[0]
         print(f"HUD x={x}: {lit:.2f} -> {dim:.2f}")
-        if not 0 < dim < 0.75 * lit:
+        if not 0.2 * lit < dim < 0.75 * lit:
             sys.exit("missing HUD or scrim")
 PY
 }
 
-echo "Installing $apk on $serial"
+echo "Installing $apk ($package) on $serial"
 device install -r "$apk"
 trap cleanup EXIT
 trap 'exit 130' INT TERM
@@ -237,7 +283,8 @@ shell wm density 320
 shell wm size 1000x1920
 device logcat -b all -c
 : > "$out/continuity.txt"
-shell am start -W -n "$package/.DCSSLauncher"
+shell am start -W -n "$launcher"
+app_pid="$(shell pidof "$package")" || die "launcher did not start"
 shell settings put system user_rotation 1
 sleep "$launcher_wait"
 dump_ui launcher
@@ -247,7 +294,7 @@ read -r x y <<< "$coords"
 shell input tap "$x" "$y"
 # loading_screen_close waits for a key *before* native_initialize_complete.
 wait_phase maps_complete
-if ! grep -q 'phase=native_initialize_complete' "$log"; then
+if ! grep -q 'phase=native_initialize_complete' "$app_log"; then
     key KEYCODE_SPACE
 fi
 wait_phase native_initialize_complete
@@ -271,7 +318,7 @@ check_game phone
 capture phone 1920x1000
 key KEYCODE_I
 check_game inventory
-grep 'AndroidKeyboard.*context=' "$log" | tail -1 | grep 'context=1 screen=1 ' \
+grep 'AndroidKeyboard.*context=' "$app_log" | tail -1 | grep 'context=1 screen=1 ' \
     || die "inventory did not open"
 capture 02-p2-phone-menu-scrim 1920x1000 "$out/phone.png"
 rm "$out/phone.png"

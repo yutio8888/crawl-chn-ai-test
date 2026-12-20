@@ -127,10 +127,16 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
             return true;
         }
 
-        int dockRowLimit(float density) {
+        int dockRowLimit(float density, int context) {
             // In a short split keep room for the dungeon and HUD even if
             // the saved size came from a much taller display.
-            if (height <= 0 || landscape) return Integer.MAX_VALUE;
+            if (height <= 0) return Integer.MAX_VALUE;
+            if (landscape) {
+                // Leave room for the native prompt and input line. Only
+                // text and number entry add a fifth row for the IME.
+                int rows = toolbarVisibility(true, context) == View.GONE ? 4 : 5;
+                return Math.max(1, (height - Math.round(80 * density)) / rows);
+            }
             int reserve = Math.min(height / 2, Math.round(120 * density));
             return Math.max(1, (height - reserve) / 5);
         }
@@ -987,7 +993,7 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
             }
         }
         second.setVisibility(columns == 3 ? View.VISIBLE : View.GONE);
-        int rowLimit = window.dockRowLimit(getResources().getDisplayMetrics().density);
+        int rowLimit = window.dockRowLimit(getResources().getDisplayMetrics().density, inputContext);
         contextHeight = Math.min(contextHeight, rowLimit);
         int contextRows = contextButtons.length / columns;
         mobileHeights[3] = contextRows * contextHeight;

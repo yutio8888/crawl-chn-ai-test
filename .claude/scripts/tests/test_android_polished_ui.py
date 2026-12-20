@@ -332,7 +332,7 @@ class AndroidNativeIsolationTests(unittest.TestCase):
                 "m_region_android_mon",
                 "m_android_overlay_captured",
                 "android_hud_overlays_data_eligible()",
-                "render_android_hud_overlays()",
+                "render_android_hud_overlays(",
                 "handle_android_hud_overlay_mouse(",
             ),
         )
@@ -345,7 +345,7 @@ class AndroidNativeIsolationTests(unittest.TestCase):
                 "_android_interact_action_for_tile",
                 "_compute_android_hud_overlay_layout",
                 "android_hud_overlays_data_eligible()",
-                "render_android_hud_overlays()",
+                "render_android_hud_overlays(",
                 "handle_android_hud_overlay_mouse(",
             ),
         )
@@ -364,7 +364,7 @@ class AndroidNativeIsolationTests(unittest.TestCase):
         self.assertLess(mouse.index("handle_android_hud_overlay_mouse(event)"),
                         mouse.index("m_layers[m_active_layer]"))
         # R2-B1: hit-test order strictly reverses render order (pill -> monsters -> minimap).
-        render_ov = body("tilesdl.cc", "void TilesFramework::render_android_hud_overlays()")
+        render_ov = body("tilesdl.cc", "void TilesFramework::render_android_hud_overlays(")
         mouse_ov = body("tilesdl.cc", "int TilesFramework::handle_android_hud_overlay_mouse(")
         self.assertLess(render_ov.index("m_android_hud_layout.minimap_box"),
                         render_ov.index("m_region_android_mon->render()"))
@@ -783,12 +783,13 @@ int main() {
         layout_struct = quickbar.block_after(tiles_h, "struct AndroidHudOverlayLayout")
         compute_body = body("tilesdl.cc", "static AndroidHudOverlayLayout _compute_android_hud_overlay_layout(")
         eligible_body = body("tilesdl.cc", "bool TilesFramework::android_hud_overlays_data_eligible() const")
+        visible_body = body("tilesdl.cc", "bool TilesFramework::android_hud_overlays_visible() const")
         active_body = body("tilesdl.cc", "bool TilesFramework::android_hud_overlays_active() const")
         place_body = body("tilesdl.cc", "void TilesFramework::place_android_hud_overlays(bool refresh_monsters)")
         update_body = body("tilesdl.cc", "void TilesFramework::update_android_hud_overlays()")
         clear_minimap_body = body("tilesdl.cc", "void TilesFramework::clear_minimap()")
         pill_bounds_body = body("tilesdl.cc", "bool TilesFramework::android_interact_pill_bounds(")
-        render_body = body("tilesdl.cc", "void TilesFramework::render_android_hud_overlays()")
+        render_body = body("tilesdl.cc", "void TilesFramework::render_android_hud_overlays(")
         mouse_body = body("tilesdl.cc", "int TilesFramework::handle_android_hud_overlay_mouse(")
         detector_body = body("tilesdl.cc", "static AndroidInteractAction _android_interact_action_for_tile(")
 
@@ -1037,6 +1038,8 @@ struct TilesFramework {
 
     bool android_hud_overlays_data_eligible() const
 ''' + eligible_body + r'''
+    bool android_hud_overlays_visible() const
+''' + visible_body + r'''
     bool android_hud_overlays_active() const
 ''' + active_body + r'''
     void place_android_hud_overlays(bool refresh_monsters = true)
@@ -1049,7 +1052,7 @@ struct TilesFramework {
                                       formatted_string &label,
                                       AndroidInteractAction &action) const
 ''' + pill_bounds_body + r'''
-    void render_android_hud_overlays()
+    void render_android_hud_overlays(bool modal_background = false)
 ''' + render_body + r'''
     int handle_android_hud_overlay_mouse(wm_mouse_event &event)
 ''' + mouse_body + r'''
@@ -1423,7 +1426,19 @@ int main() {
     assert(mon_reg.sy >= layout.minimap_box.ey && mon_reg.sy + mon_reg.my * 48 <= 480);
     tf.render_android_hud_overlays();
     assert(last_card_y2 == mon_reg.sy + 2 * 48 + layout.mon_pad);
-    mon_reg.mouse_calls = 0;
+    // A modal paints the occupied left HUD but cannot dispatch touches.
+    current_mouse_mode = MOUSE_MODE_NORMAL;
+    map_reg.renders = mon_reg.renders = mon_reg.mouse_calls = 0;
+    tf.render_android_hud_overlays(true);
+    assert(map_reg.renders == 1 && mon_reg.renders == 1);
+    ev = {wm_mouse_event::PRESS, wm_mouse_event::LEFT,
+          unsigned(mon_reg.sx + 1), unsigned(mon_reg.sy + 1)};
+    assert(!tf.handle_android_hud_overlay_mouse(ev) && !mon_reg.mouse_calls);
+    tf.m_map_mode_enabled = true;
+    tf.render_android_hud_overlays(true);
+    assert(map_reg.renders == 1 && mon_reg.renders == 1);
+    tf.m_map_mode_enabled = false;
+    current_mouse_mode = MOUSE_MODE_COMMAND;
     for (int col : {1, 2}) {
         ev = {wm_mouse_event::PRESS, wm_mouse_event::LEFT,
               unsigned(mon_reg.sx + col * 48), unsigned(mon_reg.sy + 48)};

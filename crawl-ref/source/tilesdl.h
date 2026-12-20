@@ -258,6 +258,9 @@ public:
 
     void maybe_redraw_screen();
     void render_current_regions();
+#ifdef __ANDROID__
+    void render_android_hud_overlays(bool modal_background = false);
+#endif
 
     void place_cursor(cursor_type type, const coord_def &gc);
     void clear_text_tags(text_tag_type type);
@@ -402,10 +405,10 @@ protected:
     int handle_quick_row_mouse(wm_mouse_event &event);
 #ifdef __ANDROID__
     bool android_hud_overlays_data_eligible() const;
+    bool android_hud_overlays_visible() const;
     bool android_hud_overlays_active() const;
     void place_android_hud_overlays(bool refresh_monsters = true);
     void update_android_hud_overlays();
-    void render_android_hud_overlays();
     int handle_android_hud_overlay_mouse(wm_mouse_event &event);
     bool android_interact_pill_bounds(coord_def &start, coord_def &end,
                                       formatted_string &label,
