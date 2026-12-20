@@ -1265,6 +1265,41 @@ int main() {
     tiles.do_layout();
     assert(policy.uses_wide_landscape_hud() && tiles.m_left_hud.width() == 240);
     assert(tiles.m_content.width() == 800 && tiles.m_right_hud.width() == 240);
+    // Fold open with four direct actions. Neither the wing corners nor
+    // the reserved log/quick row can clip a full 17x17 viewport.
+    tiles.m_windowsz = {960, 720};
+    layout_env = {true, AndroidLayoutEnv::SIDE_WINGS, 376, 480, 376, 480, 0, 4};
+    tiles.do_layout();
+    assert(policy.uses_wide_landscape_hud() && tiles.m_content.width() == 584);
+    assert(tiles.m_left_hud.ey == 480 && stat.ey == 480);
+    assert(tile.dx >= 24 && tile.tile_iw >= 17 * tile.dx && tile.tile_ih >= 17 * tile.dy);
+    assert(msg.my == 6 && msg.ey == tiles.quick_row_y && tiles.quick_row_y == 672);
+
+    // Collapse on the same surface, then resize through a handheld and
+    // a narrow split. Stale occupation and overlay values must be ignored.
+    layout_env.control_mode = AndroidLayoutEnv::NONE;
+    layout_env.overlay_bottom_px = 320;
+    for (auto size : {coord_def(960, 720), coord_def(914, 411),
+                      coord_def(640, 320), coord_def(420, 360)}) {
+        tiles.m_windowsz = size;
+        tiles.do_layout();
+        const auto &left = tiles.m_left_hud, &right = tiles.m_right_hud;
+        assert(left.valid() && left.sy == 0 && left.ey == size.y);
+        assert(right.valid() && right.sy == 0 && right.ey == size.y);
+        assert(stat.sx == right.sx && stat.ey == size.y && stat.my == size.y / stat.dy);
+        assert(left.ex == tiles.m_content.sx && right.sx == tiles.m_content.ex);
+        assert(tiles.m_content.ey == size.y && tiles.m_content.width() >= 17 * 14);
+        assert(policy.uses_wide_landscape_hud() && !msg.overlay && msg.my >= 2);
+        assert(msg.ey == tiles.quick_row_y && tiles.quick_row_y == size.y - 48);
+        assert(tiles.m_quick_row_shown && qspl.dy == 48);
+        assert(tile.tile_iw >= 17 * tile.dx && tile.tile_ih >= 17 * tile.dy);
+    }
+    // Out-of-order Surface and layout callbacks during a split resize.
+    layout_env = {true, AndroidLayoutEnv::SIDE_WINGS, 376, 800, 376, 800, 0, 4};
+    tiles.do_layout();
+    assert(tiles.m_left_hud.valid() && tiles.m_right_hud.valid());
+    assert(stat.mx > 0 && stat.my > 0);
+    assert(tile.tile_iw >= 17 * tile.dx && tile.tile_ih >= 17 * tile.dy);
     tiles.m_windowsz = {914, 411};
     layout_env = {true, AndroidLayoutEnv::SIDE_WINGS, 376, 480, 376, 480, 0, 6};
     tiles.do_layout();
@@ -1273,6 +1308,14 @@ int main() {
     layout_env = {};
     tiles.do_layout();
     assert(!policy.uses_wide_landscape_hud() && msg.ey == stat.sy);
+
+    // Tall narrow split after the keyboard has reverted to the dock.
+    tiles.m_windowsz = {320, 840};
+    layout_env.control_mode = AndroidLayoutEnv::BOTTOM_DOCK;
+    Options.tile_viewport_scale = 2;
+    tiles.do_layout();
+    assert(msg.ey == stat.sy && stat.mx > 0 && stat.my > 0);
+    assert(tile.tile_iw >= 17 * tile.dx && tile.tile_ih >= 17 * tile.dy);
 
     // Direct boundary, single-row floor, 3:2 transition, and overflow checks.
     assert(top_bar_message_height_limit(540, 360, 100, 196, 28) == 120); // exact 3:2 -> relaxed (360/3)

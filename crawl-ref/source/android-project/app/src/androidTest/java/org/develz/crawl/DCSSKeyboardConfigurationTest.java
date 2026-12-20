@@ -57,8 +57,8 @@ public class DCSSKeyboardConfigurationTest {
                     InstrumentationRegistry.getInstrumentation().getTargetContext(), R.style.CrawlTheme);
             DCSSKeyboard keyboard = new DCSSKeyboard(context);
             keyboard.initKeyboard(4, 0);
-            keyboard.setWindowGeometry(true, 0, 0,
-                    Math.round(411 * context.getResources().getDisplayMetrics().density));
+            keyboard.setWindowGeometry(true, Math.round(854 * context.getResources().getDisplayMetrics().density),
+                    Math.round(411 * context.getResources().getDisplayMetrics().density), 0, 0);
             keyboard.setInputContext(DCSSKeyboard.CONTEXT_NAVIGATION, 0, new String[6], new int[6]);
             measureKeyboard(keyboard, 854);
             keyboard.updateLayout(keyboard.findViewById(R.id.key_mobile_expand));
@@ -97,7 +97,8 @@ public class DCSSKeyboardConfigurationTest {
                 int purple = expand.getCurrentTextColor();
                 int bronze = rest.getCurrentTextColor();
                 int green = explore.getCurrentTextColor();
-                keyboard.setWindowGeometry(true, 0, 0, Math.round(411 * density));
+                keyboard.setWindowGeometry(true, Math.round(854 * density),
+                        Math.round(411 * density), 0, 0);
                 measureKeyboard(keyboard, 854);
                 keyboard.setInputContext(DCSSKeyboard.CONTEXT_GAME, 18, new String[6], actions);
                 measureKeyboard(keyboard, 854);
@@ -112,7 +113,8 @@ public class DCSSKeyboardConfigurationTest {
                 assertEquals("自动射击", fire.getContentDescription().toString());
                 assertEquals(scale == 1f ? "自动射击" : "自动\n射击", fire.getText().toString());
                 assertEquals(scale == 1f ? 1 : 2, fire.getLineCount());
-                keyboard.setWindowGeometry(false, 0, 0, Math.round(854 * density));
+                keyboard.setWindowGeometry(false, Math.round(411 * density),
+                        Math.round(854 * density), 0, 0);
                 measureKeyboard(keyboard, 411);
                 assertEquals(9f, ((LinearLayout.LayoutParams) fire.getLayoutParams()).weight, 0f);
                 assertEquals(13.5f, ((LinearLayout.LayoutParams) explore.getLayoutParams()).weight, 0f);
@@ -140,22 +142,27 @@ public class DCSSKeyboardConfigurationTest {
             keyboard.initKeyboard(4, 0);
             keyboard.setInputContext(DCSSKeyboard.CONTEXT_GAME, 18, new String[6],
                     new int[] {53, 113, 114, DCSSKeyboard.INPUT_MORE_KEY, 0, 0});
-            keyboard.setWindowGeometry(true, 0, 0,
-                    Math.round(360 * keyboard.getResources().getDisplayMetrics().density));
+            keyboard.setWindowGeometry(true, Math.round(600 * keyboard.getResources().getDisplayMetrics().density),
+                    Math.round(360 * keyboard.getResources().getDisplayMetrics().density), 0, 0);
             measureKeyboard(keyboard, 600);
             assertTrue(keyboard.usingWings());
             assertEquals(4, keyboard.directSlots());
+            Button expand = keyboard.findViewById(R.id.key_mobile_expand);
+            assertTrue(expand.performLongClick());
+            assertTrue(keyboard.wingsCollapsed());
+            keyboard.restoreWings();
+            assertFalse(keyboard.wingsCollapsed());
             Button wait = keyboard.findViewById(R.id.key_mobile_5);
             assertTouchTarget(wait);
             assertEquals(4 * wait.getHeight(), keyboard.getHeight());
             assertTouchTarget(keyboard.findViewById(R.id.key_context_3));
-            keyboard.updateLayout(keyboard.findViewById(R.id.key_mobile_expand));
+            assertTrue(expand.performClick());
             measureKeyboard(keyboard, 600);
             assertFalse(keyboard.usingWings());
             keyboard.updateLayout(keyboard.findViewById(R.id.key_compact_lower));
             measureKeyboard(keyboard, 600);
-            keyboard.setWindowGeometry(false, 0, 0,
-                    Math.round(600 * keyboard.getResources().getDisplayMetrics().density));
+            keyboard.setWindowGeometry(false, Math.round(360 * keyboard.getResources().getDisplayMetrics().density),
+                    Math.round(600 * keyboard.getResources().getDisplayMetrics().density), 0, 0);
             measureKeyboard(keyboard, 360);
             assertEquals(6, keyboard.directSlots());
             assertFalse(keyboard.usingWings());

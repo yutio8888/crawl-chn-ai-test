@@ -44,6 +44,7 @@
     <string name="keyboard_inventory">背包</string>
     <string name="keyboard_pickup">拾取</string>
     <string name="keyboard_full">完整</string>
+    <string name="keyboard_restore">恢复屏幕键盘</string>
     <string name="keyboard_compact">紧凑</string>
     <string name="keyboard_rest">休息</string>
     <string name="keyboard_wait">等待</string>

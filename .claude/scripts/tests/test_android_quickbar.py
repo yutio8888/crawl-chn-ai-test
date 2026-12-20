@@ -388,6 +388,11 @@ class AndroidFirstRunTests(unittest.TestCase):
         default_names = self.string_names("values")
         zh_names = self.string_names("values-zh")
         self.assertEqual(default_names, zh_names)
+        for qualifier, label in (("values", "Restore on-screen controls"),
+                                 ("values-zh", "恢复屏幕键盘"),
+                                 ("values-zh-rCN", "恢复屏幕键盘")):
+            root = ET.parse(ANDROID_RES / qualifier / "strings.xml").getroot()
+            self.assertEqual(label, root.findtext("string[@name='keyboard_restore']"))
 
     def test_android_shell_retains_english_fallback_resources(self) -> None:
         # Check the fallback artifact, not a simulated Android locale resolver.

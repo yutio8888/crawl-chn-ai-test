@@ -72,10 +72,8 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
     private final Map<Button, CharSequence> fixedLabels = new IdentityHashMap<>();
     private final Map<Button, Integer> portraitStyles = new IdentityHashMap<>();
     private int requestedKeyHeight;
-    private int configuredWidth = -1;
-    private boolean landscape;
-    private int availableHeight;
-    private int leftEdge, rightEdge, wingWidth;
+    private final WindowGeometry window = new WindowGeometry();
+    private int wingWidth;
     private int directSlots = 6;
     private LinearLayout leftPanel, rightPanel;
     private Runnable geometryChanged;
@@ -96,28 +94,79 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         }
     }
 
-    public void setWindowGeometry(boolean wide, int leftInset, int rightInset, int height) {
+    // The root, never the SDL Surface cropped by a previous dock, owns
+    // orientation and the safe dimensions used to fit both panels.
+    static final class WindowGeometry {
+        int width, height, leftEdge, rightEdge;
+        int configuredWidth = -1;
+        boolean landscape, collapsed;
+
+        boolean update(boolean wide, int w, int h, int left, int right, float density) {
+            int center = w - left - right - 2 * wingWidth(w, h, left + right, density);
+            // Keep at least 17 compact cells across. On taller folds, prefer
+            // docking if even the space above a five-row dock would be wider.
+            int minimum = Math.max(Math.round(17 * 14 * density),
+                    Math.min(Math.round(17 * 24 * density), h - Math.round(5 * 48 * density)));
+            boolean side = wide && center >= minimum && h >= 5 * 48 * density;
+            if (width == w && height == h && leftEdge == left && rightEdge == right
+                    && landscape == side) return false;
+            configuredWidth = -1;
+            width = w;
+            height = h;
+            leftEdge = left;
+            rightEdge = right;
+            landscape = side;
+            if (!side) collapsed = false;
+            return true;
+        }
+
+        boolean expandKey(boolean hold, Runnable openFull) {
+            if (hold && !landscape) return false;
+            if (hold) collapsed = true;
+            else if (!collapsed) openFull.run();
+            return true;
+        }
+
+        int dockRowLimit(float density) {
+            // In a short split keep room for the dungeon and HUD even if
+            // the saved size came from a much taller display.
+            if (height <= 0 || landscape) return Integer.MAX_VALUE;
+            int reserve = Math.min(height / 2, Math.round(120 * density));
+            return Math.max(1, (height - reserve) / 5);
+        }
+
+        void restore() {
+            collapsed = false;
+        }
+    }
+
+    public boolean setWindowGeometry(boolean wide, int width, int height,
+                                     int leftInset, int rightInset) {
         int edge = dp(8);
-        int left = Math.max(0, edge - leftInset);
-        int right = Math.max(0, edge - rightInset);
-        if (landscape == wide && leftEdge == left && rightEdge == right
-                && availableHeight == height) return;
-        cancelTouches();
-        landscape = wide;
-        availableHeight = height;
-        updateTextToolbar();
-        leftEdge = left;
-        rightEdge = right;
-        configuredWidth = -1;
-        requestLayout();
+        if (window.update(wide, width, height, Math.max(0, edge - leftInset),
+                Math.max(0, edge - rightInset), getResources().getDisplayMetrics().density)) {
+            cancelTouches();
+            updateTextToolbar();
+            requestLayout();
+        }
+        return window.landscape;
+    }
+
+    public boolean wingsCollapsed() {
+        return usingWings() && window.collapsed;
+    }
+
+    public void restoreWings() {
+        window.restore();
+        if (geometryChanged != null) geometryChanged.run();
     }
 
     public boolean usingWings() {
-        return landscape && keyboardMobile.getVisibility() == VISIBLE;
+        return window.landscape && keyboardMobile.getVisibility() == VISIBLE;
     }
 
-    public int leftOccupation() { return wingWidth + leftEdge; }
-    public int rightOccupation() { return wingWidth + rightEdge; }
+    public int leftOccupation() { return wingWidth + window.leftEdge; }
+    public int rightOccupation() { return wingWidth + window.rightEdge; }
     public int directSlots() { return directSlots; }
 
     private int dp(int value) {
@@ -367,6 +416,12 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         initKey(R.id.key_mobile_menu);
         initKey(R.id.key_mobile_back);
         initKey(R.id.key_mobile_expand);
+        findViewById(R.id.key_mobile_expand).setOnLongClickListener(v -> {
+            if (!usingWings() || !window.expandKey(true, this::openFull)) return false;
+            cancelTouches();
+            if (geometryChanged != null) geometryChanged.run();
+            return true; // Consume the hold so release cannot open the full layout.
+        });
         for (Button button : buttonList) {
             fixedLabels.put(button, button.getText());
         }
@@ -524,7 +579,7 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
                 MINIMUM_TOUCH_TARGET_DP * getResources().getDisplayMetrics().density);
         int effectiveSize = Math.max(size, minimumTouchTarget);
         requestedKeyHeight = effectiveSize;
-        configuredWidth = -1;
+        window.configuredWidth = -1;
         super.initKeyboard(keyboardOption, effectiveSize);
         // Initial reserve; onMeasure fits every layout to the configured width
         // and font metrics before the Activity observes the keyboard height.
@@ -551,8 +606,8 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
 
     @Override
     public void refreshTextSizes() {
+        window.configuredWidth = -1;
         super.refreshTextSizes();
-        configuredWidth = -1;
     }
 
     public static boolean isTextContext(int context) {
@@ -596,18 +651,18 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
     }
 
     private void updateTextToolbar() {
-        if (landscape && usingWings() != (leftPanel != null)) {
+        if (window.landscape && usingWings() != (leftPanel != null)) {
             cancelTouches();
-            configuredWidth = -1;
+            window.configuredWidth = -1;
             requestLayout();
         }
         findViewById(R.id.full_layout_container).setVisibility(
                 keyboardMobile.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
         View toolbar = findViewById(R.id.key_system_keyboard);
-        int visibility = toolbarVisibility(landscape, inputContext);
+        int visibility = toolbarVisibility(window.landscape, inputContext);
         if (toolbar.getVisibility() != visibility) {
             if (toolbar.getVisibility() == View.GONE || visibility == View.GONE) {
-                configuredWidth = -1;
+                window.configuredWidth = -1;
                 requestLayout();
             }
             toolbar.setVisibility(visibility);
@@ -617,11 +672,11 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
         int width = MeasureSpec.getSize(widthMeasureSpec);
-        if (requestedKeyHeight > 0 && width > 0 && width != configuredWidth) {
+        if (requestedKeyHeight > 0 && width > 0 && width != window.configuredWidth) {
             if (leftPanel != null) restorePortraitRows();
             fitKeyRows(width);
             if (geometryChanged != null) post(geometryChanged);
-            configuredWidth = width;
+            window.configuredWidth = width;
         }
         super.onMeasure(widthMeasureSpec, heightMeasureSpec);
     }
@@ -809,10 +864,11 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         LinearLayout mobile = (LinearLayout) keyboardMobile;
         mobile.removeAllViews();
         mobile.setOrientation(LinearLayout.HORIZONTAL);
-        mobile.setPadding(leftEdge, 0, rightEdge, 0);
+        mobile.setPadding(window.leftEdge, 0, window.rightEdge, 0);
         mobile.setLayoutDirection(LAYOUT_DIRECTION_LTR);
         findViewById(R.id.main_layout).setBackgroundColor(Color.TRANSPARENT);
-        wingWidth = wingWidth(width, availableHeight, leftEdge + rightEdge,
+        int availableHeight = Math.max(1, window.height - dp(48));
+        wingWidth = wingWidth(width, window.height, window.leftEdge + window.rightEdge,
                 getResources().getDisplayMetrics().density);
         leftPanel = panel(wingWidth);
         mobile.addView(new View(getContext()), new LinearLayout.LayoutParams(0, 1, 1));
@@ -931,6 +987,8 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
             }
         }
         second.setVisibility(columns == 3 ? View.VISIBLE : View.GONE);
+        int rowLimit = window.dockRowLimit(getResources().getDisplayMetrics().density);
+        contextHeight = Math.min(contextHeight, rowLimit);
         int contextRows = contextButtons.length / columns;
         mobileHeights[3] = contextRows * contextHeight;
         first.getLayoutParams().height = contextHeight;
@@ -944,6 +1002,7 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
             LinearLayout layout = layouts[i];
             int rows = layout == keyboardMobile ? 3 : 4;
             for (int row = 0; row < rows; ++row) {
+                heights[i][row] = Math.min(heights[i][row], rowLimit);
                 LinearLayout keyRow = (LinearLayout) layout.getChildAt(row);
                 for (int key = 0; key < keyRow.getChildCount(); ++key) {
                     keyRow.getChildAt(key).getLayoutParams().height = heights[i][row];
@@ -957,10 +1016,11 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         int toolbarHeight = systemKeyboard.getVisibility() == View.GONE ? 0
                 : Math.max(requestedKeyHeight,
                 labelHeight(systemKeyboard, fixedLabels.get(systemKeyboard), width));
+        toolbarHeight = Math.min(toolbarHeight, rowLimit);
         systemKeyboard.getLayoutParams().height = toolbarHeight;
         findViewById(R.id.full_keys_layout).getLayoutParams().height = fullHeight;
         findViewById(R.id.keyboard_context_rows).getLayoutParams().height = mobileHeights[3];
-        if (landscape) {
+        if (window.landscape) {
             findViewById(R.id.main_layout).getLayoutParams().height = fullHeight + toolbarHeight;
             return;
         }
@@ -1261,7 +1321,7 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
     // Discard a full layout selected in the startup menu only. In-game
     // prompts still restore the user's chosen keyboard on exit.
     public void prepareDungeonKeyboard() {
-        if (keyboardMode != 4 || !landscape) return;
+        if (keyboardMode != 4 || !window.landscape) return;
         manualFull = false;
         layoutBeforeText = null;
         showLayout(keyboardMobile);
@@ -1397,6 +1457,12 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         button.setContentDescription(label);
     }
 
+    private void openFull() {
+        manualFull = true;
+        keyboardMobile.setVisibility(View.GONE);
+        keyboardLower.setVisibility(View.VISIBLE);
+    }
+
     // Swap keyboards
     @Override
     protected void updateLayout(View v) {
@@ -1410,9 +1476,7 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
             requestSystemKeyboard();
             return;
         } else if (v.getId() == R.id.key_mobile_expand) {
-            manualFull = true;
-            keyboardMobile.setVisibility(View.GONE);
-            keyboardLower.setVisibility(View.VISIBLE);
+            window.expandKey(false, this::openFull);
         } else if (v.getId() == R.id.key_compact_lower) {
             manualFull = false;
             keyboardLower.setVisibility(View.GONE);
