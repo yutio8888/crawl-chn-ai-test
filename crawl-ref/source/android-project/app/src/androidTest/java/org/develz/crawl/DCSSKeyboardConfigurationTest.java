@@ -62,7 +62,8 @@ public class DCSSKeyboardConfigurationTest {
             keyboard.initKeyboard(4, 0);
             keyboard.setInputContext(DCSSKeyboard.CONTEXT_GAME, 18, new String[6],
                     new int[] {53, 113, 114, DCSSKeyboard.INPUT_MORE_KEY, 0, 0});
-            keyboard.setWindowGeometry(true, 0, 0);
+            keyboard.setWindowGeometry(true, 0, 0,
+                    Math.round(360 * keyboard.getResources().getDisplayMetrics().density));
             measureKeyboard(keyboard, 600);
             assertTrue(keyboard.usingWings());
             assertEquals(4, keyboard.directSlots());
@@ -75,7 +76,8 @@ public class DCSSKeyboardConfigurationTest {
             assertFalse(keyboard.usingWings());
             keyboard.updateLayout(keyboard.findViewById(R.id.key_compact_lower));
             measureKeyboard(keyboard, 600);
-            keyboard.setWindowGeometry(false, 0, 0);
+            keyboard.setWindowGeometry(false, 0, 0,
+                    Math.round(600 * keyboard.getResources().getDisplayMetrics().density));
             measureKeyboard(keyboard, 360);
             assertEquals(6, keyboard.directSlots());
             assertFalse(keyboard.usingWings());
