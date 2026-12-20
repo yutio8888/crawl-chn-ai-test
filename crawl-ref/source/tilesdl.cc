@@ -650,7 +650,9 @@ int TilesFramework::handle_mouse(wm_mouse_event &event)
     if (android_layout_env().window_landscape
         && mouse_control::current_mode() != MOUSE_MODE_COMMAND
         && !m_content.contains(event.px, event.py))
+    {
         return 0;
+    }
     if (const int overlay_key = handle_android_hud_overlay_mouse(event))
         return overlay_key == CK_NO_KEY ? 0 : overlay_key;
 #endif
@@ -2709,7 +2711,9 @@ void TilesFramework::redraw()
 #ifdef __ANDROID__
         if (m_map_mode_enabled && android_layout_env().window_landscape
             && region == m_region_stat)
+        {
             continue;
+        }
 #endif
         region->render();
     }
@@ -2750,7 +2754,9 @@ void TilesFramework::render_current_regions()
 #ifdef __ANDROID__
         if (m_map_mode_enabled && android_layout_env().window_landscape
             && region == m_region_stat)
+        {
             continue;
+        }
 #endif
         region->render();
     }
