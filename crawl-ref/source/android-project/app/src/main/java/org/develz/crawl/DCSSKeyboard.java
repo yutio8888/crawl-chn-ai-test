@@ -770,9 +770,15 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         return available > 0 ? Math.min(preferred, Math.max(1, available / 4)) : preferred;
     }
 
-    static int wingWidth(int width, float density) {
+    static int wingWidth(int width, int height, int edges, float density) {
         // Round one cell first so every three-column row has identical edges.
         int cell = Math.max(Math.round(52 * density), Math.min(Math.round(60 * density), width / 14));
+        if (width >= 840 * density && height >= 540 * density) {
+            // Expand only into space beyond the compact wings and 640dp viewport.
+            int budget = (width - edges - (int) Math.ceil(640 * density)) / 6;
+            int preferred = Math.min(Math.round(80 * density), width / 16);
+            cell = Math.max(cell, Math.min(preferred, budget));
+        }
         return 3 * cell;
     }
 
@@ -806,7 +812,8 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         mobile.setPadding(leftEdge, 0, rightEdge, 0);
         mobile.setLayoutDirection(LAYOUT_DIRECTION_LTR);
         findViewById(R.id.main_layout).setBackgroundColor(Color.TRANSPARENT);
-        wingWidth = wingWidth(width, getResources().getDisplayMetrics().density);
+        wingWidth = wingWidth(width, availableHeight, leftEdge + rightEdge,
+                getResources().getDisplayMetrics().density);
         leftPanel = panel(wingWidth);
         mobile.addView(new View(getContext()), new LinearLayout.LayoutParams(0, 1, 1));
         rightPanel = panel(wingWidth);

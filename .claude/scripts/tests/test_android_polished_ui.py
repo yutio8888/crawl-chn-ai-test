@@ -942,7 +942,8 @@ static AndroidHudOverlayLayout _compute_android_hud_overlay_layout(
 ''' + compute_body + r'''
 
 struct LayoutPolicy {
-    bool top_hud = true, overlay_sidebar = true;
+    bool top_hud = true, overlay_sidebar = true, wide = false;
+    bool uses_wide_landscape_hud() const { return wide; }
     bool uses_top_hud() const { return top_hud; }
     bool uses_overlay_sidebar() const { return overlay_sidebar; }
 };
@@ -961,7 +962,7 @@ struct DungeonRegion {
     }
 };
 struct MessageRegion {
-    int sy = 600;
+    int sy = 600, ey = 648, ox = 0;
     bool has_hist = true;
     coord_def hist_s{400, 550}, hist_e{540, 600};
     bool history_button_bounds(coord_def &s, coord_def &e, formatted_string &l) const {
@@ -1392,6 +1393,50 @@ int main() {
     assert(layout.mon_cell >= _android_dp(48));
     assert(layout.mon_sy + layout.mon_cell <= tf.m_left_hud.ey);
     assert(layout.mon_sx + layout.mon_cell * layout.mon_max_cells <= tf.m_content.sx);
+    assert(mon_reg.my == 1);
+    policy.wide = true;
+    tf.m_windowsz = {1280, 800};
+    tf.m_left_hud = {0, 0, 248, 480};
+    tf.m_content = {248, 0, 1032, 800};
+    msg.sy = 632; msg.ey = 752; msg.ox = 120;
+    msg.hist_s = {920, 704};
+    msg.hist_e = {1032, 752};
+    assert(tf.android_interact_pill_bounds(ps, pe, pl, act));
+    assert(ps.x >= 248 && pe.x <= 248 + msg.ox && ps.y >= msg.sy && pe.y == msg.ey);
+    assert(pe.x < msg.hist_s.x && pe.y - ps.y >= 48);
+    ev = {wm_mouse_event::PRESS, wm_mouse_event::LEFT, unsigned(ps.x), unsigned(ps.y)};
+    assert(tf.handle_android_hud_overlay_mouse(ev) == encode_command_as_key(CMD_GO_DOWNSTAIRS));
+    ev.event = wm_mouse_event::RELEASE;
+    assert(tf.handle_android_hud_overlay_mouse(ev) == CK_NO_KEY);
+    env.feat = DNGN_FLOOR;
+    live_visible_monsters = 7;
+    tf.update_android_hud_overlays();
+    assert(!layout.minimap_collapsed && layout.minimap_box.width() == 240);
+    assert(map_reg.pixsz == 3);
+    assert(mon_reg.mx == 5 && mon_reg.my == 4 && mon_reg.dx == 48 && mon_reg.dy == 48);
+    assert(mon_reg.sy >= layout.minimap_box.ey && mon_reg.sy + mon_reg.my * 48 <= 480);
+    tf.render_android_hud_overlays();
+    assert(last_card_y2 == mon_reg.sy + 2 * 48 + layout.mon_pad);
+    mon_reg.mouse_calls = 0;
+    for (int col : {1, 2}) {
+        ev = {wm_mouse_event::PRESS, wm_mouse_event::LEFT,
+              unsigned(mon_reg.sx + col * 48), unsigned(mon_reg.sy + 48)};
+        assert(tf.handle_android_hud_overlay_mouse(ev) == (col == 1 ? CK_MOUSE_CMD : CK_NO_KEY));
+        ev.event = wm_mouse_event::RELEASE;
+        assert(tf.handle_android_hud_overlay_mouse(ev) == CK_NO_KEY);
+    }
+    assert(mon_reg.mouse_calls == 1); // empty final-row cells cannot select a monster
+    live_visible_monsters = 0;
+    tf.update_android_hud_overlays();
+    mon_reg.renders = 0;
+    tf.render_android_hud_overlays();
+    assert(!mon_reg.renders && !tf.handle_android_hud_overlay_mouse(ev));
+    ev = {wm_mouse_event::PRESS, wm_mouse_event::RIGHT, 12, 12};
+    assert(tf.handle_android_hud_overlay_mouse(ev) == CK_NO_KEY);
+    ev.event = wm_mouse_event::RELEASE;
+    assert(tf.handle_android_hud_overlay_mouse(ev) == CK_NO_KEY);
+    tf.place_android_hud_overlays();
+    assert(layout.minimap_collapsed && layout.minimap_box.height() == 48 && mon_reg.my > 4);
     tf.m_left_hud = {};
     tf.place_android_hud_overlays();
     assert(!layout.active && !layout.minimap_box.valid() && !layout.mon_max_cells);

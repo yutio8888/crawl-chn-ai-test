@@ -82,7 +82,7 @@ def status_text_contract() -> str:
         for filename, signature, suffix in functions)
 
 
-def status_fixture() -> str:
+def status_fixture(player: str = "") -> str:
     output = (SOURCE / "output.cc").read_text(encoding="utf-8")
     getter = quickbar.block_after(output, "static vector<status_light> _get_status_lights()")
     priority = body("status.cc", "static const vector<unsigned int> important_statuses =")
@@ -99,6 +99,7 @@ void cprintf(const char *, ...);
 struct formatted_string : string {
     formatted_string() = default;
     formatted_string(const string &text, int) : string(text) {}
+    static formatted_string parse_string(const string &s) { return formatted_string(s, 0); }
     int width() const { return strwidth(*this); }
     string tostring() const { return *this; }
     void display(int = -1, int end = -1) const { if (end != 0) cprintf("%s", c_str()); }
@@ -117,7 +118,9 @@ void status_iterator::operator ++()
 ''' + body("status.cc", "void status_iterator::operator ++()") + '''
 struct status_light
 ''' + quickbar.block_after(output, "struct status_light") + r''';
-struct { bool redraw_status_lights = true; } you;
+struct { bool redraw_status_lights = true;
+''' + player + r'''
+} you;
 struct { coord_def hudsz = coord_def(40, 6), hudp = coord_def(1, 1); } crawl_view;
 bool top_bar = true;
 bool _uses_top_bar() { return top_bar; }
@@ -125,6 +128,9 @@ bool _uses_compact_hud() { return false; }
 enum cursor_type { CURSOR_MOUSE = 0 };
 const coord_def NO_CURSOR(-1, -1);
 struct {
+    bool wide = false;
+    bool uses_wide_landscape_hud() const { return wide; }
+    auto layout_policy() -> decltype(*this) { return *this; }
     int clear_cursor_calls = 0;
     bool is_using_small_layout() { return top_bar; }
     void place_cursor(cursor_type type, const coord_def &gc) {
@@ -143,7 +149,8 @@ void clear_status_hitboxes()
 ''' + body("tilereg-stat.cc", "void clear_status_hitboxes()") + r'''
 void record_status_hitbox(int status, int x1, int x2, int y)
 ''' + body("tilereg-stat.cc", "void record_status_hitbox") + r'''
-struct Paint { int x, y; string text; };
+struct Paint { int x, y; string text; int colour; };
+int paint_colour = 0;
 vector<Paint> paints;
 map<pair<int, int>, char32_t> cells;
 int cursor_x = 1, cursor_y = 1;
@@ -172,7 +179,7 @@ void cprintf(const char *format, ...) {
     va_start(args, format);
     string text = vmake_stringf(format, args);
     va_end(args);
-    paints.push_back({cursor_x, cursor_y, text});
+    paints.push_back({cursor_x, cursor_y, text, paint_colour});
     // Model the actual cell writes, including later writes overwriting prior
     // text. Draw-call presence by itself cannot prove the status survived.
     const char *next = text.c_str();
@@ -193,7 +200,7 @@ void nowrap_eol_cprintf(const char *s, ...)
 // formatter. Unlike CPRINTF it truncates against message_columns above.
 #define NOWRAP_EOL_CPRINTF nowrap_eol_cprintf
 #define CPRINTF cprintf
-void textcolour(int) {}
+void textcolour(int c) { paint_colour = c; }
 void clear_to_end_of_line() {
     for (int x = cursor_x; x <= crawl_view.hudsz.x; ++x) cells[{x, cursor_y}] = ' ';
 }
@@ -273,7 +280,12 @@ struct Density {
 } display_density;
 float density = 1;
 float jni_get_display_density() { return density; }
-struct { bool small = true; bool is_using_small_layout() { return small; } } tiles;
+struct {
+    bool small = true, wide = false;
+    bool is_using_small_layout() { return small; }
+    bool uses_wide_landscape_hud() const { return wide; }
+    auto layout_policy() -> decltype(*this) { return *this; }
+} tiles;
 struct Font {
     int height = 14, cell = 7;
     bool oversize = false;
@@ -451,6 +463,13 @@ struct LayoutPolicy {
     Hud hud() const {
         return layout_env.window_landscape ? Hud::AndroidSide : Hud::AndroidStacked;
     }
+    bool m_wide_landscape = false;
+    void update_landscape_hud(int width, int height, bool fits)
+''' + body("layout-policy.cc", "void LayoutPolicy::update_landscape_hud(") + r'''
+    bool uses_wide_landscape_hud() const
+''' + body("layout-policy.h", "bool uses_wide_landscape_hud() const") + r'''
+    bool uses_overlay_messages() const
+''' + body("layout-policy.cc", "bool AndroidPortraitLayoutPolicy::uses_overlay_messages() const") + r'''
     bool top_hud = true;
     bool legacy_tabs = false;
     void update(int, int, int, int, int) {}
@@ -1018,6 +1037,22 @@ int main() {
         assert(framework.handle_mouse(event) == 9000 && dungeon.calls == 1);
     }
     region.m_overlay = false;
+    tiles.wide = true;
+    region.sx = 248; region.ex = 1032; region.ox = 120;
+    region.sy = 632; region.ey = 752; region.my = 6;
+    assert(region.history_button_bounds(start, end, label));
+    assert(start.x >= region.ex - region.ox && end.x == region.ex);
+    assert(start.y >= region.sy && end.y == region.ey && end.y - start.y >= 48);
+    shapes.clear();
+    region.render();
+    assert(shapes.size() == 3 && shapes[0].y1 == region.sy && shapes[0].y2 == region.ey);
+    assert(shapes[1].y2 == region.sy + 1 && shapes[2].x1 == start.x);
+    wm_mouse_event history{wm_mouse_event::PRESS, wm_mouse_event::LEFT, start.x, start.y};
+    dungeon.calls = 0;
+    assert(framework.handle_mouse(history) == encode_command_as_key(CMD_REPLAY_MESSAGES));
+    history.event = wm_mouse_event::RELEASE;
+    assert(framework.handle_mouse(history) == 0 && dungeon.calls == 0);
+    tiles.wide = false;
     for (int mode : {MOUSE_MODE_COMMAND, MOUSE_MODE_TARGET, MOUSE_MODE_MORE}) {
         current_mouse_mode = mode;
         for (int type : {wm_mouse_event::PRESS, wm_mouse_event::RELEASE, wm_mouse_event::MOVE}) {
@@ -1200,6 +1235,44 @@ int main() {
         assert(tiles.m_left_hud.valid() && tiles.m_right_hud.valid());
         assert(crt.sx > 0 && crt.ey == tiles.m_windowsz.y);
     }
+
+    // 1280x800dp, 240dp wings plus 8dp edge guards. The tier also
+    // adapts to taller fonts and loss of usable space during rotation.
+    display_dpi = 2;
+    Options.game_scale = display_density.game_scale = 2;
+    layout_env = {true, AndroidLayoutEnv::SIDE_WINGS, 496, 640, 496, 640, 0, 6};
+    tiles.m_windowsz = {1280, 800};
+    Options.tile_viewport_scale = 0.5;
+    stat.dx = 10; stat.dy = 20;
+    for (int lines : {6, 5, 4, 3}) {
+        msg.dy = (800 - 48 - 17 * 24) / lines;
+        tiles.do_layout();
+        assert(policy.uses_wide_landscape_hud() == (lines >= 4));
+        assert(msg.overlay == (lines < 4));
+        assert(msg.sx == 248 && msg.ex == 1032 && stat.mx == 24 && stat.my == 24);
+        assert(tile.tile_ih == msg.sy && msg.ey == tiles.quick_row_y);
+        assert(tiles.quick_row_y == 752 && qspl.dy == 48);
+        if (lines >= 4) {
+            assert(msg.my == lines && tile.dx >= 24);
+            assert(msg.ox >= 48 && msg.ey - msg.sy == lines * msg.dy);
+            assert(crawl_view.msgsz.y == lines);
+        }
+    }
+    msg.dy = 20;
+    tiles.do_layout();
+    assert(!msg.overlay && msg.my == 6);
+    layout_env.control_mode = AndroidLayoutEnv::NONE;
+    tiles.do_layout();
+    assert(policy.uses_wide_landscape_hud() && tiles.m_left_hud.width() == 240);
+    assert(tiles.m_content.width() == 800 && tiles.m_right_hud.width() == 240);
+    tiles.m_windowsz = {914, 411};
+    layout_env = {true, AndroidLayoutEnv::SIDE_WINGS, 376, 480, 376, 480, 0, 6};
+    tiles.do_layout();
+    assert(!policy.uses_wide_landscape_hud() && msg.overlay && msg.my == 2 && !msg.ox);
+    tiles.m_windowsz = {800, 1280};
+    layout_env = {};
+    tiles.do_layout();
+    assert(!policy.uses_wide_landscape_hud() && msg.ey == stat.sy);
 
     // Direct boundary, single-row floor, 3:2 transition, and overflow checks.
     assert(top_bar_message_height_limit(540, 360, 100, 196, 28) == 120); // exact 3:2 -> relaxed (360/3)
@@ -1547,6 +1620,17 @@ int main() {
         assert(tap_kind(r, 648, 84) == 2 && opened_status == 7);
         assert(tap_kind(r, 696, 84) == 1);
         assert(tap_kind(r, 648, 83) == 1);
+        // Adjacent wide sidebar rows use the measured cell, including the
+        // final pixel of each double-width light and the menu row above.
+        r.sx = 1032; r.ex = 1280; r.ey = 480; r.ox = 4; r.oy = 0;
+        r.m_font.w = r.dx = 10; r.m_font.h = r.dy = 20;
+        r.mx = 24; r.my = 24;
+        _status_hitboxes = {{7, 0, 5, 14}, {9, 0, 3, 15}, {-1, 0, 23, 23}};
+        assert(tap_kind(r, 1036, 279) == 1);
+        assert(tap_kind(r, 1095, 299) == 2 && opened_status == 7);
+        assert(tap_kind(r, 1096, 299) == 1);
+        assert(tap_kind(r, 1036, 300) == 2 && opened_status == 9);
+        assert(tap_kind(r, 1275, 479) == 2 && opened_status == -1);
     }
     // 2x HiDPI exact multiple, 1.5x fractional scale, and 2x odd cell size.
     check_scale(2, 1, 16, 32);
@@ -1661,6 +1745,112 @@ int main() {
     pixels = 60;
     tiles.update(0);
     assert(msg.size == 14 && tip.size == 30 && lbl.size == 12);
+}
+''')
+
+    def test_wide_sidebar_fields_and_multiline_status_targets(self) -> None:
+        player = r'''
+    string your_name = "青石";
+    int char_class = 1, religion = 2, hp = 8, hp_max = 42;
+    int magic_points = 6, max_magic_points = 18, experience_level = 12;
+    int gold = 987, num_turns = 12345, attribute[1] = {0}, magic_contamination = 0;
+    bool wield_change, redraw_hit_points, redraw_magic_points, redraw_armour_class;
+    bool redraw_evasion, redraw_experience;
+    struct { void init(bool) {} } redraw_stats;
+    bool has_mutation(int) { return false; }
+    int armour_class_scaled(int n) { assert(n == 1); return 15; }
+    int evasion_scaled(int n) { assert(n == 1); return 13; }
+    int temp_ac_mod() { return 1; }
+    int temp_ev_mod() { return -1; }
+    int temp_sh_mod() { return 0; }
+    int stat(int s, bool) { return 10 + s; }
+    int get_max_xl() { return 27; }
+    const int *weapon() { return &gold; }
+    const int *offhand_weapon() { return nullptr; }
+'''
+        self.run_cpp(status_fixture(player) + r'''
+enum { WHITE = 2, YELLOW, LIGHTRED, HUD_VALUE_COLOUR, GOD_NO_GOD = 0,
+       GOD_JIYVA, MUT_HP_CASTING, ATTR_DOOM = 0, STAT_STR, STAT_INT, STAT_DEX };
+using stat_type = int;
+using item_def = int;
+struct cursor_control { explicit cursor_control(bool) {} };
+string filtered_lang(string title) { return title; }
+string player_title(bool) { return "测试称号"; }
+string player_species_name() { return "人类"; }
+string get_job_name(int) { return "战士"; }
+bool you_worship(int g) { return you.religion == g; }
+string god_name_jiyva(bool) { return ""; }
+string god_name(int) { return "神明"; }
+string _god_asterisks(bool) { return " ****.."; }
+int _god_status_colour(int c) { return c; }
+int get_real_hp(bool, bool) { return 49; }
+int poison_survival() { return 0; }
+int _top_bar_hp_colour() { return WHITE; }
+int _top_bar_mp_colour() { return YELLOW; }
+int player_displayed_shield_class() { return 8; }
+int _colour_from_stat_mod(int n) { return 20 + n; }
+int _get_stat_colour(int) { return HUD_VALUE_COLOUR; }
+int innate_stat(int) { return 12; }
+int get_exp_progress() { return 83; }
+string _level_description_string_hud() { return "地牢:4"; }
+void _print_weapon_name(int, int) { assert(false); }
+void _print_stats_wp(int y, int width) {
+    assert(width == crawl_view.hudsz.x);
+    CGOTOXY(1, y, GOTO_STAT);
+    CPRINTF("%s", chop_string("长剑长剑长剑长剑长剑长剑长剑长剑", width, false).c_str());
+}
+void _print_stats_qv(int y, int x) { CGOTOXY(x, y, GOTO_STAT); CPRINTF("箭袋"); }
+void _print_stats_noise(int x, int y) { CGOTOXY(x, y, GOTO_STAT); CPRINTF("噪音"); }
+static void _render_landscape_side_hud()
+''' + body("output.cc", "static void _render_landscape_side_hud()") + r'''
+int main() {
+    tiles.wide = true;
+    crawl_view.hudsz = {24, 24};
+    for (int i = 1; i <= 12; ++i) available_statuses[i] = "状态灯";
+    _render_landscape_side_hud();
+    int menu_y = 0;
+    string text;
+    for (const auto &p : paints) {
+        assert(p.y >= 1 && p.y <= 24);
+        if (p.text == "[Menu]") menu_y = p.y;
+        if (p.text == "HP:8/42(49)") assert(p.colour == LIGHTRED);
+        if (p.text == "MP:6/18") assert(p.colour == YELLOW);
+        if (p.text == "AC:15" || p.text == "Dex:13") assert(p.colour == 21);
+        if (p.text == "EV:13" || p.text == "Str:11") assert(p.colour == 19);
+        if (p.text == "SH:8") assert(p.colour == 20);
+        text += p.text;
+    }
+    for (const char *field : {"青石 测试称号", "人类 战士", "神明 ****..", "HP:8/42(49)",
+             "MP:6/18", "AC:15", "EV:13", "SH:8", "Str:11", "Int:12", "Dex:13",
+             "XL: 12 83%", "地牢:4", "Gold: 987", "Turns:12345", "长剑", "箭袋",
+             "噪音", "[All statuses]"})
+        assert(text.find(field) != string::npos);
+    assert(menu_y > 0 && _status_hitboxes.size() == 13);
+    assert(_status_hitboxes[0].y < _status_hitboxes[11].y);
+    StatRegion region;
+    for (const auto &hit : _status_hitboxes) {
+        for (int x : {hit.x1, hit.x2}) {
+            opened_status = -999;
+            wm_mouse_event ev{wm_mouse_event::PRESS, wm_mouse_event::LEFT, x, hit.y};
+            assert(region.handle_mouse(ev) == CK_NO_KEY && opened_status == hit.status);
+        }
+    }
+    wm_mouse_event ev{wm_mouse_event::PRESS, wm_mouse_event::LEFT, 0, menu_y - 1};
+    assert(region.handle_mouse(ev) == CK_NO_KEY && menu_open_calls == 1);
+    for (int height : {16, 13, 10, 6, 4}) {
+        tiles.wide = height >= 10;
+        crawl_view.hudsz = {17, height};
+        paints.clear();
+        _render_landscape_side_hud();
+        for (const auto &p : paints) {
+            assert(p.y >= 1 && p.y <= height);
+            if (!tiles.wide) assert(p.text.find("战士") == string::npos);
+        }
+        assert(_status_hitboxes.back().y == height - 1);
+        if (!tiles.wide) {
+            for (const auto &box : _status_hitboxes) assert(box.y == height - 1);
+        }
+    }
 }
 ''')
 

@@ -65,13 +65,33 @@ public class DCSSKeyboardLandscapeTest {
 
     @Test
     public void bothWingsUseWholeEqualCellsAndRestoreXmlWeights() {
-        assertEquals(156, DCSSKeyboard.wingWidth(600, 1f));
-        assertEquals(171, DCSSKeyboard.wingWidth(800, 1f));
-        assertEquals(180, DCSSKeyboard.wingWidth(1024, 1f));
-        assertEquals(474, DCSSKeyboard.wingWidth(2243, 2.625f));
+        assertEquals(156, DCSSKeyboard.wingWidth(600, 320, 16, 1f));
+        assertEquals(171, DCSSKeyboard.wingWidth(800, 360, 16, 1f));
+        assertEquals(180, DCSSKeyboard.wingWidth(1024, 450, 16, 1f));
+        assertEquals(474, DCSSKeyboard.wingWidth(2243, 1080, 16, 2.625f));
+        assertEquals(180, DCSSKeyboard.wingWidth(914, 411, 16, 1f));
+        assertEquals(474, DCSSKeyboard.wingWidth(2400, 1080, 42, 2.625f));
         for (float weight : new float[]{1f, 9f, 11f, 13.5f}) {
             assertEquals(1f, DCSSKeyboard.compactWeight(true, weight), 0f);
             assertEquals(weight, DCSSKeyboard.compactWeight(false, weight), 0f);
+        }
+    }
+
+    @Test
+    public void tabletWingsShareThreeEqualColumnsAndLeaveRoomForDungeon() {
+        assertEquals(240, DCSSKeyboard.wingWidth(1280, 800, 16, 1f));
+        assertEquals(180, DCSSKeyboard.wingWidth(1280, 539, 16, 1f));
+        for (float density : new float[]{1f, 2f, 2.625f}) {
+            int previous = 0;
+            for (int dp = 1024; dp <= 1440; ++dp) {
+                int width = Math.round(dp * density);
+                int edges = Math.round(16 * density);
+                int wing = DCSSKeyboard.wingWidth(width, Math.round(800 * density), edges, density);
+                assertEquals(0, wing % 3);
+                assertTrue(wing >= previous && wing <= 240 * density);
+                assertTrue(width - edges - 2 * wing >= 640 * density);
+                previous = wing;
+            }
         }
     }
 
