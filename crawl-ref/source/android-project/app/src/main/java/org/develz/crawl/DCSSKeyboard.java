@@ -183,12 +183,16 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         return measuredLines > 2 ? 2 : 3;
     }
 
+    // Fixed keys in keyboard_mobile.xml order (5, 6, 6 keys).
+    private static final int[][] RIGHT_ROWS = {
+            {8, 9},    // Inventory, pickup
+            {3, 4, 10} // Explore/OK, auto-fight, auto-fire
+    };
     private static final int[] LEFT_ROW_STARTS = {14, 0, 5, 11};
 
     static int wingKeyIndex(int side, int row, int column) {
-        // Fixed keys in keyboard_mobile.xml order (5, 6, 6 keys).
         if (side == 0) return LEFT_ROW_STARTS[row] + column;
-        return (row == 0 ? 3 : 8) + column;
+        return RIGHT_ROWS[row][column];
     }
 
     private final Button[] mobileKeys = new Button[17];
@@ -782,8 +786,7 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         leftPanel = rightPanel = null;
         super.refreshTextSizes();
         for (Button button : mobileKeys) {
-            if (button.getId() == R.id.key_mobile_autofire
-                    || button.getId() == R.id.key_mobile_autofight)
+            if (isWingCombatKey(button.getId()))
                 button.setText(fixedLabels.get(button));
         }
         for (Button button : contextButtons) updateContextLabel(button);
@@ -843,8 +846,14 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         return 3 * cell;
     }
 
-    static String formatBalancedButtonLabel(String text, float measured, int available) {
-        if (measured <= available || text.codePointCount(0, text.length()) != 4) return text;
+    private static boolean isWingCombatKey(int id) {
+        return id == R.id.key_mobile_autofight || id == R.id.key_mobile_autofire;
+    }
+
+    static String formatBalancedButtonLabel(int id, String text, float measured, int available) {
+        // Keep the two combat labels paired even when all four characters fit.
+        if (!isWingCombatKey(id) && measured <= available) return text;
+        if (text.codePointCount(0, text.length()) != 4) return text;
         for (int i = 0; i < text.length();) {
             int code = text.codePointAt(i);
             if (!Character.isIdeographic(code)) return text;
@@ -856,7 +865,8 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
 
     private static String wingLabel(Button button, String label, int width) {
         int available = width - button.getCompoundPaddingLeft() - button.getCompoundPaddingRight();
-        return formatBalancedButtonLabel(label, button.getPaint().measureText(label), available);
+        return formatBalancedButtonLabel(button.getId(), label,
+                button.getPaint().measureText(label), available);
     }
 
     private void sizeWingKey(Button key, boolean icon) {
@@ -884,11 +894,11 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         int height = Math.max(requestedKeyHeight, wingWidth / 3);
         for (int side = 0; side < 2; ++side) {
             LinearLayout parent = side == 0 ? leftPanel : rightPanel;
-            for (int row = 0; row < (side == 0 ? 4 : 2); ++row) {
+            for (int row = 0; row < (side == 0 ? LEFT_ROW_STARTS.length : RIGHT_ROWS.length); ++row) {
                 LinearLayout keys = new LinearLayout(getContext());
                 keys.setBaselineAligned(false);
                 parent.addView(keys, LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
-                int columns = side == 1 && row == 0 ? 2 : 3;
+                int columns = side == 0 ? 3 : RIGHT_ROWS[row].length;
                 for (int col = 0; col < columns; ++col) {
                     int index = wingKeyIndex(side, row, col);
                     Button key = mobileKeys[index];
@@ -896,14 +906,15 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
                     sizeWingKey(key, side == 0 && key.getId() != R.id.key_mobile_5);
                     int w = wingWidth / columns;
                     String label = wingLabel(key, fixedLabels.get(key).toString(), w);
-                    if (key.getId() == R.id.key_mobile_autofire
-                            || key.getId() == R.id.key_mobile_autofight) key.setText(label);
+                    if (isWingCombatKey(key.getId())) key.setText(label);
+                    if (key.getId() == R.id.key_mobile_explore) {
+                        height = Math.max(height, labelHeight(key,
+                                getResources().getString(R.string.ok), w));
+                    }
                     height = Math.max(height, labelHeight(key, label, w));
                 }
             }
         }
-        height = Math.max(height, labelHeight(mobileKeys[3],
-                getResources().getString(R.string.ok), wingWidth / 2));
         rightPanel.addView(contextRows);
         for (Button button : contextButtons) sizeWingKey(button, false);
         // Measure the unprojected resource set. Measuring only the visible
@@ -1263,8 +1274,7 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
 
     static int compactStyle(boolean wings, int id, int portraitStyle) {
         if (!wings) return portraitStyle;
-        if (id == R.id.key_mobile_autofight || id == R.id.key_mobile_autofire)
-            return STYLE_COMBAT;
+        if (isWingCombatKey(id)) return STYLE_COMBAT;
         if (id == R.id.key_mobile_explore
                 || (id == R.id.key_mobile_5 && portraitStyle == STYLE_BRONZE))
             return STYLE_BRONZE;
