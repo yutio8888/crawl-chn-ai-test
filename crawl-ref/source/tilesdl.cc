@@ -480,7 +480,12 @@ bool TilesFramework::initialise()
     const auto font = tiles.is_using_small_layout() ? m_crt_font : m_lbl_font;
     m_init = TileRegionInit(m_image, font, Options.tile_sidebar_pixels,
                             Options.tile_sidebar_pixels);
-    m_region_tile = new DungeonRegion(m_init);
+    auto dungeon_init = m_init;
+#ifdef __ANDROID__
+    // Keep the live label font even when the sidebar uses the small layout.
+    dungeon_init.tag_font = m_lbl_font;
+#endif
+    m_region_tile = new DungeonRegion(dungeon_init);
     m_region_tab  = new TabbedRegion(m_init);
     m_region_inv  = new InventoryRegion(m_init);
     m_region_spl  = new SpellRegion(m_init);
@@ -1039,7 +1044,10 @@ void TilesFramework::update_android_geometry()
     }
     else if (layout.window_landscape && layout.control_mode == AndroidLayoutEnv::NONE)
     {
-        // No wing reservations, even if the last snapshot had controls.
+        // Only a manually collapsed keyboard has a zero-width reservation
+        // for its restore button. Ignore stale measurements of full wings.
+        if (!layout.left_w)
+            left_bottom = max(0, h - logical(layout.left_h));
         // Shrink the columns first on a narrow split, leaving at least
         // half the width (and 17 compact cells when space permits).
         const int compact = _android_dp(14) * ENV_SHOW_DIAMETER;
@@ -1108,7 +1116,9 @@ void TilesFramework::layout_android_side(int quick_height)
     m_quick_row_shown = quick_height > 0;
     const int bottom = m_content.ey - quick_height;
     const int available = max(1, bottom - message);
-    const int preferred = wide ? max(min_cell, m_region_tile->dx) : m_region_tile->dx;
+    // The reading pane must leave room for 17 default cells, but a
+    // smaller viewport scale selected by the player still takes effect.
+    const int preferred = m_region_tile->dx;
     const int cell = max(1, min(preferred, min(width, available) / ENV_SHOW_DIAMETER));
     m_region_tile->dx = m_region_tile->dy = cell;
     // Odd grid dimensions keep the player centred. Clip the partial edge
@@ -1921,13 +1931,18 @@ bool TilesFramework::android_hud_overlays_data_eligible() const
            && m_region_stat && m_region_msg && m_region_tile;
 }
 
-bool TilesFramework::android_hud_overlays_active() const
+bool TilesFramework::android_hud_overlays_visible() const
 {
     return android_hud_overlays_data_eligible()
            && m_active_layer == LAYER_NORMAL
-           && mouse_control::current_mode() == MOUSE_MODE_COMMAND
            && !m_map_mode_enabled
            && !(m_region_tab && m_region_tab->is_tab_panel_open());
+}
+
+bool TilesFramework::android_hud_overlays_active() const
+{
+    return android_hud_overlays_visible()
+           && mouse_control::current_mode() == MOUSE_MODE_COMMAND;
 }
 
 void TilesFramework::place_android_hud_overlays(bool refresh_monsters)
@@ -2167,9 +2182,9 @@ bool TilesFramework::android_interact_pill_bounds(
     return true;
 }
 
-void TilesFramework::render_android_hud_overlays()
+void TilesFramework::render_android_hud_overlays(bool modal_background)
 {
-    if (!android_hud_overlays_active())
+    if (!(modal_background ? android_hud_overlays_visible() : android_hud_overlays_active()))
         return;
 
     place_android_hud_overlays();
@@ -2222,6 +2237,9 @@ void TilesFramework::render_android_hud_overlays()
                            border_w);
         m_region_android_mon->render();
     }
+
+    if (modal_background)
+        return;
 
     // 3. Contextual ground / tile interact pill.
     coord_def pill_start, pill_end;

@@ -1242,7 +1242,7 @@ int main() {
     Options.game_scale = display_density.game_scale = 2;
     layout_env = {true, AndroidLayoutEnv::SIDE_WINGS, 496, 640, 496, 640, 0, 6};
     tiles.m_windowsz = {1280, 800};
-    Options.tile_viewport_scale = 0.5;
+    Options.tile_viewport_scale = 1.0;
     stat.dx = 10; stat.dy = 20;
     for (int lines : {6, 5, 4, 3}) {
         msg.dy = (800 - 48 - 17 * 24) / lines;
@@ -1261,6 +1261,13 @@ int main() {
     msg.dy = 20;
     tiles.do_layout();
     assert(!msg.overlay && msg.my == 6);
+    // Volume-key steps below 24dp must change the rendered grid in both directions.
+    for (double zoom : {0.7, 0.6, 0.5, 0.6, 0.7, 1.0}) {
+        Options.tile_viewport_scale = zoom;
+        tiles.do_layout();
+        assert(policy.uses_wide_landscape_hud() && msg.my == 6);
+        assert(tile.dx == int(Options.tile_cell_pixels * zoom) && tile.dy == tile.dx);
+    }
     layout_env.control_mode = AndroidLayoutEnv::NONE;
     tiles.do_layout();
     assert(policy.uses_wide_landscape_hud() && tiles.m_left_hud.width() == 240);
@@ -1275,10 +1282,17 @@ int main() {
     assert(tile.dx >= 24 && tile.tile_iw >= 17 * tile.dx && tile.tile_ih >= 17 * tile.dy);
     assert(msg.my == 6 && msg.ey == tiles.quick_row_y && tiles.quick_row_y == 672);
 
-    // Collapse on the same surface, then resize through a handheld and
+    // A restore button (96 physical pixels) reserves only the left corner.
+    layout_env = {true, AndroidLayoutEnv::NONE, 0, 96, 0, 0, 0, 6};
+    tiles.do_layout();
+    assert(tiles.m_left_hud.ey == 672 && stat.ey == 720 && tiles.m_content.ey == 720);
+    layout_env.left_h = 0;
+    tiles.do_layout();
+    assert(tiles.m_left_hud.ey == 720);
+
+    // Disable the keyboard, then resize through a handheld and
     // a narrow split. Stale occupation and overlay values must be ignored.
-    layout_env.control_mode = AndroidLayoutEnv::NONE;
-    layout_env.overlay_bottom_px = 320;
+    layout_env = {true, AndroidLayoutEnv::NONE, 376, 480, 376, 480, 320, 6};
     for (auto size : {coord_def(960, 720), coord_def(914, 411),
                       coord_def(640, 320), coord_def(420, 360)}) {
         tiles.m_windowsz = size;
@@ -1687,7 +1701,8 @@ int main() {
         for axis in "xy":
             self.assertIn(f"_scale_wheel_delta(sdl_event.{axis})", wheel)
         render = body("ui.cc", "void UIRoot::render()")
-        self.assertIn("should_render_current_regions && has_layout()", render)
+        modal = quickbar.block_after(render, "if (should_render_current_regions && has_layout()")
+        self.assertLess(modal.index("tiles.render_android_hud_overlays(true)"), modal.index("sides.draw()"))
         self.assertIn("sides.add(0, 0, m_region.x, m_h, shade)", render)
         self.assertIn("sides.add(m_region.x + m_region.width, 0, m_w, m_h, shade)", render)
         self.assertLess(render.index("sides.draw()"), render.index("scissor_stack.push(m_region)"))
@@ -1741,6 +1756,12 @@ int main() {
         startup = body("startup.cc", "static void _post_init(")
         self.assertLess(startup.index("read_init_file(true)"), startup.index("record_android_font_options()"))
         self.assertIn("invalidate_font_metrics", body("ui.cc", "void Widget::invalidate_font_metrics()"))
+        init = body("tilesdl.cc", "bool TilesFramework::initialise()")
+        self.assertIn("new CRTRegion(m_crt_font)", init)
+        self.assertIn("new StatRegion(m_stat_font)", init)
+        self.assertIn("m_tag_font = init.tag_font", body("tilereg.cc", "TileRegion::TileRegion("))
+        self.assertIn("m_tag_font->render_hover_string", (SOURCE / "tilereg-dgn.cc").read_text())
+        binding = init[init.index("auto dungeon_init"):init.index("m_region_tab  = new")]
         self.run_cpp(COMMON + r'''
 struct {
     int game_scale = 2;
@@ -1756,13 +1777,23 @@ struct FontWrapper {
     void resize(int n) { size = n; }
     int char_width() { return size / 2; }
     int char_height() { return size; }
-} msg, tip, lbl;
+} msg, tip, lbl, crt;
+struct TileRegionInit { FontWrapper *tag_font; };
+struct DungeonRegion {
+    FontWrapper *tag;
+    DungeonRegion(TileRegionInit init) : tag(init.tag_font) {}
+};
 struct Region { int dx, dy; } region;
 struct Info { FontWrapper* font; int size; };
 struct Tiles {
     bool m_auto_reading_font[3];
     FontWrapper *m_msg_font = &msg, *m_tip_font = &tip, *m_lbl_font = &lbl;
     Region* m_region_msg = &region;
+    TileRegionInit m_init{&crt};
+    DungeonRegion *m_region_tile;
+    void bind() {
+''' + binding + r'''
+    }
     Info m_fonts[3] = {{&msg, 18}, {&tip, 18}, {&lbl, 18}};
     void record()
 ''' + body("tilesdl.cc", "void TilesFramework::record_android_font_options()") + r'''
@@ -1770,12 +1801,15 @@ struct Tiles {
 ''' + body("tilesdl.cc", "void TilesFramework::update_android_fonts(") + r'''
 } tiles;
 int main() {
+    tiles.bind();
     tiles.record();
     tiles.update(0);
     assert(!ui::changes);
     pixels = 51;
     tiles.update(0);
     assert(msg.size == 26 && lbl.size == 26 && tip.size == 18);
+    assert(tiles.m_region_tile->tag == &lbl && tiles.m_region_tile->tag->size == 26);
+    assert(crt.size == 18);
     assert(region.dy == 26 && Options.tile_font_tip_size == 18);
     pixels = 17;
     tiles.update(0);
@@ -1788,6 +1822,8 @@ int main() {
     pixels = 60;
     tiles.update(0);
     assert(msg.size == 14 && tip.size == 30 && lbl.size == 12);
+    assert(tiles.m_region_tile->tag->size == 12 && crt.size == 18);
+    delete tiles.m_region_tile;
 }
 ''')
 

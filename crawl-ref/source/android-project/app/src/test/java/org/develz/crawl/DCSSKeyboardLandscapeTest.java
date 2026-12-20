@@ -56,13 +56,35 @@ public class DCSSKeyboardLandscapeTest {
             assertTrue(window.update(w > h, w, h, 8, 8, 1f));
             assertEquals(-1, window.configuredWidth);
             assertEquals(size[2] == 1, window.landscape);
-            if (!window.landscape) assertTrue(5 * window.dockRowLimit(1f) < h);
+            if (!window.landscape) assertTrue(5 * window.dockRowLimit(1f, DCSSKeyboard.CONTEXT_GAME) < h);
             window.configuredWidth = w;
             assertFalse(window.update(w > h, w, h, 8, 8, 1f));
             assertEquals(w, window.configuredWidth);
         }
         assertTrue(window.update(false, 411, 914, 0, 8, 1f));
         assertEquals(-1, window.configuredWidth);
+    }
+
+    @Test
+    public void fullKeyboardKeepsPromptVisibleAfterLiveResize() {
+        DCSSKeyboard.WindowGeometry window = new DCSSKeyboard.WindowGeometry();
+        for (int context : new int[]{DCSSKeyboard.CONTEXT_TEXT, DCSSKeyboard.CONTEXT_NUMBER}) {
+            for (int density : new int[]{1, 2, 3}) {
+                int requested = 60 * density;
+                window.update(true, 1280 * density, 800 * density, 0, 0, density);
+                assertTrue(window.dockRowLimit(density, context) >= requested);
+                for (int dp : new int[]{280, 240, 320}) {
+                    window.configuredWidth = window.width;
+                    assertTrue(window.update(true, 800 * density, dp * density, 0, 0, density));
+                    assertTrue(window.landscape);
+                    assertEquals(-1, window.configuredWidth);
+                    int row = Math.min(requested, window.dockRowLimit(density, context));
+                    assertTrue(row >= 32 * density);
+                    assertEquals(80 * density, window.height - 5 * row);
+                    assertTrue(window.dockRowLimit(density, DCSSKeyboard.CONTEXT_GAME) > row);
+                }
+            }
+        }
     }
 
     @Test
