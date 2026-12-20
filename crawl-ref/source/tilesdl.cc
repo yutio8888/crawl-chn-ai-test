@@ -1024,28 +1024,35 @@ void TilesFramework::update_android_geometry()
         return display_density.apply_game_scale(px + Options.game_scale - 1);
     };
     int left = 0, right = 0;
-    const bool wings = layout.window_landscape
-                       && layout.control_mode == AndroidLayoutEnv::SIDE_WINGS;
-    const bool overlay = layout.window_landscape
-                         && layout.control_mode == AndroidLayoutEnv::OVERLAY_FULL_KB;
-    if (wings)
+    int left_bottom = h, right_bottom = h, bottom = h;
+    if (layout.window_landscape && layout.control_mode == AndroidLayoutEnv::SIDE_WINGS)
     {
         left = logical(layout.left_w);
         right = logical(layout.right_w);
-        if (left + right >= w) // stale snapshot during a Surface resize
+        // A Surface resize and the new Java measurements can arrive in
+        // either order. Never let an obsolete pair consume the viewport.
+        if (w - left - right < max(ENV_SHOW_DIAMETER, w / 3))
             left = right = w / 4;
+        const int min_hud = min(h, _android_dp(48));
+        left_bottom = max(min_hud, h - logical(layout.left_h));
+        right_bottom = max(min_hud, h - logical(layout.right_h));
     }
-    else if (layout.window_landscape && !overlay)
+    else if (layout.window_landscape && layout.control_mode == AndroidLayoutEnv::NONE)
     {
-        // With controls hidden, keep the HUD and at least half the dungeon.
-        left = min(w / 4, _android_dp(148));
-        right = min(w / 4, _android_dp(168));
+        // No wing reservations, even if the last snapshot had controls.
+        // Shrink the columns first on a narrow split, leaving at least
+        // half the width (and 17 compact cells when space permits).
+        const int compact = _android_dp(14) * ENV_SHOW_DIAMETER;
+        const int limit = max(w / 6, min(w / 4, (w - compact) / 2));
+        left = min(limit, _android_dp(156));
+        right = min(limit, _android_dp(184));
         if (h >= _android_dp(540) && w >= _android_dp(1000))
             left = right = min(_android_dp(240), (w - _android_dp(640)) / 2);
     }
-    const int bottom = overlay ? max(1, h - logical(layout.overlay_bottom_px)) : h;
-    m_left_hud = {0, 0, left, wings ? max(0, h - logical(layout.left_h)) : bottom};
-    m_right_hud = {w - right, 0, w, wings ? max(0, h - logical(layout.right_h)) : bottom};
+    else if (layout.window_landscape && layout.control_mode == AndroidLayoutEnv::OVERLAY_FULL_KB)
+        bottom = max(1, h - logical(layout.overlay_bottom_px));
+    m_left_hud = {0, 0, left, left_bottom};
+    m_right_hud = {w - right, 0, w, right_bottom};
     m_content = {left, 0, w - right, bottom};
     m_android_overlay_captured = false;
     // Character creation and CRT screens can precede a valid player.
@@ -1064,16 +1071,26 @@ void TilesFramework::layout_android_side(int quick_height)
     // Count whole font rows at the actual device scale. Reserve the quick
     // row even when empty so learning a spell cannot change the HUD tier.
     const int touch = _android_dp(48);
-    const int min_cell = _android_dp(24);
+    const int tablet_cell = _android_dp(24);
+    const bool handheld = android_layout_env().control_mode == AndroidLayoutEnv::NONE
+                          && (height < _android_dp(540)
+                              || width < tablet_cell * ENV_SHOW_DIAMETER);
+    // A 320dp handheld has 224dp left after two 48dp strips.
+    const int compact_cell = _android_dp(handheld ? 13 : 14);
+    const int min_cell = handheld ? compact_cell : tablet_cell;
     int message = min(max(m_region_msg->dy, touch),
                       max(m_region_msg->dy, height - ENV_SHOW_DIAMETER));
     int reading = 0;
     if (!m_map_mode_enabled && m_left_hud.valid() && m_right_hud.valid()
         && width >= min_cell * ENV_SHOW_DIAMETER)
     {
-        for (int lines = 6; lines >= 4; --lines)
+        // A handheld can use both full HUDs without spending tablet
+        // heights on the log. Keep the same 48dp minimum for its controls.
+        const int fewest = handheld ? 2 : 4;
+        for (int lines = handheld ? 3 : 6; lines >= fewest; --lines)
         {
-            const int pixels = m_region_msg->grid_height_to_pixels(lines);
+            const int text = m_region_msg->grid_height_to_pixels(lines);
+            const int pixels = handheld ? max(touch, text) : text;
             if (pixels >= touch && height - touch - pixels >= min_cell * ENV_SHOW_DIAMETER)
             {
                 reading = pixels;
@@ -1085,7 +1102,7 @@ void TilesFramework::layout_android_side(int quick_height)
     const bool wide = m_layout_policy->uses_wide_landscape_hud();
     if (wide)
         message = reading;
-    const int minimum = _android_dp(14) * ENV_SHOW_DIAMETER;
+    const int minimum = compact_cell * ENV_SHOW_DIAMETER;
     if (min(width, height - message - quick_height) < minimum)
         quick_height = 0;
     m_quick_row_shown = quick_height > 0;
@@ -1300,6 +1317,12 @@ void TilesFramework::do_layout()
         const int top_bar_h = 2 * top_bar_pad_y
                               + m_region_stat->dy * top_bar_text_rows;
 
+#ifdef __ANDROID__
+        // A narrow split can be width-limited even with a docked keyboard.
+        const int across = max(1, m_windowsz.x / ENV_SHOW_DIAMETER);
+        if (m_windowsz.x < _android_dp(360) && m_region_tile->dx > across)
+            m_region_tile->dx = m_region_tile->dy = across;
+#endif
         // Ensure dungeon view fits ENV_SHOW_DIAMETER.
         int tile_avail_h = m_windowsz.y - top_bar_h - msg_min_h - quick_row_h;
         if (tile_avail_h / m_region_tile->dy < ENV_SHOW_DIAMETER)
@@ -2041,7 +2064,7 @@ void TilesFramework::place_android_hud_overlays(bool refresh_monsters)
                               ? m_android_hud_layout.mon_max_cells : 0;
         const int target_cell = max(1, m_android_hud_layout.mon_cell);
         int target_my = target_mx > 0 ? 1 : 0;
-        if (target_mx && wide)
+        if (target_mx && (wide || (side && m_left_hud.ey == m_windowsz.y)))
             target_my = (m_left_hud.ey - pad - m_android_hud_layout.mon_sy) / target_cell;
         if (m_region_android_mon->dx != target_cell
             || m_region_android_mon->dy != target_cell

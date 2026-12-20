@@ -121,7 +121,10 @@ bool AndroidPortraitLayoutPolicy::is_portrait() const
 void LayoutPolicy::update_landscape_hud(int width, int height, bool fits)
 {
     const float scale = jni_get_display_density() / Options.game_scale;
-    m_wide_landscape = fits && width >= 760 * scale && height >= 540 * scale;
+    // With no virtual panels the status column has the entire safe
+    // height. Its renderer checks the actual number of rows and columns.
+    const bool full_height = android_layout_env().control_mode == AndroidLayoutEnv::NONE;
+    m_wide_landscape = fits && (full_height || (width >= 760 * scale && height >= 540 * scale));
 }
 
 LayoutPolicy::Hud AndroidPortraitLayoutPolicy::hud() const

@@ -28,7 +28,7 @@
         <activity
             android:name=".DCSSLauncher"
             android:screenOrientation="user"
-            android:configChanges="keyboard|keyboardHidden|orientation|screenSize"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
             android:windowSoftInputMode="adjustResize"
             android:exported="true">
             <intent-filter>
@@ -40,27 +40,27 @@
         <activity
             android:name=".DungeonCrawlStoneSoup"
             android:screenOrientation="user"
-            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|fontScale|uiMode"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|fontScale|uiMode"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".DCSSTextViewer"
             android:screenOrientation="user"
-            android:configChanges="keyboard|keyboardHidden|orientation|screenSize"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".DCSSTextEditor"
             android:screenOrientation="user"
-            android:configChanges="keyboard|keyboardHidden|orientation|screenSize"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".DCSSMorgue"
             android:screenOrientation="user"
-            android:configChanges="keyboard|keyboardHidden|orientation|screenSize"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".DCSSMods"
             android:screenOrientation="user"
-            android:configChanges="keyboard|keyboardHidden|orientation|screenSize"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
             android:windowSoftInputMode="adjustResize" />
     </application>
 

@@ -16,7 +16,7 @@ public class DungeonCrawlStoneSoup extends SDLActivity {
 
     @Override
     public void onConfigurationChanged(Configuration newConfig) {
-        if (mKeyboard != null) mKeyboard.cancelTouches();
+        cancelLayoutTouches();
         super.onConfigurationChanged(newConfig);
         boolean fontChanged = fontScale != newConfig.fontScale;
         fontScale = newConfig.fontScale;
@@ -31,9 +31,9 @@ public class DungeonCrawlStoneSoup extends SDLActivity {
         // Repaint SDL after the Android view traversal has applied the new
         // text metrics, even when the native surface dimensions are unchanged.
         getWindow().getDecorView().post(() -> {
-            if (mSingleton == this && !mBrokenLibraries && (mIsSurfaceReady || fontChanged)) {
+            if (mSingleton == this && !mBrokenLibraries) {
                 updateSurfaceSize();
-                nativeRequestRedraw(fontChanged);
+                if (mIsSurfaceReady || fontChanged) nativeRequestRedraw(fontChanged);
             }
         });
     }

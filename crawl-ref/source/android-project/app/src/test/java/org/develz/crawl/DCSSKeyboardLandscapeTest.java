@@ -2,6 +2,7 @@ package org.develz.crawl;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertFalse;
 
 import android.content.pm.ActivityInfo;
 import android.view.View;
@@ -32,11 +33,62 @@ public class DCSSKeyboardLandscapeTest {
             org.w3c.dom.NamedNodeMap attributes = pages.item(i).getAttributes();
             names.add(attributes.getNamedItem("android:name").getNodeValue());
             assertEquals("user", attributes.getNamedItem("android:screenOrientation").getNodeValue());
+            String changes = "|" + attributes.getNamedItem("android:configChanges").getNodeValue() + "|";
+            for (String key : new String[]{"screenSize", "screenLayout", "smallestScreenSize",
+                    "orientation", "keyboard", "keyboardHidden"})
+                assertTrue(changes, changes.contains("|" + key + "|"));
+            assertFalse(changes.contains("|density|"));
+            assertFalse(changes.contains("|locale|"));
         }
         for (String name : new String[]{".DCSSLauncher", ".DungeonCrawlStoneSoup",
                 ".DCSSTextViewer", ".DCSSTextEditor", ".DCSSMorgue", ".DCSSMods"}) {
             assertTrue(name, names.contains(name));
         }
+    }
+
+    @Test
+    public void rootResizeInvalidatesMeasurementsEvenOnOneAxis() {
+        DCSSKeyboard.WindowGeometry window = new DCSSKeyboard.WindowGeometry();
+        for (int[] size : new int[][]{{411, 914, 0}, {960, 720, 1}, {1280, 720, 1},
+                {1280, 800, 1}, {600, 560, 0}, {500, 360, 0}, {600, 360, 1},
+                {600, 220, 0}, {411, 914, 0}}) {
+            int w = size[0], h = size[1];
+            assertTrue(window.update(w > h, w, h, 8, 8, 1f));
+            assertEquals(-1, window.configuredWidth);
+            assertEquals(size[2] == 1, window.landscape);
+            if (!window.landscape) assertTrue(5 * window.dockRowLimit(1f) < h);
+            window.configuredWidth = w;
+            assertFalse(window.update(w > h, w, h, 8, 8, 1f));
+            assertEquals(w, window.configuredWidth);
+        }
+        assertTrue(window.update(false, 411, 914, 0, 8, 1f));
+        assertEquals(-1, window.configuredWidth);
+    }
+
+    @Test
+    public void holdConsumesReleaseAndOnlyLastsWhileSideControlsFit() {
+        DCSSKeyboard.WindowGeometry window = new DCSSKeyboard.WindowGeometry();
+        int[] opens = {0};
+        Runnable tap = () -> opens[0]++;
+        window.update(true, 960, 720, 8, 8, 1f);
+        assertTrue(window.expandKey(true, tap));
+        assertTrue(window.collapsed);
+        window.expandKey(false, tap);
+        assertEquals(0, opens[0]);
+        window.update(true, 1280, 800, 8, 8, 1f);
+        assertTrue(window.collapsed);
+        window.restore();
+        assertFalse(window.collapsed);
+        window.expandKey(false, tap);
+        assertEquals(1, opens[0]);
+        for (int w : new int[]{500, 320}) {
+            window.update(true, 960, 720, 8, 8, 1f);
+            window.expandKey(true, tap);
+            window.update(w > 360, w, 360, 8, 8, 1f);
+            assertFalse(window.collapsed);
+            assertFalse(window.expandKey(true, tap));
+        }
+        assertFalse(new DCSSKeyboard.WindowGeometry().collapsed);
     }
 
     @Test

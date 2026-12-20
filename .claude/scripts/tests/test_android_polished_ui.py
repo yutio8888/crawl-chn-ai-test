@@ -1394,6 +1394,12 @@ int main() {
     assert(layout.mon_sy + layout.mon_cell <= tf.m_left_hud.ey);
     assert(layout.mon_sx + layout.mon_cell * layout.mon_max_cells <= tf.m_content.sx);
     assert(mon_reg.my == 1);
+    // A full-height left column uses all whole rows even on a phone.
+    tf.m_left_hud.ey = tf.m_windowsz.y;
+    tf.place_android_hud_overlays();
+    assert(mon_reg.my > 1);
+    assert(mon_reg.sy + mon_reg.my * mon_reg.dy <= tf.m_windowsz.y);
+    assert(mon_reg.sy + (mon_reg.my + 1) * mon_reg.dy > tf.m_windowsz.y - layout.mon_pad);
     policy.wide = true;
     tf.m_windowsz = {1280, 800};
     tf.m_left_hud = {0, 0, 248, 480};
