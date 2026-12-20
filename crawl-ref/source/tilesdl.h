@@ -198,6 +198,15 @@ struct AndroidHudOverlayLayout
     int mon_max_cells = 0;
     int mon_sx = 0;
     int mon_sy = 0;
+
+    AndroidOverlayRect monster_cells(int count, int rows) const
+    {
+        if (!active || !mon_max_cells || !count || !rows)
+            return {};
+        const int cols = std::min(count, mon_max_cells);
+        const int used = std::min(rows, (count + cols - 1) / cols);
+        return {mon_sx, mon_sy, mon_sx + cols * mon_cell, mon_sy + used * mon_cell};
+    }
 };
 #endif
 
