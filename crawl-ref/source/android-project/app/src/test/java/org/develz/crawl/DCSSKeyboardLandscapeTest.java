@@ -36,6 +36,51 @@ public class DCSSKeyboardLandscapeTest {
     }
 
     @Test
+    public void bothWingsUseWholeEqualCellsAndRestoreXmlWeights() {
+        assertEquals(156, DCSSKeyboard.wingWidth(600, 1f));
+        assertEquals(171, DCSSKeyboard.wingWidth(800, 1f));
+        assertEquals(180, DCSSKeyboard.wingWidth(1024, 1f));
+        assertEquals(474, DCSSKeyboard.wingWidth(2243, 2.625f));
+        for (float weight : new float[]{1f, 9f, 11f, 13.5f}) {
+            assertEquals(1f, DCSSKeyboard.compactWeight(true, weight), 0f);
+            assertEquals(weight, DCSSKeyboard.compactWeight(false, weight), 0f);
+        }
+    }
+
+    @Test
+    public void onlyOverflowingFourIdeographLabelsSplitIntoPairs() {
+        assertEquals("自动射击", DCSSKeyboard.formatBalancedButtonLabel("自动射击", 136, 148));
+        assertEquals("自动射击", DCSSKeyboard.formatBalancedButtonLabel("自动射击", 148, 148));
+        assertEquals("自动\n射击", DCSSKeyboard.formatBalancedButtonLabel("自动射击", 176, 148));
+        assertEquals("自动\n战斗", DCSSKeyboard.formatBalancedButtonLabel("自动战斗", 148.5f, 148));
+        for (String label : new String[]{"背包", "上个目标A", "More", "第1目标", "自动\n射击"})
+            assertEquals(label, DCSSKeyboard.formatBalancedButtonLabel(label, 180, 100));
+    }
+
+    @Test
+    public void wingsOnlyAccentRepeatAndPrimaryActions() {
+        for (int id : new int[]{R.id.key_mobile_autofight, R.id.key_mobile_autofire})
+            assertEquals(DCSSKeyboard.STYLE_COMBAT,
+                    DCSSKeyboard.compactStyle(true, id, DCSSKeyboard.STYLE_COMBAT));
+        assertEquals(DCSSKeyboard.STYLE_BRONZE, DCSSKeyboard.compactStyle(
+                true, R.id.key_mobile_explore, DCSSKeyboard.STYLE_EXPLORE));
+        assertEquals(DCSSKeyboard.STYLE_BRONZE, DCSSKeyboard.compactStyle(
+                true, R.id.key_mobile_explore, DCSSKeyboard.STYLE_BRONZE));
+        assertEquals(DCSSKeyboard.STYLE_BRONZE, DCSSKeyboard.compactStyle(
+                true, R.id.key_mobile_5, DCSSKeyboard.STYLE_BRONZE));
+        assertEquals(DCSSKeyboard.STYLE_DPAD, DCSSKeyboard.compactStyle(
+                true, R.id.key_mobile_5, DCSSKeyboard.STYLE_DPAD));
+        for (int id : new int[]{R.id.key_mobile_expand, R.id.key_mobile_pickup,
+                R.id.key_mobile_inventory, R.id.key_context_0}) {
+            for (int slot = 0; slot < 6; slot++) {
+                int style = DCSSKeyboard.semanticGroupForContextKey(18, slot, 'a');
+                assertEquals(DCSSKeyboard.STYLE_NEUTRAL, DCSSKeyboard.compactStyle(true, id, style));
+                assertEquals(style, DCSSKeyboard.compactStyle(false, id, style));
+            }
+        }
+    }
+
+    @Test
     public void measuredThirdLineMovesActionsIntoMore() {
         assertEquals(6, 2 * DCSSKeyboard.wingColumns(2));
         assertEquals(4, 2 * DCSSKeyboard.wingColumns(3));

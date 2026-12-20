@@ -70,11 +70,12 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
     private Runnable systemKeyboardAction;
     private final Button[] contextButtons = new Button[6];
     private final Map<Button, CharSequence> fixedLabels = new IdentityHashMap<>();
+    private final Map<Button, Integer> portraitStyles = new IdentityHashMap<>();
     private int requestedKeyHeight;
     private int configuredWidth = -1;
     private boolean landscape;
     private int availableHeight;
-    private int leftEdge, rightEdge, leftWidth, rightWidth;
+    private int leftEdge, rightEdge, wingWidth;
     private int directSlots = 6;
     private LinearLayout leftPanel, rightPanel;
     private Runnable geometryChanged;
@@ -115,8 +116,8 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         return landscape && keyboardMobile.getVisibility() == VISIBLE;
     }
 
-    public int leftOccupation() { return leftWidth + leftEdge; }
-    public int rightOccupation() { return rightWidth + rightEdge; }
+    public int leftOccupation() { return wingWidth + leftEdge; }
+    public int rightOccupation() { return wingWidth + rightEdge; }
     public int directSlots() { return directSlots; }
 
     private int dp(int value) {
@@ -136,6 +137,7 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
     }
 
     private final Button[] mobileKeys = new Button[17];
+    private final float[] portraitWeights = new float[mobileKeys.length];
     private final LinearLayout[] portraitRows = new LinearLayout[3];
     private LinearLayout contextRows;
 
@@ -378,9 +380,15 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         int index = 0;
         for (int i = 0; i < portraitRows.length; ++i) {
             portraitRows[i] = (LinearLayout) ((LinearLayout) keyboardMobile).getChildAt(i);
-            for (int j = 0; j < portraitRows[i].getChildCount(); ++j)
-                mobileKeys[index++] = (Button) portraitRows[i].getChildAt(j);
+            for (int j = 0; j < portraitRows[i].getChildCount(); ++j) {
+                Button button = (Button) portraitRows[i].getChildAt(j);
+                mobileKeys[index] = button;
+                portraitWeights[index++] = ((LinearLayout.LayoutParams) button.getLayoutParams()).weight;
+            }
         }
+        portraitStyles.put(findViewById(R.id.key_mobile_pickup), STYLE_BRONZE);
+        portraitStyles.put(findViewById(R.id.key_mobile_expand), STYLE_MAGIC);
+        portraitStyles.put(findViewById(R.id.key_mobile_explore), STYLE_EXPLORE);
         contextRows = findViewById(R.id.keyboard_context_rows);
         initAutofightRepeat();
     }
@@ -685,6 +693,17 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         parent.addView(child);
     }
 
+    static float compactWeight(boolean wings, float portraitWeight) {
+        return wings ? 1f : portraitWeight;
+    }
+
+    private void moveFixedKey(int index, LinearLayout row, boolean wings) {
+        Button key = mobileKeys[index];
+        ((ViewGroup) key.getParent()).removeView(key);
+        row.addView(key, new LinearLayout.LayoutParams(0, LayoutParams.MATCH_PARENT,
+                compactWeight(wings, portraitWeights[index])));
+    }
+
     private void restorePortraitRows() {
         LinearLayout mobile = (LinearLayout) keyboardMobile;
         mobile.removeAllViews();
@@ -695,11 +714,19 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         for (int i = 0; i < portraitRows.length; i++) {
             mobile.addView(portraitRows[i]);
             for (int j = 0; j < (i == 0 ? 5 : 6); j++)
-                move(mobileKeys[index++], portraitRows[i]);
+                moveFixedKey(index++, portraitRows[i], false);
         }
         move(contextRows, mobile);
         directSlots = 6;
         leftPanel = rightPanel = null;
+        super.refreshTextSizes();
+        for (Button button : mobileKeys) {
+            if (button.getId() == R.id.key_mobile_autofire
+                    || button.getId() == R.id.key_mobile_autofight)
+                button.setText(fixedLabels.get(button));
+        }
+        for (Button button : contextButtons) updateContextLabel(button);
+        refreshCompactStyles();
         if (!transparentMode) findViewById(R.id.main_layout).setBackgroundResource(
                 R.drawable.kb_panel_bg);
     }
@@ -743,6 +770,35 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         return available > 0 ? Math.min(preferred, Math.max(1, available / 4)) : preferred;
     }
 
+    static int wingWidth(int width, float density) {
+        // Round one cell first so every three-column row has identical edges.
+        int cell = Math.max(Math.round(52 * density), Math.min(Math.round(60 * density), width / 14));
+        return 3 * cell;
+    }
+
+    static String formatBalancedButtonLabel(String text, float measured, int available) {
+        if (measured <= available || text.codePointCount(0, text.length()) != 4) return text;
+        for (int i = 0; i < text.length();) {
+            int code = text.codePointAt(i);
+            if (!Character.isIdeographic(code)) return text;
+            i += Character.charCount(code);
+        }
+        int middle = text.offsetByCodePoints(0, 2);
+        return text.substring(0, middle) + "\n" + text.substring(middle);
+    }
+
+    private static String wingLabel(Button button, String label, int width) {
+        int available = width - button.getCompoundPaddingLeft() - button.getCompoundPaddingRight();
+        return formatBalancedButtonLabel(label, button.getPaint().measureText(label), available);
+    }
+
+    private void sizeWingKey(Button key, boolean icon) {
+        key.setTextSize(icon ? 18 : 13);
+        // The stone drawable has a 1.5dp inset on each edge.
+        int padding = dp(2);
+        key.setPadding(padding, padding, padding, padding);
+    }
+
     private void fitWings(int width) {
         LinearLayout mobile = (LinearLayout) keyboardMobile;
         mobile.removeAllViews();
@@ -750,14 +806,13 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         mobile.setPadding(leftEdge, 0, rightEdge, 0);
         mobile.setLayoutDirection(LAYOUT_DIRECTION_LTR);
         findViewById(R.id.main_layout).setBackgroundColor(Color.TRANSPARENT);
-        leftWidth = Math.max(dp(144), 3 * dp(48));
-        rightWidth = Math.max(dp(156), Math.min(dp(192), width / 4));
-        leftPanel = panel(leftWidth);
+        wingWidth = wingWidth(width, getResources().getDisplayMetrics().density);
+        leftPanel = panel(wingWidth);
         mobile.addView(new View(getContext()), new LinearLayout.LayoutParams(0, 1, 1));
-        rightPanel = panel(rightWidth);
+        rightPanel = panel(wingWidth);
+        refreshCompactStyles();
 
-        int height = Math.max(requestedKeyHeight, labelHeight(mobileKeys[3],
-                getResources().getString(R.string.ok), rightWidth / 2));
+        int height = Math.max(requestedKeyHeight, wingWidth / 3);
         for (int side = 0; side < 2; ++side) {
             LinearLayout parent = side == 0 ? leftPanel : rightPanel;
             for (int row = 0; row < (side == 0 ? 4 : 2); ++row) {
@@ -766,15 +821,22 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
                 parent.addView(keys, LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
                 int columns = side == 1 && row == 0 ? 2 : 3;
                 for (int col = 0; col < columns; ++col) {
-                    Button key = mobileKeys[wingKeyIndex(side, row, col)];
-                    move(key, keys);
-                    key.getLayoutParams().height = LayoutParams.MATCH_PARENT;
-                    int w = (side == 0 ? leftWidth : rightWidth) / columns;
-                    height = Math.max(height, labelHeight(key, fixedLabels.get(key), w));
+                    int index = wingKeyIndex(side, row, col);
+                    Button key = mobileKeys[index];
+                    moveFixedKey(index, keys, true);
+                    sizeWingKey(key, side == 0 && key.getId() != R.id.key_mobile_5);
+                    int w = wingWidth / columns;
+                    String label = wingLabel(key, fixedLabels.get(key).toString(), w);
+                    if (key.getId() == R.id.key_mobile_autofire
+                            || key.getId() == R.id.key_mobile_autofight) key.setText(label);
+                    height = Math.max(height, labelHeight(key, label, w));
                 }
             }
         }
+        height = Math.max(height, labelHeight(mobileKeys[3],
+                getResources().getString(R.string.ok), wingWidth / 2));
         rightPanel.addView(contextRows);
+        for (Button button : contextButtons) sizeWingKey(button, false);
         // Measure the unprojected resource set. Measuring only the visible
         // subset would oscillate when the longest action moves into More.
         Set<Integer> resources = contextLabelResources();
@@ -782,7 +844,7 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         Button probe = contextButtons[0];
         for (int resource : resources) {
             if (resource == R.string.keyboard_skip_messages) continue;
-            labelHeight(probe, getResources().getString(resource), rightWidth / 3);
+            labelHeight(probe, getResources().getString(resource), wingWidth / 3);
             lines = Math.max(lines, measuredLines);
         }
         int columns = wingColumns(lines);
@@ -795,10 +857,11 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         for (int i = 0; i < contextButtons.length; ++i) {
             move(contextButtons[i], i >= directSlots ? unused : i < columns ? first : second);
             contextButtons[i].getLayoutParams().height = LayoutParams.MATCH_PARENT;
+            updateContextLabel(contextButtons[i]);
         }
         for (int resource : resources) {
             int w = resource == R.string.keyboard_skip_messages
-                    ? 2 * rightWidth / 3 : rightWidth / columns;
+                    ? 2 * wingWidth / 3 : wingWidth / columns;
             height = Math.max(height, labelHeight(probe, getResources().getString(resource), w));
         }
         height = wingRowHeight(requestedKeyHeight, height, availableHeight);
@@ -1125,13 +1188,34 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         return STYLE_NEUTRAL;
     }
 
+    static int compactStyle(boolean wings, int id, int portraitStyle) {
+        if (!wings) return portraitStyle;
+        if (id == R.id.key_mobile_autofight || id == R.id.key_mobile_autofire)
+            return STYLE_COMBAT;
+        if (id == R.id.key_mobile_explore
+                || (id == R.id.key_mobile_5 && portraitStyle == STYLE_BRONZE))
+            return STYLE_BRONZE;
+        return portraitStyle == STYLE_DPAD ? STYLE_DPAD : STYLE_NEUTRAL;
+    }
+
+    private void setCompactStyle(Button button, int style) {
+        // Context updates can arrive before measurement or without a rotation.
+        portraitStyles.put(button, style);
+        applySemanticStyle(button, style);
+    }
+
+    private void refreshCompactStyles() {
+        for (Map.Entry<Button, Integer> entry : portraitStyles.entrySet())
+            applySemanticStyle(entry.getKey(), entry.getValue());
+    }
+
     private void applySemanticStyle(Button button, int style) {
         if (transparentMode || button == null) {
             return;
         }
         int backgroundRes;
         int textColorRes;
-        switch (style) {
+        switch (compactStyle(leftPanel != null, button.getId(), style)) {
             case STYLE_DPAD:
                 backgroundRes = R.drawable.kb_btn_dpad;
                 textColorRes = R.color.kb_dpad_text;
@@ -1186,23 +1270,23 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
                 if (resource != 0) label = getResources().getString(resource);
             }
             boolean active = key != 0 && !label.isEmpty();
-            button.setText(label);
             button.setContentDescription(label);
+            updateContextLabel(button);
             button.setEnabled(active);
             button.setVisibility(active ? View.VISIBLE
                     : more ? View.GONE : View.INVISIBLE);
             ((LinearLayout.LayoutParams) button.getLayoutParams()).weight = more && i == 1 ? 2 : 1;
             button.setOnClickListener(active ? v -> sendContextKey(key) : null);
-            applySemanticStyle(button, active
+            setCompactStyle(button, active
                     ? semanticGroupForContextKey(screen, i, key) : STYLE_NEUTRAL);
         }
         if (text) {
             setTextAction(contextButtons[0], R.string.ok, () -> sendContextKey(13));
-            applySemanticStyle(contextButtons[0], STYLE_BRONZE);
+            setCompactStyle(contextButtons[0], STYLE_BRONZE);
             setTextAction(contextButtons[1], R.string.cancel, () -> sendContextKey(27));
-            applySemanticStyle(contextButtons[1], STYLE_NEUTRAL);
+            setCompactStyle(contextButtons[1], STYLE_NEUTRAL);
             setTextAction(contextButtons[2], R.string.keyboard_system, this::requestSystemKeyboard);
-            applySemanticStyle(contextButtons[2], STYLE_MAGIC);
+            setCompactStyle(contextButtons[2], STYLE_MAGIC);
         }
         boolean gameplay = context == CONTEXT_GAME;
         if (!gameplay) {
@@ -1218,7 +1302,7 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         retarget(R.id.key_mobile_explore,
                 gameplay ? KeyEvent.KEYCODE_O : KeyEvent.KEYCODE_ENTER,
                 getResources().getString(gameplay ? R.string.keyboard_explore : R.string.ok));
-        applySemanticStyle(findViewById(R.id.key_mobile_explore),
+        setCompactStyle(findViewById(R.id.key_mobile_explore),
                 gameplay ? STYLE_EXPLORE : STYLE_BRONZE);
         // In the dungeon the centre of the pad waits one turn (CMD_WAIT via
         // '.'); resting lives in the action row. Every other context keeps
@@ -1226,7 +1310,7 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         retarget(R.id.key_mobile_5,
                 gameplay ? KeyEvent.KEYCODE_PERIOD : KeyEvent.KEYCODE_NUMPAD_5,
                 gameplay ? getResources().getString(R.string.keyboard_wait) : "5");
-        applySemanticStyle(findViewById(R.id.key_mobile_5),
+        setCompactStyle(findViewById(R.id.key_mobile_5),
                 gameplay ? STYLE_BRONZE : STYLE_DPAD);
         for (int id : new int[] {R.id.key_mobile_autofight, R.id.key_mobile_autofire,
                 R.id.key_mobile_inventory, R.id.key_mobile_pickup, R.id.key_mobile_menu}) {
@@ -1272,9 +1356,15 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         super.sendContextKey(key);
     }
 
+    private void updateContextLabel(Button button) {
+        CharSequence label = button.getContentDescription();
+        button.setText(leftPanel == null || label == null ? label
+                : wingLabel(button, label.toString(), wingWidth / (directSlots / 2)));
+    }
+
     private void setTextAction(Button button, int label, Runnable action) {
-        button.setText(label);
-        button.setContentDescription(button.getText());
+        button.setContentDescription(getResources().getString(label));
+        updateContextLabel(button);
         button.setVisibility(View.VISIBLE);
         button.setEnabled(true);
         button.setOnClickListener(v -> {
