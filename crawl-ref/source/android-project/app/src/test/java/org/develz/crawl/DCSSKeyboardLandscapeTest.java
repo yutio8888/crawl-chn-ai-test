@@ -4,6 +4,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 import android.content.pm.ActivityInfo;
+import android.view.View;
 import org.junit.Test;
 import java.util.HashSet;
 import java.util.Set;
@@ -41,5 +42,23 @@ public class DCSSKeyboardLandscapeTest {
         assertEquals(R.string.keyboard_more, DCSSKeyboard.contextLabelResource(
                 18, 3, DCSSKeyboard.INPUT_MORE_KEY));
         assertEquals(6, 2 * DCSSKeyboard.wingColumns(1));
+    }
+
+    @Test
+    public void wingsRespectRequestedHeightAndSafeArea() {
+        assertEquals(56, DCSSKeyboard.wingRowHeight(56, 48, 320));
+        assertEquals(64, DCSSKeyboard.wingRowHeight(56, 64, 320));
+        assertEquals(48, DCSSKeyboard.wingRowHeight(56, 48, 192));
+        assertEquals(40, DCSSKeyboard.wingRowHeight(56, 48, 160));
+    }
+
+    @Test
+    public void onlyLandscapeNonTextDropsToolbarSpace() {
+        for (int context : new int[] {DCSSKeyboard.CONTEXT_GAME, DCSSKeyboard.CONTEXT_NAVIGATION}) {
+            assertEquals(View.GONE, DCSSKeyboard.toolbarVisibility(true, context));
+            assertEquals(View.INVISIBLE, DCSSKeyboard.toolbarVisibility(false, context));
+        }
+        for (int context : new int[] {DCSSKeyboard.CONTEXT_TEXT, DCSSKeyboard.CONTEXT_NUMBER})
+            assertEquals(View.VISIBLE, DCSSKeyboard.toolbarVisibility(true, context));
     }
 }

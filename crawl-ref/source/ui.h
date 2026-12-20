@@ -1348,6 +1348,7 @@ public:
     InputActionScope& operator=(const InputActionScope&) = delete;
 private:
     friend InputDescriptor input_descriptor();
+    friend InputDescriptor project_input_actions(InputDescriptor, vector<InputAction>*);
     friend const vector<InputAction>* input_more_actions();
     InputDescriptor descriptor;
     vector<InputAction> more_actions;

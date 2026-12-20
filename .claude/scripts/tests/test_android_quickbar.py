@@ -908,7 +908,15 @@ using namespace std;
 constexpr int INPUT_MORE_KEY = -274;
 struct InputAction
 ''' + action + r''';
-struct InputDescriptor { int screen = 18; array<InputAction, 6> actions; };
+enum class InputContext { NAVIGATION };
+struct InputDescriptor {
+    int screen = 18;
+    InputContext context = InputContext::NAVIGATION;
+    array<InputAction, 6> actions;
+};
+int top_layout() { return 1; }
+struct Scope { int owner = 1; vector<InputAction> more_actions; } scope;
+Scope *input_action_scope = &scope;
 struct { int context_direct_slots = 4; } layout;
 const auto android_layout_env() -> decltype(layout) { return layout; }
 string jni_action_label(int, int slot, int) { return to_string(slot); }
@@ -916,6 +924,16 @@ string keycode_to_name(int key) { return to_string(key); }
 InputDescriptor project_input_actions(InputDescriptor page, vector<InputAction>* overflow)
 ''' + projection + r'''
 int main() {
+    InputDescriptor four;
+    for (int i = 0; i < 4; ++i)
+        four.actions[i] = InputAction("", 65 + i);
+    vector<InputAction> overflow;
+    assert(project_input_actions(four, &overflow).actions == four.actions);
+    assert(overflow.empty());
+    scope.more_actions.push_back(InputAction("Extra", 90));
+    assert(project_input_actions(four, &overflow).actions[3].key == INPUT_MORE_KEY);
+    assert(overflow.size() == 1 && overflow[0].label == "3");
+    scope.more_actions.clear();
     for (int marker : {-1, 0, 5}) {
         InputDescriptor page;
         for (int i = 0; i < 6; ++i)
@@ -924,13 +942,14 @@ int main() {
         layout.context_direct_slots = 4;
         vector<InputAction> extra;
         auto shown = project_input_actions(page, &extra);
-        assert(shown.actions[0].key == (marker == 0 ? 0 : 65));
-        assert(shown.actions[3].key == INPUT_MORE_KEY);
+        assert(shown.actions[0].key == (marker == 0 ? INPUT_MORE_KEY : 65));
+        assert(shown.actions[3].key == (marker == 0 ? 68 : INPUT_MORE_KEY));
         assert(!shown.actions[4].key && !shown.actions[5].key);
-        assert(extra.size() == (marker == 5 ? 2u : 3u));
-        assert(extra[0].label == "Fire" && extra[1].label == "4");
+        assert(extra.size() == (marker == -1 ? 3u : 2u));
+        assert(extra[0].label == (marker == 0 ? "4" : "Fire"));
+        assert(extra[1].label == (marker == 0 ? "5" : "4"));
         for (size_t i = 0; i < extra.size(); ++i)
-            assert(extra[i].key == 68 + int(i));
+            assert(extra[i].key == (marker == 0 ? 69 : 68) + int(i));
         extra.clear();
         project_input_actions(shown, &extra);
         assert(extra.empty());

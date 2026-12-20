@@ -109,14 +109,13 @@ int MonsterRegion::handle_mouse(wm_mouse_event &event)
 
     bool describe = event.button == wm_mouse_event::RIGHT;
 #ifdef __ANDROID__
-    describe = describe || event.button == wm_mouse_event::LEFT;
-#else
-    if (event.button == wm_mouse_event::LEFT)
+    describe = describe || (m_visible_only && event.button == wm_mouse_event::LEFT);
+#endif
+    if (!describe && event.button == wm_mouse_event::LEFT)
     {
         m_last_clicked_item = item_idx;
         return tile_click_cell(gc, event.mod);
     }
-#endif
     if (describe)
     {
         full_describe_square(gc);
