@@ -1,0 +1,308 @@
+#!/usr/bin/env bash
+# Exercise the Android launcher and dungeon on a portrait-natural test device.
+# Requires adb, Python 3 with Pillow, default orientation and compact controls.
+# Installs with -r and creates or resumes the dedicated "landtest" character.
+# Resets wm size/density on exit. Use an unlocked, disposable test device.
+#
+# Usage: test-android-landscape.sh [options]
+#   --apk PATH          Signed APK (default: local app-debug.apk)
+#   --serial SERIAL     adb device (default: ADB_SERIAL or the only device)
+#   --output-dir DIR    Screenshots and diagnostic logs
+#   --launcher-wait N   Seconds to settle after rotation (default: 3)
+#   --game-wait N       Seconds to settle after input/resize (default: 3)
+#   --stage-timeout N   Startup phase timeout in seconds (default: 120)
+#   --help              Show this help.
+
+set -euo pipefail
+
+die() { echo "ERROR: $*" >&2; exit 1; }
+
+root="$(cd "$(dirname "$0")/../.." && pwd)"
+apk="$root/crawl-ref/source/android-project/app/build/outputs/apk/debug/app-debug.apk"
+serial="${ADB_SERIAL:-}"
+out="/tmp/dcss-landscape-$(date +%Y%m%d-%H%M%S)"
+launcher_wait=3
+game_wait=3
+stage_timeout=120
+package=org.develz.crawl
+while (( $# )); do
+    case "$1" in
+        -h|--help) sed -n '2,/^$/s/^# *//p' "$0"; exit 0 ;;
+        --apk|--serial|--output-dir|--launcher-wait|--game-wait|--stage-timeout)
+            [[ -n "${2:-}" ]] || die "$1 requires a value" ;;
+        *) die "unknown option: $1" ;;
+    esac
+    case "$1" in
+        --apk) apk=$2 ;;
+        --serial) serial=$2 ;;
+        --output-dir) out=$2 ;;
+        --launcher-wait) launcher_wait=$2 ;;
+        --game-wait) game_wait=$2 ;;
+        --stage-timeout) stage_timeout=$2 ;;
+    esac
+    shift 2
+done
+[[ "$launcher_wait" =~ ^[0-9]+$ && "$game_wait" =~ ^[0-9]+$ &&
+   "$stage_timeout" =~ ^[1-9][0-9]*$ ]] || die "invalid wait or timeout"
+[[ -f "$apk" ]] || die "APK not found: $apk"
+python3 -c 'from PIL import Image'
+if [[ -z "$serial" ]]; then
+    serial="$(adb devices | awk '$2=="device" {print $1}')"
+    [[ -n "$serial" && "$serial" != *$'\n'* ]] || die "select one adb device with --serial"
+fi
+device() { adb -s "$serial" "$@"; }
+shell() { device shell "$@"; }
+key() { shell input keyevent "$@"; sleep "$game_wait"; }
+mkdir -p "$out"
+log="$out/full-logcat.txt"
+xml="/sdcard/dcss-landscape-$$.xml"
+auto="$(shell settings get system accelerometer_rotation)"
+rotation="$(shell settings get system user_rotation)"
+font="$(shell settings get system font_scale)"
+
+restore_setting()
+{
+    if [[ "$2" == null ]]; then
+        shell settings delete system "$1"
+    else
+        shell settings put system "$1" "$2"
+    fi
+}
+
+cleanup()
+{
+    local rc=$?
+    set +e
+    if (( rc )) && device get-state >/dev/null 2>&1; then
+        device exec-out screencap -p > "$out/failure.png"
+        device logcat -b all -d > "$log"
+        echo "Failure evidence: $out" >&2
+    fi
+    shell rm -f "$xml"
+    shell am force-stop "$package" || rc=1
+    shell wm size reset || rc=1
+    shell wm density reset || rc=1
+    restore_setting user_rotation "$rotation" || rc=1
+    restore_setting accelerometer_rotation "$auto" || rc=1
+    restore_setting font_scale "$font" || rc=1
+    exit "$rc"
+}
+
+check_log()
+{
+    device get-state >/dev/null || die "device disconnected"
+    device logcat -b all -d -v threadtime > "$log"
+    if grep -E -e "FATAL EXCEPTION|Fatal signal|ANR in $package|am_(anr|crash).*$package" \
+            -e 'wm_(relaunch|on_destroy_called).*DungeonCrawlStoneSoup|SDL.*onDestroy\(' "$log"; then
+        die "crash, ANR or Activity restart"
+    fi
+}
+
+wait_phase()
+{
+    local deadline=$((SECONDS + stage_timeout))
+    while (( SECONDS < deadline )); do
+        check_log
+        if grep -E "AndroidStartup.*phase=$1([[:space:]]|$)" "$log"; then return; fi
+        sleep 1
+    done
+    die "timeout waiting for $1"
+}
+
+# Check the client-side instance too. A framework ActivityRecord token can
+# survive a configuration relaunch in the same process.
+identity=""
+check_game()
+{
+    local current pid
+    check_log
+    pid="$(shell pidof "$package")"
+    shell dumpsys activity activities > "$out/activity.txt"
+    grep -Eq "(mResumedActivity|topResumedActivity).*$package/.DungeonCrawlStoneSoup" \
+        "$out/activity.txt" || die "dungeon is not resumed"
+    shell dumpsys activity top > "$out/top.txt"
+    current="$(awk '
+        /ACTIVITY / { game = /org[.]develz[.]crawl\/.DungeonCrawlStoneSoup / }
+        game && /Local Activity .* State:/ { print $3; exit }
+    ' "$out/top.txt")"
+    [[ -n "$current" && -n "$pid" ]] || die "missing Activity or PID"
+    local window
+    window="$(awk '/SDL .*Window size:/ { size=$NF } END {print size}' "$log")"
+    echo "$1 pid=$pid activity=$current surface=$window" | tee -a "$out/continuity.txt"
+    [[ -z "$identity" || "$identity" == "$pid:$current" ]] || die "game restarted"
+    identity="$pid:$current"
+}
+
+# Resolve taps from resource IDs, independent of the app locale.
+dump_ui()
+{
+    shell uiautomator dump "$xml" >/dev/null
+    shell cat "$xml" > "$out/$1.xml"
+}
+
+button()
+{
+    python3 - "$out/$1.xml" "$2" <<'PY'
+import re
+import sys
+import xml.etree.ElementTree as ET
+
+nodes = list(ET.parse(sys.argv[1]).iter("node"))
+
+def rect(node):
+    return list(map(int, re.findall(r"\d+", node.get("bounds"))))
+
+bounds = {n.get("resource-id").split("/")[-1]: rect(n) for n in nodes}
+key = sys.argv[2]
+if key not in bounds and key != "restore":
+    sys.exit(f"missing {key} in {sys.argv[1]}")
+if key == "startButton":
+    x, _, right, _ = bounds["launcherScroll"]
+    if abs(right - x - 1280) > 1 or abs(x + right - 1920) > 128:
+        sys.exit("launcher not centred at 640dp")
+elif key == "restore":
+    # The programmatically created restore button has no resource ID.
+    buttons = [n for n in nodes if n.get("clickable") == "true" and n.get("content-desc")]
+    if len(buttons) != 1 or buttons[0].get("text").rstrip("\ufe0e") != "⌨":
+        sys.exit("expected a single keyboard restore button")
+    bounds[key] = rect(buttons[0])
+    x, y, right, bottom = bounds[key]
+    if right - x < 96 or bottom - y < 96 or x > 320 or y < 1100:
+        sys.exit("restore button too small or outside bottom left corner")
+elif key == "key_mobile_inventory":
+    left = bounds["key_mobile_menu"]
+    expand = bounds["key_mobile_expand"]
+    right = bounds["key_mobile_autofight"]
+    width = expand[2] - left[0]
+    if width < 400 or width != right[2] - bounds[key][0] or right[1] != left[1]:
+        sys.exit("tablet wings are narrow or asymmetric")
+    print(f"Tablet wings: {width}px each", file=sys.stderr)
+x, y, right, bottom = bounds[key]
+print((x + right) // 2, (y + bottom) // 2)
+PY
+}
+
+capture()
+{
+    device exec-out screencap -p > "$out/$1.png"
+    python3 - "$out/$1.png" "$2" "${3:-}" <<'PY'
+import sys
+from PIL import Image, ImageStat
+
+path, size, before = sys.argv[1:]
+image = Image.open(path, formats=["PNG"])
+if image.size != tuple(map(int, size.split("x"))):
+    sys.exit(f"{path}: expected {size}, got {image.size}")
+gray = image.convert("L")
+if ImageStat.Stat(gray).stddev[0] < 5:
+    sys.exit(f"{path}: blank frame")
+print(path, size)
+if size == "2560x1600":
+    # The wide message pane has a continuous gold rule across the centre,
+    # above at least four reading lines. An overlay has no such divider.
+    rgb = image.convert("RGB")
+    for y in range(1100, 1450):
+        r, g, b = rgb.getpixel((1280, y))
+        if r > g > b and r > 85 and all(rgb.getpixel((x, y)) == (r, g, b)
+                                        for x in range(800, 1760, 16)):
+            print(f"Message pane starts at y={y}")
+            break
+    else:
+        sys.exit("missing tablet message pane")
+    for box in ((200, 10, 550, 440), (2110, 0, 2460, 320)):
+        if gray.crop(box).getextrema()[1] < 60:
+            sys.exit("blank tablet map or status panel")
+if before:
+    original = Image.open(before).convert("L")
+    for x in (0, image.width - 320):
+        box = (x, 0, x + 320, 300)
+        lit = ImageStat.Stat(original.crop(box)).mean[0]
+        dim = ImageStat.Stat(gray.crop(box)).mean[0]
+        print(f"HUD x={x}: {lit:.2f} -> {dim:.2f}")
+        if not 0 < dim < 0.75 * lit:
+            sys.exit("missing HUD or scrim")
+PY
+}
+
+echo "Installing $apk on $serial"
+device install -r "$apk"
+trap cleanup EXIT
+trap 'exit 130' INT TERM
+shell am force-stop "$package"
+shell settings put system accelerometer_rotation 0
+shell settings put system user_rotation 0
+shell settings put system font_scale 1.0
+# Density changes relaunch the Activity. Keep 2 px/dp for every live resize.
+shell wm density 320
+shell wm size 1000x1920
+device logcat -b all -c
+: > "$out/continuity.txt"
+shell am start -W -n "$package/.DCSSLauncher"
+shell settings put system user_rotation 1
+sleep "$launcher_wait"
+dump_ui launcher
+capture 01-p2-launcher-landscape 1920x1000
+coords="$(button launcher startButton)"
+read -r x y <<< "$coords"
+shell input tap "$x" "$y"
+# loading_screen_close waits for a key *before* native_initialize_complete.
+wait_phase maps_complete
+if ! grep -q 'phase=native_initialize_complete' "$log"; then
+    key KEYCODE_SPACE
+fi
+wait_phase native_initialize_complete
+wait_phase startup_menu_ready
+sleep "$game_wait"
+saves="$(shell ls "/sdcard/Android/data/$package/files/saves")"
+new_game=yes
+if grep -Fxq landtest.cs <<< "$saves"; then new_game=no; fi
+key KEYCODE_DEL
+shell input text landtest
+key KEYCODE_ENTER
+if [[ "$new_game" == yes ]]; then
+    # Default species, background and starting weapon.
+    key KEYCODE_A
+    key KEYCODE_A
+    key KEYCODE_A
+fi
+wait_phase dungeon_ready
+sleep "$game_wait"
+check_game phone
+capture phone 1920x1000
+key KEYCODE_I
+check_game inventory
+grep 'AndroidKeyboard.*context=' "$log" | tail -1 | grep 'context=1 screen=1 ' \
+    || die "inventory did not open"
+capture 02-p2-phone-menu-scrim 1920x1000 "$out/phone.png"
+rm "$out/phone.png"
+
+shell wm size 1600x2560
+sleep "$game_wait"
+key KEYCODE_ESCAPE
+check_game tablet
+dump_ui tablet
+button tablet key_mobile_inventory >/dev/null
+capture 03-p2-tablet-wide-dungeon 2560x1600
+
+shell wm size 1440x1920
+sleep "$game_wait"
+check_game foldable
+dump_ui foldable
+coords="$(button foldable key_mobile_expand)"
+read -r x y <<< "$coords"
+capture 04-p2-foldable-960x720 1920x1440
+
+shell input swipe "$x" "$y" "$x" "$y" 1000
+sleep "$game_wait"
+check_game collapsed
+dump_ui collapsed
+if grep -q 'key_mobile_' "$out/collapsed.xml"; then die "wings still visible"; fi
+capture 05-p2-wings-collapsed 1920x1440
+coords="$(button collapsed restore)"
+read -r x y <<< "$coords"
+shell input tap "$x" "$y"
+sleep "$game_wait"
+dump_ui restored
+button restored key_mobile_expand >/dev/null
+check_game restored
+echo "Landscape checks passed: $out"
