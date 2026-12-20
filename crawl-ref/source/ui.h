@@ -349,6 +349,9 @@ public:
      * _get_preferred_size() will be called before the next allocation/render.
      */
     void _invalidate_sizereq(bool immediate = true);
+#ifdef __ANDROID__
+    virtual void invalidate_font_metrics();
+#endif
 
     /**
      * Mark this widget as needing reallocation.
@@ -778,6 +781,9 @@ public:
     }
 
     void set_font(FontWrapper *font);
+#ifdef __ANDROID__
+    void invalidate_font_metrics() override;
+#endif
     void set_highlight_pattern(string pattern, bool hl_line = false);
 
     void _render() override;
@@ -1410,6 +1416,9 @@ int layout_generation_id();
 // layout-based UI, the starting window size is correct. This is necessary
 // because there's no way to query TilesFramework for the current screen size
 void resize(int w, int h);
+#ifdef __ANDROID__
+void invalidate_font_metrics();
+#endif
 
 bool is_available();
 

@@ -226,6 +226,8 @@ public:
     bool is_using_small_layout();
     bool popups_anchor_bottom();
 #ifdef __ANDROID__
+    void record_android_font_options();
+    int android_popup_width(int width) const;
     const AndroidOverlayRect &android_content() const { return m_content; }
 #endif
     LayoutPolicy &layout_policy() { return *m_layout_policy; }
@@ -427,6 +429,8 @@ protected:
     bool m_in_quick_row_relayout = false;
 #ifdef __ANDROID__
     AndroidOverlayRect m_left_hud, m_content, m_right_hud;
+    bool m_auto_reading_font[3] = {};
+    void update_android_fonts(int auto_size);
     void update_android_geometry();
     void layout_android_side(int quick_height);
     bool m_android_minimap_collapsed = false;

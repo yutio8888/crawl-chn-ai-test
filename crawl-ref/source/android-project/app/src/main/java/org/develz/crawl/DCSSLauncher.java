@@ -78,7 +78,7 @@ public class DCSSLauncher extends AppCompatActivity implements AdapterView.OnIte
 
         Log.i("AndroidStartup", "launcher_on_create elapsed_realtime_ms="
                 + SystemClock.elapsedRealtime());
-        setContentView(R.layout.launcher);
+        AuxiliaryPage.install(this, R.layout.launcher);
 
         findViewById(R.id.startButton).setOnClickListener(this::startGame);
         findViewById(R.id.editInitFile).setOnClickListener(this::editInitFile);
@@ -94,7 +94,7 @@ public class DCSSLauncher extends AppCompatActivity implements AdapterView.OnIte
             defaultExtraKeyboard = 0;
         }
 
-        preferences = getPreferences(Context.MODE_PRIVATE);
+        preferences = AuxiliaryPage.preferences(this);
         keyboardOption = preferences.getInt("keyboard", defaultKeyboard);
         extraKeyboardOption = preferences.getInt("extra_keyboard", defaultExtraKeyboard);
         fullScreen = preferences.getBoolean("full_screen", true);
@@ -341,6 +341,7 @@ public class DCSSLauncher extends AppCompatActivity implements AdapterView.OnIte
     public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
         if (parent.getId() == R.id.orientationSpinner) {
             preferences.edit().putInt("screen_orientation", position).apply();
+            AuxiliaryPage.applyOrientation(this);
         } else if (parent.getId() == R.id.keyboardSpinner) {
             keyboardOption = position;
             preferences.edit().putInt("keyboard", position).apply();

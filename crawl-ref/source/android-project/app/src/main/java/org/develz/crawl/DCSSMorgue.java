@@ -52,7 +52,7 @@ public class DCSSMorgue extends AppCompatActivity
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.morgue);
+        AuxiliaryPage.install(this, R.layout.morgue);
 
         progress = findViewById(R.id.progressBar);
         Spinner sortSpinner = findViewById(R.id.sortSpinner);

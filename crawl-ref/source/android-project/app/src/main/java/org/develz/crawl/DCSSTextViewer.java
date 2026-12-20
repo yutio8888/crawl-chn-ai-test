@@ -21,7 +21,7 @@ public class DCSSTextViewer extends DCSSTextBase {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.text_viewer);
+        AuxiliaryPage.install(this, R.layout.text_viewer);
 
         Intent intent = getIntent();
         File file = (File) intent.getSerializableExtra("file");

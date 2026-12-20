@@ -51,6 +51,29 @@ public class DCSSKeyboardConfigurationTest {
     }
 
     @Test
+    public void enteringDungeonRestoresCompactWingsBeforeAnotherTouch() {
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+            Context context = new ContextThemeWrapper(
+                    InstrumentationRegistry.getInstrumentation().getTargetContext(), R.style.CrawlTheme);
+            DCSSKeyboard keyboard = new DCSSKeyboard(context);
+            keyboard.initKeyboard(4, 0);
+            keyboard.setWindowGeometry(true, 0, 0,
+                    Math.round(411 * context.getResources().getDisplayMetrics().density));
+            keyboard.setInputContext(DCSSKeyboard.CONTEXT_NAVIGATION, 0, new String[6], new int[6]);
+            measureKeyboard(keyboard, 854);
+            keyboard.updateLayout(keyboard.findViewById(R.id.key_mobile_expand));
+            keyboard.setInputContext(DCSSKeyboard.CONTEXT_TEXT, 0, new String[6], new int[6]);
+            measureKeyboard(keyboard, 854);
+            assertFalse(keyboard.usingWings());
+            keyboard.prepareDungeonKeyboard();
+            keyboard.setInputContext(DCSSKeyboard.CONTEXT_GAME, 18, new String[6], new int[6]);
+            measureKeyboard(keyboard, 854);
+            assertTrue(keyboard.usingWings());
+            assertTrue(keyboard.leftOccupation() > 0 && keyboard.rightOccupation() > 0);
+        });
+    }
+
+    @Test
     public void chineseWingGridBalancesAutofireAndRestoresPortraitWithoutNewInput() {
         InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
             Context target = InstrumentationRegistry.getInstrumentation().getTargetContext();

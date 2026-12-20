@@ -5,6 +5,8 @@ import java.io.InputStream;
 import java.util.Arrays;
 import java.lang.reflect.Method;
 import java.util.Objects;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
 import android.app.*;
 import android.content.*;
@@ -713,7 +715,8 @@ public class SDLActivity extends AppCompatActivity {
                     InputMethodManager imm = (InputMethodManager) context.getSystemService(Context.INPUT_METHOD_SERVICE);
                     imm.hideSoftInputFromWindow(mTextEdit.getWindowToken(), 0);
 
-                    mScreenKeyboardShown = false;
+                    // Ending SDL text input must not hide the custom game controls.
+                    if (keyboardOption == 3) mScreenKeyboardShown = false;
                 }
                 break;
             case COMMAND_SET_KEEP_SCREEN_ON:
@@ -971,12 +974,14 @@ public class SDLActivity extends AppCompatActivity {
     }
 
     // Input context changes presentation, independently of keyboard visibility.
-    public static void jniInputContext(int context, int screen, String[] labels, int[] keys) {
+    public static void jniInputContext(int context, int screen, String[] labels, int[] keys,
+                                       boolean enteringGame) {
         SDLActivity activity = mSingleton;
         if (activity == null || labels == null || keys == null
                 || labels.length != 6 || keys.length != 6) {
             return;
         }
+        CountDownLatch ready = enteringGame && keyboardOption == 4 ? new CountDownLatch(1) : null;
         activity.runOnUiThread(() -> {
             if (mSingleton == activity && mKeyboard != null) {
                 int previous = mInputContext;
@@ -992,9 +997,24 @@ public class SDLActivity extends AppCompatActivity {
                         imm.restartInput(editor);
                     }
                 }
+                if (enteringGame && context == DCSSKeyboard.CONTEXT_GAME) {
+                    mKeyboard.prepareDungeonKeyboard();
+                }
                 mKeyboard.setInputContext(context, screen, labels, keys);
+                // Publish even if switching layouts leaves measured height unchanged.
+                if (enteringGame || previous != context) updateSurfaceSize();
             }
+            if (ready != null) ready.countDown();
         });
+        if (ready != null) {
+            // Only the initial compact layout needs to precede native drawing.
+            // Never stall a paused Activity waiting for the game thread to save.
+            try {
+                ready.await(250, TimeUnit.MILLISECONDS);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
     }
 
     public static native void nativeKeyboardKey(int key);

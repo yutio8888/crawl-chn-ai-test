@@ -419,13 +419,13 @@ string jni_action_label(int screen, int slot, int key)
     return result;
 }
 
-void jni_input_context(const ui::InputDescriptor& descriptor)
+void jni_input_context(const ui::InputDescriptor& descriptor, bool entering_game)
 {
     static ui::InputDescriptor last;
     static bool sent = false;
     if (input_context_refresh.exchange(false))
         sent = false;
-    if (sent && last == descriptor)
+    if (!entering_game && sent && last == descriptor)
         return;
     JNIEnv *env = Android_JNI_GetEnv();
     if (!env)
@@ -434,7 +434,7 @@ void jni_input_context(const ui::InputDescriptor& descriptor)
     if (sdl_class)
     {
         jmethodID method = env->GetStaticMethodID(sdl_class, "jniInputContext",
-            "(II[Ljava/lang/String;[I)V");
+            "(II[Ljava/lang/String;[IZ)V");
         if (method)
         {
             jclass string_class = env->FindClass("java/lang/String");
@@ -461,7 +461,7 @@ void jni_input_context(const ui::InputDescriptor& descriptor)
                     env->SetIntArrayRegion(keys, 0, 6, values);
                     env->CallStaticVoidMethod(sdl_class, method,
                         static_cast<int>(descriptor.context),
-                        static_cast<int>(descriptor.screen), labels, keys);
+                        static_cast<int>(descriptor.screen), labels, keys, entering_game);
                     if (!env->ExceptionCheck())
                     {
                         last = descriptor;
@@ -487,8 +487,15 @@ void jni_input_context(const ui::InputDescriptor& descriptor)
 // SDL. Schedule an ordinary expose event on the game thread; this is not input
 // and must not advance a turn or dismiss a prompt.
 extern "C" JNIEXPORT void JNICALL
-Java_org_develz_crawl_DungeonCrawlStoneSoup_nativeRequestRedraw(JNIEnv*, jclass)
+Java_org_develz_crawl_DungeonCrawlStoneSoup_nativeRequestRedraw(
+    JNIEnv*, jclass, jboolean font_changed)
 {
+    if (font_changed)
+    {
+        // Reuse the game thread's resize path, even at identical dimensions.
+        std::lock_guard<std::mutex> lock(layout_mutex);
+        layout_changed = true;
+    }
     SDL_Event event = {};
     event.type = SDL_WINDOWEVENT;
     event.window.event = SDL_WINDOWEVENT_EXPOSED;
