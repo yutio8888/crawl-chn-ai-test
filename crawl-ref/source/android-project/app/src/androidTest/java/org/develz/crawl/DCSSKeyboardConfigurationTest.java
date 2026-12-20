@@ -25,6 +25,7 @@ import android.view.ViewGroup;
 import android.view.KeyEvent;
 import android.view.inputmethod.BaseInputConnection;
 import android.widget.Button;
+import android.widget.LinearLayout;
 
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -47,6 +48,60 @@ public class DCSSKeyboardConfigurationTest {
         assertTrue((info.configChanges & ActivityInfo.CONFIG_FONT_SCALE) != 0);
         assertTrue((info.configChanges & ActivityInfo.CONFIG_UI_MODE) != 0);
         assertEquals(ActivityInfo.SCREEN_ORIENTATION_USER, info.screenOrientation);
+    }
+
+    @Test
+    public void chineseWingGridBalancesAutofireAndRestoresPortraitWithoutNewInput() {
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+            Context target = InstrumentationRegistry.getInstrumentation().getTargetContext();
+            for (float scale : new float[]{1f, 1.3f}) {
+                Configuration config = new Configuration(target.getResources().getConfiguration());
+                config.setLocale(Locale.SIMPLIFIED_CHINESE);
+                config.fontScale = scale;
+                Context context = new ContextThemeWrapper(
+                        target.createConfigurationContext(config), R.style.CrawlTheme);
+                float density = context.getResources().getDisplayMetrics().density;
+                DCSSKeyboard keyboard = new DCSSKeyboard(context);
+                keyboard.initKeyboard(4, 0);
+                int[] actions = {'5', 'q', 'r', 'f', 'z', 'a'};
+                keyboard.setInputContext(DCSSKeyboard.CONTEXT_GAME, 18, new String[6], actions);
+                measureKeyboard(keyboard, 411);
+                Button fire = keyboard.findViewById(R.id.key_mobile_autofire);
+                Button explore = keyboard.findViewById(R.id.key_mobile_explore);
+                Button rest = keyboard.findViewById(R.id.key_context_0);
+                Button expand = keyboard.findViewById(R.id.key_mobile_expand);
+                Button wait = keyboard.findViewById(R.id.key_mobile_5);
+                int purple = expand.getCurrentTextColor();
+                int bronze = rest.getCurrentTextColor();
+                int green = explore.getCurrentTextColor();
+                keyboard.setWindowGeometry(true, 0, 0, Math.round(411 * density));
+                measureKeyboard(keyboard, 854);
+                keyboard.setInputContext(DCSSKeyboard.CONTEXT_GAME, 18, new String[6], actions);
+                measureKeyboard(keyboard, 854);
+                assertEquals(keyboard.leftOccupation(), keyboard.rightOccupation());
+                assertEquals(wait.getWidth(), fire.getWidth());
+                assertEquals(wait.getHeight(), fire.getHeight());
+                assertEquals(4 * wait.getHeight(), keyboard.getHeight());
+                assertEquals(1f, ((LinearLayout.LayoutParams) fire.getLayoutParams()).weight, 0f);
+                assertEquals(bronze, explore.getCurrentTextColor());
+                assertEquals(expand.getCurrentTextColor(), rest.getCurrentTextColor());
+                for (Button button : new Button[]{fire, explore, rest, wait}) assertTextSp(button, 13);
+                assertEquals("自动射击", fire.getContentDescription().toString());
+                assertEquals(scale == 1f ? "自动射击" : "自动\n射击", fire.getText().toString());
+                assertEquals(scale == 1f ? 1 : 2, fire.getLineCount());
+                keyboard.setWindowGeometry(false, 0, 0, Math.round(854 * density));
+                measureKeyboard(keyboard, 411);
+                assertEquals(9f, ((LinearLayout.LayoutParams) fire.getLayoutParams()).weight, 0f);
+                assertEquals(13.5f, ((LinearLayout.LayoutParams) explore.getLayoutParams()).weight, 0f);
+                assertEquals(11f, ((LinearLayout.LayoutParams) wait.getLayoutParams()).weight, 0f);
+                assertEquals("自动射击", fire.getText().toString());
+                assertTextSp(fire, 12);
+                assertTextSp(rest, 12);
+                assertEquals(green, explore.getCurrentTextColor());
+                assertEquals(purple, expand.getCurrentTextColor());
+                assertEquals(bronze, rest.getCurrentTextColor());
+            }
+        });
     }
 
     @Test
