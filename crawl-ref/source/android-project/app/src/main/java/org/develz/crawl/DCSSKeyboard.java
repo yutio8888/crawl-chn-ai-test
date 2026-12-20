@@ -1251,6 +1251,15 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         button.setTextColor(ContextCompat.getColor(getContext(), textColorRes));
     }
 
+    // Discard a full layout selected in the startup menu only. In-game
+    // prompts still restore the user's chosen keyboard on exit.
+    public void prepareDungeonKeyboard() {
+        if (keyboardMode != 4 || !landscape) return;
+        manualFull = false;
+        layoutBeforeText = null;
+        showLayout(keyboardMobile);
+    }
+
     public void setInputContext(int context, int screen, String[] labels, int[] keys) {
         if (keyboardMode == 0 || keyboardMode == 3) {
             return;

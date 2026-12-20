@@ -12,10 +12,14 @@ import org.libsdl.app.SDLActivity;
  */
 public class DungeonCrawlStoneSoup extends SDLActivity {
 
+    private float fontScale;
+
     @Override
     public void onConfigurationChanged(Configuration newConfig) {
         if (mKeyboard != null) mKeyboard.cancelTouches();
         super.onConfigurationChanged(newConfig);
+        boolean fontChanged = fontScale != newConfig.fontScale;
+        fontScale = newConfig.fontScale;
         // Keep SDL and the selected keyboard layouts alive. Refit key rows
         // for the new font metrics before the next view traversal.
         if (mKeyboard != null) {
@@ -27,9 +31,9 @@ public class DungeonCrawlStoneSoup extends SDLActivity {
         // Repaint SDL after the Android view traversal has applied the new
         // text metrics, even when the native surface dimensions are unchanged.
         getWindow().getDecorView().post(() -> {
-            if (mSingleton == this && !mBrokenLibraries && mIsSurfaceReady) {
+            if (mSingleton == this && !mBrokenLibraries && (mIsSurfaceReady || fontChanged)) {
                 updateSurfaceSize();
-                nativeRequestRedraw();
+                nativeRequestRedraw(fontChanged);
             }
         });
     }
@@ -47,7 +51,7 @@ public class DungeonCrawlStoneSoup extends SDLActivity {
                 resources.getDisplayMetrics()) * percent / 100.0f;
     }
 
-    private static native void nativeRequestRedraw();
+    private static native void nativeRequestRedraw(boolean fontChanged);
 
     @Override
     public void setOrientationBis(int w, int h, boolean resizable, String hint) {
@@ -71,6 +75,7 @@ public class DungeonCrawlStoneSoup extends SDLActivity {
     protected void onCreate(android.os.Bundle state) {
         applyOrientation();
         super.onCreate(state);
+        fontScale = getResources().getConfiguration().fontScale;
     }
 
     @Override

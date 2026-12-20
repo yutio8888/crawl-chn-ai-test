@@ -299,6 +299,45 @@ void TilesFramework::do_map_display()
     }
 }
 
+#ifdef __ANDROID__
+// Snapshot before filling defaults, including after character-specific rc loading.
+void TilesFramework::record_android_font_options()
+{
+    m_auto_reading_font[0] = Options.tile_font_msg_size == 0;
+    m_auto_reading_font[1] = Options.tile_font_tip_size == 0;
+    m_auto_reading_font[2] = Options.tile_font_lbl_size == 0;
+}
+
+void TilesFramework::update_android_fonts(int auto_size)
+{
+    const int pixels = static_cast<int>(ceil(jni_get_reading_font_pixels()));
+    const int floor = display_density.apply_game_scale(pixels + Options.game_scale - 1);
+    int *const sizes[] = { &Options.tile_font_msg_size, &Options.tile_font_tip_size,
+                           &Options.tile_font_lbl_size };
+    FontWrapper *const fonts[] = { m_msg_font, m_tip_font, m_lbl_font };
+    bool changed = false;
+    for (int i = 0; i < 3; ++i)
+    {
+        if (m_auto_reading_font[i])
+            *sizes[i] = max(floor, _screen_sizes[auto_size][i + 5]);
+        // Keep existing region and widget pointers valid across a scale change.
+        for (auto &info : m_fonts)
+            if (info.font == fonts[i] && info.size != *sizes[i])
+            {
+                info.font->resize(*sizes[i]);
+                info.size = *sizes[i];
+                changed = true;
+            }
+    }
+    if (changed)
+    {
+        m_region_msg->dx = m_msg_font->char_width();
+        m_region_msg->dy = m_msg_font->char_height();
+        ui::invalidate_font_metrics();
+    }
+}
+#endif
+
 void TilesFramework::calculate_default_options()
 {
     // Find which set of _screen_sizes to use.
@@ -330,22 +369,7 @@ void TilesFramework::calculate_default_options()
 
     m_map_pixels = Options.tile_map_pixels;
 #ifdef __ANDROID__
-    // Font options are game pixels, not Android density-independent pixels.
-    // Give automatic message text a readable floor without overriding
-    // explicit rc sizes. Keep CRT and stat text at their screen-based sizes:
-    // legacy menus and the HUD's six-attribute row require a fixed number of
-    // columns. Drawers use the message font instead, so their wrapping text
-    // can grow independently without hiding attributes on narrow phones.
-    // Round up through the game scale just as for touch target sizes.
-    const int font_pixels = (int) ceil(jni_get_reading_font_pixels());
-    const int auto_font_floor = display_density.apply_game_scale(
-        font_pixels + Options.game_scale - 1);
-    int *const fonts[] = { &Options.tile_font_msg_size,
-                          &Options.tile_font_tip_size,
-                          &Options.tile_font_lbl_size };
-    for (int i = 0; i < 3; ++i)
-        if (*fonts[i] == 0)
-            *fonts[i] = max(auto_font_floor, _screen_sizes[auto_size][i + 5]);
+    update_android_fonts(auto_size);
 #endif
     // Auto pick map and font sizes if option is zero.
     // XX this macro is silly
@@ -419,10 +443,24 @@ bool TilesFramework::initialise()
     if (!m_image->load_textures(need_mips))
         return false;
 
+#ifdef __ANDROID__
+    record_android_font_options();
+#endif
     calculate_default_options();
 
     m_crt_font    = load_font(Options.tile_font_crt_file.c_str(),
                               Options.tile_font_crt_size, true);
+#ifdef __ANDROID__
+    // Equal initial sizes may diverge. Never resize a shared CRT, HUD or rc font.
+    m_stat_font = load_font(Options.tile_font_stat_file.c_str(),
+                            Options.tile_font_stat_size, true);
+    m_msg_font = load_font(Options.tile_font_msg_file.c_str(),
+                           Options.tile_font_msg_size, true, false);
+    m_tip_font = load_font(Options.tile_font_tip_file.c_str(),
+                           Options.tile_font_tip_size, true, false);
+    m_lbl_font = load_font(Options.tile_font_lbl_file.c_str(),
+                           Options.tile_font_lbl_size, true, false);
+#else
     m_msg_font    = load_font(Options.tile_font_msg_file.c_str(),
                               Options.tile_font_msg_size, true);
     m_stat_font   = load_font(Options.tile_font_stat_file.c_str(),
@@ -431,6 +469,7 @@ bool TilesFramework::initialise()
                               Options.tile_font_tip_size, true);
     m_lbl_font    = load_font(Options.tile_font_lbl_file.c_str(),
                               Options.tile_font_lbl_size, true);
+#endif
     // XX separate option?
     m_glyph_font  = load_font(Options.tile_font_crt_file.c_str(),
                               Options.tile_font_crt_size, true, false);
@@ -1694,6 +1733,13 @@ static int _android_dp(int dp)
     const int pixels = static_cast<int>(ceil(dp * jni_get_display_density()));
     return max(1, display_density.apply_game_scale(
                       pixels + Options.game_scale - 1));
+}
+
+int TilesFramework::android_popup_width(int width) const
+{
+    if (!android_layout_env().window_landscape || m_windowsz.y < _android_dp(600))
+        return width;
+    return min(width, _android_dp(640));
 }
 
 static string _android_menu_label(const char *key)

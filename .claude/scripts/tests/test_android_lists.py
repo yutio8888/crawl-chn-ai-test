@@ -654,6 +654,8 @@ struct {
     bool small = true;
     Font* get_msg_font() { return &font; }
     bool popups_anchor_bottom() { return true; }
+    int width_limit = INT_MAX;
+    int android_popup_width(int width) { return min(width, width_limit); }
     bool is_using_small_layout() { return small; }
 } tiles;
 struct { int game_scale=1; } Options;
@@ -853,6 +855,15 @@ int main() {
                 assert(chrome->get_preferred_size(Widget::VERT, region.width).nat
                        > font.char_height());
             }
+    // On tablets the card is centred inside the content region, not the SDL window.
+    tiles.width_limit = 640;
+    Popup wide;
+    wide.m_region = {175, 0, 1100, 800};
+    wide.m_child = make_shared<Widget>();
+    wide._allocate_region();
+    assert(wide.m_child->m_region.width == 640 - 2 * wide.m_padding);
+    assert(wide.m_child->m_region.x == 175 + (1100 - 640) / 2 + wide.m_padding);
+    tiles.width_limit = INT_MAX;
     for (int flags : {MF_NOSELECT, MF_NO_WRAP_ROWS}) {
         Menu menu(flags);
         assert(!menu.m_ui.title->wrap_text && !menu.m_ui.more->wrap_text);

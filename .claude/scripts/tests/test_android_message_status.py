@@ -1555,6 +1555,115 @@ int main() {
 }
 ''')
 
+    def test_wheel_notches_and_popup_width_in_game_pixels(self) -> None:
+        wheel = body("windowmanager-sdl.cc", "static void _translate_wheel_event(")
+        for axis in "xy":
+            self.assertIn(f"_scale_wheel_delta(sdl_event.{axis})", wheel)
+        render = body("ui.cc", "void UIRoot::render()")
+        self.assertIn("should_render_current_regions && has_layout()", render)
+        self.assertIn("sides.add(0, 0, m_region.x, m_h, shade)", render)
+        self.assertIn("sides.add(m_region.x + m_region.width, 0, m_w, m_h, shade)", render)
+        self.assertLess(render.index("sides.draw()"), render.index("scissor_stack.push(m_region)"))
+        for method in ("_get_preferred_size", "_allocate_region", "get_max_child_size"):
+            self.assertIn("tiles.android_popup_width(", body("ui.cc", "Popup::" + method + "("))
+        self.assertNotIn("android_popup_width", body("viewmap.cc", "class UIMapView"))
+        self.run_cpp(COMMON + r'''
+struct { int game_scale = 1; } Options;
+struct {
+    int game_scale = 1;
+    constexpr int apply_game_scale(int n) const
+''' + body("tilesdl.h", "constexpr int apply_game_scale(int n) const") + r'''
+} display_density;
+float jni_get_display_density() { return 2.625f; }
+int _android_dp(int dp)
+''' + body("tilesdl.cc", "static int _android_dp(int dp)\n{") + r'''
+int delta_scaled(int delta)
+''' + body("windowmanager-sdl.cc", "static int _scale_wheel_delta(") + r'''
+struct { bool window_landscape; } env;
+auto android_layout_env() -> decltype(env) { return env; }
+struct {
+    coord_def m_windowsz;
+    int width(int width) const
+''' + body("tilesdl.cc", "int TilesFramework::android_popup_width(") + r'''
+} tiles;
+int main() {
+    for (int scale : {1, 2, 3, 4}) {
+        Options.game_scale = display_density.game_scale = scale;
+        for (int n = -16; n <= 16; ++n)
+            assert(delta_scaled(n) == (n == 0 ? 0 : (n < 0 ? -1 : 1) * max(1, abs(n) / scale)));
+        env.window_landscape = true;
+        tiles.m_windowsz.y = _android_dp(600);
+        assert(tiles.width(_android_dp(950)) == _android_dp(640));
+        assert(tiles.width(_android_dp(560)) == _android_dp(560));
+        tiles.m_windowsz.y = _android_dp(411);
+        assert(tiles.width(_android_dp(800)) == _android_dp(800));
+        env.window_landscape = false;
+        tiles.m_windowsz.y = _android_dp(1280);
+        assert(tiles.width(_android_dp(800)) == _android_dp(800));
+    }
+}
+''')
+
+    def test_font_scale_reflows_only_automatic_reading_sizes(self) -> None:
+        activity = body("android-project/app/src/main/java/org/develz/crawl/DungeonCrawlStoneSoup.java",
+                        "void onConfigurationChanged(")
+        self.assertIn("nativeRequestRedraw(fontChanged)", activity)
+        request = body("syscalls.cc", "DungeonCrawlStoneSoup_nativeRequestRedraw(")
+        self.assertIn("layout_changed = true", request)
+        self.assertNotIn("Options.", request)
+        startup = body("startup.cc", "static void _post_init(")
+        self.assertLess(startup.index("read_init_file(true)"), startup.index("record_android_font_options()"))
+        self.assertIn("invalidate_font_metrics", body("ui.cc", "void Widget::invalidate_font_metrics()"))
+        self.run_cpp(COMMON + r'''
+struct {
+    int game_scale = 2;
+    int tile_font_msg_size = 0, tile_font_tip_size = 18, tile_font_lbl_size = 0;
+} Options;
+int pixels = 36;
+int jni_get_reading_font_pixels() { return pixels; }
+struct { int apply_game_scale(int n) const { return n / 2; } } display_density;
+int _screen_sizes[][8] = {{0, 0, 0, 0, 0, 14, 12, 12}};
+namespace ui { int changes; void invalidate_font_metrics() { ++changes; } }
+struct FontWrapper {
+    int size = 18;
+    void resize(int n) { size = n; }
+    int char_width() { return size / 2; }
+    int char_height() { return size; }
+} msg, tip, lbl;
+struct Region { int dx, dy; } region;
+struct Info { FontWrapper* font; int size; };
+struct Tiles {
+    bool m_auto_reading_font[3];
+    FontWrapper *m_msg_font = &msg, *m_tip_font = &tip, *m_lbl_font = &lbl;
+    Region* m_region_msg = &region;
+    Info m_fonts[3] = {{&msg, 18}, {&tip, 18}, {&lbl, 18}};
+    void record()
+''' + body("tilesdl.cc", "void TilesFramework::record_android_font_options()") + r'''
+    void update(int auto_size)
+''' + body("tilesdl.cc", "void TilesFramework::update_android_fonts(") + r'''
+} tiles;
+int main() {
+    tiles.record();
+    tiles.update(0);
+    assert(!ui::changes);
+    pixels = 51;
+    tiles.update(0);
+    assert(msg.size == 26 && lbl.size == 26 && tip.size == 18);
+    assert(region.dy == 26 && Options.tile_font_tip_size == 18);
+    pixels = 17;
+    tiles.update(0);
+    assert(msg.size == 14 && lbl.size == 12 && tip.size == 18);
+    tiles.update(0);
+    assert(ui::changes == 2);
+    Options.tile_font_msg_size = 14;
+    Options.tile_font_tip_size = 0;
+    tiles.record();
+    pixels = 60;
+    tiles.update(0);
+    assert(msg.size == 14 && tip.size == 30 && lbl.size == 12);
+}
+''')
+
     def test_side_hud_and_modal_bounds(self) -> None:
         side = body("output.cc", "static void _render_landscape_side_hud()")
         for field in ("you.hp_max", "you.max_magic_points", "ATTR_DOOM",

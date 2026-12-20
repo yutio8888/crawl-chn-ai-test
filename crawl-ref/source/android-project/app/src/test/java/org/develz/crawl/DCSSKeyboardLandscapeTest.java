@@ -6,8 +6,11 @@ import static org.junit.Assert.assertTrue;
 import android.content.pm.ActivityInfo;
 import android.view.View;
 import org.junit.Test;
+import java.io.File;
 import java.util.HashSet;
 import java.util.Set;
+import javax.xml.parsers.DocumentBuilderFactory;
+import org.w3c.dom.NodeList;
 
 public class DCSSKeyboardLandscapeTest {
     @Test
@@ -18,6 +21,31 @@ public class DCSSKeyboardLandscapeTest {
                 DungeonCrawlStoneSoup.orientationFor(1));
         assertEquals(ActivityInfo.SCREEN_ORIENTATION_USER_LANDSCAPE,
                 DungeonCrawlStoneSoup.orientationFor(2));
+    }
+
+    @Test
+    public void allPagesAllowUserOrientation() throws Exception {
+        NodeList pages = DocumentBuilderFactory.newInstance().newDocumentBuilder()
+                .parse(new File("src/main/AndroidManifest.xml")).getElementsByTagName("activity");
+        Set<String> names = new HashSet<>();
+        for (int i = 0; i < pages.getLength(); ++i) {
+            org.w3c.dom.NamedNodeMap attributes = pages.item(i).getAttributes();
+            names.add(attributes.getNamedItem("android:name").getNodeValue());
+            assertEquals("user", attributes.getNamedItem("android:screenOrientation").getNodeValue());
+        }
+        for (String name : new String[]{".DCSSLauncher", ".DungeonCrawlStoneSoup",
+                ".DCSSTextViewer", ".DCSSTextEditor", ".DCSSMorgue", ".DCSSMods"}) {
+            assertTrue(name, names.contains(name));
+        }
+    }
+
+    @Test
+    public void onlyWideLandscapeCentersWithinSafeWidth() {
+        assertEquals(0, AuxiliaryPage.gutter(false, 1800, 0, 0, 2f));
+        assertEquals(0, AuxiliaryPage.gutter(true, 1320, 48, 24, 2f));
+        assertEquals(144, AuxiliaryPage.gutter(true, 1640, 48, 24, 2f));
+        assertEquals(144, AuxiliaryPage.gutter(true, 1640, 24, 48, 2f));
+        assertEquals(80, AuxiliaryPage.gutter(true, 800, 0, 0, 1f));
     }
 
     @Test
