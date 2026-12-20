@@ -2886,7 +2886,7 @@ bool UIRoot::on_event(wm_event& event)
 {
 #ifdef __ANDROID__
     if ((event.type == WME_MOUSEBUTTONDOWN || event.type == WME_MOUSEBUTTONUP
-         || event.type == WME_MOUSEMOTION || event.type == WME_MOUSEWHEEL)
+         || event.type == WME_MOUSEMOTION)
         && !m_region.contains_point(event.mouse_event.px, event.mouse_event.py))
         return true;
 #endif
@@ -3291,27 +3291,32 @@ InputActionScope::InputActionScope(InputScreen screen,
     input_action_scope = this;
 }
 
-// Keep original slot identities (including holes) for Java labels. Move
-// an existing More marker, never the marker itself into the overflow list.
+// Keep original slot identities (including holes) for Java labels.
 InputDescriptor project_input_actions(InputDescriptor page, vector<InputAction>* overflow)
 {
     const int slots = android_layout_env().context_direct_slots;
-    if (slots == 6)
+    if (slots != 4)
         return page;
 
-    bool more = false;
-    for (auto &action : page.actions)
-        if (action.key == INPUT_MORE_KEY)
-        {
-            action = InputAction();
-            more = true;
-        }
-    for (int i = slots - 1; i < 6; ++i)
+    bool direct_more = false;
+    for (int i = 0; i < slots; ++i)
+        if (page.actions[i].key == INPUT_MORE_KEY)
+            direct_more = true;
+
+    const bool has_extra = input_action_scope && input_action_scope->owner == top_layout()
+                           && page.context == InputContext::NAVIGATION
+                           && !input_action_scope->more_actions.empty();
+    if (!page.actions[4].key && !page.actions[5].key && !has_extra)
+        return page;
+
+    for (int i = direct_more ? slots : slots - 1; i < 6; ++i)
     {
         auto &action = page.actions[i];
-        if (!action.key)
+        if (!action.key || action.key == INPUT_MORE_KEY)
+        {
+            action = InputAction();
             continue;
-        more = true;
+        }
         if (overflow)
         {
             if (action.label.empty())
@@ -3322,7 +3327,7 @@ InputDescriptor project_input_actions(InputDescriptor page, vector<InputAction>*
         }
         action = InputAction();
     }
-    if (more)
+    if (!direct_more)
         page.actions[slots - 1] = InputAction("", INPUT_MORE_KEY);
     return page;
 }

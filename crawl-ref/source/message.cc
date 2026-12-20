@@ -446,50 +446,45 @@ class message_window
         return crawl_view.msgsz.x;
     }
 
-    void out_line(const formatted_string& line, int n) const
+    void out_clipped_line(const formatted_string& line) const
     {
-        cgotoxy(1, n + 1, GOTO_MSG);
         line.display();
         cprintf("%*s", width() - line.width(), "");
     }
 
-    // Place cursor at end of last non-empty line to handle prompts.
-    // TODO: might get rid of this by clearing the whole window when writing,
-    //       and then just writing the actual non-empty lines.
-    void place_cursor()
+    void out_line(const formatted_string& line, int n) const
     {
-        // XXX: the screen may have resized since the last time we
-        //  called lines.resize(). Consider only the last height()
-        //  lines if this has happened.
-        const int diff = max(int(lines.size()) - height(), 0);
-
-        int i;
-        for (i = lines.size() - 1; i >= diff && lines[i].width() == 0; --i)
-            ;
-        if (i >= diff)
+        cgotoxy(1, n + 1, GOTO_MSG);
+        if (line.width() > width())
         {
-            // If there was room, put the cursor at the end of that line.
-            // Otherwise, put it at the beginning of the next line.
-            if ((int) lines[i].width() < crawl_view.msgsz.x)
-                cgotoxy(lines[i].width() + 1, i - diff + 1, GOTO_MSG);
-            else if (i - diff + 2 <= height())
-                cgotoxy(1, i - diff + 2, GOTO_MSG);
-            else
-            {
-                // Scroll to make room for the next line, then redraw.
-                scroll(1);
-                // Results in a recursive call to place_cursor!  But scroll()
-                // made lines[height()] empty, so that recursive call shouldn't
-                // hit this case again.
-                show();
-                return;
-            }
+            // A double-width glyph may leave one cell at the right edge.
+            out_clipped_line(line.chop(width()));
         }
         else
-        {
-            // If there were no lines, put the cursor at the upper left.
+            out_clipped_line(line);
+    }
+
+    // show() has already reserved a cursor cell before painting.
+    void place_cursor()
+    {
+        int i = next_line - 1;
+        while (i >= 0 && !lines[i].width())
+            --i;
+        if (i < 0)
             cgotoxy(1, 1, GOTO_MSG);
-        }
+        else if (height() == 1)
+            cgotoxy(min(width(), lines[i].width() + 1), 1, GOTO_MSG);
+        else if (lines[i].width() < width())
+            cgotoxy(lines[i].width() + 1, i + 1, GOTO_MSG);
+        else
+            cgotoxy(1, i + 2, GOTO_MSG);
+    }
+
+    void advance_lines(int n)
+    {
+        next_line -= n;
+        temp_line = max(0, temp_line - n);
+        input_line = max(0, input_line - n);
     }
 
     // Whether to show msgwin-full more prompts.
@@ -501,6 +496,7 @@ class message_window
 
     int make_space(int n)
     {
+        resize();
         int space = out_height() - next_line;
 
         if (space >= n)
@@ -537,7 +533,6 @@ class message_window
 
     void add_line(const formatted_string& line)
     {
-        resize(); // TODO: get rid of this
         lines[next_line] = line;
         next_line++;
     }
@@ -569,22 +564,30 @@ public:
 
     void resize()
     {
-        if (static_cast<int>(lines.size()) != height())
+#ifdef __ANDROID__
+        if (repeated_width != static_cast<int>(out_width()) || repeated_height != height())
             end_display_repeat();
-        // if this is resized to 0, bad crashes will happen. N.b. I have no idea
-        // if this issue is what the following note is about:
-        // XXX: broken (why?)
-        lines.resize(max(height(), 1));
+#endif
+        // Drop only occupied rows above the new window, never the newest
+        // messages. Empty trailing rows are not part of the scrollback.
+        const int rows = max(1, height());
+        if (next_line > rows)
+        {
+            const int dropped = next_line - rows;
+            lines.erase(lines.begin(), lines.begin() + dropped);
+            advance_lines(dropped);
+        }
+        lines.resize(rows);
     }
 
     unsigned int out_width() const
     {
-        return width() - (use_first_col() ? 1 : 0);
+        return max(1, width() - (use_first_col() ? 1 : 0));
     }
 
     unsigned int out_height() const
     {
-        return height() - (use_last_line() ? 0 : 1);
+        return max(1, height() - (use_last_line() ? 0 : 1));
     }
 
     void clear_lines()
@@ -621,43 +624,30 @@ public:
 
     void scroll(int n)
     {
+        resize();
         end_display_repeat();
-        // We might be asked to scroll off everything by the line reader.
-        if (next_line < n)
-            n = next_line;
-
-        int i;
-        for (i = 0; i < height() - n; ++i)
-            lines[i] = lines[i + n];
-        for (; i < height(); ++i)
+        n = max(0, min(next_line, n));
+        for (int i = n; i < next_line; ++i)
+            lines[i - n] = lines[i];
+        advance_lines(n);
+        for (int i = next_line; i < next_line + n; ++i)
             lines[i].clear();
-        next_line -= n;
-        temp_line -= n;
-        input_line -= n;
     }
 
     // write to screen (without refresh)
     void show()
     {
-#ifdef __ANDROID__
-        if (repeated_width != static_cast<int>(out_width()) || repeated_height != height())
-            end_display_repeat();
-#endif
-        // skip if there is no layout yet
-        if (width() <= 0)
+        if (width() <= 0 || height() <= 0)
             return;
+        resize();
+        // A formerly wider last row may now need a whole row for the
+        // cursor. Scroll once before drawing, without a recursive redraw.
+        if (height() > 1 && next_line == height() && lines.back().width() >= width())
+            scroll(1);
 
-        // XXX: this should not be necessary as formatted_string should
-        //      already do it
         textcolour(LIGHTGREY);
-
-        // XXX: the screen may have resized since the last time we
-        //  called lines.resize(). Consider only the last height()
-        //  lines if this has happened.
-        const int diff = max(int(lines.size()) - height(), 0);
-
-        for (size_t i = diff; i < lines.size(); ++i)
-            out_line(lines[i], i - diff);
+        for (int i = 0; i < height(); ++i)
+            out_line(lines[i], i);
         place_cursor();
 #ifdef USE_TILE
         tiles.set_need_redraw();
@@ -715,7 +705,7 @@ public:
             auto rendered = formatted_string::parse_string(combined.full_text());
             // Leave room for the cursor as well as the existing xN suffix.
             // Once wrapping would be needed, begin a normal new output row.
-            if (rendered.width() < out_width())
+            if (rendered.width() < static_cast<int>(out_width()))
             {
                 formatted_string line;
                 if (use_first_col())
@@ -733,7 +723,7 @@ public:
         add_item(msg.full_text(), prefix_type::none, temporary);
 #ifdef __ANDROID__
         if (eligible && next_line > 0
-            && formatted_string::parse_string(msg.full_text()).width() < out_width())
+            && formatted_string::parse_string(msg.full_text()).width() < static_cast<int>(out_width()))
         {
             repeated_display = msg;
             repeated_row = next_line - 1;
@@ -750,6 +740,7 @@ public:
         for (int i = temp_line; i < next_line; ++i)
             lines[i].clear();
         next_line = temp_line;
+        input_line = min(input_line, next_line);
     }
 
     /**

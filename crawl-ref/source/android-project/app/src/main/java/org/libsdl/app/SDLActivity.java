@@ -278,21 +278,12 @@ public class SDLActivity extends AppCompatActivity {
                 int rightInset = insets.getSystemWindowInsetRight();
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
                         && insets.getDisplayCutout() != null) {
-                    bottomInset = Math.max(bottomInset,
-                            insets.getDisplayCutout().getSafeInsetBottom());
-                    leftInset = Math.max(leftInset,
-                            insets.getDisplayCutout().getSafeInsetLeft());
-                    topInset = Math.max(topInset,
-                            insets.getDisplayCutout().getSafeInsetTop());
-                    rightInset = Math.max(rightInset,
-                            insets.getDisplayCutout().getSafeInsetRight());
-                }
-                // Full screen hides the status bar, but the physical display
-                // cutout remains. Only drop the top inset on screens without
-                // a cutout safe area.
-                if (fullScreen && (Build.VERSION.SDK_INT < Build.VERSION_CODES.P
-                        || insets.getDisplayCutout() == null
-                        || insets.getDisplayCutout().getSafeInsetTop() == 0)) {
+                    DisplayCutout cutout = insets.getDisplayCutout();
+                    bottomInset = safeInset(bottomInset, cutout.getSafeInsetBottom(), false);
+                    leftInset = safeInset(leftInset, cutout.getSafeInsetLeft(), false);
+                    topInset = safeInset(topInset, cutout.getSafeInsetTop(), fullScreen);
+                    rightInset = safeInset(rightInset, cutout.getSafeInsetRight(), false);
+                } else if (fullScreen) {
                     topInset = 0;
                 }
                 mSystemTopInset = topInset;
@@ -1078,17 +1069,6 @@ public class SDLActivity extends AppCompatActivity {
         return mScreenKeyboardShown;
     }
 
-    // CRAWL HACK: Function to force a screen update
-    public static void updateScreen() {
-        final Handler handler = new Handler(Looper.getMainLooper());
-        handler.postDelayed(() -> {
-            SDLActivity.onNativeKeyDown(KeyEvent.KEYCODE_CTRL_LEFT);
-            SDLActivity.onNativeKeyDown(KeyEvent.KEYCODE_R);
-            SDLActivity.onNativeKeyUp(KeyEvent.KEYCODE_R);
-            SDLActivity.onNativeKeyUp(KeyEvent.KEYCODE_CTRL_LEFT);
-        }, 1000);
-    }
-
     public static boolean isTextInputEvent(KeyEvent event) {
 
         // Key pressed with Ctrl should be sent as SDL_KEYDOWN/SDL_KEYUP and not SDL_TEXTINPUT
@@ -1436,6 +1416,11 @@ public class SDLActivity extends AppCompatActivity {
         return id == 0 || mSingleton == null ? "" : mSingleton.getString(id);
     }
 
+    // Hiding the status bar must not discard a physical display cutout.
+    static int safeInset(int system, int cutout, boolean hidden) {
+        return hidden && cutout == 0 ? 0 : Math.max(system, cutout);
+    }
+
     protected static void updateSurfaceSize() {
         if (mLayout == null || mSurface == null || keyboardsLayout == null
                 || mLayout.getWidth() <= 0 || mLayout.getHeight() <= 0) return;
@@ -1450,7 +1435,8 @@ public class SDLActivity extends AppCompatActivity {
         keyboardsLayout.setGravity(Gravity.BOTTOM);
         int keyboardHeight = 0;
         if (custom) {
-            mKeyboard.setWindowGeometry(landscape, mLayout.getPaddingLeft(), mLayout.getPaddingRight());
+            mKeyboard.setWindowGeometry(landscape, mLayout.getPaddingLeft(),
+                    mLayout.getPaddingRight(), height);
             mKeyboard.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
                     View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
             keyboardHeight = mKeyboard.getMeasuredHeight();

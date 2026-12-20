@@ -430,6 +430,7 @@ protected:
     void update_android_geometry();
     void layout_android_side(int quick_height);
     bool m_android_minimap_collapsed = false;
+    bool m_android_minimap_user_toggled = false;
     bool m_android_overlay_captured = false;
     AndroidHudOverlayLayout m_android_hud_layout;
 #endif

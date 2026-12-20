@@ -73,6 +73,7 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
     private int requestedKeyHeight;
     private int configuredWidth = -1;
     private boolean landscape;
+    private int availableHeight;
     private int leftEdge, rightEdge, leftWidth, rightWidth;
     private int directSlots = 6;
     private LinearLayout leftPanel, rightPanel;
@@ -94,13 +95,16 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         }
     }
 
-    public void setWindowGeometry(boolean wide, int leftInset, int rightInset) {
+    public void setWindowGeometry(boolean wide, int leftInset, int rightInset, int height) {
         int edge = dp(8);
         int left = Math.max(0, edge - leftInset);
         int right = Math.max(0, edge - rightInset);
-        if (landscape == wide && leftEdge == left && rightEdge == right) return;
+        if (landscape == wide && leftEdge == left && rightEdge == right
+                && availableHeight == height) return;
         cancelTouches();
         landscape = wide;
+        availableHeight = height;
+        updateTextToolbar();
         leftEdge = left;
         rightEdge = right;
         configuredWidth = -1;
@@ -578,6 +582,11 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         updateTextToolbar();
     }
 
+    static int toolbarVisibility(boolean landscape, int context) {
+        if (isTextContext(context)) return View.VISIBLE;
+        return landscape ? View.GONE : View.INVISIBLE;
+    }
+
     private void updateTextToolbar() {
         if (landscape && usingWings() != (leftPanel != null)) {
             cancelTouches();
@@ -586,8 +595,15 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         }
         findViewById(R.id.full_layout_container).setVisibility(
                 keyboardMobile.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
-        findViewById(R.id.key_system_keyboard).setVisibility(
-                isTextContext(inputContext) ? View.VISIBLE : View.INVISIBLE);
+        View toolbar = findViewById(R.id.key_system_keyboard);
+        int visibility = toolbarVisibility(landscape, inputContext);
+        if (toolbar.getVisibility() != visibility) {
+            if (toolbar.getVisibility() == View.GONE || visibility == View.GONE) {
+                configuredWidth = -1;
+                requestLayout();
+            }
+            toolbar.setVisibility(visibility);
+        }
     }
 
     @Override
@@ -720,6 +736,13 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         setSystemGestureExclusionRects(exclusions);
     }
 
+    static int wingRowHeight(int requested, int measured, int available) {
+        // Four equal rows. Only compromise the touch target when the whole
+        // safe area is shorter than four keys.
+        int preferred = Math.max(requested, measured);
+        return available > 0 ? Math.min(preferred, Math.max(1, available / 4)) : preferred;
+    }
+
     private void fitWings(int width) {
         LinearLayout mobile = (LinearLayout) keyboardMobile;
         mobile.removeAllViews();
@@ -733,7 +756,7 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
         mobile.addView(new View(getContext()), new LinearLayout.LayoutParams(0, 1, 1));
         rightPanel = panel(rightWidth);
 
-        int height = Math.max(dp(48), labelHeight(mobileKeys[3],
+        int height = Math.max(requestedKeyHeight, labelHeight(mobileKeys[3],
                 getResources().getString(R.string.ok), rightWidth / 2));
         for (int side = 0; side < 2; ++side) {
             LinearLayout parent = side == 0 ? leftPanel : rightPanel;
@@ -778,6 +801,7 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
                     ? 2 * rightWidth / 3 : rightWidth / columns;
             height = Math.max(height, labelHeight(probe, getResources().getString(resource), w));
         }
+        height = wingRowHeight(requestedKeyHeight, height, availableHeight);
         for (int i = 0; i < 4; ++i) leftPanel.getChildAt(i).getLayoutParams().height = height;
         for (int i = 0; i < 2; ++i) rightPanel.getChildAt(i).getLayoutParams().height = height;
         second.setVisibility(VISIBLE);
@@ -860,7 +884,8 @@ public class DCSSKeyboard extends DCSSKeyboardBase implements View.OnClickListen
             else fullHeight = Math.max(fullHeight, height);
         }
         Button systemKeyboard = findViewById(R.id.key_system_keyboard);
-        int toolbarHeight = Math.max(requestedKeyHeight,
+        int toolbarHeight = systemKeyboard.getVisibility() == View.GONE ? 0
+                : Math.max(requestedKeyHeight,
                 labelHeight(systemKeyboard, fixedLabels.get(systemKeyboard), width));
         systemKeyboard.getLayoutParams().height = toolbarHeight;
         findViewById(R.id.full_keys_layout).getLayoutParams().height = fullHeight;
