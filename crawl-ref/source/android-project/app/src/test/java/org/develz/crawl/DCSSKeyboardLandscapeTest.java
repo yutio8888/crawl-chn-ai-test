@@ -134,6 +134,10 @@ public class DCSSKeyboardLandscapeTest {
         for (int key = 0; key < 17; ++key) assertTrue(keys.contains(key));
         assertEquals(14, DCSSKeyboard.wingKeyIndex(0, 0, 0));
         assertEquals(6, DCSSKeyboard.wingKeyIndex(0, 2, 1));
+        assertEquals(8, DCSSKeyboard.wingKeyIndex(1, 0, 0));
+        assertEquals(9, DCSSKeyboard.wingKeyIndex(1, 0, 1));
+        assertEquals(3, DCSSKeyboard.wingKeyIndex(1, 1, 0));
+        assertEquals(4, DCSSKeyboard.wingKeyIndex(1, 1, 1));
         assertEquals(10, DCSSKeyboard.wingKeyIndex(1, 1, 2));
     }
 
@@ -170,13 +174,18 @@ public class DCSSKeyboardLandscapeTest {
     }
 
     @Test
-    public void onlyOverflowingFourIdeographLabelsSplitIntoPairs() {
-        assertEquals("自动射击", DCSSKeyboard.formatBalancedButtonLabel("自动射击", 136, 148));
-        assertEquals("自动射击", DCSSKeyboard.formatBalancedButtonLabel("自动射击", 148, 148));
-        assertEquals("自动\n射击", DCSSKeyboard.formatBalancedButtonLabel("自动射击", 176, 148));
-        assertEquals("自动\n战斗", DCSSKeyboard.formatBalancedButtonLabel("自动战斗", 148.5f, 148));
-        for (String label : new String[]{"背包", "上个目标A", "More", "第1目标", "自动\n射击"})
-            assertEquals(label, DCSSKeyboard.formatBalancedButtonLabel(label, 180, 100));
+    public void combatLabelsAlwaysSplitIntoPairsAndContextLabelsOnlyOnOverflow() {
+        for (float width : new float[]{136, 148, 148.5f, 176}) {
+            assertEquals("自动\n战斗", DCSSKeyboard.formatBalancedButtonLabel(
+                    R.id.key_mobile_autofight, "自动战斗", width, 148));
+            assertEquals("自动\n射击", DCSSKeyboard.formatBalancedButtonLabel(
+                    R.id.key_mobile_autofire, "自动射击", width, 148));
+            assertEquals(width > 148 ? "上个\n目标" : "上个目标",
+                    DCSSKeyboard.formatBalancedButtonLabel(R.id.key_context_0, "上个目标", width, 148));
+        }
+        for (String label : new String[]{"探索", "确定", "上个目标A", "Auto-fire", "第1目标", "自动\n射击"})
+            assertEquals(label, DCSSKeyboard.formatBalancedButtonLabel(
+                    R.id.key_mobile_autofire, label, 180, 100));
     }
 
     @Test

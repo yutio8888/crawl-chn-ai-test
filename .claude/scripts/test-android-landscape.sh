@@ -187,7 +187,7 @@ dump_ui()
 
 button()
 {
-    python3 - "$out/$1.xml" "$2" <<'PY'
+    python3 - "$out/$1.xml" "$2" "$1" <<'PY'
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -217,11 +217,27 @@ elif key == "restore":
 elif key == "key_mobile_inventory":
     left = bounds["key_mobile_menu"]
     expand = bounds["key_mobile_expand"]
-    right = bounds["key_mobile_autofight"]
+    inventory = bounds[key]
+    pickup = bounds["key_mobile_pickup"]
     width = expand[2] - left[0]
-    if width < 400 or width != right[2] - bounds[key][0] or right[1] != left[1]:
-        sys.exit("tablet wings are narrow or asymmetric")
-    print(f"Tablet wings: {width}px each", file=sys.stderr)
+    stage = sys.argv[3]
+    if width < (400 if stage == "tablet" else 312) or width != pickup[2] - inventory[0]:
+        sys.exit(f"{stage} wings are narrow or asymmetric")
+    height = left[3] - left[1]
+    for row, names in enumerate((("inventory", "pickup"), ("explore", "autofight", "autofire"))):
+        for col, name in enumerate(names):
+            x = inventory[0] + col * width // len(names)
+            y = left[1] + row * height
+            if bounds["key_mobile_" + name] != [x, y, x + width // len(names), y + height]:
+                sys.exit(f"{stage} misaligned wing button: {name}")
+    print(f"{stage} wings: {width}px each, rows {height}px", file=sys.stderr)
+elif key == "key_mobile_explore":
+    for name in ("inventory", "pickup", "autofight", "autofire"):
+        if "key_mobile_" + name in bounds:
+            sys.exit(f"unexpected gameplay key in inventory: {name}")
+    x, y, right, bottom = bounds[key]
+    if x != bounds["key_context_0"][0] or bottom != bounds["key_context_0"][1]:
+        sys.exit("confirm is not directly above the first context key")
 x, y, right, bottom = bounds[key]
 print((x + right) // 2, (y + bottom) // 2)
 PY
@@ -315,13 +331,16 @@ fi
 wait_phase dungeon_ready
 sleep "$game_wait"
 check_game phone
-capture phone 1920x1000
+dump_ui phone
+button phone key_mobile_inventory >/dev/null
+capture 00-p2-phone-dungeon-ergo 1920x1000
 key KEYCODE_I
 check_game inventory
 grep 'AndroidKeyboard.*context=' "$app_log" | tail -1 | grep 'context=1 screen=1 ' \
     || die "inventory did not open"
-capture 02-p2-phone-menu-scrim 1920x1000 "$out/phone.png"
-rm "$out/phone.png"
+dump_ui inventory
+button inventory key_mobile_explore >/dev/null
+capture 02-p2-phone-menu-scrim 1920x1000 "$out/00-p2-phone-dungeon-ergo.png"
 
 shell wm size 1600x2560
 sleep "$game_wait"

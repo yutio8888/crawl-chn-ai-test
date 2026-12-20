@@ -183,6 +183,19 @@ class AndroidPolishedThemeTests(unittest.TestCase):
                     self.assertIn(ANDROID_NS + "textColor", btn.attrib,
                                   f"{name} button {btn.attrib.get(ANDROID_NS + 'id')} missing textColor")
 
+    def test_landscape_right_rows_match_portrait_xml_indices(self) -> None:
+        mobile = ET.parse(LAYOUTS / "keyboard_mobile.xml").getroot()
+        keys = [button.get(ANDROID_NS + "id").split("/")[-1]
+                for row in mobile[:3] for button in row.findall("Button")]
+        java = DCSS_KEYBOARD_JAVA.read_text(encoding="utf-8")
+        rows = quickbar.block_after(java, "int[][] RIGHT_ROWS =")
+        actual = [[keys[int(i)] for i in re.findall(r"\d+", row)]
+                  for row in re.findall(r"\{([^{}]+)\}", rows)]
+        self.assertEqual([
+            ["key_mobile_inventory", "key_mobile_pickup"],
+            ["key_mobile_explore", "key_mobile_autofight", "key_mobile_autofire"],
+        ], actual)
+
     def test_dcss_keyboard_preserves_invariants_and_semantic_guards(self) -> None:
         java = DCSS_KEYBOARD_JAVA.read_text(encoding="utf-8")
         self.assertIn("private boolean transparentMode;", java)
