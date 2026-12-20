@@ -20,6 +20,10 @@ CRTRegion::~CRTRegion()
 
 int CRTRegion::handle_mouse(wm_mouse_event &event)
 {
+#ifdef __ANDROID__
+    if (!inside(event.px, event.py) || event.px >= ex || event.py >= ey)
+        return 0;
+#endif
     if (event.event == wm_mouse_event::PRESS)
     {
         if (event.button == wm_mouse_event::LEFT)

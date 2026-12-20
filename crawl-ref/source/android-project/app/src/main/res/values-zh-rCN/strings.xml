@@ -65,6 +65,12 @@
         <item>日期升序</item>
         <item>日期降序</item>
     </string-array>
+    <string name="screen_orientation">屏幕方向</string>
+    <string-array name="orientation_options">
+        <item>跟随系统</item>
+        <item>锁定竖屏</item>
+        <item>锁定横屏</item>
+    </string-array>
     <string-array name="keyboard_options">
         <item>禁用</item>
         <item>经典键盘</item>

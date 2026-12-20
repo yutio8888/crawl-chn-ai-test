@@ -670,7 +670,7 @@ void show_topbar_status_drawer(int selected_status)
 #ifdef __ANDROID__
 int show_more_actions_popup(const vector<ui::InputAction> &actions)
 {
-    const auto keyboard = ui::input_descriptor();
+    const auto keyboard = ui::project_input_actions(ui::input_descriptor());
     int chosen = 0;
     bool dismissed = false;
     auto content = make_shared<ui::Box>(ui::Widget::VERT);

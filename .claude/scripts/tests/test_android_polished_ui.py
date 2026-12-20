@@ -992,6 +992,7 @@ struct TilesFramework {
     MapRegion *m_region_map = nullptr;
     MapRegion *m_region_android_map = nullptr;
     MonsterRegion *m_region_android_mon = nullptr;
+    AndroidOverlayRect m_left_hud, m_content;
     bool m_android_minimap_collapsed = false;
     bool m_android_overlay_captured = false;
     AndroidHudOverlayLayout m_android_hud_layout;
@@ -1322,6 +1323,21 @@ int main() {
     tf.place_android_hud_overlays();
     assert(!tf.m_android_hud_layout.active);
     assert(!tf.android_interact_pill_bounds(ps, pe, pl, act));
+
+    tf.m_windowsz = coord_def(_android_dp(800), _android_dp(360));
+    tf.m_left_hud = {0, 0, _android_dp(152), _android_dp(100)};
+    tf.m_content = {tf.m_left_hud.ex, 0, _android_dp(610), tf.m_windowsz.y};
+    tf.place_android_hud_overlays();
+    const auto &layout = tf.m_android_hud_layout;
+    assert(layout.minimap_collapsed && layout.minimap_box.height() == _android_dp(48));
+    assert(layout.mon_max_cells == 0);
+    tf.m_windowsz.x = _android_dp(1024);
+    tf.m_left_hud.ey = _android_dp(300);
+    tf.place_android_hud_overlays();
+    assert(!layout.minimap_collapsed && layout.mon_max_cells >= 2);
+    assert(layout.mon_cell >= _android_dp(48));
+    assert(layout.mon_sy + layout.mon_cell <= tf.m_left_hud.ey);
+    assert(layout.mon_sx + layout.mon_cell * layout.mon_max_cells <= tf.m_content.sx);
 }
 ''')
 

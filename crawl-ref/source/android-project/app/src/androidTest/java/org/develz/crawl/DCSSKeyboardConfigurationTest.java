@@ -40,13 +40,46 @@ import java.util.List;
 @RunWith(AndroidJUnit4.class)
 public class DCSSKeyboardConfigurationTest {
     @Test
-    public void gameHandlesFontAndNightModeWithoutChangingPortraitLock() throws Exception {
+    public void gameHandlesFontAndNightModeWithUserOrientation() throws Exception {
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         ActivityInfo info = context.getPackageManager().getActivityInfo(
                 new ComponentName(context, DungeonCrawlStoneSoup.class), 0);
         assertTrue((info.configChanges & ActivityInfo.CONFIG_FONT_SCALE) != 0);
         assertTrue((info.configChanges & ActivityInfo.CONFIG_UI_MODE) != 0);
-        assertEquals(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT, info.screenOrientation);
+        assertEquals(ActivityInfo.SCREEN_ORIENTATION_USER, info.screenOrientation);
+    }
+
+    @Test
+    public void narrowLandscapeMeasuresChineseAt130PercentAndRestoresPortrait() {
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+            Context target = InstrumentationRegistry.getInstrumentation().getTargetContext();
+            Configuration config = new Configuration(target.getResources().getConfiguration());
+            config.setLocale(Locale.SIMPLIFIED_CHINESE);
+            config.fontScale = 1.3f;
+            Context context = new ContextThemeWrapper(
+                    target.createConfigurationContext(config), R.style.CrawlTheme);
+            DCSSKeyboard keyboard = new DCSSKeyboard(context);
+            keyboard.initKeyboard(4, 0);
+            keyboard.setInputContext(DCSSKeyboard.CONTEXT_GAME, 18, new String[6],
+                    new int[] {53, 113, 114, DCSSKeyboard.INPUT_MORE_KEY, 0, 0});
+            keyboard.setWindowGeometry(true, 0, 0);
+            measureKeyboard(keyboard, 600);
+            assertTrue(keyboard.usingWings());
+            assertEquals(4, keyboard.directSlots());
+            Button wait = keyboard.findViewById(R.id.key_mobile_5);
+            assertTouchTarget(wait);
+            assertEquals(4 * wait.getHeight(), keyboard.getHeight());
+            assertTouchTarget(keyboard.findViewById(R.id.key_context_3));
+            keyboard.updateLayout(keyboard.findViewById(R.id.key_mobile_expand));
+            measureKeyboard(keyboard, 600);
+            assertFalse(keyboard.usingWings());
+            keyboard.updateLayout(keyboard.findViewById(R.id.key_compact_lower));
+            measureKeyboard(keyboard, 600);
+            keyboard.setWindowGeometry(false, 0, 0);
+            measureKeyboard(keyboard, 360);
+            assertEquals(6, keyboard.directSlots());
+            assertFalse(keyboard.usingWings());
+        });
     }
 
     @Test

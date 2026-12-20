@@ -14,6 +14,7 @@ public class DungeonCrawlStoneSoup extends SDLActivity {
 
     @Override
     public void onConfigurationChanged(Configuration newConfig) {
+        if (mKeyboard != null) mKeyboard.cancelTouches();
         super.onConfigurationChanged(newConfig);
         // Keep SDL and the selected keyboard layouts alive. Refit key rows
         // for the new font metrics before the next view traversal.
@@ -27,6 +28,7 @@ public class DungeonCrawlStoneSoup extends SDLActivity {
         // text metrics, even when the native surface dimensions are unchanged.
         getWindow().getDecorView().post(() -> {
             if (mSingleton == this && !mBrokenLibraries && mIsSurfaceReady) {
+                updateSurfaceSize();
                 nativeRequestRedraw();
             }
         });
@@ -49,8 +51,26 @@ public class DungeonCrawlStoneSoup extends SDLActivity {
 
     @Override
     public void setOrientationBis(int w, int h, boolean resizable, String hint) {
-        // Keep SDL window hints from overriding the app's portrait layout.
-        setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
+        applyOrientation();
+    }
+
+    static int orientationFor(int choice) {
+        switch (choice) {
+            case 1: return ActivityInfo.SCREEN_ORIENTATION_USER_PORTRAIT;
+            case 2: return ActivityInfo.SCREEN_ORIENTATION_USER_LANDSCAPE;
+            default: return ActivityInfo.SCREEN_ORIENTATION_USER;
+        }
+    }
+
+    private void applyOrientation() {
+        int requested = orientationFor(getIntent().getIntExtra("screen_orientation", 0));
+        if (getRequestedOrientation() != requested) setRequestedOrientation(requested);
+    }
+
+    @Override
+    protected void onCreate(android.os.Bundle state) {
+        applyOrientation();
+        super.onCreate(state);
     }
 
     @Override

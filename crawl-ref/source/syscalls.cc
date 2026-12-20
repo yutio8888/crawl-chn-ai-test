@@ -56,6 +56,8 @@ bool ensure_utf8_ctype()
 
 #ifdef __ANDROID__
 #include <atomic>
+#include <mutex>
+#include <tuple>
 #include "player.h"
 #include "state.h"
 #include "ui.h"
@@ -343,6 +345,76 @@ Java_org_libsdl_app_SDLActivity_nativeResetInputContext(JNIEnv*, jclass)
     event.type = SDL_WINDOWEVENT;
     event.window.event = SDL_WINDOWEVENT_EXPOSED;
     SDL_PushEvent(&event); // Wake an existing wait; first startup may have none.
+}
+
+// Only the game thread reads current_layout. Java replaces the pending
+// snapshot atomically, then wakes either SDL event loop.
+static std::mutex layout_mutex;
+static AndroidLayoutEnv current_layout = {false, 0, 0, 0, 0, 0, 0, 6};
+static AndroidLayoutEnv pending_layout = current_layout;
+static bool layout_changed = false;
+
+const AndroidLayoutEnv& android_layout_env()
+{
+    return current_layout;
+}
+
+bool android_take_layout_change()
+{
+    std::lock_guard<std::mutex> lock(layout_mutex);
+    if (!layout_changed)
+        return false;
+    current_layout = pending_layout;
+    layout_changed = false;
+    input_context_refresh.store(true);
+    return true;
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_org_libsdl_app_SDLActivity_nativeSetAndroidLayoutEnv(
+    JNIEnv* env, jclass cls, jboolean landscape, jint mode,
+    jint lw, jint lh, jint rw, jint rh, jint bottom, jint slots)
+{
+    {
+        std::lock_guard<std::mutex> lock(layout_mutex);
+        auto &p = pending_layout;
+        const bool wide = landscape != JNI_FALSE;
+        if (std::tie(wide, mode, lw, lh, rw, rh, bottom, slots)
+            == std::tie(p.window_landscape, p.control_mode, p.left_w, p.left_h,
+                        p.right_w, p.right_h, p.overlay_bottom_px, p.context_direct_slots))
+            return;
+        p = {wide, mode, lw, lh, rw, rh, bottom, slots == 4 ? 4 : 6};
+        layout_changed = true;
+    }
+    Java_org_libsdl_app_SDLActivity_nativeResetInputContext(env, cls);
+}
+
+string jni_action_label(int screen, int slot, int key)
+{
+    JNIEnv *env = Android_JNI_GetEnv();
+    string result;
+    if (!env || env->PushLocalFrame(4) != JNI_OK)
+        return result;
+    jclass cls = env->FindClass("org/libsdl/app/SDLActivity");
+    jmethodID method = cls ? env->GetStaticMethodID(
+        cls, "jniActionLabel", "(III)Ljava/lang/String;") : nullptr;
+    if (method)
+    {
+        jstring label = (jstring)env->CallStaticObjectMethod(cls, method, screen, slot, key);
+        if (label)
+        {
+            const char *chars = env->GetStringUTFChars(label, nullptr);
+            if (chars)
+            {
+                result = chars;
+                env->ReleaseStringUTFChars(label, chars);
+            }
+        }
+    }
+    if (env->ExceptionCheck())
+        env->ExceptionClear();
+    env->PopLocalFrame(nullptr);
+    return result;
 }
 
 void jni_input_context(const ui::InputDescriptor& descriptor)

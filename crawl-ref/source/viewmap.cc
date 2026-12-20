@@ -853,6 +853,10 @@ public:
             || ev.type() == ui::Event::Type::MouseUp)
         {
             auto wm_event = to_wm_event(static_cast<const ui::MouseEvent&>(ev));
+#ifdef __ANDROID__
+            if (!tiles.android_content().contains(wm_event.px, wm_event.py))
+                return true;
+#endif
             int k = tiles.handle_mouse(wm_event);
             // XX this really seems like it shouldn't be here, maybe should be
             // in tilereg stuff?

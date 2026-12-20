@@ -212,6 +212,12 @@ void DungeonRegion::render()
 #ifdef DEBUG_TILES_REDRAW
     cprintf("rendering DungeonRegion\n");
 #endif
+#ifdef __ANDROID__
+    // A modal can repaint its backdrop between resize and the next
+    // load_dungeon(). Never repack a buffer using the new dimensions.
+    if (!m_vbuf.empty() && m_vbuf.size() != crawl_view.viewsz)
+        return;
+#endif
     if (m_dirty)
     {
         pack_buffers();
@@ -239,7 +245,9 @@ void DungeonRegion::render()
     if (Options.tile_display_mode != "glyphs")
         draw_minibars();
     m_buf_flash.draw();
+#ifndef __ANDROID__
     glmanager->reset_scissor();
+#endif
     unordered_set<coord_def> tag_coords;
     for (int t = TAG_MAX - 1; t >= 0; t--)
     {
@@ -264,6 +272,9 @@ void DungeonRegion::render()
         if (tag_coords.size())
             break;
     }
+#ifdef __ANDROID__
+    glmanager->reset_scissor();
+#endif
 }
 /**
  * Draws miniature health and magic points bars on top of the player tile.

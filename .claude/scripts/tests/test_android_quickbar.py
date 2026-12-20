@@ -896,6 +896,56 @@ class MoreActionsTests(unittest.TestCase):
         more = block_after(ui_cc, "const vector<InputAction>* input_more_actions()")
         self.assertIn("input_action_scope->owner == top_layout()", more)
 
+    def test_projected_more_keeps_game_target_and_map_actions(self) -> None:
+        projection = block_after(self.read("ui.cc"), "InputDescriptor project_input_actions(")
+        action = block_after(self.read("ui.h"), "struct InputAction\n")
+        TargetingSafetyTests.run_cpp(self, r'''
+#include <array>
+#include <cassert>
+#include <string>
+#include <vector>
+using namespace std;
+constexpr int INPUT_MORE_KEY = -274;
+struct InputAction
+''' + action + r''';
+struct InputDescriptor { int screen = 18; array<InputAction, 6> actions; };
+struct { int context_direct_slots = 4; } layout;
+const auto android_layout_env() -> decltype(layout) { return layout; }
+string jni_action_label(int, int slot, int) { return to_string(slot); }
+string keycode_to_name(int key) { return to_string(key); }
+InputDescriptor project_input_actions(InputDescriptor page, vector<InputAction>* overflow)
+''' + projection + r'''
+int main() {
+    for (int marker : {-1, 0, 5}) {
+        InputDescriptor page;
+        for (int i = 0; i < 6; ++i)
+            page.actions[i] = InputAction(i == 3 ? "Fire" : "",
+                                          i == marker ? INPUT_MORE_KEY : 65 + i);
+        layout.context_direct_slots = 4;
+        vector<InputAction> extra;
+        auto shown = project_input_actions(page, &extra);
+        assert(shown.actions[0].key == (marker == 0 ? 0 : 65));
+        assert(shown.actions[3].key == INPUT_MORE_KEY);
+        assert(!shown.actions[4].key && !shown.actions[5].key);
+        assert(extra.size() == (marker == 5 ? 2u : 3u));
+        assert(extra[0].label == "Fire" && extra[1].label == "4");
+        for (size_t i = 0; i < extra.size(); ++i)
+            assert(extra[i].key == 68 + int(i));
+        extra.clear();
+        project_input_actions(shown, &extra);
+        assert(extra.empty());
+        layout.context_direct_slots = 6;
+        assert(project_input_actions(page, &extra).actions == page.actions);
+        assert(extra.empty());
+    }
+}
+''')
+        self.assertIn("ui::project_input_actions(ui::input_descriptor())",
+                      self.read("windowmanager-sdl.cc"))
+        self.assertIn("android_take_layout_change()", self.read("windowmanager-sdl.cc"))
+        self.assertIn("actions.insert(actions.end(), extra.begin(), extra.end())",
+                      self.read("ui.cc"))
+
     def test_spill_keeps_every_candidate_reachable(self) -> None:
         spill = block_after(self.read("ui.cc"), "void spill_input_actions(")
         self.assertIn("more.push_back(std::move(actions[actions.size() - 1]));", spill)
