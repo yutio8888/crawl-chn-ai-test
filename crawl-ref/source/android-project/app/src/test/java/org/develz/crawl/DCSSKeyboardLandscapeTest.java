@@ -1,0 +1,109 @@
+package org.develz.crawl;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+
+import android.content.pm.ActivityInfo;
+import android.view.View;
+import org.junit.Test;
+import java.util.HashSet;
+import java.util.Set;
+
+public class DCSSKeyboardLandscapeTest {
+    @Test
+    public void orientationFollowsUserByDefault() {
+        assertEquals(ActivityInfo.SCREEN_ORIENTATION_USER, DungeonCrawlStoneSoup.orientationFor(0));
+        assertEquals(ActivityInfo.SCREEN_ORIENTATION_USER, DungeonCrawlStoneSoup.orientationFor(-1));
+        assertEquals(ActivityInfo.SCREEN_ORIENTATION_USER_PORTRAIT,
+                DungeonCrawlStoneSoup.orientationFor(1));
+        assertEquals(ActivityInfo.SCREEN_ORIENTATION_USER_LANDSCAPE,
+                DungeonCrawlStoneSoup.orientationFor(2));
+    }
+
+    @Test
+    public void fourRowsPreserveEveryFixedKeyExactlyOnce() {
+        Set<Integer> keys = new HashSet<>();
+        for (int row = 0; row < 4; ++row)
+            for (int col = 0; col < 3; ++col)
+                assertTrue(keys.add(DCSSKeyboard.wingKeyIndex(0, row, col)));
+        for (int row = 0; row < 2; ++row)
+            for (int col = 0; col < row + 2; ++col)
+                assertTrue(keys.add(DCSSKeyboard.wingKeyIndex(1, row, col)));
+        for (int key = 0; key < 17; ++key) assertTrue(keys.contains(key));
+        assertEquals(14, DCSSKeyboard.wingKeyIndex(0, 0, 0));
+        assertEquals(6, DCSSKeyboard.wingKeyIndex(0, 2, 1));
+        assertEquals(10, DCSSKeyboard.wingKeyIndex(1, 1, 2));
+    }
+
+    @Test
+    public void bothWingsUseWholeEqualCellsAndRestoreXmlWeights() {
+        assertEquals(156, DCSSKeyboard.wingWidth(600, 1f));
+        assertEquals(171, DCSSKeyboard.wingWidth(800, 1f));
+        assertEquals(180, DCSSKeyboard.wingWidth(1024, 1f));
+        assertEquals(474, DCSSKeyboard.wingWidth(2243, 2.625f));
+        for (float weight : new float[]{1f, 9f, 11f, 13.5f}) {
+            assertEquals(1f, DCSSKeyboard.compactWeight(true, weight), 0f);
+            assertEquals(weight, DCSSKeyboard.compactWeight(false, weight), 0f);
+        }
+    }
+
+    @Test
+    public void onlyOverflowingFourIdeographLabelsSplitIntoPairs() {
+        assertEquals("自动射击", DCSSKeyboard.formatBalancedButtonLabel("自动射击", 136, 148));
+        assertEquals("自动射击", DCSSKeyboard.formatBalancedButtonLabel("自动射击", 148, 148));
+        assertEquals("自动\n射击", DCSSKeyboard.formatBalancedButtonLabel("自动射击", 176, 148));
+        assertEquals("自动\n战斗", DCSSKeyboard.formatBalancedButtonLabel("自动战斗", 148.5f, 148));
+        for (String label : new String[]{"背包", "上个目标A", "More", "第1目标", "自动\n射击"})
+            assertEquals(label, DCSSKeyboard.formatBalancedButtonLabel(label, 180, 100));
+    }
+
+    @Test
+    public void wingsOnlyAccentRepeatAndPrimaryActions() {
+        for (int id : new int[]{R.id.key_mobile_autofight, R.id.key_mobile_autofire})
+            assertEquals(DCSSKeyboard.STYLE_COMBAT,
+                    DCSSKeyboard.compactStyle(true, id, DCSSKeyboard.STYLE_COMBAT));
+        assertEquals(DCSSKeyboard.STYLE_BRONZE, DCSSKeyboard.compactStyle(
+                true, R.id.key_mobile_explore, DCSSKeyboard.STYLE_EXPLORE));
+        assertEquals(DCSSKeyboard.STYLE_BRONZE, DCSSKeyboard.compactStyle(
+                true, R.id.key_mobile_explore, DCSSKeyboard.STYLE_BRONZE));
+        assertEquals(DCSSKeyboard.STYLE_BRONZE, DCSSKeyboard.compactStyle(
+                true, R.id.key_mobile_5, DCSSKeyboard.STYLE_BRONZE));
+        assertEquals(DCSSKeyboard.STYLE_DPAD, DCSSKeyboard.compactStyle(
+                true, R.id.key_mobile_5, DCSSKeyboard.STYLE_DPAD));
+        for (int id : new int[]{R.id.key_mobile_expand, R.id.key_mobile_pickup,
+                R.id.key_mobile_inventory, R.id.key_context_0}) {
+            for (int slot = 0; slot < 6; slot++) {
+                int style = DCSSKeyboard.semanticGroupForContextKey(18, slot, 'a');
+                assertEquals(DCSSKeyboard.STYLE_NEUTRAL, DCSSKeyboard.compactStyle(true, id, style));
+                assertEquals(style, DCSSKeyboard.compactStyle(false, id, style));
+            }
+        }
+    }
+
+    @Test
+    public void measuredThirdLineMovesActionsIntoMore() {
+        assertEquals(6, 2 * DCSSKeyboard.wingColumns(2));
+        assertEquals(4, 2 * DCSSKeyboard.wingColumns(3));
+        assertEquals(R.string.keyboard_more, DCSSKeyboard.contextLabelResource(
+                18, 3, DCSSKeyboard.INPUT_MORE_KEY));
+        assertEquals(6, 2 * DCSSKeyboard.wingColumns(1));
+    }
+
+    @Test
+    public void wingsRespectRequestedHeightAndSafeArea() {
+        assertEquals(56, DCSSKeyboard.wingRowHeight(56, 48, 320));
+        assertEquals(64, DCSSKeyboard.wingRowHeight(56, 64, 320));
+        assertEquals(48, DCSSKeyboard.wingRowHeight(56, 48, 192));
+        assertEquals(40, DCSSKeyboard.wingRowHeight(56, 48, 160));
+    }
+
+    @Test
+    public void onlyLandscapeNonTextDropsToolbarSpace() {
+        for (int context : new int[] {DCSSKeyboard.CONTEXT_GAME, DCSSKeyboard.CONTEXT_NAVIGATION}) {
+            assertEquals(View.GONE, DCSSKeyboard.toolbarVisibility(true, context));
+            assertEquals(View.INVISIBLE, DCSSKeyboard.toolbarVisibility(false, context));
+        }
+        for (int context : new int[] {DCSSKeyboard.CONTEXT_TEXT, DCSSKeyboard.CONTEXT_NUMBER})
+            assertEquals(View.VISIBLE, DCSSKeyboard.toolbarVisibility(true, context));
+    }
+}

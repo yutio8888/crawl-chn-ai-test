@@ -66,6 +66,12 @@
         <item>Date asc.</item>
         <item>Date desc.</item>
     </string-array>
+    <string name="screen_orientation">Screen orientation</string>
+    <string-array name="orientation_options">
+        <item>Follow system</item>
+        <item>Lock portrait</item>
+        <item>Lock landscape</item>
+    </string-array>
     <string-array name="keyboard_options">
         <item>Disabled</item>
         <item>Classic keyboard</item>

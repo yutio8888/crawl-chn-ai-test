@@ -82,6 +82,7 @@ struct Region {
 struct TilesFramework {
     Region *m_region_quick_spl, *m_region_quick_abl;
     struct { int x=0; } m_windowsz;
+    struct { int sx=0, w=0; int width() const { return w; } } m_content;
     void place_quick_row(int row_y,bool spells,bool abilities)
 ''' + body("tilesdl.cc", "void TilesFramework::place_quick_row") + r'''
 };
@@ -90,17 +91,22 @@ int main() {
     TilesFramework tiles;
     tiles.m_region_quick_spl=&spells; tiles.m_region_quick_abl=&abilities;
     you.spell_no=3; talents.resize(2);
-    tiles.m_windowsz.x=540;
+    tiles.m_content.w=tiles.m_windowsz.x=540;
     tiles.place_quick_row(776,true,true);
     assert(spells.sx==8 && spells.sy==776);
     assert(spells.mx==3 && abilities.mx==2);
     assert(abilities.sx==8+3*64 && abilities.sy==776);
     assert(abilities.sx+abilities.mx*64<=tiles.m_windowsz.x-8);
+    tiles.m_content.sx=152;
+    tiles.m_content.w=300;
+    tiles.place_quick_row(312,true,true);
+    assert(spells.sx == 160 && abilities.sx + abilities.mx*64 <= 452);
+    tiles.m_content.sx=0;
     // Tiny width clamps padding to 0 without negative avail_w.
-    tiles.m_windowsz.x=64;
+    tiles.m_content.w=tiles.m_windowsz.x=64;
     tiles.place_quick_row(100,true,false);
     assert(spells.sx==0 && spells.mx==1);
-    tiles.m_windowsz.x=0;
+    tiles.m_content.w=tiles.m_windowsz.x=0;
     tiles.place_quick_row(100,true,true);
     assert(spells.sx==0 && spells.mx==0 && abilities.mx==0);
 }

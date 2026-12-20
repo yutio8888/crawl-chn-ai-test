@@ -70,7 +70,9 @@ static bool _uses_compact_hud()
 
 static bool _uses_top_bar()
 {
-#ifdef USE_TILE_LOCAL
+#ifdef __ANDROID__
+    return tiles.layout_policy().hud() != LayoutPolicy::Hud::Desktop;
+#elif defined(USE_TILE_LOCAL)
     return crawl_view.hudsz.y <= 7;
 #endif
     return false;
@@ -205,10 +207,12 @@ static void _cgotoxy_touchui(int x, int y, GotoRegion region = GOTO_CRT)
     // Compact top-bar coordinates are final coordinates. Still pass them
     // through TouchUI so callers use one drawing path, but do not apply the
     // legacy vertical-HUD remapping below.
-    if (crawl_view.hudsz.y <= 7)
+    if (_uses_top_bar())
     {
         TOUCH_UI_STATE = TOUCH_S_TOPBAR;
-        cgotoxy(x, min(y, crawl_view.hudsz.y), region);
+        if (region == GOTO_STAT)
+            y = max(1, min(y, crawl_view.hudsz.y));
+        cgotoxy(x, y, region);
         return;
     }
 
@@ -327,8 +331,9 @@ static void _cgotoxy_touchui(int x, int y, GotoRegion region = GOTO_CRT)
             // reset state
             TOUCH_UI_STATE = TOUCH_S_INIT;
     }
-    y = min(y, crawl_view.hudsz.y);
-    cgotoxy(x,y,region);
+    if (region == GOTO_STAT)
+        y = max(1, min(y, crawl_view.hudsz.y));
+    cgotoxy(x, y, region);
 }
 
 static void _cprintf_touchui(const char *format, ...)
@@ -1823,6 +1828,134 @@ static void _redraw_title()
     you.redraw_title = false;
 }
 
+#ifdef USE_TILE_LOCAL
+static short _top_bar_hp_colour()
+{
+    short hp_colour = HUD_VALUE_COLOUR;
+    if (_boosted_hp())
+        hp_colour = LIGHTBLUE;
+    else
+    {
+        const int hp_percent = you.hp * 100 / get_real_hp(true, true);
+        for (const auto &entry : Options.hp_colour)
+            if (hp_percent <= entry.first)
+                hp_colour = entry.second;
+    }
+    return hp_colour;
+}
+
+static short _top_bar_mp_colour()
+{
+    short mp_colour = HUD_VALUE_COLOUR;
+    if (_boosted_mp())
+        mp_colour = LIGHTBLUE;
+    else
+    {
+        const int mp_percent = you.max_magic_points == 0 ? 100
+            : you.magic_points * 100 / you.max_magic_points;
+        for (const auto &entry : Options.mp_colour)
+            if (mp_percent <= entry.first)
+                mp_colour = entry.second;
+    }
+    return mp_colour;
+}
+#endif
+
+#ifdef __ANDROID__
+static void _render_landscape_side_hud()
+{
+    cursor_control coff(false);
+    const int columns = crawl_view.hudsz.x, rows = crawl_view.hudsz.y;
+    clear_status_hitboxes();
+    if (columns <= 0 || rows <= 0)
+        return;
+    for (int y = 1; y <= rows; ++y)
+    {
+        CGOTOXY(1, y, GOTO_STAT);
+        clear_to_end_of_line();
+    }
+
+    // Reserve the last line for the same priority lights and hitboxes as
+    // portrait. Every other cell remains a command drawer target.
+    int next = 1;
+    const auto line = [&](std::initializer_list<std::pair<string, int>> fields) {
+        if (next > max(1, rows - 1))
+            return;
+        CGOTOXY(1, next, GOTO_STAT);
+        ++next;
+        int remaining = columns;
+        for (const auto &field : fields)
+        {
+            if (remaining <= 0)
+                break;
+            textcolour(field.second);
+            CPRINTF("%s", chop_string(field.first, remaining, false).c_str());
+            remaining -= strwidth(field.first);
+        }
+    };
+    string hp = make_stringf("%s%d/%d", T_("HP:"), you.hp, you.hp_max);
+    const string mp = you.has_mutation(MUT_HP_CASTING) ? ""
+        : make_stringf("%s%d/%d", T_("MP:"), you.magic_points, you.max_magic_points);
+    const bool together = rows <= 5 && !mp.empty() && strwidth(hp + " " + mp) <= columns;
+    const int undrained = get_real_hp(true, false);
+    if (undrained != you.hp_max)
+    {
+        const string loss = make_stringf("(%d)", undrained);
+        if (strwidth(hp + loss) + (together ? 1 + strwidth(mp) : 0) <= columns)
+            hp += loss;
+    }
+    const int hp_colour = poison_survival() <= 0 ? LIGHTRED : _top_bar_hp_colour();
+    if (together)
+        line({{hp, hp_colour}, {" " + mp, _top_bar_mp_colour()}});
+    else
+    {
+        line({{hp, hp_colour}});
+        if (!mp.empty())
+            line({{mp, _top_bar_mp_colour()}});
+    }
+
+    string warning;
+    if (you.attribute[ATTR_DOOM] > 0)
+        warning = make_stringf("%s%d%% ", T_("Doom "), you.attribute[ATTR_DOOM]);
+    if (you.magic_contamination > 0)
+        warning += make_stringf("%s%d%%", T_("Cont "), max(1, you.magic_contamination / 10));
+    if (!warning.empty())
+        line({{warning, LIGHTRED}});
+
+    const string ac = make_stringf("%s%d", T_("AC:"), you.armour_class_scaled(1));
+    const string ev = make_stringf(" %s%d", T_("EV:"), you.evasion_scaled(1));
+    const string shield = make_stringf("%s%d", T_("SH:"), player_displayed_shield_class());
+    const int ac_col = _colour_from_stat_mod(you.temp_ac_mod());
+    const int ev_col = _colour_from_stat_mod(you.temp_ev_mod());
+    const int sh_col = _colour_from_stat_mod(you.temp_sh_mod());
+    const bool separate = strwidth(ac + ev + " " + shield) > columns;
+    if (separate)
+        line({{ac, ac_col}, {ev, ev_col}});
+    else
+        line({{ac, ac_col}, {ev, ev_col}, {" " + shield, sh_col}});
+
+    // Budget in display cells so a wide floor name cannot push SH offscreen.
+    const int budget = separate ? max(0, columns - strwidth(shield) - 1) : columns;
+    string place = chop_string(_level_description_string_hud(), budget, false);
+    const string xl = make_stringf(" %s%d", T_("XL: "), you.experience_level);
+    if (strwidth(place + xl) <= budget)
+        place += xl;
+    if (separate)
+        line({{place.empty() ? "" : place + " ", WHITE}, {shield, sh_col}});
+    else
+        line({{place, WHITE}});
+    line({{"[" + string(T_("Menu")) + "]", YELLOW}});
+    if (rows > 1)
+        _print_status_lights(rows);
+    you.redraw_stats.init(false);
+    you.redraw_hit_points = false;
+    you.redraw_magic_points = false;
+    you.redraw_armour_class = false;
+    you.redraw_evasion = false;
+    you.redraw_experience = false;
+}
+#endif
+
 static void _render_top_bar()
 {
 #ifdef USE_TILE_LOCAL
@@ -1843,17 +1976,7 @@ static void _render_top_bar()
     CGOTOXY(1, 1, GOTO_STAT);
     textcolour(HUD_CAPTION_COLOUR);
     CPRINTF("%s", T_("HP:"));
-    short hp_colour = HUD_VALUE_COLOUR;
-    if (_boosted_hp())
-        hp_colour = LIGHTBLUE;
-    else
-    {
-        const int hp_percent = you.hp * 100 / get_real_hp(true, true);
-        for (const auto &entry : Options.hp_colour)
-            if (hp_percent <= entry.first)
-                hp_colour = entry.second;
-    }
-    textcolour(hp_colour);
+    textcolour(_top_bar_hp_colour());
     const int mp_x = hud_width / 2 + 1;
     const int undrained_hp = get_real_hp(true, false);
     string hp_value = make_stringf("%d/%d", you.hp, you.hp_max);
@@ -1877,18 +2000,7 @@ static void _render_top_bar()
         CGOTOXY(mp_x, 1, GOTO_STAT);
         textcolour(HUD_CAPTION_COLOUR);
         CPRINTF("%s", T_("MP:"));
-        short mp_colour = HUD_VALUE_COLOUR;
-        if (_boosted_mp())
-            mp_colour = LIGHTBLUE;
-        else
-        {
-            const int mp_percent = you.max_magic_points == 0 ? 100
-                : you.magic_points * 100 / you.max_magic_points;
-            for (const auto &entry : Options.mp_colour)
-                if (mp_percent <= entry.first)
-                    mp_colour = entry.second;
-        }
-        textcolour(mp_colour);
+        textcolour(_top_bar_mp_colour());
         const string mp_value = make_stringf("%d/%d", you.magic_points,
                                              you.max_magic_points);
         CPRINTF("%s ", mp_value.c_str());
@@ -2206,6 +2318,13 @@ void print_stats()
 #ifdef USE_TILE_LOCAL
     if (_uses_top_bar())
     {
+#ifdef __ANDROID__
+        if (tiles.layout_policy().hud() == LayoutPolicy::Hud::AndroidSide)
+        {
+            _render_landscape_side_hud();
+            return;
+        }
+#endif
         _render_top_bar();
         return;
     }

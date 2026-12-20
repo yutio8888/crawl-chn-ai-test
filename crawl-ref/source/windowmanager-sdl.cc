@@ -1007,7 +1007,14 @@ int SDLWrapper::wait_event(wm_event *event, int timeout)
 {
 #ifdef __ANDROID__
     // Sampling here avoids transient mouse_control changes between prompts.
-    jni_input_context(ui::input_descriptor());
+    if (android_take_layout_change())
+    {
+        // Reuse the normal resize path even when only wing geometry changed.
+        event->type = WME_RESIZE;
+        SDL_GetWindowSize(m_window, &event->resize.w, &event->resize.h);
+        return 1;
+    }
+    jni_input_context(ui::project_input_actions(ui::input_descriptor()));
 #endif
     SDL_Event sdlevent;
 
