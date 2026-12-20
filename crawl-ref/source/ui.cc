@@ -2888,7 +2888,9 @@ bool UIRoot::on_event(wm_event& event)
     if ((event.type == WME_MOUSEBUTTONDOWN || event.type == WME_MOUSEBUTTONUP
          || event.type == WME_MOUSEMOTION)
         && !m_region.contains_point(event.mouse_event.px, event.mouse_event.py))
+    {
         return true;
+    }
 #endif
     if (event_filter && event_filter(event))
         return true;

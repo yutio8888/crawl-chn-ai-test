@@ -382,7 +382,9 @@ Java_org_libsdl_app_SDLActivity_nativeSetAndroidLayoutEnv(
         if (std::tie(wide, mode, lw, lh, rw, rh, bottom, slots)
             == std::tie(p.window_landscape, p.control_mode, p.left_w, p.left_h,
                         p.right_w, p.right_h, p.overlay_bottom_px, p.context_direct_slots))
+        {
             return;
+        }
         p = {wide, mode, lw, lh, rw, rh, bottom, slots == 4 ? 4 : 6};
         layout_changed = true;
     }
