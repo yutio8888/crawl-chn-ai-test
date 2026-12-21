@@ -211,24 +211,6 @@ LUAFN(view_withheld)
     return 1;
 }
 
-/*** Did we detect an invisible monster on this square?
- * @tparam int x
- * @tparam int y
- * @treturn boolean
- * @function invisible_monster
- */
-LUAFN(view_invisible_monster)
-{
-    PLAYERCOORDS(p, 1, 2)
-    if (!map_bounds(p))
-    {
-        PLUARET(boolean, false);
-        return 1;
-    }
-    PLUARET(boolean, env.map_knowledge(p).flags & MAP_INVISIBLE_MONSTER);
-    return 1;
-}
-
 /*** Can one cell see the other? Can check any two squares in the player's
  * map knowledge, treating unknown squares as clear. Uses player-centered
  * coordinates.
@@ -303,14 +285,13 @@ LUAFN(view_cell_see_cell_solid_see)
 }
 
 /*** Returns the entire known map as a table of cell objects.
- * Cells have x, y, feature; optional monster (object);
- * optional cloud (name); and optional flags [visible, mapped,
- * traversable, solid, door, undiggable, frontier, excluded, item,
- * unvisited, unsafe, invisible_monster, detected_item, detected_monster].
- * The frontier flag indicates that the cell is adjacent to an unknown cell.
- * The key for each cell is 40000*(100+x) + (100+y), which is
- * a reversible composition of the x,y coordinates (much more efficient
- * as a key for lua than other options).
+ * Cells have x, y, feature; optional monster (object); optional cloud (name);
+ * and optional flags [visible, mapped, traversable, solid, door, undiggable,
+ * frontier, excluded, item, unvisited, unsafe, detected_item,
+ * detected_monster]. The frontier flag indicates that the cell is adjacent to
+ * an unknown cell. The key for each cell is 40000*(100+x) + (100+y), which is
+ * a reversible composition of the x,y coordinates (much more efficient as a
+ * key for lua than other options).
  * @treturn table[cell]
  * @function get_map
  */
@@ -373,8 +354,6 @@ LUAFN(view_get_map)
             lua_push_moninf(ls, cell.monsterinfo());
             lua_setfield(ls, -2, "monster");
         }
-        else if (cell.invisible_monster())
-            LUA_PUSHBOOL("invisible_monster", true);
         bool unsafe = false;
         if (cell.cloud() != CLOUD_NONE)
         {
@@ -542,7 +521,6 @@ static const struct luaL_Reg view_lib[] =
     { "is_safe_square", view_is_safe_square },
     { "can_reach", view_can_reach },
     { "withheld", view_withheld },
-    { "invisible_monster", view_invisible_monster },
     { "cell_see_cell", view_cell_see_cell },
     { "cell_see_cell_no_trans", view_cell_see_cell_no_trans },
     { "cell_see_cell_solid", view_cell_see_cell_solid },
