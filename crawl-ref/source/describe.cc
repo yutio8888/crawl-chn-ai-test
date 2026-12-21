@@ -3316,7 +3316,8 @@ string get_item_description(const item_def &item,
                 description << T_(", this device is rendered temporarily inert. ")
                             << T_("However, it recharges as you gain experience.");
 
-                if (evoker_plus(item.sub_type) < MAX_EVOKER_ENCHANT)
+                if (evoker_plus(item.sub_type) < MAX_EVOKER_ENCHANT
+                    && item.sub_type != MISC_HORN_OF_GERYON)
                 {
                     description << "\n\n"
                             << T_("Additional devices of the same type ")

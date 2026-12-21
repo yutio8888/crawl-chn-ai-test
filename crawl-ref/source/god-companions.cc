@@ -993,7 +993,7 @@ void beogh_follower_banished(monster& apostle)
     remove_companion(&apostle);
 }
 
-static void _beogh_end_vengeance()
+void beogh_end_vengeance()
 {
     you.duration[DUR_BEOGH_SEEKING_VENGEANCE] = 0;
     // Mark any current vengeance targets as invalid
@@ -1016,7 +1016,7 @@ void beogh_progress_vengeance()
         // splitting (and probably some other methods of cloning) can result in
         // more monsters being marked in total than were marked originally,
         // and subsequently killing one of them will assert.
-        _beogh_end_vengeance();
+        beogh_end_vengeance();
 
         // Calculate total vengeance bonus and apply it
         int bonus = 0;
@@ -1123,7 +1123,7 @@ void beogh_resurrect_followers(bool end_ostracism_only)
 
     // End vengeance statuses (in case we revived companions without finishing them)
     if (you.duration[DUR_BEOGH_SEEKING_VENGEANCE])
-        _beogh_end_vengeance();
+        beogh_end_vengeance();
 }
 
 bool tile_has_valid_bfb_corpse(const coord_def pos)
