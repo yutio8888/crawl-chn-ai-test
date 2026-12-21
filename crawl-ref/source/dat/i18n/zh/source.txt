@@ -20280,8 +20280,8 @@ You cannot be stealthy.
 You cannot drink.
 你无法饮用。
 %%%%
-You cannot equip rings or amulets.
-你无法佩戴戒指或项链。
+You cannot equip rings or amulets (regardless of form or other equipment).
+你无法佩戴戒指或项链（无论形态或其他装备如何）。
 %%%%
 You cannot study or cast Air magic.
 你无法学习或施放空气系法术。
@@ -20328,8 +20328,8 @@ You cannot train Dodging skill.
 You cannot voluntarily change form.
 你无法自愿改变形态。
 %%%%
-You cannot wear armour.
-你无法穿戴护甲。
+You cannot wear armour (regardless of your form).
+你无法穿戴护甲（无论你的形态如何）。
 %%%%
 You cover ground extremely slowly.
 你移动极其缓慢。
@@ -23744,6 +23744,9 @@ Attack range
 %%%%
 Barding
 马铠
+%%%%
+Banned
+禁止
 %%%%
 Max HP
 最大生命

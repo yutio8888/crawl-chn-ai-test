@@ -9173,7 +9173,9 @@ static string _describe_talisman_form(transformation form_type)
         pr.AddCell(T_("Attack range"), "+2");
     else if (form_type == transformation::sphinx)
     {
-        if (!you.has_mutation(MUT_NO_ARMOUR))
+        if (you.has_mutation(MUT_NO_ARMOUR))
+            pr.AddCell(T_("Barding"), T_("Banned"), RED);
+        else
             pr.AddCell(T_("Barding"), T_("Yes"));
         pr.AddCell(T_("Will"), "+");
     }
