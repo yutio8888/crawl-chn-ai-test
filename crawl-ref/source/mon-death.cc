@@ -2152,7 +2152,7 @@ static void _fire_kill_conducts(const monster &mons, killer_type killer,
         did_kill_conduct(DID_KILL_CHAOTIC, mons);
 
     // TSO hates all evil and unholy beings (but don't count demons/undead twice).
-    if ((holiness & ~(MH_DEMONIC | MH_UNDEAD)) && mons.evil())
+    if (!(holiness & (MH_DEMONIC | MH_UNDEAD)) && mons.evil())
         did_kill_conduct(DID_KILL_NATURAL_EVIL, mons);
 
     // jmf: Trog hates wizards.
