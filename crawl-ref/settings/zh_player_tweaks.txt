@@ -357,7 +357,8 @@ end
 local function pickup_equipment(it, name)
   local class = it.class(true)
 
-  -- 禁止物品（由 AutoInscribe 的 forbidden 铭刻标记）
+  -- 禁止物品（依赖 item_prefix() 在 god_forbids_item(item) 时写入的英文内部前缀
+  -- forbidden，经 _autopickup_item_name() 在 ScopedLangEn 下传入，不依赖铭刻文本）
   if string.match(name, "forbidden") then return end
   if it.is_useless then return end
 
@@ -579,7 +580,7 @@ show_god_gift = unident
 
 ai := autoinscribe
 
-ai += forbidden:forbidden
+ai += forbidden:禁忌
 
 ai += (bad|dangerous)_item.*potion:!q
 ai += (bad|dangerous)_item.*scroll:!r
@@ -609,8 +610,8 @@ ai += potions? of haste:@q3
 ai += identify:@r1
 ai += scrolls? of teleportation:@r4
 
-ai += (executioner's axe|double sword|triple sword|eveningstar|quick blade):rare
-ai += (storm dragon scales|quicksilver dragon scales|shadow dragon scales|pearl dragon scales|gold dragon scales|crystal plate):rare
+ai += (executioner's axe|double sword|triple sword|eveningstar|quick blade):稀有
+ai += (storm dragon scales|quicksilver dragon scales|shadow dragon scales|pearl dragon scales|gold dragon scales|crystal plate):稀有
 
 ##
 ## AutoPickup.rc
