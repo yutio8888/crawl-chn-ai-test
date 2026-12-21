@@ -183,6 +183,19 @@ class AndroidPolishedThemeTests(unittest.TestCase):
                     self.assertIn(ANDROID_NS + "textColor", btn.attrib,
                                   f"{name} button {btn.attrib.get(ANDROID_NS + 'id')} missing textColor")
 
+    def test_landscape_right_rows_match_portrait_xml_indices(self) -> None:
+        mobile = ET.parse(LAYOUTS / "keyboard_mobile.xml").getroot()
+        keys = [button.get(ANDROID_NS + "id").split("/")[-1]
+                for row in mobile[:3] for button in row.findall("Button")]
+        java = DCSS_KEYBOARD_JAVA.read_text(encoding="utf-8")
+        rows = quickbar.block_after(java, "int[][] RIGHT_ROWS =")
+        actual = [[keys[int(i)] for i in re.findall(r"\d+", row)]
+                  for row in re.findall(r"\{([^{}]+)\}", rows)]
+        self.assertEqual([
+            ["key_mobile_inventory", "key_mobile_pickup"],
+            ["key_mobile_explore", "key_mobile_autofight", "key_mobile_autofire"],
+        ], actual)
+
     def test_dcss_keyboard_preserves_invariants_and_semantic_guards(self) -> None:
         java = DCSS_KEYBOARD_JAVA.read_text(encoding="utf-8")
         self.assertIn("private boolean transparentMode;", java)
@@ -332,7 +345,7 @@ class AndroidNativeIsolationTests(unittest.TestCase):
                 "m_region_android_mon",
                 "m_android_overlay_captured",
                 "android_hud_overlays_data_eligible()",
-                "render_android_hud_overlays()",
+                "render_android_hud_overlays(",
                 "handle_android_hud_overlay_mouse(",
             ),
         )
@@ -345,7 +358,7 @@ class AndroidNativeIsolationTests(unittest.TestCase):
                 "_android_interact_action_for_tile",
                 "_compute_android_hud_overlay_layout",
                 "android_hud_overlays_data_eligible()",
-                "render_android_hud_overlays()",
+                "render_android_hud_overlays(",
                 "handle_android_hud_overlay_mouse(",
             ),
         )
@@ -364,7 +377,7 @@ class AndroidNativeIsolationTests(unittest.TestCase):
         self.assertLess(mouse.index("handle_android_hud_overlay_mouse(event)"),
                         mouse.index("m_layers[m_active_layer]"))
         # R2-B1: hit-test order strictly reverses render order (pill -> monsters -> minimap).
-        render_ov = body("tilesdl.cc", "void TilesFramework::render_android_hud_overlays()")
+        render_ov = body("tilesdl.cc", "void TilesFramework::render_android_hud_overlays(")
         mouse_ov = body("tilesdl.cc", "int TilesFramework::handle_android_hud_overlay_mouse(")
         self.assertLess(render_ov.index("m_android_hud_layout.minimap_box"),
                         render_ov.index("m_region_android_mon->render()"))
@@ -783,12 +796,13 @@ int main() {
         layout_struct = quickbar.block_after(tiles_h, "struct AndroidHudOverlayLayout")
         compute_body = body("tilesdl.cc", "static AndroidHudOverlayLayout _compute_android_hud_overlay_layout(")
         eligible_body = body("tilesdl.cc", "bool TilesFramework::android_hud_overlays_data_eligible() const")
+        visible_body = body("tilesdl.cc", "bool TilesFramework::android_hud_overlays_visible() const")
         active_body = body("tilesdl.cc", "bool TilesFramework::android_hud_overlays_active() const")
         place_body = body("tilesdl.cc", "void TilesFramework::place_android_hud_overlays(bool refresh_monsters)")
         update_body = body("tilesdl.cc", "void TilesFramework::update_android_hud_overlays()")
         clear_minimap_body = body("tilesdl.cc", "void TilesFramework::clear_minimap()")
         pill_bounds_body = body("tilesdl.cc", "bool TilesFramework::android_interact_pill_bounds(")
-        render_body = body("tilesdl.cc", "void TilesFramework::render_android_hud_overlays()")
+        render_body = body("tilesdl.cc", "void TilesFramework::render_android_hud_overlays(")
         mouse_body = body("tilesdl.cc", "int TilesFramework::handle_android_hud_overlay_mouse(")
         detector_body = body("tilesdl.cc", "static AndroidInteractAction _android_interact_action_for_tile(")
 
@@ -942,7 +956,8 @@ static AndroidHudOverlayLayout _compute_android_hud_overlay_layout(
 ''' + compute_body + r'''
 
 struct LayoutPolicy {
-    bool top_hud = true, overlay_sidebar = true;
+    bool top_hud = true, overlay_sidebar = true, wide = false;
+    bool uses_wide_landscape_hud() const { return wide; }
     bool uses_top_hud() const { return top_hud; }
     bool uses_overlay_sidebar() const { return overlay_sidebar; }
 };
@@ -961,7 +976,7 @@ struct DungeonRegion {
     }
 };
 struct MessageRegion {
-    int sy = 600;
+    int sy = 600, ey = 648, ox = 0;
     bool has_hist = true;
     coord_def hist_s{400, 550}, hist_e{540, 600};
     bool history_button_bounds(coord_def &s, coord_def &e, formatted_string &l) const {
@@ -1036,6 +1051,8 @@ struct TilesFramework {
 
     bool android_hud_overlays_data_eligible() const
 ''' + eligible_body + r'''
+    bool android_hud_overlays_visible() const
+''' + visible_body + r'''
     bool android_hud_overlays_active() const
 ''' + active_body + r'''
     void place_android_hud_overlays(bool refresh_monsters = true)
@@ -1048,7 +1065,7 @@ struct TilesFramework {
                                       formatted_string &label,
                                       AndroidInteractAction &action) const
 ''' + pill_bounds_body + r'''
-    void render_android_hud_overlays()
+    void render_android_hud_overlays(bool modal_background = false)
 ''' + render_body + r'''
     int handle_android_hud_overlay_mouse(wm_mouse_event &event)
 ''' + mouse_body + r'''
@@ -1392,6 +1409,68 @@ int main() {
     assert(layout.mon_cell >= _android_dp(48));
     assert(layout.mon_sy + layout.mon_cell <= tf.m_left_hud.ey);
     assert(layout.mon_sx + layout.mon_cell * layout.mon_max_cells <= tf.m_content.sx);
+    assert(mon_reg.my == 1);
+    // A full-height left column uses all whole rows even on a phone.
+    tf.m_left_hud.ey = tf.m_windowsz.y;
+    tf.place_android_hud_overlays();
+    assert(mon_reg.my > 1);
+    assert(mon_reg.sy + mon_reg.my * mon_reg.dy <= tf.m_windowsz.y);
+    assert(mon_reg.sy + (mon_reg.my + 1) * mon_reg.dy > tf.m_windowsz.y - layout.mon_pad);
+    policy.wide = true;
+    tf.m_windowsz = {1280, 800};
+    tf.m_left_hud = {0, 0, 248, 480};
+    tf.m_content = {248, 0, 1032, 800};
+    msg.sy = 632; msg.ey = 752; msg.ox = 120;
+    msg.hist_s = {920, 704};
+    msg.hist_e = {1032, 752};
+    assert(tf.android_interact_pill_bounds(ps, pe, pl, act));
+    assert(ps.x >= 248 && pe.x <= 248 + msg.ox && ps.y >= msg.sy && pe.y == msg.ey);
+    assert(pe.x < msg.hist_s.x && pe.y - ps.y >= 48);
+    ev = {wm_mouse_event::PRESS, wm_mouse_event::LEFT, unsigned(ps.x), unsigned(ps.y)};
+    assert(tf.handle_android_hud_overlay_mouse(ev) == encode_command_as_key(CMD_GO_DOWNSTAIRS));
+    ev.event = wm_mouse_event::RELEASE;
+    assert(tf.handle_android_hud_overlay_mouse(ev) == CK_NO_KEY);
+    env.feat = DNGN_FLOOR;
+    live_visible_monsters = 7;
+    tf.update_android_hud_overlays();
+    assert(!layout.minimap_collapsed && layout.minimap_box.width() == 240);
+    assert(map_reg.pixsz == 3);
+    assert(mon_reg.mx == 5 && mon_reg.my == 4 && mon_reg.dx == 48 && mon_reg.dy == 48);
+    assert(mon_reg.sy >= layout.minimap_box.ey && mon_reg.sy + mon_reg.my * 48 <= 480);
+    tf.render_android_hud_overlays();
+    assert(last_card_y2 == mon_reg.sy + 2 * 48 + layout.mon_pad);
+    // A modal paints the occupied left HUD but cannot dispatch touches.
+    current_mouse_mode = MOUSE_MODE_NORMAL;
+    map_reg.renders = mon_reg.renders = mon_reg.mouse_calls = 0;
+    tf.render_android_hud_overlays(true);
+    assert(map_reg.renders == 1 && mon_reg.renders == 1);
+    ev = {wm_mouse_event::PRESS, wm_mouse_event::LEFT,
+          unsigned(mon_reg.sx + 1), unsigned(mon_reg.sy + 1)};
+    assert(!tf.handle_android_hud_overlay_mouse(ev) && !mon_reg.mouse_calls);
+    tf.m_map_mode_enabled = true;
+    tf.render_android_hud_overlays(true);
+    assert(map_reg.renders == 1 && mon_reg.renders == 1);
+    tf.m_map_mode_enabled = false;
+    current_mouse_mode = MOUSE_MODE_COMMAND;
+    for (int col : {1, 2}) {
+        ev = {wm_mouse_event::PRESS, wm_mouse_event::LEFT,
+              unsigned(mon_reg.sx + col * 48), unsigned(mon_reg.sy + 48)};
+        assert(tf.handle_android_hud_overlay_mouse(ev) == (col == 1 ? CK_MOUSE_CMD : CK_NO_KEY));
+        ev.event = wm_mouse_event::RELEASE;
+        assert(tf.handle_android_hud_overlay_mouse(ev) == CK_NO_KEY);
+    }
+    assert(mon_reg.mouse_calls == 1); // empty final-row cells cannot select a monster
+    live_visible_monsters = 0;
+    tf.update_android_hud_overlays();
+    mon_reg.renders = 0;
+    tf.render_android_hud_overlays();
+    assert(!mon_reg.renders && !tf.handle_android_hud_overlay_mouse(ev));
+    ev = {wm_mouse_event::PRESS, wm_mouse_event::RIGHT, 12, 12};
+    assert(tf.handle_android_hud_overlay_mouse(ev) == CK_NO_KEY);
+    ev.event = wm_mouse_event::RELEASE;
+    assert(tf.handle_android_hud_overlay_mouse(ev) == CK_NO_KEY);
+    tf.place_android_hud_overlays();
+    assert(layout.minimap_collapsed && layout.minimap_box.height() == 48 && mon_reg.my > 4);
     tf.m_left_hud = {};
     tf.place_android_hud_overlays();
     assert(!layout.active && !layout.minimap_box.valid() && !layout.mon_max_cells);

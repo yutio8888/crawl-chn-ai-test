@@ -43,7 +43,7 @@ string jni_action_label(int screen, int slot, int key);
 int jni_ref_display_size();
 bool jni_keyboard_control(int toggle);
 namespace ui { struct InputDescriptor; }
-void jni_input_context(const ui::InputDescriptor& descriptor);
+void jni_input_context(const ui::InputDescriptor& descriptor, bool entering_game = false);
 float jni_get_display_density();
 float jni_get_reading_font_pixels();
 time_t jni_package_last_update_time();

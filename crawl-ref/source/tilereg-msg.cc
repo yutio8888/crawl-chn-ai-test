@@ -58,7 +58,8 @@ bool MessageRegion::history_button_bounds(coord_def &start, coord_def &end,
                                          formatted_string &label) const
 {
 #ifdef __ANDROID__
-    if (!m_overlay || !tiles.is_using_small_layout() || mx <= 0 || my <= 0
+    const bool wide = tiles.layout_policy().uses_wide_landscape_hud();
+    if ((!m_overlay && !wide) || !tiles.is_using_small_layout() || mx <= 0 || my <= 0
         || mouse_control::current_mode() != MOUSE_MODE_COMMAND)
     {
         return false;
@@ -68,26 +69,28 @@ bool MessageRegion::history_button_bounds(coord_def &start, coord_def &end,
     const int touch = max(1, display_density.apply_game_scale(
                                 pixels + Options.game_scale - 1));
     const int padding = max(2, static_cast<int>(m_font->char_height()) / 4);
-    const int available = ex - sx;
-    if (available < touch || available <= 2 * padding || sy < touch
-        || sy - 2 * padding < static_cast<int>(m_font->char_height()))
+    const int available = wide ? ox : ex - sx;
+    const int bottom = wide ? ey : sy;
+    const int room = wide ? ey - sy : sy;
+    if (available < touch || available <= 2 * padding || room < touch
+        || room - 2 * padding < static_cast<int>(m_font->char_height()))
     {
         return false;
     }
 
     label = m_font->split(formatted_string::parse_string(T_("Message history")),
-                         available - 2 * padding, sy - 2 * padding);
+                         available - 2 * padding, room - 2 * padding);
     if (label.empty())
         return false;
     const int label_width = m_font->string_width(label) + 2 * padding;
     const int label_height = m_font->string_height(label) + 2 * padding;
-    if (label_width > available || label_height > sy)
+    if (label_width > available || label_height > room)
         return false;
     const int width = min(available, max(touch,
                                        label_width));
     const int height = max(touch, label_height);
-    start = coord_def(ex - width, sy - height);
-    end = coord_def(ex, sy);
+    start = coord_def(ex - width, bottom - height);
+    end = coord_def(ex, bottom);
     return true;
 #else
     return false;
@@ -118,6 +121,18 @@ void MessageRegion::render()
     char32_t char_back = 0;
     uint8_t col_back = 0;
 
+#ifdef __ANDROID__
+    if (tiles.layout_policy().uses_wide_landscape_hud())
+    {
+        glmanager->reset_transform();
+        ShapeBuffer pane;
+        pane.add(sx, sy, ex, ey, VColour(14, 16, 22, 255));
+        pane.add(sx, sy, ex, sy + 1, VColour(125, 98, 60, 255));
+        pane.draw();
+        // Hover descriptions must not replace the dedicated message log.
+        m_alt_text.clear();
+    }
+#endif
     if (!m_overlay && !m_alt_text.empty())
     {
         coord_def min_pos(sx, sy);

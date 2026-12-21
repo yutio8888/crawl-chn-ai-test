@@ -51,7 +51,30 @@ public class DCSSKeyboardConfigurationTest {
     }
 
     @Test
-    public void chineseWingGridBalancesAutofireAndRestoresPortraitWithoutNewInput() {
+    public void enteringDungeonRestoresCompactWingsBeforeAnotherTouch() {
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
+            Context context = new ContextThemeWrapper(
+                    InstrumentationRegistry.getInstrumentation().getTargetContext(), R.style.CrawlTheme);
+            DCSSKeyboard keyboard = new DCSSKeyboard(context);
+            keyboard.initKeyboard(4, 0);
+            keyboard.setWindowGeometry(true, Math.round(854 * context.getResources().getDisplayMetrics().density),
+                    Math.round(411 * context.getResources().getDisplayMetrics().density), 0, 0);
+            keyboard.setInputContext(DCSSKeyboard.CONTEXT_NAVIGATION, 0, new String[6], new int[6]);
+            measureKeyboard(keyboard, 854);
+            keyboard.updateLayout(keyboard.findViewById(R.id.key_mobile_expand));
+            keyboard.setInputContext(DCSSKeyboard.CONTEXT_TEXT, 0, new String[6], new int[6]);
+            measureKeyboard(keyboard, 854);
+            assertFalse(keyboard.usingWings());
+            keyboard.prepareDungeonKeyboard();
+            keyboard.setInputContext(DCSSKeyboard.CONTEXT_GAME, 18, new String[6], new int[6]);
+            measureKeyboard(keyboard, 854);
+            assertTrue(keyboard.usingWings());
+            assertTrue(keyboard.leftOccupation() > 0 && keyboard.rightOccupation() > 0);
+        });
+    }
+
+    @Test
+    public void chineseWingGridBalancesBothCombatKeysAndRestoresPortrait() {
         InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
             Context target = InstrumentationRegistry.getInstrumentation().getTargetContext();
             for (float scale : new float[]{1f, 1.3f}) {
@@ -66,6 +89,11 @@ public class DCSSKeyboardConfigurationTest {
                 int[] actions = {'5', 'q', 'r', 'f', 'z', 'a'};
                 keyboard.setInputContext(DCSSKeyboard.CONTEXT_GAME, 18, new String[6], actions);
                 measureKeyboard(keyboard, 411);
+                LinearLayout mobile = keyboard.findViewById(R.id.keyboard_mobile);
+                List<String> portrait = compactRows(mobile);
+                Button inventory = keyboard.findViewById(R.id.key_mobile_inventory);
+                Button pickup = keyboard.findViewById(R.id.key_mobile_pickup);
+                Button fight = keyboard.findViewById(R.id.key_mobile_autofight);
                 Button fire = keyboard.findViewById(R.id.key_mobile_autofire);
                 Button explore = keyboard.findViewById(R.id.key_mobile_explore);
                 Button rest = keyboard.findViewById(R.id.key_context_0);
@@ -74,7 +102,8 @@ public class DCSSKeyboardConfigurationTest {
                 int purple = expand.getCurrentTextColor();
                 int bronze = rest.getCurrentTextColor();
                 int green = explore.getCurrentTextColor();
-                keyboard.setWindowGeometry(true, 0, 0, Math.round(411 * density));
+                keyboard.setWindowGeometry(true, Math.round(854 * density),
+                        Math.round(411 * density), 0, 0);
                 measureKeyboard(keyboard, 854);
                 keyboard.setInputContext(DCSSKeyboard.CONTEXT_GAME, 18, new String[6], actions);
                 measureKeyboard(keyboard, 854);
@@ -85,12 +114,62 @@ public class DCSSKeyboardConfigurationTest {
                 assertEquals(1f, ((LinearLayout.LayoutParams) fire.getLayoutParams()).weight, 0f);
                 assertEquals(bronze, explore.getCurrentTextColor());
                 assertEquals(expand.getCurrentTextColor(), rest.getCurrentTextColor());
-                for (Button button : new Button[]{fire, explore, rest, wait}) assertTextSp(button, 13);
-                assertEquals("自动射击", fire.getContentDescription().toString());
-                assertEquals(scale == 1f ? "自动射击" : "自动\n射击", fire.getText().toString());
-                assertEquals(scale == 1f ? 1 : 2, fire.getLineCount());
-                keyboard.setWindowGeometry(false, 0, 0, Math.round(854 * density));
+                // Larger text can move context actions into More, without
+                // changing either of the two fixed rows.
+                int slots = keyboard.directSlots();
+                if (scale == 1f) assertEquals(6, slots);
+                assertEquals("探索", explore.getText().toString());
+                assertEquals("自动\n战斗", fight.getText().toString());
+                assertEquals("自动\n射击", fire.getText().toString());
+                for (Button button : new Button[]{fight, fire}) {
+                    assertTextSp(button, 13);
+                    assertEquals(button.getText().toString().replace("\n", ""),
+                            button.getContentDescription().toString());
+                    assertEquals(2, button.getLineCount());
+                    assertVisibleLabelsFit(button);
+                }
+                for (Button button : new Button[]{explore, rest, wait}) assertTextSp(button, 13);
+                int[][] rows = {
+                        {R.id.key_mobile_inventory, R.id.key_mobile_pickup},
+                        {R.id.key_mobile_explore, R.id.key_mobile_autofight, R.id.key_mobile_autofire},
+                        slots == 4 ? new int[]{R.id.key_context_0, R.id.key_context_1}
+                                : new int[]{R.id.key_context_0, R.id.key_context_1, R.id.key_context_2},
+                        slots == 4 ? new int[]{R.id.key_context_2, R.id.key_context_3}
+                                : new int[]{R.id.key_context_3, R.id.key_context_4, R.id.key_context_5}
+                };
+                Rect bounds = new Rect();
+                int left = mobile.getWidth() - keyboard.rightOccupation();
+                for (int row = 0; row < rows.length; ++row) {
+                    int columns = rows[row].length;
+                    for (int col = 0; col < columns; ++col) {
+                        Button button = keyboard.findViewById(rows[row][col]);
+                        assertTouchTarget(button);
+                        button.getDrawingRect(bounds);
+                        mobile.offsetDescendantRectToMyCoords(button, bounds);
+                        assertEquals(left + col * 3 * wait.getWidth() / columns, bounds.left);
+                        assertEquals(left + (col + 1) * 3 * wait.getWidth() / columns, bounds.right);
+                        assertEquals(row * wait.getHeight(), bounds.top);
+                        assertEquals(wait.getHeight(), bounds.height());
+                    }
+                }
+                keyboard.setInputContext(DCSSKeyboard.CONTEXT_NAVIGATION, 1, new String[6],
+                        new int[]{13, 27, 0, 0, 0, 0});
+                measureKeyboard(keyboard, 854);
+                for (Button hidden : new Button[]{inventory, pickup, fight, fire})
+                    assertEquals(View.INVISIBLE, hidden.getVisibility());
+                assertEquals(View.VISIBLE, explore.getVisibility());
+                assertEquals("确定", explore.getText().toString());
+                assertEquals(Integer.toString(KeyEvent.KEYCODE_ENTER), explore.getTag());
+                explore.getDrawingRect(bounds);
+                mobile.offsetDescendantRectToMyCoords(explore, bounds);
+                assertEquals(left, bounds.left);
+                assertEquals(wait.getHeight(), bounds.top);
+                assertEquals(bounds.bottom, keyboard.findViewById(R.id.keyboard_context_rows).getTop());
+                keyboard.setInputContext(DCSSKeyboard.CONTEXT_GAME, 18, new String[6], actions);
+                keyboard.setWindowGeometry(false, Math.round(411 * density),
+                        Math.round(854 * density), 0, 0);
                 measureKeyboard(keyboard, 411);
+                assertEquals(portrait, compactRows(mobile));
                 assertEquals(9f, ((LinearLayout.LayoutParams) fire.getLayoutParams()).weight, 0f);
                 assertEquals(13.5f, ((LinearLayout.LayoutParams) explore.getLayoutParams()).weight, 0f);
                 assertEquals(11f, ((LinearLayout.LayoutParams) wait.getLayoutParams()).weight, 0f);
@@ -102,6 +181,19 @@ public class DCSSKeyboardConfigurationTest {
                 assertEquals(bronze, rest.getCurrentTextColor());
             }
         });
+    }
+
+    private static List<String> compactRows(LinearLayout mobile) {
+        List<String> keys = new ArrayList<>();
+        for (int i = 0; i < 3; i++) {
+            LinearLayout row = (LinearLayout) mobile.getChildAt(i);
+            for (int j = 0; j < row.getChildCount(); j++) {
+                Button key = (Button) row.getChildAt(j);
+                keys.add(i + "/" + key.getId() + "/" + key.getText() + "/"
+                        + ((LinearLayout.LayoutParams) key.getLayoutParams()).weight);
+            }
+        }
+        return keys;
     }
 
     @Test
@@ -117,22 +209,27 @@ public class DCSSKeyboardConfigurationTest {
             keyboard.initKeyboard(4, 0);
             keyboard.setInputContext(DCSSKeyboard.CONTEXT_GAME, 18, new String[6],
                     new int[] {53, 113, 114, DCSSKeyboard.INPUT_MORE_KEY, 0, 0});
-            keyboard.setWindowGeometry(true, 0, 0,
-                    Math.round(360 * keyboard.getResources().getDisplayMetrics().density));
+            keyboard.setWindowGeometry(true, Math.round(600 * keyboard.getResources().getDisplayMetrics().density),
+                    Math.round(360 * keyboard.getResources().getDisplayMetrics().density), 0, 0);
             measureKeyboard(keyboard, 600);
             assertTrue(keyboard.usingWings());
             assertEquals(4, keyboard.directSlots());
+            Button expand = keyboard.findViewById(R.id.key_mobile_expand);
+            assertTrue(expand.performLongClick());
+            assertTrue(keyboard.wingsCollapsed());
+            keyboard.restoreWings();
+            assertFalse(keyboard.wingsCollapsed());
             Button wait = keyboard.findViewById(R.id.key_mobile_5);
             assertTouchTarget(wait);
             assertEquals(4 * wait.getHeight(), keyboard.getHeight());
             assertTouchTarget(keyboard.findViewById(R.id.key_context_3));
-            keyboard.updateLayout(keyboard.findViewById(R.id.key_mobile_expand));
+            assertTrue(expand.performClick());
             measureKeyboard(keyboard, 600);
             assertFalse(keyboard.usingWings());
             keyboard.updateLayout(keyboard.findViewById(R.id.key_compact_lower));
             measureKeyboard(keyboard, 600);
-            keyboard.setWindowGeometry(false, 0, 0,
-                    Math.round(600 * keyboard.getResources().getDisplayMetrics().density));
+            keyboard.setWindowGeometry(false, Math.round(360 * keyboard.getResources().getDisplayMetrics().density),
+                    Math.round(600 * keyboard.getResources().getDisplayMetrics().density), 0, 0);
             measureKeyboard(keyboard, 360);
             assertEquals(6, keyboard.directSlots());
             assertFalse(keyboard.usingWings());
