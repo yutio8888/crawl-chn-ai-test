@@ -1832,7 +1832,8 @@ int main() {
     string your_name = "青石";
     int char_class = 1, religion = 2, hp = 8, hp_max = 42;
     int magic_points = 6, max_magic_points = 18, experience_level = 12;
-    int gold = 987, num_turns = 12345, attribute[1] = {0}, magic_contamination = 0;
+    int gold = 987, num_turns = 12345, elapsed_time = 67895;
+    int attribute[1] = {0}, magic_contamination = 0;
     bool wield_change, redraw_hit_points, redraw_magic_points, redraw_armour_class;
     bool redraw_evasion, redraw_experience;
     struct { void init(bool) {} } redraw_stats;
@@ -1853,6 +1854,7 @@ enum { WHITE = 2, YELLOW, LIGHTRED, HUD_VALUE_COLOUR, GOD_NO_GOD = 0,
 using stat_type = int;
 using item_def = int;
 struct cursor_control { explicit cursor_control(bool) {} };
+struct { bool show_game_time = true; } Options;
 string filtered_lang(string title) { return title; }
 string player_title(bool) { return "测试称号"; }
 string player_species_name() { return "人类"; }
@@ -1901,9 +1903,10 @@ int main() {
     }
     for (const char *field : {"青石 测试称号", "人类 战士", "神明 ****..", "HP:8/42(49)",
              "MP:6/18", "AC:15", "EV:13", "SH:8", "Str:11", "Int:12", "Dex:13",
-             "XL: 12 83%", "地牢:4", "Gold: 987", "Turns:12345", "长剑", "箭袋",
+             "XL: 12 83%", "地牢:4", "Gold: 987", "Time:6789.5", "长剑", "箭袋",
              "噪音", "[All statuses]"})
         assert(text.find(field) != string::npos);
+    assert(text.find("Turns:") == string::npos && text.find("12345") == string::npos);
     assert(menu_y > 0 && _status_hitboxes.size() == 13);
     assert(_status_hitboxes[0].y < _status_hitboxes[11].y);
     StatRegion region;
@@ -1916,6 +1919,16 @@ int main() {
     }
     wm_mouse_event ev{wm_mouse_event::PRESS, wm_mouse_event::LEFT, 0, menu_y - 1};
     assert(region.handle_mouse(ev) == CK_NO_KEY && menu_open_calls == 1);
+    Options.show_game_time = false;
+    paints.clear();
+    _render_landscape_side_hud();
+    string turns_text;
+    for (const auto &p : paints) {
+        assert(p.y >= 1 && p.y <= 24);
+        turns_text += p.text;
+    }
+    assert(turns_text.find("Turns:12345") != string::npos);
+    assert(turns_text.find("Time:") == string::npos && turns_text.find("6789.5") == string::npos);
     for (int height : {16, 13, 10, 6, 4}) {
         tiles.wide = height >= 10;
         crawl_view.hudsz = {17, height};

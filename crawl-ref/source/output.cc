@@ -2007,8 +2007,11 @@ static void _render_landscape_side_hud()
         if (you.experience_level < you.get_max_xl())
             level += make_stringf(" %d%%", get_exp_progress());
         line({{level, WHITE}, {_level_description_string_hud(), WHITE}});
+        const string counter = Options.show_game_time
+            ? make_stringf("%s%.1f", T_("Time:"), you.elapsed_time / 10.0)
+            : make_stringf("%s%d", T_("Turns:"), you.num_turns);
         line({{make_stringf("%s%d", T_("Gold: "), you.gold), YELLOW},
-              {make_stringf("%s%d", T_("Turns:"), you.num_turns), WHITE}});
+              {counter, WHITE}});
 
         if (next <= last)
         {
