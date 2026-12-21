@@ -96,6 +96,9 @@ public:
     }
 
     void resize(int w, int h);
+#ifdef __ANDROID__
+    void invalidate_font_metrics() { m_root.invalidate_font_metrics(); }
+#endif
     void layout();
     void render();
     void swap_buffers();
@@ -398,6 +401,31 @@ void Widget::_unparent(shared_ptr<Widget>& child)
     if (child->m_parent == this)
         child->_set_parent(nullptr);
 }
+
+#ifdef __ANDROID__
+// A font change can leave every rectangle unchanged, including the root.
+void invalidate_font_metrics()
+{
+    ui_root.invalidate_font_metrics();
+    ui_root.queue_layout();
+}
+
+void Widget::invalidate_font_metrics()
+{
+    fill(begin(cached_sr_valid), end(cached_sr_valid), false);
+    alloc_queued = true;
+    for_each_child_including_internal([](shared_ptr<Widget>& child) {
+        if (child)
+            child->invalidate_font_metrics();
+    });
+}
+
+void Text::invalidate_font_metrics()
+{
+    m_wrapped_size = Size(-1);
+    Widget::invalidate_font_metrics();
+}
+#endif
 
 void Widget::_invalidate_sizereq(bool immediate)
 {
@@ -1688,6 +1716,9 @@ SizeReq Popup::_get_preferred_size(Direction dim, int prosp_width)
     if (dim == VERT)
     {
         SizeReq hsr = m_child->get_preferred_size(HORZ, -1);
+#ifdef __ANDROID__
+        prosp_width = tiles.android_popup_width(prosp_width);
+#endif
         prosp_width = max(prosp_width, hsr.min);
     }
 #endif
@@ -1711,6 +1742,9 @@ void Popup::_allocate_region()
             m_region.x + m_region.width, m_region.y + m_region.height,
             VColour(0, 0, 0, 150));
     const int pad = base_margin() + m_padding;
+#ifdef __ANDROID__
+    region.width = tiles.android_popup_width(region.width);
+#endif
     region.width -= 2*pad;
     region.height -= 2*pad + m_depth*m_depth_indent*(!m_centred);
 
@@ -1771,6 +1805,9 @@ Size Popup::get_max_child_size()
     Size max_child_size = Size(m_region.width, m_region.height);
 #ifdef USE_TILE_LOCAL
     const int pad = base_margin() + m_padding;
+#ifdef __ANDROID__
+    max_child_size.width = tiles.android_popup_width(max_child_size.width);
+#endif
     max_child_size.width = (max_child_size.width - 2*pad) & ~0x1;
     max_child_size.height = (max_child_size.height - 2*pad - m_depth*m_depth_indent) & ~0x1;
 #endif
@@ -2609,6 +2646,20 @@ void UIRoot::render()
     clear_text_region(m_dirty_region, BLACK);
 #endif
 
+#ifdef __ANDROID__
+    // Popup draws its own scrim inside the content clip. Extend it across
+    // both HUDs once, without unclipping the popup or darkening the level map.
+    if (should_render_current_regions && has_layout() && m_region.width < m_w)
+    {
+        tiles.render_android_hud_overlays(true);
+        glmanager->reset_transform();
+        ShapeBuffer sides;
+        const VColour shade(0, 0, 0, 150);
+        sides.add(0, 0, m_region.x, m_h, shade);
+        sides.add(m_region.x + m_region.width, 0, m_w, m_h, shade);
+        sides.draw();
+    }
+#endif
     scissor_stack.push(m_region);
 #ifdef USE_TILE_LOCAL
     int cutoff = cutoff_stack.empty() ? 0 : cutoff_stack.back();

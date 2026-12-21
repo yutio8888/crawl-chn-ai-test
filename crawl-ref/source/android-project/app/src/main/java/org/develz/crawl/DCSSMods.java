@@ -67,7 +67,7 @@ public class DCSSMods extends AppCompatActivity implements DCSSModsAdapter.OnMod
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.mods);
+        AuxiliaryPage.install(this, R.layout.mods);
 
         progress = findViewById(R.id.progressBar);
         ArrayAdapter<CharSequence> arrayAdapter = ArrayAdapter.createFromResource(

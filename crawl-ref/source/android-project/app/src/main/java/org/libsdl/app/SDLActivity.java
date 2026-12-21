@@ -5,6 +5,8 @@ import java.io.InputStream;
 import java.util.Arrays;
 import java.lang.reflect.Method;
 import java.util.Objects;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
 import android.app.*;
 import android.content.*;
@@ -68,6 +70,7 @@ public class SDLActivity extends AppCompatActivity {
     protected static SDLActivity mSingleton;
     protected static SDLSurface mSurface;
     protected static DCSSKeyboard mKeyboard;
+    private static Button mRestoreWings;
     protected static DCSSKeyboardExtra mKeyboardExtra;
     protected static int keyboardOption;
     protected static int extraKeyboardOption;
@@ -157,6 +160,7 @@ public class SDLActivity extends AppCompatActivity {
         mSingleton = null;
         mSurface = null;
         mKeyboard = null;
+        mRestoreWings = null;
         mKeyboardExtra = null;
         keyboardOption = 0;
         extraKeyboardOption = 0;
@@ -299,6 +303,9 @@ public class SDLActivity extends AppCompatActivity {
                 } else {
                     mImeBottomInset = 0;
                 }
+                if (leftInset != v.getPaddingLeft() || rightInset != v.getPaddingRight()
+                        || topInset != v.getPaddingTop() || bottomInset != v.getPaddingBottom())
+                    cancelLayoutTouches();
                 v.setPadding(leftInset, topInset, rightInset, bottomInset);
                 updateSurfaceSize();
                 return insets.consumeSystemWindowInsets();
@@ -358,6 +365,27 @@ public class SDLActivity extends AppCompatActivity {
         keyLParams.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
         keyboardsLayout.setLayoutParams(keyLParams);
         mLayout.addView(keyboardsLayout);
+        if (keyboardOption == 1 || keyboardOption == 2 || keyboardOption == 4) {
+            // A single hit target inside the root's safe padding. All other
+            // touches still reach SDL, including the centre of the dungeon.
+            mRestoreWings = new Button(this);
+            mRestoreWings.setText("\u2328\ufe0e");
+            mRestoreWings.setTextSize(18);
+            mRestoreWings.setPadding(0, 0, 0, 0);
+            mRestoreWings.setBackgroundResource(R.drawable.kb_btn_magic);
+            mRestoreWings.setTextColor(androidx.core.content.ContextCompat.getColor(
+                    this, R.color.kb_magic_text));
+            mRestoreWings.setAlpha(0.65f);
+            mRestoreWings.setFocusable(false);
+            mRestoreWings.setContentDescription(getString(R.string.keyboard_restore));
+            mRestoreWings.setVisibility(View.GONE);
+            mRestoreWings.setOnClickListener(v -> mKeyboard.restoreWings());
+            int size = (int) Math.ceil(48 * getResources().getDisplayMetrics().density);
+            RelativeLayout.LayoutParams corner = new RelativeLayout.LayoutParams(size, size);
+            corner.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM);
+            corner.addRule(RelativeLayout.ALIGN_PARENT_LEFT);
+            mLayout.addView(mRestoreWings, corner);
+        }
         mLayout.addOnLayoutChangeListener((view, left, top, right, bottom,
                 oldLeft, oldTop, oldRight, oldBottom) -> {
             if (mTemporaryIme && bottom - top != oldBottom - oldTop) {
@@ -371,8 +399,7 @@ public class SDLActivity extends AppCompatActivity {
                 }
             }
             if (right - left != oldRight - oldLeft || bottom - top != oldBottom - oldTop) {
-                mKeyboard.cancelTouches();
-                mSurface.cancelTouch();
+                cancelLayoutTouches();
             }
             updateSurfaceSize();
         });
@@ -392,11 +419,19 @@ public class SDLActivity extends AppCompatActivity {
         }
     }
 
+    protected static void cancelLayoutTouches() {
+        if (mKeyboard != null) mKeyboard.cancelTouches();
+        if (mSurface != null) mSurface.cancelTouch();
+        if (mRestoreWings != null) {
+            mRestoreWings.cancelPendingInputEvents();
+            mRestoreWings.setPressed(false);
+        }
+    }
+
     // Events
     @Override
     protected void onPause() {
-        if (mKeyboard != null) mKeyboard.cancelTouches();
-        if (mSurface != null) mSurface.cancelTouch();
+        cancelLayoutTouches();
         Log.v(TAG, "onPause()");
 
         // CRAWL HACK: the pause save is requested from handleNativeState(),
@@ -713,7 +748,8 @@ public class SDLActivity extends AppCompatActivity {
                     InputMethodManager imm = (InputMethodManager) context.getSystemService(Context.INPUT_METHOD_SERVICE);
                     imm.hideSoftInputFromWindow(mTextEdit.getWindowToken(), 0);
 
-                    mScreenKeyboardShown = false;
+                    // Ending SDL text input must not hide the custom game controls.
+                    if (keyboardOption == 3) mScreenKeyboardShown = false;
                 }
                 break;
             case COMMAND_SET_KEEP_SCREEN_ON:
@@ -735,12 +771,6 @@ public class SDLActivity extends AppCompatActivity {
                 Log.v(TAG, "command update keyboard visibility");
                 if (context instanceof Activity) {
                     if (!mScreenKeyboardShown) finishTemporaryIme();
-                    if (mScreenKeyboardShown && (keyboardOption == 1 || keyboardOption == 2
-                            || keyboardOption == 4)) {
-                        mKeyboard.setVisibility(mTemporaryIme ? View.INVISIBLE : View.VISIBLE);
-                    } else {
-                        mKeyboard.setVisibility(View.GONE);
-                    }
                     if (!mScreenKeyboardShown || mTemporaryIme) mKeyboard.cancelTouches();
                     updateSurfaceSize();
                 }
@@ -971,12 +1001,14 @@ public class SDLActivity extends AppCompatActivity {
     }
 
     // Input context changes presentation, independently of keyboard visibility.
-    public static void jniInputContext(int context, int screen, String[] labels, int[] keys) {
+    public static void jniInputContext(int context, int screen, String[] labels, int[] keys,
+                                       boolean enteringGame) {
         SDLActivity activity = mSingleton;
         if (activity == null || labels == null || keys == null
                 || labels.length != 6 || keys.length != 6) {
             return;
         }
+        CountDownLatch ready = enteringGame && keyboardOption == 4 ? new CountDownLatch(1) : null;
         activity.runOnUiThread(() -> {
             if (mSingleton == activity && mKeyboard != null) {
                 int previous = mInputContext;
@@ -992,9 +1024,24 @@ public class SDLActivity extends AppCompatActivity {
                         imm.restartInput(editor);
                     }
                 }
+                if (enteringGame && context == DCSSKeyboard.CONTEXT_GAME) {
+                    mKeyboard.prepareDungeonKeyboard();
+                }
                 mKeyboard.setInputContext(context, screen, labels, keys);
+                // Publish even if switching layouts leaves measured height unchanged.
+                if (enteringGame || previous != context) updateSurfaceSize();
             }
+            if (ready != null) ready.countDown();
         });
+        if (ready != null) {
+            // Only the initial compact layout needs to precede native drawing.
+            // Never stall a paused Activity waiting for the game thread to save.
+            try {
+                ready.await(250, TimeUnit.MILLISECONDS);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
     }
 
     public static native void nativeKeyboardKey(int key);
@@ -1406,7 +1453,16 @@ public class SDLActivity extends AppCompatActivity {
         mClipboardHandler.clipboardSetText(string);
     }
 
-    private static final int NONE = 0, BOTTOM_DOCK = 1, SIDE_WINGS = 2, OVERLAY_FULL_KB = 3;
+    static final int NONE = 0, BOTTOM_DOCK = 1, SIDE_WINGS = 2, OVERLAY_FULL_KB = 3;
+
+    static int controlMode(boolean landscape, boolean custom, boolean compact,
+                           boolean collapsed, int overlay) {
+        if (!landscape) return custom ? BOTTOM_DOCK : NONE;
+        if (collapsed) return NONE;
+        if (overlay > 0) return OVERLAY_FULL_KB;
+        return custom && compact ? SIDE_WINGS : NONE;
+    }
+
     private static native void nativeSetAndroidLayoutEnv(boolean landscape, int mode,
             int leftWidth, int leftHeight, int rightWidth, int rightHeight,
             int overlayBottomPx, int directSlots);
@@ -1430,36 +1486,45 @@ public class SDLActivity extends AppCompatActivity {
         boolean landscape = mLayout.getWidth() > mLayout.getHeight();
         boolean custom = mScreenKeyboardShown
                 && (keyboardOption == 1 || keyboardOption == 2 || keyboardOption == 4);
+        boolean side = mKeyboard.setWindowGeometry(landscape, width, height,
+                mLayout.getPaddingLeft(), mLayout.getPaddingRight());
+        // A narrow split uses the stacked HUD and the ordinary six-slot dock.
+        if (custom) landscape = side;
+        boolean collapsed = custom && !mTemporaryIme && mKeyboard.wingsCollapsed();
+        if (mRestoreWings != null)
+            mRestoreWings.setVisibility(collapsed ? View.VISIBLE : View.GONE);
+        mKeyboard.setVisibility(!custom ? View.GONE
+                : collapsed || mTemporaryIme ? View.INVISIBLE : View.VISIBLE);
         boolean extra = mScreenKeyboardShown && !landscape && extraKeyboardOption > 0;
         mKeyboardExtra.setVisibility(!extra ? View.GONE : mTemporaryIme ? View.INVISIBLE : View.VISIBLE);
         keyboardsLayout.setGravity(Gravity.BOTTOM);
         int keyboardHeight = 0;
         if (custom) {
-            mKeyboard.setWindowGeometry(landscape, mLayout.getPaddingLeft(),
-                    mLayout.getPaddingRight(), height);
             mKeyboard.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
                     View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
             keyboardHeight = mKeyboard.getMeasuredHeight();
         }
         int ime = Math.max(0, mImeBottomInset - mSystemBottomInset);
-        boolean wings = custom && !mTemporaryIme && mKeyboard.usingWings();
-        int overlay = landscape && custom && !wings && !mTemporaryIme ? keyboardHeight : 0;
+        boolean compact = !mTemporaryIme && mKeyboard.usingWings();
+        int overlay = landscape && custom && !compact ? keyboardHeight : 0;
         if (landscape && (mTemporaryIme || keyboardOption == 3)) overlay = ime;
-        int mode = wings ? SIDE_WINGS : overlay > 0 ? OVERLAY_FULL_KB
-                : custom && !landscape ? BOTTOM_DOCK : NONE;
+        int mode = controlMode(landscape, custom, compact, collapsed, overlay);
+        boolean wings = mode == SIDE_WINGS;
         int surfaceHeight = ViewGroup.LayoutParams.MATCH_PARENT;
         if (!landscape && custom) {
             if (mTemporaryIme && !mTemporaryImeSeen && ime == 0) return;
             int reserve = ime > 0 ? ime : mTemporaryIme ? 0 : keyboardHeight;
-            surfaceHeight = Math.max(100, height - reserve);
+            surfaceHeight = Math.min(height, Math.max(100, height - reserve));
         }
         ViewGroup.LayoutParams params = mSurface.getLayoutParams();
         if (params.height != surfaceHeight) {
             params.height = surfaceHeight;
             mSurface.setLayoutParams(params);
         }
+        // The restore button occupies only the bottom of the left HUD.
+        int restoreHeight = collapsed ? mRestoreWings.getLayoutParams().height : 0;
         nativeSetAndroidLayoutEnv(landscape, mode,
-                wings ? mKeyboard.leftOccupation() : 0, wings ? keyboardHeight : 0,
+                wings ? mKeyboard.leftOccupation() : 0, wings ? keyboardHeight : restoreHeight,
                 wings ? mKeyboard.rightOccupation() : 0, wings ? keyboardHeight : 0,
                 overlay, wings ? mKeyboard.directSlots() : 6);
     }

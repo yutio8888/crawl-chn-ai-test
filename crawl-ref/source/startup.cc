@@ -379,6 +379,16 @@ static void _post_init(bool newc)
 
     read_init_file(true);
     Options.fixup_options();
+#ifdef __ANDROID__
+    tiles.record_android_font_options();
+    // The first dungeon frame precedes wait_event(). Publish the command
+    // keyboard now and consume its geometry before the normal tiles.resize().
+    {
+        mouse_control command_mode(MOUSE_MODE_COMMAND);
+        jni_input_context(project_input_actions(input_descriptor()), true);
+        android_take_layout_change();
+    }
+#endif
 
 #ifdef USE_TILE
     // Redraw the map in case the init file has changed anything - at least

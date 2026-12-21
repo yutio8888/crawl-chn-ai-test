@@ -299,6 +299,45 @@ void TilesFramework::do_map_display()
     }
 }
 
+#ifdef __ANDROID__
+// Snapshot before filling defaults, including after character-specific rc loading.
+void TilesFramework::record_android_font_options()
+{
+    m_auto_reading_font[0] = Options.tile_font_msg_size == 0;
+    m_auto_reading_font[1] = Options.tile_font_tip_size == 0;
+    m_auto_reading_font[2] = Options.tile_font_lbl_size == 0;
+}
+
+void TilesFramework::update_android_fonts(int auto_size)
+{
+    const int pixels = static_cast<int>(ceil(jni_get_reading_font_pixels()));
+    const int floor = display_density.apply_game_scale(pixels + Options.game_scale - 1);
+    int *const sizes[] = { &Options.tile_font_msg_size, &Options.tile_font_tip_size,
+                           &Options.tile_font_lbl_size };
+    FontWrapper *const fonts[] = { m_msg_font, m_tip_font, m_lbl_font };
+    bool changed = false;
+    for (int i = 0; i < 3; ++i)
+    {
+        if (m_auto_reading_font[i])
+            *sizes[i] = max(floor, _screen_sizes[auto_size][i + 5]);
+        // Keep existing region and widget pointers valid across a scale change.
+        for (auto &info : m_fonts)
+            if (info.font == fonts[i] && info.size != *sizes[i])
+            {
+                info.font->resize(*sizes[i]);
+                info.size = *sizes[i];
+                changed = true;
+            }
+    }
+    if (changed)
+    {
+        m_region_msg->dx = m_msg_font->char_width();
+        m_region_msg->dy = m_msg_font->char_height();
+        ui::invalidate_font_metrics();
+    }
+}
+#endif
+
 void TilesFramework::calculate_default_options()
 {
     // Find which set of _screen_sizes to use.
@@ -330,22 +369,7 @@ void TilesFramework::calculate_default_options()
 
     m_map_pixels = Options.tile_map_pixels;
 #ifdef __ANDROID__
-    // Font options are game pixels, not Android density-independent pixels.
-    // Give automatic message text a readable floor without overriding
-    // explicit rc sizes. Keep CRT and stat text at their screen-based sizes:
-    // legacy menus and the HUD's six-attribute row require a fixed number of
-    // columns. Drawers use the message font instead, so their wrapping text
-    // can grow independently without hiding attributes on narrow phones.
-    // Round up through the game scale just as for touch target sizes.
-    const int font_pixels = (int) ceil(jni_get_reading_font_pixels());
-    const int auto_font_floor = display_density.apply_game_scale(
-        font_pixels + Options.game_scale - 1);
-    int *const fonts[] = { &Options.tile_font_msg_size,
-                          &Options.tile_font_tip_size,
-                          &Options.tile_font_lbl_size };
-    for (int i = 0; i < 3; ++i)
-        if (*fonts[i] == 0)
-            *fonts[i] = max(auto_font_floor, _screen_sizes[auto_size][i + 5]);
+    update_android_fonts(auto_size);
 #endif
     // Auto pick map and font sizes if option is zero.
     // XX this macro is silly
@@ -419,10 +443,24 @@ bool TilesFramework::initialise()
     if (!m_image->load_textures(need_mips))
         return false;
 
+#ifdef __ANDROID__
+    record_android_font_options();
+#endif
     calculate_default_options();
 
     m_crt_font    = load_font(Options.tile_font_crt_file.c_str(),
                               Options.tile_font_crt_size, true);
+#ifdef __ANDROID__
+    // Equal initial sizes may diverge. Never resize a shared CRT, HUD or rc font.
+    m_stat_font = load_font(Options.tile_font_stat_file.c_str(),
+                            Options.tile_font_stat_size, true);
+    m_msg_font = load_font(Options.tile_font_msg_file.c_str(),
+                           Options.tile_font_msg_size, true, false);
+    m_tip_font = load_font(Options.tile_font_tip_file.c_str(),
+                           Options.tile_font_tip_size, true, false);
+    m_lbl_font = load_font(Options.tile_font_lbl_file.c_str(),
+                           Options.tile_font_lbl_size, true, false);
+#else
     m_msg_font    = load_font(Options.tile_font_msg_file.c_str(),
                               Options.tile_font_msg_size, true);
     m_stat_font   = load_font(Options.tile_font_stat_file.c_str(),
@@ -431,6 +469,7 @@ bool TilesFramework::initialise()
                               Options.tile_font_tip_size, true);
     m_lbl_font    = load_font(Options.tile_font_lbl_file.c_str(),
                               Options.tile_font_lbl_size, true);
+#endif
     // XX separate option?
     m_glyph_font  = load_font(Options.tile_font_crt_file.c_str(),
                               Options.tile_font_crt_size, true, false);
@@ -441,7 +480,14 @@ bool TilesFramework::initialise()
     const auto font = tiles.is_using_small_layout() ? m_crt_font : m_lbl_font;
     m_init = TileRegionInit(m_image, font, Options.tile_sidebar_pixels,
                             Options.tile_sidebar_pixels);
+#ifdef __ANDROID__
+    // Keep the live label font even when the sidebar uses the small layout.
+    auto dungeon_init = m_init;
+    dungeon_init.tag_font = m_lbl_font;
+    m_region_tile = new DungeonRegion(dungeon_init);
+#else
     m_region_tile = new DungeonRegion(m_init);
+#endif
     m_region_tab  = new TabbedRegion(m_init);
     m_region_inv  = new InventoryRegion(m_init);
     m_region_spl  = new SpellRegion(m_init);
@@ -985,26 +1031,38 @@ void TilesFramework::update_android_geometry()
         return display_density.apply_game_scale(px + Options.game_scale - 1);
     };
     int left = 0, right = 0;
-    const bool wings = layout.window_landscape
-                       && layout.control_mode == AndroidLayoutEnv::SIDE_WINGS;
-    const bool overlay = layout.window_landscape
-                         && layout.control_mode == AndroidLayoutEnv::OVERLAY_FULL_KB;
-    if (wings)
+    int left_bottom = h, right_bottom = h, bottom = h;
+    if (layout.window_landscape && layout.control_mode == AndroidLayoutEnv::SIDE_WINGS)
     {
         left = logical(layout.left_w);
         right = logical(layout.right_w);
-        if (left + right >= w) // stale snapshot during a Surface resize
+        // A Surface resize and the new Java measurements can arrive in
+        // either order. Never let an obsolete pair consume the viewport.
+        if (w - left - right < max(ENV_SHOW_DIAMETER, w / 3))
             left = right = w / 4;
+        const int min_hud = min(h, _android_dp(48));
+        left_bottom = max(min_hud, h - logical(layout.left_h));
+        right_bottom = max(min_hud, h - logical(layout.right_h));
     }
-    else if (layout.window_landscape && !overlay)
+    else if (layout.window_landscape && layout.control_mode == AndroidLayoutEnv::NONE)
     {
-        // With controls hidden, keep the HUD and at least half the dungeon.
-        left = min(w / 4, _android_dp(148));
-        right = min(w / 4, _android_dp(168));
+        // Only a manually collapsed keyboard has a zero-width reservation
+        // for its restore button. Ignore stale measurements of full wings.
+        if (!layout.left_w)
+            left_bottom = max(0, h - logical(layout.left_h));
+        // Shrink the columns first on a narrow split, leaving at least
+        // half the width (and 17 compact cells when space permits).
+        const int compact = _android_dp(14) * ENV_SHOW_DIAMETER;
+        const int limit = max(w / 6, min(w / 4, (w - compact) / 2));
+        left = min(limit, _android_dp(156));
+        right = min(limit, _android_dp(184));
+        if (h >= _android_dp(540) && w >= _android_dp(1000))
+            left = right = min(_android_dp(240), (w - _android_dp(640)) / 2);
     }
-    const int bottom = overlay ? max(1, h - logical(layout.overlay_bottom_px)) : h;
-    m_left_hud = {0, 0, left, wings ? max(0, h - logical(layout.left_h)) : bottom};
-    m_right_hud = {w - right, 0, w, wings ? max(0, h - logical(layout.right_h)) : bottom};
+    else if (layout.window_landscape && layout.control_mode == AndroidLayoutEnv::OVERLAY_FULL_KB)
+        bottom = max(1, h - logical(layout.overlay_bottom_px));
+    m_left_hud = {0, 0, left, left_bottom};
+    m_right_hud = {w - right, 0, w, right_bottom};
     m_content = {left, 0, w - right, bottom};
     m_android_overlay_captured = false;
     // Character creation and CRT screens can precede a valid player.
@@ -1020,16 +1078,50 @@ void TilesFramework::layout_android_side(int quick_height)
 {
     const int width = m_content.width();
     const int height = m_content.height();
-    const int message = min(max(m_region_msg->dy, _android_dp(48)),
-                            max(m_region_msg->dy, height - ENV_SHOW_DIAMETER));
-    const int minimum = _android_dp(14) * ENV_SHOW_DIAMETER;
+    // Count whole font rows at the actual device scale. Reserve the quick
+    // row even when empty so learning a spell cannot change the HUD tier.
+    const int touch = _android_dp(48);
+    const int tablet_cell = _android_dp(24);
+    const bool handheld = android_layout_env().control_mode == AndroidLayoutEnv::NONE
+                          && (height < _android_dp(540)
+                              || width < tablet_cell * ENV_SHOW_DIAMETER);
+    // A 320dp handheld has 224dp left after two 48dp strips.
+    const int compact_cell = _android_dp(handheld ? 13 : 14);
+    const int min_cell = handheld ? compact_cell : tablet_cell;
+    int message = min(max(m_region_msg->dy, touch),
+                      max(m_region_msg->dy, height - ENV_SHOW_DIAMETER));
+    int reading = 0;
+    if (!m_map_mode_enabled && m_left_hud.valid() && m_right_hud.valid()
+        && width >= min_cell * ENV_SHOW_DIAMETER)
+    {
+        // A handheld can use both full HUDs without spending tablet
+        // heights on the log. Keep the same 48dp minimum for its controls.
+        const int fewest = handheld ? 2 : 4;
+        for (int lines = handheld ? 3 : 6; lines >= fewest; --lines)
+        {
+            const int text = m_region_msg->grid_height_to_pixels(lines);
+            const int pixels = handheld ? max(touch, text) : text;
+            if (pixels >= touch && height - touch - pixels >= min_cell * ENV_SHOW_DIAMETER)
+            {
+                reading = pixels;
+                break;
+            }
+        }
+    }
+    m_layout_policy->update_landscape_hud(m_windowsz.x, height, reading > 0);
+    const bool wide = m_layout_policy->uses_wide_landscape_hud();
+    if (wide)
+        message = reading;
+    const int minimum = compact_cell * ENV_SHOW_DIAMETER;
     if (min(width, height - message - quick_height) < minimum)
         quick_height = 0;
     m_quick_row_shown = quick_height > 0;
     const int bottom = m_content.ey - quick_height;
     const int available = max(1, bottom - message);
-    const int cell = max(1, min(m_region_tile->dx,
-                               min(width, available) / ENV_SHOW_DIAMETER));
+    // The reading pane must leave room for 17 default cells, but a
+    // smaller viewport scale selected by the player still takes effect.
+    const int preferred = m_region_tile->dx;
+    const int cell = max(1, min(preferred, min(width, available) / ENV_SHOW_DIAMETER));
     m_region_tile->dx = m_region_tile->dy = cell;
     // Odd grid dimensions keep the player centred. Clip the partial edge
     // cells to the exact viewport, as DungeonRegion::inside() does for taps.
@@ -1045,8 +1137,11 @@ void TilesFramework::layout_android_side(int quick_height)
 
     VColour colour = Options.tile_overlay_col;
     colour.a = 255 * Options.tile_overlay_alpha_percent / 100;
-    m_region_msg->set_overlay(true, colour);
+    m_region_msg->set_overlay(m_layout_policy->uses_overlay_messages(), colour);
     m_region_msg->place(m_content.sx, available, 0);
+    // Keep both touch controls inside the reading pane, outside its text.
+    if (wide)
+        m_region_msg->ox = min(width / 4, _android_dp(120));
     m_region_msg->resize_to_fit(width, message);
     m_region_stat->place(m_right_hud.sx, 0, 0);
     m_region_stat->ox = min(_android_dp(4), m_right_hud.width() / 8);
@@ -1234,6 +1329,12 @@ void TilesFramework::do_layout()
         const int top_bar_h = 2 * top_bar_pad_y
                               + m_region_stat->dy * top_bar_text_rows;
 
+#ifdef __ANDROID__
+        // A narrow split can be width-limited even with a docked keyboard.
+        const int across = max(1, m_windowsz.x / ENV_SHOW_DIAMETER);
+        if (m_windowsz.x < _android_dp(360) && m_region_tile->dx > across)
+            m_region_tile->dx = m_region_tile->dy = across;
+#endif
         // Ensure dungeon view fits ENV_SHOW_DIAMETER.
         int tile_avail_h = m_windowsz.y - top_bar_h - msg_min_h - quick_row_h;
         if (tile_avail_h / m_region_tile->dy < ENV_SHOW_DIAMETER)
@@ -1696,6 +1797,13 @@ static int _android_dp(int dp)
                       pixels + Options.game_scale - 1));
 }
 
+int TilesFramework::android_popup_width(int width) const
+{
+    if (!android_layout_env().window_landscape || m_windowsz.y < _android_dp(600))
+        return width;
+    return min(width, _android_dp(640));
+}
+
 static string _android_menu_label(const char *key)
 {
     if (!key || !*key)
@@ -1825,13 +1933,18 @@ bool TilesFramework::android_hud_overlays_data_eligible() const
            && m_region_stat && m_region_msg && m_region_tile;
 }
 
-bool TilesFramework::android_hud_overlays_active() const
+bool TilesFramework::android_hud_overlays_visible() const
 {
     return android_hud_overlays_data_eligible()
            && m_active_layer == LAYER_NORMAL
-           && mouse_control::current_mode() == MOUSE_MODE_COMMAND
            && !m_map_mode_enabled
            && !(m_region_tab && m_region_tab->is_tab_panel_open());
+}
+
+bool TilesFramework::android_hud_overlays_active() const
+{
+    return android_hud_overlays_visible()
+           && mouse_control::current_mode() == MOUSE_MODE_COMMAND;
 }
 
 void TilesFramework::place_android_hud_overlays(bool refresh_monsters)
@@ -1851,6 +1964,7 @@ void TilesFramework::place_android_hud_overlays(bool refresh_monsters)
     const int touch = _android_dp(48);
     const int pad = _android_dp(4);
     const bool side = android_layout_env().window_landscape;
+    const bool wide = m_layout_policy->uses_wide_landscape_hud();
     const int threshold = _android_dp(108);
     const bool effective_collapsed = side && !m_android_minimap_user_toggled
         ? m_left_hud.height() < threshold : m_android_minimap_collapsed;
@@ -1939,8 +2053,8 @@ void TilesFramework::place_android_hud_overlays(bool refresh_monsters)
             if (monsters)
             {
                 out.mon_cell = touch;
-                out.mon_max_cells = min(6, w / touch);
-                out.mon_sx = m_left_hud.sx + pad;
+                out.mon_max_cells = wide ? w / touch : min(6, w / touch);
+                out.mon_sx = m_left_hud.sx + pad + (wide ? (w % touch) / 2 : 0);
                 out.mon_sy = out.minimap_box.ey + 2 * pad;
                 out.mon_pad = pad;
             }
@@ -1953,7 +2067,10 @@ void TilesFramework::place_android_hud_overlays(bool refresh_monsters)
         const AndroidOverlayRect &box = m_android_hud_layout.minimap_box;
         const int inner_w = max(1, box.width() - 2);
         const int inner_h = max(1, box.height() - 2);
-        const int map_pix = max(1, min(inner_w / GXM, inner_h / GYM));
+        // Round to the nearest pixel on tablets so the card border alone
+        // cannot reduce a 240px map from three pixels per cell to two.
+        const int map_pix = max(1, min((inner_w + (wide ? GXM / 2 : 0)) / GXM,
+                                       (inner_h + (wide ? GYM / 2 : 0)) / GYM));
         m_region_android_map->set_android_bounds(
             box.sx + 1, box.sy + 1, inner_w, inner_h, map_pix);
     }
@@ -1962,8 +2079,10 @@ void TilesFramework::place_android_hud_overlays(bool refresh_monsters)
     {
         const int target_mx = m_android_hud_layout.active
                               ? m_android_hud_layout.mon_max_cells : 0;
-        const int target_my = target_mx > 0 ? 1 : 0;
         const int target_cell = max(1, m_android_hud_layout.mon_cell);
+        int target_my = target_mx > 0 ? 1 : 0;
+        if (target_mx && (wide || (side && m_left_hud.ey == m_windowsz.y)))
+            target_my = (m_left_hud.ey - pad - m_android_hud_layout.mon_sy) / target_cell;
         if (m_region_android_mon->dx != target_cell
             || m_region_android_mon->dy != target_cell
             || m_region_android_mon->sx != m_android_hud_layout.mon_sx
@@ -2030,12 +2149,14 @@ bool TilesFramework::android_interact_pill_bounds(
     if (dgn_w < 3 * touch || dgn_h < 3 * touch)
         return false;
 
-    int max_w = dgn_w - 2 * pad;
+    const bool wide = m_layout_policy->uses_wide_landscape_hud();
+    int max_w = wide ? m_region_msg->ox - 2 * pad : dgn_w - 2 * pad;
     coord_def hist_start, hist_end;
     formatted_string hist_label;
     if (m_region_msg->history_button_bounds(hist_start, hist_end, hist_label))
         max_w = min(max_w, hist_start.x - origin - 2 * pad);
-    const int max_h = max(0, dgn_h - pad);
+    const int bottom = wide ? m_region_msg->ey : m_region_msg->sy;
+    const int max_h = wide ? bottom - m_region_msg->sy : max(0, dgn_h - pad);
     if (max_w < touch || max_w <= 2 * text_pad
         || max_h < touch
         || max_h - 2 * text_pad < static_cast<int>(m_msg_font->char_height()))
@@ -2058,19 +2179,19 @@ bool TilesFramework::android_interact_pill_bounds(
 
     const int width = min(max_w, max(touch, label_w));
     const int height = min(max_h, max(touch, label_h));
-    start = coord_def(origin + pad, m_region_msg->sy - height);
-    end = coord_def(origin + pad + width, m_region_msg->sy);
+    start = coord_def(origin + pad, bottom - height);
+    end = coord_def(origin + pad + width, bottom);
     return true;
 }
 
-void TilesFramework::render_android_hud_overlays()
+void TilesFramework::render_android_hud_overlays(bool modal_background)
 {
-    if (!android_hud_overlays_active())
+    if (!(modal_background ? android_hud_overlays_visible() : android_hud_overlays_active()))
         return;
 
     place_android_hud_overlays();
 
-    // 1. Portrait top-left corner minimap (expanded card or collapsed chip).
+    // 1. Minimap (expanded card or collapsed chip).
     if (m_android_hud_layout.active && m_android_hud_layout.minimap_box.valid())
     {
         const AndroidOverlayRect &box = m_android_hud_layout.minimap_box;
@@ -2101,31 +2222,28 @@ void TilesFramework::render_android_hud_overlays()
         }
     }
 
-    // 2. Nearby visible monsters compact strip beside the minimap.
-    if (m_android_hud_layout.active && m_region_android_mon
-        && m_region_android_mon->mx > 0)
+    // 2. Only occupied rows of the visible monster grid have a card.
+    const auto cells_box = m_region_android_mon
+        ? m_android_hud_layout.monster_cells(m_region_android_mon->num_monsters(),
+                                             m_region_android_mon->my)
+        : AndroidOverlayRect();
+    if (cells_box.valid())
     {
-        const int visible_count = min(
-            static_cast<int>(m_region_android_mon->num_monsters()),
-            m_region_android_mon->mx);
-        if (visible_count > 0)
-        {
-            const int strip_x = m_region_android_mon->sx;
-            const int strip_y = m_region_android_mon->sy;
-            const int cell = m_region_android_mon->dx;
-            const int mon_pad = m_android_hud_layout.mon_pad;
-            const int border_w = mon_pad >= 4 ? 2 : 1;
-            _draw_android_card(strip_x - mon_pad, strip_y - mon_pad,
-                               strip_x + visible_count * cell + mon_pad,
-                               strip_y + cell + mon_pad,
-                               VColour(14, 16, 24, 228),
-                               VColour(196, 108, 86, 235),
-                               border_w);
-            m_region_android_mon->render();
-        }
+        const int mon_pad = m_android_hud_layout.mon_pad;
+        const int border_w = mon_pad >= 4 ? 2 : 1;
+        _draw_android_card(cells_box.sx - mon_pad, cells_box.sy - mon_pad,
+                           cells_box.ex + mon_pad,
+                           cells_box.ey + mon_pad,
+                           VColour(14, 16, 24, 228),
+                           VColour(196, 108, 86, 235),
+                           border_w);
+        m_region_android_mon->render();
     }
 
-    // 3. Contextual ground / tile interact pill immediately above messages.
+    if (modal_background)
+        return;
+
+    // 3. Contextual ground / tile interact pill.
     coord_def pill_start, pill_end;
     formatted_string pill_label;
     AndroidInteractAction action;
@@ -2190,46 +2308,41 @@ int TilesFramework::handle_android_hud_overlay_mouse(wm_mouse_event &event)
         return CK_NO_KEY;
     }
 
-    // 2. Nearby visible monsters strip (occupied cells + padded card gutter).
-    if (m_android_hud_layout.active && m_region_android_mon
-        && m_region_android_mon->mx > 0)
+    // 2. Only occupied rows of the visible monster grid have a card.
+    const auto cells_box = m_region_android_mon
+        ? m_android_hud_layout.monster_cells(m_region_android_mon->num_monsters(),
+                                             m_region_android_mon->my)
+        : AndroidOverlayRect();
+    if (cells_box.valid())
     {
-        const int visible_count = min(
-            static_cast<int>(m_region_android_mon->num_monsters()),
-            m_region_android_mon->mx);
-        if (visible_count > 0)
+        const int mon_pad = m_android_hud_layout.mon_pad;
+        const AndroidOverlayRect strip_box = {
+            cells_box.sx - mon_pad,
+            cells_box.sy - mon_pad,
+            cells_box.ex + mon_pad,
+            cells_box.ey + mon_pad
+        };
+        if (strip_box.contains(mouse_x, mouse_y))
         {
-            const AndroidOverlayRect cells_box = {
-                m_region_android_mon->sx,
-                m_region_android_mon->sy,
-                m_region_android_mon->sx + visible_count * m_region_android_mon->dx,
-                m_region_android_mon->sy + m_region_android_mon->dy
-            };
-            const int mon_pad = m_android_hud_layout.mon_pad;
-            const AndroidOverlayRect strip_box = {
-                cells_box.sx - mon_pad,
-                cells_box.sy - mon_pad,
-                cells_box.ex + mon_pad,
-                cells_box.ey + mon_pad
-            };
-            if (strip_box.contains(mouse_x, mouse_y))
+            if (event.event == wm_mouse_event::PRESS)
+                m_android_overlay_captured = true;
+            const int index = (mouse_y - cells_box.sy) / m_region_android_mon->dy
+                              * m_region_android_mon->mx
+                              + (mouse_x - cells_box.sx) / m_region_android_mon->dx;
+            if (!cells_box.contains(mouse_x, mouse_y)
+                || index >= static_cast<int>(m_region_android_mon->num_monsters()))
             {
-                if (event.event == wm_mouse_event::PRESS)
-                    m_android_overlay_captured = true;
-                if (!cells_box.contains(mouse_x, mouse_y))
-                {
-                    m_region_android_mon->place_cursor(NO_CURSOR);
-                    place_cursor(CURSOR_MOUSE, NO_CURSOR);
-                    return CK_NO_KEY;
-                }
-                const int key = m_region_android_mon->handle_mouse(event);
                 m_region_android_mon->place_cursor(NO_CURSOR);
-                return key ? key : CK_NO_KEY;
+                place_cursor(CURSOR_MOUSE, NO_CURSOR);
+                return CK_NO_KEY;
             }
+            const int key = m_region_android_mon->handle_mouse(event);
+            m_region_android_mon->place_cursor(NO_CURSOR);
+            return key ? key : CK_NO_KEY;
         }
     }
 
-    // 3. Portrait corner minimap (expanded card or collapsed chip).
+    // 3. Minimap (expanded card or collapsed chip).
     if (m_android_hud_layout.active
         && m_android_hud_layout.minimap_box.contains(mouse_x, mouse_y))
     {

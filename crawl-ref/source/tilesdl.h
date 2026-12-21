@@ -198,6 +198,15 @@ struct AndroidHudOverlayLayout
     int mon_max_cells = 0;
     int mon_sx = 0;
     int mon_sy = 0;
+
+    AndroidOverlayRect monster_cells(int count, int rows) const
+    {
+        if (!active || !mon_max_cells || !count || !rows)
+            return {};
+        const int cols = std::min(count, mon_max_cells);
+        const int used = std::min(rows, (count + cols - 1) / cols);
+        return {mon_sx, mon_sy, mon_sx + cols * mon_cell, mon_sy + used * mon_cell};
+    }
 };
 #endif
 
@@ -226,6 +235,8 @@ public:
     bool is_using_small_layout();
     bool popups_anchor_bottom();
 #ifdef __ANDROID__
+    void record_android_font_options();
+    int android_popup_width(int width) const;
     const AndroidOverlayRect &android_content() const { return m_content; }
 #endif
     LayoutPolicy &layout_policy() { return *m_layout_policy; }
@@ -247,6 +258,9 @@ public:
 
     void maybe_redraw_screen();
     void render_current_regions();
+#ifdef __ANDROID__
+    void render_android_hud_overlays(bool modal_background = false);
+#endif
 
     void place_cursor(cursor_type type, const coord_def &gc);
     void clear_text_tags(text_tag_type type);
@@ -391,10 +405,10 @@ protected:
     int handle_quick_row_mouse(wm_mouse_event &event);
 #ifdef __ANDROID__
     bool android_hud_overlays_data_eligible() const;
+    bool android_hud_overlays_visible() const;
     bool android_hud_overlays_active() const;
     void place_android_hud_overlays(bool refresh_monsters = true);
     void update_android_hud_overlays();
-    void render_android_hud_overlays();
     int handle_android_hud_overlay_mouse(wm_mouse_event &event);
     bool android_interact_pill_bounds(coord_def &start, coord_def &end,
                                       formatted_string &label,
@@ -427,6 +441,8 @@ protected:
     bool m_in_quick_row_relayout = false;
 #ifdef __ANDROID__
     AndroidOverlayRect m_left_hud, m_content, m_right_hud;
+    bool m_auto_reading_font[3] = {};
+    void update_android_fonts(int auto_size);
     void update_android_geometry();
     void layout_android_side(int quick_height);
     bool m_android_minimap_collapsed = false;

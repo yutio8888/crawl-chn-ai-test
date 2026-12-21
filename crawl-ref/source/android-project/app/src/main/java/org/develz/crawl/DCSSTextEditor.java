@@ -40,7 +40,7 @@ public class DCSSTextEditor extends DCSSTextBase {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.text_editor);
+        AuxiliaryPage.install(this, R.layout.text_editor);
 
         Intent intent = getIntent();
         file = (File) intent.getSerializableExtra("file");

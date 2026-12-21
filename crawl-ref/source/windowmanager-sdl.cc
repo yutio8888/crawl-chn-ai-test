@@ -482,6 +482,14 @@ static void _translate_event(const SDL_MouseButtonEvent &sdl_event,
     tile_event.mod = wm->get_mod_state();
 }
 
+#ifdef __ANDROID__
+static int _scale_wheel_delta(int delta)
+{
+    const int scaled = display_density.apply_game_scale(delta);
+    return scaled ? scaled : (delta > 0) - (delta < 0);
+}
+#endif
+
 static void _translate_wheel_event(const SDL_MouseWheelEvent &sdl_event,
                                    wm_mouse_event &tile_event)
 {
@@ -489,8 +497,13 @@ static void _translate_wheel_event(const SDL_MouseWheelEvent &sdl_event,
     tile_event.event = wm_mouse_event::WHEEL;
     tile_event.button = (sdl_event.y < 0) ? wm_mouse_event::SCROLL_DOWN
                                           : wm_mouse_event::SCROLL_UP;
+#ifdef __ANDROID__
+    tile_event.px = _scale_wheel_delta(sdl_event.x);
+    tile_event.py = _scale_wheel_delta(sdl_event.y);
+#else
     tile_event.px = display_density.apply_game_scale(sdl_event.x);
     tile_event.py = display_density.apply_game_scale(sdl_event.y);
+#endif
 }
 
 SDLWrapper::SDLWrapper():

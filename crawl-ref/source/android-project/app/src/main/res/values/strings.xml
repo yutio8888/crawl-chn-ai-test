@@ -44,6 +44,7 @@
     <string name="keyboard_inventory">Inventory</string>
     <string name="keyboard_pickup">Pick up</string>
     <string name="keyboard_full">Full</string>
+    <string name="keyboard_restore">Restore on-screen controls</string>
     <string name="keyboard_compact">Compact</string>
     <string name="keyboard_rest">Rest</string>
     <string name="keyboard_wait">Wait</string>

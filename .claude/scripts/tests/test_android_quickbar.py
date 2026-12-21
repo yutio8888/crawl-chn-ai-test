@@ -326,6 +326,41 @@ int main() {
 
 
 class AndroidFirstRunTests(unittest.TestCase):
+    def test_auxiliary_pages_share_launcher_orientation_and_safe_width(self) -> None:
+        android = "{http://schemas.android.com/apk/res/android}"
+        main = ANDROID_RES.parent
+        manifest = ET.parse(main / "AndroidManifest.xml")
+        orientations = {a.get(android + "name"): a.get(android + "screenOrientation")
+                        for a in manifest.iter("activity")}
+        java = main / "java/org/develz/crawl"
+        for page in ("DCSSLauncher", "DCSSTextViewer", "DCSSTextEditor", "DCSSMorgue", "DCSSMods"):
+            self.assertEqual("user", orientations["." + page])
+            source = (java / (page + ".java")).read_text()
+            self.assertIn("AuxiliaryPage.install(this,", block_after(source, "void onCreate("))
+        policy = (java / "AuxiliaryPage.java").read_text()
+        self.assertIn("DungeonCrawlStoneSoup.orientationFor(choice)", policy)
+        self.assertIn('preferences(activity).getInt("screen_orientation", 0)', policy)
+        self.assertIn("Type.systemBars()", policy)
+        self.assertIn("Type.displayCutout()", policy)
+        launcher = (java / "DCSSLauncher.java").read_text()
+        selected = block_after(launcher, "void onItemSelected(")
+        self.assertLess(selected.index('putInt("screen_orientation"'),
+                        selected.index("AuxiliaryPage.applyOrientation(this)"))
+        self.assertIn('intent.putExtra("screen_orientation"', launcher)
+
+    def test_first_dungeon_frame_consumes_keyboard_geometry(self) -> None:
+        startup = block_after((SOURCE.parent / "startup.cc").read_text(), "static void _post_init(")
+        publish = startup.index("jni_input_context(")
+        consume = startup.index("android_take_layout_change()", publish)
+        layout = startup.index("tiles.resize();", consume)
+        self.assertLess(layout, startup.index("viewwindow();"))
+        bridge = (ANDROID_RES.parent / "java/org/libsdl/app/SDLActivity.java").read_text()
+        update = block_after(bridge, "void jniInputContext(")
+        self.assertLess(update.index("prepareDungeonKeyboard()"), update.index("setInputContext("))
+        self.assertLess(update.index("setInputContext("), update.index("updateSurfaceSize()"))
+        self.assertLess(update.index("updateSurfaceSize()"), update.index("ready.countDown()"))
+        self.assertIn("nativeSetAndroidLayoutEnv(", block_after(bridge, "void updateSurfaceSize()"))
+
     def test_control_letter_labels_match_dispatched_android_keycodes(self) -> None:
         # DCSSKeyboardBase.onClick parses tag codes verbatim into KeyEvents.
         # Android KEYCODE_A..Z are consecutive (29..54); CTRL_LEFT is 113.
@@ -353,6 +388,11 @@ class AndroidFirstRunTests(unittest.TestCase):
         default_names = self.string_names("values")
         zh_names = self.string_names("values-zh")
         self.assertEqual(default_names, zh_names)
+        for qualifier, label in (("values", "Restore on-screen controls"),
+                                 ("values-zh", "恢复屏幕键盘"),
+                                 ("values-zh-rCN", "恢复屏幕键盘")):
+            root = ET.parse(ANDROID_RES / qualifier / "strings.xml").getroot()
+            self.assertEqual(label, root.findtext("string[@name='keyboard_restore']"))
 
     def test_android_shell_retains_english_fallback_resources(self) -> None:
         # Check the fallback artifact, not a simulated Android locale resolver.

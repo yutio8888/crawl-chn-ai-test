@@ -1539,6 +1539,34 @@ static void _print_status_lights(int y)
 #ifdef USE_TILE_LOCAL
     if (_uses_top_bar())
     {
+#ifdef __ANDROID__
+        // Fill spare sidebar rows in priority order. The final row keeps
+        // the same overflow button and hit testing as the portrait HUD.
+        if (tiles.layout_policy().uses_wide_landscape_hud() && y < crawl_view.hudsz.y)
+        {
+            int x = 1;
+            size_t shown = 0;
+            for (const auto &light : lights)
+            {
+                const int width = light.text.width();
+                if (x + width - 1 > crawl_view.hudsz.x)
+                {
+                    x = 1;
+                    ++y;
+                }
+                if (y >= crawl_view.hudsz.y || width > crawl_view.hudsz.x)
+                    break;
+                CGOTOXY(x, y, GOTO_STAT);
+                record_status_hitbox(light.status, x - 1, x + width - 2, y - 1);
+                _record_status_light(light, width);
+                light.text.display();
+                x += width + 1;
+                ++shown;
+            }
+            lights.erase(lights.begin(), lights.begin() + shown);
+            y = crawl_view.hudsz.y;
+        }
+#endif
         size_t visible = lights.size();
         int occupied = 0;
         for (const status_light &light : lights)
@@ -1875,24 +1903,57 @@ static void _render_landscape_side_hud()
         clear_to_end_of_line();
     }
 
-    // Reserve the last line for the same priority lights and hitboxes as
-    // portrait. Every other cell remains a command drawer target.
+    const bool wide = tiles.layout_policy().uses_wide_landscape_hud()
+                      && rows >= 10 && columns >= 16;
+    // Reserve the menu and status entries before adding optional fields.
+    const int last = wide ? rows - (rows >= 14 ? 3 : 2) : max(1, rows - 1);
     int next = 1;
-    const auto line = [&](std::initializer_list<std::pair<string, int>> fields) {
-        if (next > max(1, rows - 1))
-            return;
-        CGOTOXY(1, next, GOTO_STAT);
-        ++next;
-        int remaining = columns;
-        for (const auto &field : fields)
+    using field = std::pair<string, int>;
+    const auto line = [&](std::initializer_list<field> fields) {
+        int used = 0;
+        for (const auto &part : fields)
         {
-            if (remaining <= 0)
+            // Wide rows wrap between fields. Compact rows keep their
+            // existing spacing and truncate at the right edge.
+            const int width = strwidth(part.first);
+            if (wide && used)
+            {
+                if (used + 1 + width > columns)
+                {
+                    ++next;
+                    used = 0;
+                }
+                else
+                    ++used;
+            }
+            if (next > last)
+                return;
+            if (used >= columns)
                 break;
-            textcolour(field.second);
-            CPRINTF("%s", chop_string(field.first, remaining, false).c_str());
-            remaining -= strwidth(field.first);
+            if (wide || !used)
+                CGOTOXY(used + 1, next, GOTO_STAT);
+            textcolour(part.second);
+            CPRINTF("%s", chop_string(part.first, columns - used, false).c_str());
+            used += width;
         }
+        ++next;
     };
+    if (wide)
+    {
+        if (rows >= 16)
+            line({{you.your_name + " " + filtered_lang(player_title(false)), WHITE}});
+        line({{player_species_name() + " " + get_job_name(you.char_class), YELLOW}});
+        if (!you_worship(GOD_NO_GOD))
+        {
+            const string god = you_worship(GOD_JIYVA) ? god_name_jiyva(true)
+                                                       : god_name(you.religion);
+            const string stars =
+                formatted_string::parse_string(_god_asterisks(true)).tostring();
+            line({{chop_string(god, columns - strwidth(stars), false) + stars,
+                   _god_status_colour(YELLOW)}});
+        }
+    }
+
     string hp = make_stringf("%s%d/%d", T_("HP:"), you.hp, you.hp_max);
     const string mp = you.has_mutation(MUT_HP_CASTING) ? ""
         : make_stringf("%s%d/%d", T_("MP:"), you.magic_points, you.max_magic_points);
@@ -1905,7 +1966,9 @@ static void _render_landscape_side_hud()
             hp += loss;
     }
     const int hp_colour = poison_survival() <= 0 ? LIGHTRED : _top_bar_hp_colour();
-    if (together)
+    if (wide && rows <= 13 && !mp.empty())
+        line({{hp, hp_colour}, {mp, _top_bar_mp_colour()}});
+    else if (together)
         line({{hp, hp_colour}, {" " + mp, _top_bar_mp_colour()}});
     else
     {
@@ -1923,30 +1986,81 @@ static void _render_landscape_side_hud()
         line({{warning, LIGHTRED}});
 
     const string ac = make_stringf("%s%d", T_("AC:"), you.armour_class_scaled(1));
-    const string ev = make_stringf(" %s%d", T_("EV:"), you.evasion_scaled(1));
+    const string ev = make_stringf("%s%d", T_("EV:"), you.evasion_scaled(1));
     const string shield = make_stringf("%s%d", T_("SH:"), player_displayed_shield_class());
     const int ac_col = _colour_from_stat_mod(you.temp_ac_mod());
     const int ev_col = _colour_from_stat_mod(you.temp_ev_mod());
     const int sh_col = _colour_from_stat_mod(you.temp_sh_mod());
-    const bool separate = strwidth(ac + ev + " " + shield) > columns;
-    if (separate)
-        line({{ac, ac_col}, {ev, ev_col}});
-    else
-        line({{ac, ac_col}, {ev, ev_col}, {" " + shield, sh_col}});
+    if (wide)
+    {
+        line({{ac, ac_col}, {ev, ev_col}, {shield, sh_col}});
+        const auto attribute = [](stat_type stat, const char *caption) -> field {
+            const int value = you.stat(stat, false);
+            const int colour = _get_stat_colour(stat);
+            return {make_stringf("%s%d", caption, value),
+                    colour == HUD_VALUE_COLOUR
+                        ? _colour_from_stat_mod(value - innate_stat(stat)) : colour};
+        };
+        line({attribute(STAT_STR, T_("Str:")), attribute(STAT_INT, T_("Int:")),
+              attribute(STAT_DEX, T_("Dex:"))});
+        string level = make_stringf("%s%d", T_("XL: "), you.experience_level);
+        if (you.experience_level < you.get_max_xl())
+            level += make_stringf(" %d%%", get_exp_progress());
+        line({{level, WHITE}, {_level_description_string_hud(), WHITE}});
+        const string counter = Options.show_game_time
+            ? make_stringf("%s%.1f", T_("Time:"), you.elapsed_time / 10.0)
+            : make_stringf("%s%d", T_("Turns:"), you.num_turns);
+        line({{make_stringf("%s%d", T_("Gold: "), you.gold), YELLOW},
+              {counter, WHITE}});
 
-    // Budget in display cells so a wide floor name cannot push SH offscreen.
-    const int budget = separate ? max(0, columns - strwidth(shield) - 1) : columns;
-    string place = chop_string(_level_description_string_hud(), budget, false);
-    const string xl = make_stringf(" %s%d", T_("XL: "), you.experience_level);
-    if (strwidth(place + xl) <= budget)
-        place += xl;
-    if (separate)
-        line({{place.empty() ? "" : place + " ", WHITE}, {shield, sh_col}});
+        if (next <= last)
+        {
+            const item_def *main = you.weapon(), *off = you.offhand_weapon();
+            if (main && off)
+            {
+                const int half = (columns - 1) / 2;
+                CGOTOXY(1, next, GOTO_STAT);
+                _print_weapon_name(*main, half);
+                CGOTOXY(half + 2, next, GOTO_STAT);
+                _print_weapon_name(*off, half);
+                you.wield_change = false;
+            }
+            else
+                _print_stats_wp(next, columns);
+            ++next;
+        }
+        if (next <= last)
+            _print_stats_qv(next++, 1);
+        if (next <= last && columns >= 17)
+            _print_stats_noise(1, next++);
+
+        CGOTOXY(1, next, GOTO_STAT);
+        textcolour(YELLOW);
+        CPRINTF("[%s]", T_("Menu"));
+        _print_status_lights(next + 1);
+    }
     else
-        line({{place, WHITE}});
-    line({{"[" + string(T_("Menu")) + "]", YELLOW}});
-    if (rows > 1)
-        _print_status_lights(rows);
+    {
+        const bool separate = strwidth(ac + " " + ev + " " + shield) > columns;
+        if (separate)
+            line({{ac, ac_col}, {" " + ev, ev_col}});
+        else
+            line({{ac, ac_col}, {" " + ev, ev_col}, {" " + shield, sh_col}});
+
+        // Budget in display cells so a wide floor name cannot push SH offscreen.
+        const int budget = separate ? max(0, columns - strwidth(shield) - 1) : columns;
+        string place = chop_string(_level_description_string_hud(), budget, false);
+        const string xl = make_stringf(" %s%d", T_("XL: "), you.experience_level);
+        if (strwidth(place + xl) <= budget)
+            place += xl;
+        if (separate)
+            line({{place.empty() ? "" : place + " ", WHITE}, {shield, sh_col}});
+        else
+            line({{place, WHITE}});
+        line({{"[" + string(T_("Menu")) + "]", YELLOW}});
+        if (rows > 1)
+            _print_status_lights(rows);
+    }
     you.redraw_stats.init(false);
     you.redraw_hit_points = false;
     you.redraw_magic_points = false;

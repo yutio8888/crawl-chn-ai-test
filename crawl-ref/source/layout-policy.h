@@ -7,10 +7,18 @@
 
 class LayoutPolicy
 {
+#ifdef __ANDROID__
+    bool m_wide_landscape = false;
+#endif
 public:
 #ifdef __ANDROID__
     enum class Hud { Desktop, AndroidStacked, AndroidSide };
     virtual Hud hud() const { return Hud::Desktop; }
+    void update_landscape_hud(int width, int height, bool fits);
+    bool uses_wide_landscape_hud() const
+    {
+        return m_wide_landscape && hud() == Hud::AndroidSide;
+    }
 #endif
     virtual ~LayoutPolicy() = default;
 
