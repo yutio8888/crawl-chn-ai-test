@@ -655,11 +655,14 @@ int SDLWrapper::init(coord_def *m_windowsz)
         return false;
     }
 
+    // Initialise display_density (including Options.game_scale) before scaling
+    // the initial window size, so m_windowsz matches glScissor/display_density.
+    init_hidpi();
+
     int x, y;
     SDL_GetWindowSize(m_window, &x, &y);
     m_windowsz->x = display_density.apply_game_scale(x);
     m_windowsz->y = display_density.apply_game_scale(y);
-    init_hidpi();
 
     SDL_GL_GetDrawableSize(m_window, &x, &y);
     if (Options.tile_window_limit_size)
