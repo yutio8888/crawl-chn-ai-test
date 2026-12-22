@@ -418,7 +418,7 @@ static void _tweak_wall_move(const monster* mons, coord_def &dir)
 
     // Wall dwellers will try to move through walls for as long as
     // possible. If the player is walking through a corridor, for example,
-    // moving along in the wall beside him is much preferable to actually
+    // moving along in the wall beside them is much preferable to actually
     // leaving the wall.
     // This might cause the monster to take detours but it still
     // comes off as smarter than otherwise.
@@ -719,7 +719,7 @@ static coord_def _find_best_step(monster* mons)
     // Try to find a move that brings us closer to the player while
     // keeping us in view.
     int matches = 0;
-    dir.reset();
+    coord_def new_dir;
     for (int i = 0; i < 3; i++)
         for (int j = 0; j < 3; j++)
         {
@@ -743,16 +743,19 @@ static coord_def _find_best_step(monster* mons)
             {
                 // Prefer the most visually direct path, where multiple paths of
                 // equal mechanical distance exist.
-                if (dir.origin() || distance2(you.pos(), tmp) < distance2(you.pos(), dir))
+                if (new_dir.origin() || distance2(you.pos(), tmp) < distance2(you.pos(), new_dir))
                 {
-                    dir = d;
+                    new_dir = d;
                     matches = 1;
                 }
-                else if (distance2(you.pos(), tmp) == distance2(you.pos(), dir) && one_chance_in(++matches))
-                    dir = d;
+                else if (distance2(you.pos(), tmp) == distance2(you.pos(), new_dir) && one_chance_in(++matches))
+                    new_dir = d;
                 break;
             }
         }
+
+    if (!new_dir.origin())
+        dir = new_dir;
 
     return dir;
 }

@@ -694,8 +694,6 @@ string no_selectables_message(int item_selector)
         return T_("You aren't carrying any artefact melee weapons.");
     case OSEL_CURSABLE:
         return T_("You aren't wearing any items which can be bound.");
-    case OSEL_UNCURSED_WORN_RINGS:
-        return T_("You aren't wearing any uncursed rings.");
     case OSEL_QUIVER_ACTION:
         return T_("You don't have any quiverable items.");
     }
@@ -955,7 +953,6 @@ void init_item_sort_comparators(item_sort_comparators &list, const string &set)
           { "qualname",  compare_item_str<&InvEntry::get_qualname> },
           { "fullname",  compare_item_str<&InvEntry::get_fullname> },
           { "dbname",    compare_item_str<&InvEntry::get_dbname> },
-          { "curse",     compare_item<bool, &InvEntry::is_cursed> },
           { "glowing",   compare_item_rev<bool, &InvEntry::is_glowing> },
           { "ego",       compare_item_rev<bool, &InvEntry::is_ego> },
           { "art",       compare_item_rev<bool, &InvEntry::is_art> },
@@ -1403,10 +1400,6 @@ bool item_is_selected(const item_def &i, int selector)
 
     case OSEL_CURSABLE:
         return item_is_equipped(i) && item_is_cursable(i);
-
-    case OSEL_UNCURSED_WORN_RINGS:
-        return !i.cursed() && item_is_equipped(i) && itype == OBJ_JEWELLERY
-            && !jewellery_is_amulet(i);
 
     case OSEL_QUIVER_ACTION:
         if (in_inventory(i))

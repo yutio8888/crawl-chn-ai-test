@@ -5679,6 +5679,8 @@ void game_options::write_webtiles_options(const string& name)
             action_panel_font_size);
     tiles.json_write_bool("action_panel_glyphs", action_panel_glyphs);
 
+    tiles.json_write_bool("show_newturn_mark", show_newturn_mark);
+
     _write_minimap_colours();
 
     tiles.json_close_object();
@@ -6445,5 +6447,5 @@ void menu_sort_condition::set_comparators(string &s)
 {
     init_item_sort_comparators(
         cmp,
-        s.empty()? "equipped, basename, qualname, curse, qty" : s);
+        s.empty()? "equipped, basename, qualname, qty" : s);
 }

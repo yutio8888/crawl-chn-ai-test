@@ -201,7 +201,7 @@ static const sacrifice_def sac_data[] =
   NC_("Ru sacrifice offer", "sacrifice your ability to change forms"),
   "sacrificed forms",
 
-  7,
+  15,
   SK_SHAPESHIFTING,
   nullptr,
   nullptr,

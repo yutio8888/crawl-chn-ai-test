@@ -2630,7 +2630,6 @@ void untransform(bool skip_move, bool scale_hp, bool preserve_equipment,
     if (was_flying)
         land_player();
 
-    you.turn_is_over = true;
     if (you.transform_uncancellable)
         you.transform_uncancellable = false;
 
@@ -2801,6 +2800,18 @@ bool player_exclusively_used_form_since(int xl)
     }
 
     return true;
+}
+
+/**
+ * What are the odds of fungus-form's attack confusing a monster of the given HD?
+ *
+ * @param HD    The current hit dice (level) of the monster to confuse.
+ * @return      A percentage chance (0-100) of confusing that monster.
+ *              (Except it tops out at 80%.)
+ */
+int fungus_confuse_chance(int HD)
+{
+    return max(80 * (24 - HD) / 24, 0);
 }
 
 void sphinx_notice_riddle_target(monster* mon)
