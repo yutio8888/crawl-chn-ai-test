@@ -927,7 +927,10 @@ def build_inventory():
             "category": "weapon_brand",
             "lifecycle": (
                 "compatibility" if verbose_form["en"] == "obsolescence"
-                else "internal" if identity == "SPWPN_CONFUSE"
+                else "internal" if identity in {
+                    "SPWPN_CONFUSE",
+                    "SPWPN_CONFUSING_TOUCH",
+                }
                 else "current"
             ),
             "english_source_name": verbose_form["en"],
