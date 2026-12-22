@@ -561,7 +561,7 @@ static const char *weapon_brands_terse[] =
     "weak",
     "vuln",
     "foul flame",
-    "debug",
+    "confuse",
 };
 
 static const char *weapon_brands_verbose[] =
@@ -591,7 +591,7 @@ static const char *weapon_brands_verbose[] =
     "weakness",
     "vulnerability",
     "foul flame",
-    "debug",
+    "confusion",
 };
 
 static const char *weapon_brands_adj[] =
@@ -621,7 +621,7 @@ static const char *weapon_brands_adj[] =
     "weakening",
     "will-reducing",
     "foul flame",
-    "debug",
+    "confusing",
 };
 
 COMPILE_CHECK(ARRAYSZ(weapon_brands_terse) == NUM_SPECIAL_WEAPONS);

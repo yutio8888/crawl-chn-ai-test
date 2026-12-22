@@ -1078,12 +1078,15 @@ easy_floor_use = false
 sort_menus = [menu:](true | false | auto:X)[:sort_order]
         控制背包和拾取菜单中的物品是否排序，以及如何排序。
 
-        默认设置会对拾取、背包和丢弃菜单排序，所用排序条件列在本条目末尾。
         当 sort_menus = false 时，物品不排序，而是按背包字母排列
         （地上的物品则按它们在物品堆中的顺序排列）。
 
-        当 sort_menus = true 时，物品按照指定的 sort_order 排序，默认值为：
-             equipped, basename, qualname, curse, qty
+        当 sort_menus = true（默认）时，物品按照指定的 sort_order 排序。
+
+        默认情况下，拾取菜单按以下条件排序：
+            "equipped, basename, qualname, qty"。
+        背包和丢弃菜单按以下条件排序：
+            "equipped, charged, identified, usefulness, slot"。
 
         如果设为 sort_menus = auto:X，同一类别中至少有 X 件物品时才会排序。
         例如：
@@ -1092,7 +1095,7 @@ sort_menus = [menu:](true | false | auto:X)[:sort_order]
         有 5 种时则会排序。
 
         你可以在 sort_menus 选项中明确指定排序条件，例如：
-             sort_menus = true : art, basename, qualname, curse, qty
+             sort_menus = true : art, basename, qualname, qty
 
         比较两件物品时，会使用第一个存在差异的排序条件。因此，按照上面的
         sort_menus 设置，如果两件不同的物品中只有一件是已知神器，它会排在
@@ -1103,24 +1106,21 @@ sort_menus = [menu:](true | false | auto:X)[:sort_order]
         可用的排序条件如下：
 
         * basename:
-          物品类型的名称。“一件 +0 长袍”、“一件绣花长袍”和“受诅咒的
-          +2 小马长袍”的 basename 都只是“长袍”。“一枚黄铜戒指”和
-          “一枚抗火戒指”的 basename 都是“戒指”。
+          物品类型的名称。“一件 +0 长袍”、“一件绣花长袍”和“+2 小马长袍”
+          的 basename 都只是“长袍”。“一枚黄铜戒指”和“一枚抗火戒指”的
+          basename 都是“戒指”。
 
         * qualname:
-          去掉冠词（a/an/the）、数量、附魔数值和诅咒状态后的物品名称。上述
-          长袍的 qualname 分别为“长袍”、“绣花长袍”和“小马长袍”；上述
-          戒指的 qualname 分别为“黄铜戒指”和“抗火戒指”。
+          去掉冠词（a/an/the）、数量和附魔数值后的物品名称。上述长袍的
+          qualname 分别为“长袍”、“绣花长袍”和“小马长袍”；上述戒指的
+          qualname 分别为“黄铜戒指”和“抗火戒指”。
 
         * fullname:
-          物品在菜单中显示的名称（包括数量、诅咒状态等）。
+          物品在菜单中显示的名称（包括数量等）。
 
         * dbname:
           按物品唯一的内部名称排序；此名称与物品描述相联系。描述相同的物品
           会归在一起。
-
-        * curse:
-          物品的诅咒状态（如果已知）。未受诅咒的物品排在前面。
 
         * equipped:
           已装备的物品排在前面。
@@ -1170,16 +1170,11 @@ sort_menus = [menu:](true | false | auto:X)[:sort_order]
         any:    所有菜单；未指定时默认使用此选择器。
 
         例如：
-             sort_menus = true : equipped, basename, qualname, curse, qty
+             sort_menus = true : equipped, basename, qualname, qty
         所生成的背包和丢弃菜单与默认设置相同，唯一的区别是所有穿戴或持用中
         的物品都会排在前面。如果你使用 '.' 命令来选择后续物品，这会很方便。
         如果为两个或更多选择器分别定义了不同的 sort_menus，最后一个匹配项
         总会优先；也就是说，把 "any" 放在最后一项会覆盖其余所有设置。
-
-        默认情况下，拾取菜单会排序，排序条件为：
-             "equipped, basename, qualname, curse, qty"。
-        inv 和 drop 菜单按 "equipped, charged, identified,
-             usefulness, slot" 排序。
 
 spell_slot ^= <regex>:<list of spell letters>
         （有序列表选项，每行一个值）
@@ -1829,7 +1824,7 @@ CHANNEL_NAME 目前可以是以下值之一：
    duration        = 角色法术／效果消退的消息
    danger          = 对角色生存构成严重威胁的消息
    warning         = 其他各种警告
-   recovery        = 从疾病／属性损失／中毒状态中恢复
+   recovery        = 从负面状态中恢复
    talk            = 怪物说话
    talk_visual     = 怪物做出玩家能看见的动作
    timed_portal    = 传送门超时消息
@@ -1849,7 +1844,7 @@ CHANNEL_NAME 目前可以是以下值之一：
    equipment       = 表示穿戴／持用装备的消息
    floor           = 查看或走过地上物品时的消息
    decor_flavour   = 地牢装饰的风味消息
-   multiturn       = 表示长时间动作（穿戴护甲、解剖等）
+   multiturn       = 表示长时间动作（穿戴护甲等）
    examine         = 查看周围环境时的消息
    examine_filter  = 查看周围环境时无关紧要的消息
    diagnostic      = 调试消息
