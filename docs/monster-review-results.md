@@ -2,7 +2,7 @@
 
 - 基线：`7e7e7e78f5ab7c7fc5f5ee458a205850510ad15c`
 - 术语表 SHA-256：`8cf23ee9bce263c9cf7c7cd1dc6e2afeaeef2f1c7dd70acbfc4fe14ecb9de970`
-- 清单 SHA-256：`e82ebea99ee54265c063d96c4300087604ef1eb1e22b2f82d13d56b754c68636`
+- 清单 SHA-256：`7afa7d600c4227dc322a7f7a47105d2a13e21310c0cd90263fed00710fe6af80`
 - 身份总数：816（现行 692；兼容枚举 124）
 - 证据规则：每行绑定 enum 身份、生命周期、暴露类型、现行中英名称、genus/species、生产数据文件及描述存在性；完整原始字段由同一清单命令生成的 JSON 提供。
 - 历史终态比较截止于 `4caef7517f0a7364b62d217498d037e91254ec7e`，现行证据随候选版本更新。
@@ -750,7 +750,7 @@
 | `monster:MONS_SHADOW_PRISM` | current; exposure=ordinary; name=shadow prism→暗影棱镜; genus=MONS_SHADOW_PRISM; species=MONS_SHADOW_PRISM; data=crawl-ref/source/dat/mons/shadow-prism.yaml; desc=EN/ZH | keep |
 | `monster:MONS_SOUL_WISP` | current; exposure=ordinary; name=soul wisp→灵魂微光; genus=MONS_SOUL_WISP; species=MONS_SOUL_WISP; data=crawl-ref/source/dat/mons/soul-wisp.yaml; desc=EN/ZH | retranslate: name and description corrected |
 | `monster:MONS_GLOBE_OF_ANNIHILATION` | current; exposure=ordinary; name=globe of annihilation→湮灭之球; genus=MONS_GLOBE_OF_ANNIHILATION; species=MONS_GLOBE_OF_ANNIHILATION; data=crawl-ref/source/dat/mons/globe-of-annihilation.yaml; desc=EN/ZH | keep |
-| `monster:MONS_FRAVASHI` | current; exposure=ordinary; name=fravashi→弗拉瓦希; genus=MONS_FRAVASHI; species=MONS_FRAVASHI; data=crawl-ref/source/dat/mons/fravashi.yaml; desc=EN/ZH | retranslate: description corrected |
+| `monster:MONS_FRAVASHI` | current; exposure=ordinary; name=fravashi→弗拉瓦希; genus=MONS_ANGEL; species=MONS_FRAVASHI; data=crawl-ref/source/dat/mons/fravashi.yaml; desc=EN/ZH | retranslate: description corrected |
 | `monster:MONS_NEKOMATA` | current; exposure=ordinary; name=nekomata→猫又; genus=MONS_NEKOMATA; species=MONS_NEKOMATA; data=crawl-ref/source/dat/mons/nekomata.yaml; desc=EN/ZH | keep |
 | `monster:MONS_CLOCKWORK_BEE` | current; exposure=ordinary; name=clockwork bee→发条蜂; genus=MONS_KILLER_BEE; species=MONS_CLOCKWORK_BEE; data=crawl-ref/source/dat/mons/clockwork-bee.yaml; desc=EN/ZH | retranslate: description corrected |
 | `monster:MONS_CLOCKWORK_BEE_INACTIVE` | current; exposure=ordinary; name=dormant clockwork bee→休眠发条蜂; genus=MONS_KILLER_BEE; species=MONS_CLOCKWORK_BEE_INACTIVE; data=crawl-ref/source/dat/mons/clockwork-bee-inactive.yaml; desc=EN/ZH | retranslate: description corrected |
