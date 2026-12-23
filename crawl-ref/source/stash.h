@@ -208,6 +208,7 @@ public:
     void  add_stash(coord_def p);
 
     void  kill_stash(const Stash &s);
+    void  kill_stash(coord_def pos);
     void  move_stash(const coord_def& from, const coord_def& to);
 
     void  save(writer&) const;

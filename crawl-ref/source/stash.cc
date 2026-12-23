@@ -945,7 +945,12 @@ void LevelStashes::move_stash(const coord_def& from, const coord_def& to)
 // Removes a Stash from the level.
 void LevelStashes::kill_stash(const Stash &s)
 {
-    m_stashes.erase(s.pos);
+    kill_stash(s.pos);
+}
+
+void LevelStashes::kill_stash(coord_def pos)
+{
+    m_stashes.erase(pos);
 }
 
 void LevelStashes::add_stash(coord_def p)
@@ -1162,7 +1167,11 @@ void StashTracker::move_stash(const coord_def& from, const coord_def& to)
 void StashTracker::kill_stash(coord_def pos)
 {
     if (LevelStashes* lev = find_current_level())
+    {
         lev->kill_stash(pos);
+        if (!lev->has_stashes())
+            remove_level();
+    }
 }
 
 void StashTracker::remove_level(const level_id &place)
