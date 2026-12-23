@@ -76,7 +76,10 @@ bool targeter::anyone_there(coord_def loc)
     if (!map_bounds(loc))
         return false;
     if (agent && agent->is_player())
-        return env.map_knowledge(loc).monsterinfo();
+    {
+        const monster_info* mi = env.map_knowledge(loc).monsterinfo();
+        return mi && !mi->is(MB_REMEMBERED_INVIS);
+    }
     return actor_at(loc);
 }
 
