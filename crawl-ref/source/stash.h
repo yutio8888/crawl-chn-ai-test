@@ -245,6 +245,39 @@ public:
     StashTracker() : levels(), last_corpse_update(0)
     {
     }
+    StashTracker(const StashTracker& other)
+        : levels(other.levels), last_corpse_update(other.last_corpse_update),
+          cached_current_level(nullptr)
+    {
+    }
+    StashTracker& operator=(const StashTracker& other)
+    {
+        if (this != &other)
+        {
+            levels = other.levels;
+            last_corpse_update = other.last_corpse_update;
+            cached_current_level = nullptr;
+        }
+        return *this;
+    }
+    StashTracker(StashTracker&& other)
+        : levels(move(other.levels)),
+          last_corpse_update(other.last_corpse_update),
+          cached_current_level(nullptr)
+    {
+        other.cached_current_level = nullptr;
+    }
+    StashTracker& operator=(StashTracker&& other)
+    {
+        if (this != &other)
+        {
+            levels = move(other.levels);
+            last_corpse_update = other.last_corpse_update;
+            cached_current_level = nullptr;
+            other.cached_current_level = nullptr;
+        }
+        return *this;
+    }
 
     void search_stashes(string search_term = "");
 

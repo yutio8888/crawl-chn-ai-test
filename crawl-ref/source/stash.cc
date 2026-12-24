@@ -1253,6 +1253,7 @@ void StashTracker::load(reader& inf)
     int count = unmarshallShort(inf);
 
     levels.clear();
+    cached_current_level = nullptr;
     for (int i = 0; i < count; ++i)
     {
         LevelStashes st;

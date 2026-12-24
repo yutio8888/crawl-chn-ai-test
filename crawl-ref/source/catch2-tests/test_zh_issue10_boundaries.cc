@@ -1815,7 +1815,7 @@ TEST_CASE("playtest: examined stash frame localizes and keeps the item name",
     // Isolate this case instead of permanently dropping a pre-existing
     // current-level stash: the shared tracker is restored on scope exit.
     unwind_var<StashTracker> saved_stashes(StashTrack, StashTracker());
-    StashTrack.add_stash(pos);
+    StashTrack.update_item_stash(pos);
 
     const string name = item.name(DESC_A);
     const string description = get_stash_desc(pos);
