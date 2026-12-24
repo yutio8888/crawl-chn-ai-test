@@ -76,16 +76,16 @@ private:
     void add_item(item_def &item, bool add_to_front = false);
 
 private:
-    bool visited;      // Is this correct to the best of our knowledge?
+    bool visited = true;      // Is this correct to the best of our knowledge?
     coord_def pos;
-    dungeon_feature_type feat;
+    dungeon_feature_type feat = DNGN_FLOOR;
     string feat_desc; // Only for interesting features.
 
     vector<item_def> items;
-    bool has_special;       // Whether a branded item is anywhere in this stack
-    bool has_artefact;      // Whether an artefact is anywhere in this stack
-    bool special_in_stack;  // Whether a branded item is below the top item in this stack
-    bool artefact_in_stack; // Whether an artefact is below the top item in this stack
+    bool has_special = false;       // Whether a branded item is anywhere in this stack
+    bool has_artefact = false;      // Whether an artefact is anywhere in this stack
+    bool special_in_stack = false;  // Whether a branded item is below the top item in this stack
+    bool artefact_in_stack = false; // Whether an artefact is below the top item in this stack
 
     static bool are_items_same(const item_def &, const item_def &,
                                bool exact = false);
@@ -254,9 +254,9 @@ public:
     {
         if (this != &other)
         {
+            cached_current_level = nullptr;
             levels = other.levels;
             last_corpse_update = other.last_corpse_update;
-            cached_current_level = nullptr;
         }
         return *this;
     }
@@ -271,10 +271,10 @@ public:
     {
         if (this != &other)
         {
-            levels = move(other.levels);
-            last_corpse_update = other.last_corpse_update;
             cached_current_level = nullptr;
             other.cached_current_level = nullptr;
+            levels = move(other.levels);
+            last_corpse_update = other.last_corpse_update;
         }
         return *this;
     }

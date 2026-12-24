@@ -1831,6 +1831,32 @@ TEST_CASE("playtest: examined stash frame localizes and keeps the item name",
     }
     else
         CHECK(description == "[Stash: " + name + "]");
+
+    // Item-only floor stashes must keep feat == DNGN_FLOOR so bilingual
+    // search does not touch feature lookup and pickup removes the empty stash.
+    LevelStashes *lev = StashTrack.find_current_level();
+    REQUIRE(lev != nullptr);
+    vector<stash_search_result> item_results;
+    lev->get_matching_stashes(text_pattern("scale mail", true), item_results);
+    REQUIRE(item_results.size() == 1);
+    CHECK(item_results[0].match_type == MATCH_ITEM);
+    vector<stash_search_result> feat_results;
+    lev->get_matching_stashes(text_pattern("feature", true), feat_results);
+    CHECK(feat_results.empty());
+
+    env.igrid(pos) = NON_ITEM;
+    StashTrack.update_item_stash(pos);
+    CHECK_FALSE(is_stash(pos));
+    CHECK(get_stash_desc(pos).empty());
+
+    // Feature-only stashes must default to visited so greedy explore does not
+    // treat empty terrain stashes as unvisited item piles.
+    const coord_def altar_pos(20, 22);
+    unwind_var<dungeon_feature_type> saved_altar(env.grid(altar_pos), DNGN_ALTAR_OKAWARU);
+    unwind_var<int> saved_altar_grid(env.igrid(altar_pos), NON_ITEM);
+    StashTrack.update_feature_stash(altar_pos);
+    CHECK(is_stash(altar_pos));
+    CHECK_FALSE(lev->needs_visit(altar_pos, false));
 }
 
 TEST_CASE("combat rereview: real player melee constriction localizes its subject",
