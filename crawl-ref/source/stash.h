@@ -35,7 +35,8 @@ public:
     Stash& operator=(const Stash &) = default;
 
     static string stash_item_name(const item_def &item);
-    void update();
+    void update_features();
+    void update_items();
     void save(writer&) const;
     void load(reader&);
 
@@ -193,8 +194,8 @@ public:
     void get_matching_stashes(const base_pattern &search,
                               vector<stash_search_result> &results) const;
 
-    // Update stash at (x,y).
-    bool  update_stash(const coord_def& c);
+    void update_feature_stash(coord_def pos);
+    void update_item_stash(coord_def pos);
 
     // Returns true if the square at c contains potentially interesting
     // swag that merits a personal visit (for EXPLORE_GREEDY).
@@ -204,8 +205,6 @@ public:
     // Returns true if the items at c are not fully known to the stash-tracker
     // and the items are not all handled by autopickup.
     bool  needs_stop(const coord_def &c) const;
-
-    void  add_stash(coord_def p);
 
     void  kill_stash(const Stash &s);
     void  kill_stash(coord_def pos);
@@ -263,15 +262,10 @@ public:
     void update_corpses();
     void update_identification();
 
-    void update_visible_stashes();
-
-    // Update stash at (x,y) on current level, returning true if a stash was
-    // updated.
-    bool update_stash(const coord_def& c);
+    void update_feature_stash(coord_def pos);
+    void update_item_stash(coord_def pos);
     void move_stash(const coord_def& from, const coord_def& to);
     void kill_stash(coord_def pos);
-
-    void add_stash(coord_def p);
 
     void save(writer&) const;
     void load(reader&);
@@ -299,6 +293,8 @@ private:
     stash_levels_t levels;
 
     int last_corpse_update;
+
+    LevelStashes* cached_current_level = nullptr;
 
     friend class ST_ItemIterator;
 };
@@ -337,7 +333,6 @@ private:
 
 extern StashTracker StashTrack;
 
-void maybe_update_stashes();
 bool is_stash(const coord_def& c);
 string get_stash_desc(const coord_def& c);
 void describe_stash(const coord_def& c);

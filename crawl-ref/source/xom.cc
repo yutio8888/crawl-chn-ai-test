@@ -3994,6 +3994,10 @@ static void _xom_cloud_trail(int)
 
     if (suppressed)
         ctype = CLOUD_SALT;
+    // Most active cloud trails cause so many problems with this blessing that
+    // you're otherwise better off waiting in place until it goes away.
+    else if (you.attribute[ATTR_XOM_BLESSING] == XOM_BLESSING_MANNEQUINS)
+        ctype = CLOUD_MAGIC_TRAIL;
 
     you.props[XOM_CLOUD_TRAIL_TYPE_KEY] = ctype;
 
@@ -4594,7 +4598,8 @@ static void _xom_random_knowledge(int)
 
     // If these criteria have eliminated too many things to even have 3 skills
     // left, instead pick skills at random from anything that isn't fully trained.
-    int num_wanted = 3;
+    // (Felids get given fewer skills at once since far fewer of them are complete duds.)
+    int num_wanted = you.has_mutation(MUT_NO_GRASPING) ? 2 : 3;
     if (low_skill_list.size() < 3)
     {
         shuffle_array(skill_list);
@@ -5886,7 +5891,7 @@ static void _xom_chaos_reinforcements(int)
     mg.proximity = PROX_AWAY_FROM_PLAYER;
 
     if (you.experience_level <= 20)
-        mg.place = level_id(BRANCH_DUNGEON, you.experience_level);
+        mg.place = level_id(BRANCH_DUNGEON, max(1, you.experience_level - 2));
     else
         mg.place = level_id(BRANCH_DEPTHS, you.experience_level - 20);
 
