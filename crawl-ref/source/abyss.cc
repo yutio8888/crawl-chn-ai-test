@@ -268,9 +268,10 @@ static bool _sync_rune_knowledge(coord_def p)
             // found! make sure map memory is up-to-date
             if (!rune_memory)
             {
-                env.map_knowledge(p).set_item(*si);
-                if (!you.see_cell(p))
-                    env.map_knowledge(p).flags |= MAP_DETECTED_ITEM;
+                if (you.see_cell(p))
+                    show_update_at(p);
+                else
+                    env.map_knowledge(p).set_detected_item(*si);
                 redraw_view_at(p);
             }
             return true;
@@ -790,10 +791,10 @@ static void _abyss_wipe_square_at(coord_def p, bool saveMonsters=false)
         (*env.map_forgotten)(p).clear();
     tile_env.remembered_flavour.clear_at(p);
     env.map_seen.set(p, false);
+    StashTrack.kill_stash(p);
 #ifdef USE_TILE
     tile_forget_map(p);
 #endif
-    StashTrack.update_stash(p);
 }
 
 // Removes monsters, clouds, dungeon features, and items from the
@@ -1270,7 +1271,7 @@ static void _update_abyss_terrain(const coord_def &p,
     const ProceduralSample sample = _abyss_grid(rp);
 
     // Enqueue the update, but don't morph.
-    if (_abyssal_rune_at(rp))
+    if (_abyssal_rune_at(rp) || is_temp_terrain(rp))
         return;
 
     dungeon_feature_type feat = sample.feat();

@@ -1235,7 +1235,7 @@ void fire_monster_death_event(monster* mons,
     if (mons_is_mons_class(mons, MONS_ROYAL_JELLY))
         type = MONS_ROYAL_JELLY;
 
-    if (!polymorph)
+    if (!polymorph && !mons->is_summoned())
     {
         dungeon_events.fire_event(
             dgn_event(DET_MONSTER_DIED, mons->pos(), 0,
@@ -3640,7 +3640,7 @@ item_def* monster_die(monster& mons, killer_type killer,
     }
 
     mons_remove_from_grid(mons);
-    fire_monster_death_event(&mons, killer, false);
+    fire_monster_death_event(&mons, killer, count_kill);
 
     if (crawl_state.game_is_arena())
         arena_monster_died(&mons, killer, killer_index, silent, corpse);
@@ -3719,7 +3719,6 @@ item_def* monster_die(monster& mons, killer_type killer,
     if (in_bounds(mwhere) && you.see_cell(mwhere))
     {
         view_update_at(mwhere);
-        StashTrack.update_stash(mwhere);
         update_screen();
     }
 
