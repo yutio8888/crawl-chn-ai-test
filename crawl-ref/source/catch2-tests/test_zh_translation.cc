@@ -6064,14 +6064,15 @@ struct scoped_monspeak_world
         you.on_current_level = true;
         you.current_vision = LOS_DEFAULT_RANGE;
         you.wizard_vision = true;
-        for (int x = 15; x <= 30; ++x)
-            for (int y = 15; y <= 30; ++y)
+        for (int x = 14; x <= 31; ++x)
+            for (int y = 14; y <= 31; ++y)
             {
                 const coord_def position(x, y);
+                const bool border = (x == 14 || x == 31 || y == 14 || y == 31);
                 cells.emplace_back(position, env.grid(position),
                                    env.mgrid(position),
                                    env.level_map_ids(position));
-                env.grid(position) = DNGN_FLOOR;
+                env.grid(position) = border ? DNGN_ROCK_WALL : DNGN_FLOOR;
                 env.mgrid(position) = NON_MONSTER;
                 env.level_map_ids(position) = INVALID_MAP_INDEX;
             }
