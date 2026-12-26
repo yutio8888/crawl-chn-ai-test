@@ -2508,6 +2508,43 @@ def parse_cpp_annotations(parser, source: bytes):
                 replacement + b' ' * (node.end_byte - node.start_byte - len(replacement)))
             changed = True
     result = parser.parse(bytes(normalized)) if changed else tree
+    # Lowering a statement macro (e.g. `if (x) NO_SLOT(a)`) restores the
+    # terminating semicolon so a following `else NO_SLOT(b)` reparses from a
+    # misread declaration into an `else_clause` call_expression. Repeat until
+    # no newly exposed NO_SLOT/NO_EQUIP statement calls remain.
+    while changed and any(not fn_macro for _, _, fn_macro, _ in macro_statements):
+        extra = False
+        recheck = [result.root_node]
+        while recheck:
+            node = recheck.pop()
+            if node.type in ("comment", "char_literal", "raw_string_literal",
+                             "preproc_def", "preproc_function_def", "preproc_arg",
+                             "string_literal"):
+                continue
+            if node.type == "call_expression":
+                function = node.child_by_field_name("function")
+                args = node.child_by_field_name("arguments")
+                if (function is not None and function.type == "identifier"
+                        and args is not None and not args.has_error
+                        and function.text in (b"NO_SLOT", b"NO_EQUIP")):
+                    macro = function.text
+                    if _cpp_macro_argument_count(args.text) != 1:
+                        raise ValueError(
+                            f"invalid preprocessing argument count for {macro.decode()}")
+                    values = args.named_children
+                    if len(values) == 1:
+                        macro_statements.append((values[0].start_byte, args.end_byte,
+                                                 False, macro))
+                        begin, end = node.start_byte, args.start_byte + 1
+                        normalized[begin:end] = bytes(
+                            ch if ch in (10, 13) else 32
+                            for ch in normalized[begin:end])
+                        normalized[args.end_byte - 1] = ord(";")
+                        extra = True
+            recheck.extend(node.children)
+        if not extra:
+            break
+        result = parser.parse(bytes(normalized))
     # Recovery can initially misread a complete macro statement as an
     # initializer or swallow its following else. Check the repaired tree's
     # exact statement extent and scope, never an approximate ancestor window.
