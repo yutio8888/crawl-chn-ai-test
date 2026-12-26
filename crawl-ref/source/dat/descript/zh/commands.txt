@@ -812,8 +812,7 @@ CMD_EXPLORE_NO_REST verbose
 
 自动探索当前楼层，并沿途收集物品。一旦有敌对怪物进入视野，
 或是遇到新物品或新地标时，探索就会停止。
-与 CMD_EXPLORE 不同，此命令会将 explore_auto_rest 视为 false，
-将 explore_auto_rest_status 视为空。
+与 CMD_EXPLORE 不同，此命令会将 explore_auto_rest 视为 false。
 %%%%
 CMD_IGNORE_INVISIBLE
 

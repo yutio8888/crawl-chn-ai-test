@@ -202,7 +202,7 @@ void player::_removed_beholder(bool quiet)
         duration[DUR_MESMERISED] = 0;
         you.duration[DUR_MESMERISE_IMMUNE] = random_range(21, 40);
         if (!quiet)
-            mprf(MSGCH_DURATION, "%s", T_("You are no longer mesmerised."));
+            mprf(MSGCH_RECOVERY, "%s", T_("You are no longer mesmerised."));
     }
 }
 

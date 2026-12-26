@@ -18471,6 +18471,9 @@ You don't have enough magic right now.
 Your magical contamination has completely subsided.
 你的魔法污染已经完全消退了。
 %%%%
+Your magical contamination has completely faded away.
+你的魔法污染已经完全消退了。
+%%%%
 You feel briefly confused.
 你感到短暂的困惑。
 %%%%
@@ -53014,6 +53017,12 @@ speech god copula|%s is
 %%%%
 You appear to be waiting for the end of something which may never occur. Examine your explore_auto_rest_status option.
 你似乎正在等待某种可能永远不会结束的状态消退。请检查你的explore_auto_rest_status选项。
+%%%%
+You appear to be waiting for the end of something which may never occur. Examine your rest_wait_status option.
+你似乎正在等待某种可能永远不会结束的状态消退。请检查你的 rest_wait_status 选项。
+%%%%
+You appear to be waiting for something which will never occur. This is probably a bug.
+你似乎正在等待某种永远不会发生的情况。这很可能是一个程序错误。
 %%%%
 auxiliary attack list| and 
 和

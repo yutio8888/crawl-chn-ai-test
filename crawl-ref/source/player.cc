@@ -4797,7 +4797,10 @@ void contaminate_player(int change, bool controlled, bool msg)
     }
 
     if (msg && old_amount > 0 && you.magic_contamination == 0)
-        mpr(T_("Your magical contamination has completely subsided."));
+    {
+        mprf(MSGCH_RECOVERY,
+            T_("Your magical contamination has completely faded away."));
+    }
 
     if (you.magic_contamination > 0)
         learned_something_new(HINT_GLOWING);
@@ -5379,7 +5382,7 @@ void dec_slow_player(int delay)
     {
         you.duration[DUR_SLOW] = 0;
         if (!have_stat_zero())
-            mprf(MSGCH_DURATION, T_("You feel yourself speed up."));
+            mprf(MSGCH_RECOVERY, T_("You feel yourself speed up."));
     }
 }
 
@@ -5461,8 +5464,8 @@ void dec_berserk_recovery_player(int delay)
 
     if (you.duration[DUR_BERSERK_COOLDOWN] <= BASELINE_DELAY)
     {
-        mprf(MSGCH_DURATION, T_("You recover from your berserk rage."));
         you.duration[DUR_BERSERK_COOLDOWN] = 0;
+        mprf(MSGCH_RECOVERY, T_("You recover from your berserk rage."));
     }
 }
 
