@@ -3323,14 +3323,14 @@ string scorefile_entry::death_description(death_desc_verbosity verbosity) const
             desc += chinese ? (death_source_name.empty() ? T_("a death curse")
                                         : make_stringf(T_("%s death curse"), death_source_display_desc().c_str()))
                             : (death_source_name.empty() ? "a death curse"
-                               : death_source_name + " death curse");
+                               : apostrophise(death_source_name) + " death curse");
         }
         else
         {
             desc += chinese ? make_stringf(T_("Slain by %s's death curse"),
                                             death_source_display_desc().c_str())
                             : "Slain by " + apostrophise(death_source_desc())
-                                            + "'s death curse";
+                                            + " death curse";
         }
         needs_damage = true;
         break;

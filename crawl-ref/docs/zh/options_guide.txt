@@ -49,9 +49,9 @@ Crawl 选项指南
                 tc_dangerous, tc_disconnected, tc_excluded, tc_exclude_circle,
                 tc_forbidden, runrest_ignore_message, runrest_stop_message,
                 interrupt_<delay>, delay_safe_poison, runrest_ignore_monster,
-                rest_wait_both, rest_wait_ignore_mp, rest_wait_ancestor,
-                rest_wait_percent, explore_auto_rest, explore_auto_rest_status,
-                auto_exclude, travel_open_doors, longwalk_range
+                rest_wait_ignore_mp, rest_wait_ancestor, rest_wait_percent,
+                rest_wait_status, explore_auto_rest, auto_exclude,
+                travel_open_doors, longwalk_range
 3-g     命令增强。
                 auto_switch, easy_unequip, equip_unequip, jewellery_prompt,
                 easy_confirm, simple_targeting, force_spell_targeter,
@@ -895,8 +895,9 @@ interrupt_<delay> += <activity_interrupt_type>, <activity_interrupt_type>, ...
 	函数。）
 
         可用的中断类型为：abyss_exit_spawned, ally_attacked,
-        ancestor_hp, force, full_hp, full_mp, hp_loss, hit_monster, keypress,
-        message, mimic, monster, monster_attack, sense_monster。
+        ancestor_hp, force, full_hp, full_mp, recovery, hp_loss,
+        hit_monster, keypress, message, mimic, monster, monster_attack,
+        sense_monster。“recovery”中断对应从负面效果中恢复。
         （这些名称来自 delay.cc 中的 `activity_interrupt_names` 数组。）
 
 
@@ -920,32 +921,24 @@ runrest_ignore_monster ^= <regex>:<distance>, <regex>:<distance>, ...
         移动前的距离至少须为 4。正则表达式匹配规范英文怪物名。如果一个怪物
         匹配多个表达式，则以第一个匹配的距离进行比较。
 
-rest_wait_both = false
-        如果把 rest_wait_both 设为 true，只有生命值与法力都完全恢复时，休息
-        才会停止，而不会在其中一项恢复时就停止。
-
 rest_wait_ignore_mp = false
-        不会因法力尚未恢复而继续休息。此选项优先于 rest_wait_both，适用于
-        不时持握反魔法武器、且不需要法力的角色。
+        不会因法力尚未恢复而继续休息。此选项适用于不时持握反魔法武器、
+        且不需要法力的角色。
 
 rest_wait_ancestor = false
-        如果把 rest_wait_ancestor 设为 true，那么除了玩家生命值或法力（如果
-        设置了 rest_wait_both，则是两者）之外，还必须等先祖的生命值完全恢复，
-        休息才会停止。
+        如果把 rest_wait_ancestor 设为 true，那么除了玩家生命值和法力之外，
+        还必须等先祖的生命值完全恢复，休息才会停止。
 
 rest_wait_percent = 100
         休息时，如果生命值或法力低于此满值百分比，就会在相应数值恢复到最大
         生命值或法力的此百分比时停止休息。此后继续休息仍可恢复到 100%。
 
-explore_auto_rest = true
-        设为 true 时，自动探索会等到生命值和法力都达到 rest_wait_percent，
-        然后才会移动。
-
-explore_auto_rest_status = <status name>, <cooldown name>, <duration name>...
+rest_wait_status = <status name>, <cooldown name>, <duration name>...
         （列表选项）
-        自动探索会等到列表中的所有状态、持续效果和冷却结束后再移动。对于
-        大多数基于持续时间的状态，列表既接受状态指示灯的名称，也接受 % 画面
-        中出现的措辞。
+        除了玩家生命值和法力之外，还必须等列表中的所有状态、持续效果和冷却
+        结束后，休息才会停止。对于大多数基于持续时间的状态，列表既接受状态
+        指示灯的名称，也接受 % 画面中出现的措辞。此选项也可使用旧名称
+        explore_auto_rest_status 来设置。
 
         有几个特殊值：
             "all_negative"   = 所有具有时限的负面状态（例如：Slow）
@@ -955,10 +948,15 @@ explore_auto_rest_status = <status name>, <cooldown name>, <duration name>...
 
         要从 all_negative 或 all_cooldown 中排除某个状态，请加入名称开头带 *
         的状态。例如：
-            explore_auto_rest_status += *-blink
+            rest_wait_status += *-blink
         会从要等待的冷却列表中移除 -blink。
 
         默认值为 "all_negative"、"all_cooldown"、"contam"。
+
+explore_auto_rest = true
+        设为 true 时，自动探索会在移动前先休息，等待的条件与普通休息相同。
+        参见 rest_wait_percent、rest_wait_ignore_mp、rest_wait_ancestor 和
+        rest_wait_status。
 
 auto_exclude += <monster name>, <monster name>, ...
         （列表选项）

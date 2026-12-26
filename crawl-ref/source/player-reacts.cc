@@ -201,7 +201,7 @@ static void _decrement_petrification(int delay)
                                             get_form()->flesh_equivalent;
         const string flesh_equiv = C_("body part", flesh_key.c_str());
 
-        mprf(MSGCH_DURATION, T_("You turn to %s%s."),
+        mprf(MSGCH_RECOVERY, T_("You turn to %s%s."),
              flesh_equiv.c_str(),
              you.paralysed() ? "" :
                  T_(" and can act again"));
@@ -243,7 +243,7 @@ static void _decrement_attraction(int delay)
 
     attract_monsters(delay);
     if (_decrement_a_duration(DUR_ATTRACTIVE, delay))
-        mpr(T_("You feel less attractive to monsters."));
+        mprf(MSGCH_RECOVERY, T_("You feel less attractive to monsters."));
 }
 
 static void _decrement_paralysis(int delay)
@@ -258,7 +258,7 @@ static void _decrement_paralysis(int delay)
 
     you.give_stun_immunity(random_range(1, 3));
 
-    mprf(MSGCH_DURATION, T_("You can act again."));
+    mprf(MSGCH_RECOVERY, T_("You can act again."));
     you.redraw_armour_class = true;
     you.redraw_evasion = true;
 }
@@ -651,7 +651,7 @@ void player_reacts_to_monsters()
         && !there_are_monsters_nearby(true, true, false))
     {
         if (_decrement_a_duration(DUR_STARDUST_COOLDOWN, you.time_taken))
-            mprf(MSGCH_DURATION, T_("Your orb has finished recharging its magic."));
+            mprf(MSGCH_RECOVERY, T_("Your orb has finished recharging its magic."));
     }
 
     if (_decrement_a_duration(DUR_PHALANX_BARRIER, you.time_taken))
@@ -907,7 +907,8 @@ static void _decrement_durations()
         // later in this function on the turn where swiftness wears off.
         _decrement_a_duration(DUR_ANTISWIFT, delay,
                               "You no longer feel sluggish.", coinflip(),
-                              "You start to feel a little faster.");
+                              "You start to feel a little faster.",
+                              MSGCH_RECOVERY);
     }
 
     // Decrement Powered By Death strength
@@ -1561,7 +1562,8 @@ void player_reacts()
 
 void extract_barbs(const char* endmsg)
 {
-    if (_decrement_a_duration(DUR_BARBS, you.time_taken, endmsg))
+    if (_decrement_a_duration(DUR_BARBS, you.time_taken, endmsg, 0, nullptr,
+                              MSGCH_RECOVERY))
     {
         // Note: When this is called in _move player(), ATTR_BARBS_POW
         // has already been used to calculated damage for the player.

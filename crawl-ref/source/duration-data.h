@@ -168,8 +168,6 @@ struct decrement_rules
     end_effect end;
     /// What happens when a duration passes its expire_threshold.
     expiring_msg expire_msg;
-    /// Should the message be MSGCH_RECOVERY instead of MSGCH_DURATION?
-    bool recovery;
 };
 
 struct duration_def
@@ -242,7 +240,7 @@ static const duration_def duration_data[] =
       YELLOW, "-Breath",
       "short of breath", "breath weapon",
       "You are short of breath.", D_COOLDOWN,
-      { { "You have got your breath back." }, {}, true }},
+      {{ "You have got your breath back." }}},
     { DUR_BRILLIANCE,
       LIGHTBLUE, "Brill",
       "brilliant", "brilliance",
@@ -272,7 +270,7 @@ static const duration_def duration_data[] =
       "", D_DISPELLABLE | D_NEGATIVE,
       {{ "", []() {
           if (!you.backlit())
-              mprf(MSGCH_DURATION, T_("You are no longer glowing."));
+              mprf(MSGCH_RECOVERY, T_("You are no longer glowing."));
       }}}},
     { DUR_DEATH_CHANNEL,
       MAGENTA, "DChan",
@@ -334,7 +332,7 @@ static const duration_def duration_data[] =
       "vexed", "vex",
       "You are vexed.", D_DISPELLABLE | D_NEGATIVE,
       {{ "", []() {
-            mprf(MSGCH_DURATION, T_("You feel more in control of yourself again."));
+            mprf(MSGCH_RECOVERY, T_("You feel more in control of yourself again."));
             you.give_stun_immunity(random_range(3, 5));
       }}}},
     { DUR_PETRIFYING,
@@ -418,7 +416,7 @@ static const duration_def duration_data[] =
       {{ "", []() {
           you.clear_fearmongers();
           mprf(MSGCH_RECOVERY, T_("Your fear fades away."));
-      }}, {}, true }},
+      }}}},
     { DUR_VORTEX,
       LIGHTGREY, "Vortex",
       "in a vortex", "vortex",
@@ -540,7 +538,7 @@ static const duration_def duration_data[] =
       RED, "Frozen",
       "frozen", "",
       "You are partly encased in ice.", D_DISPELLABLE | D_NEGATIVE,
-      {{ "The ice encasing you melts away." }, {}, true }},
+      {{ "The ice encasing you melts away." }}},
     { DUR_DIMENSIONAL_BULLSEYE,
       LIGHTBLUE, "Bullseye",
       "portalling projectiles", "bullseye",
@@ -873,7 +871,7 @@ static const duration_def duration_data[] =
       {{ "", []() {
           you.clear_beholders();
           mprf(MSGCH_RECOVERY, T_("You break out of your daze."));
-      }}, {}, true }},
+      }}}},
     { DUR_MESMERISE_IMMUNE, 0, "", "", "mesmerisation immunity", "", D_NO_FLAGS, {{""}} },
     { DUR_HASTE, 0, "", "", "haste", "", D_DISPELLABLE, {}, 6},
     { DUR_FLIGHT, 0, "", "", "flight", "", D_DISPELLABLE /*but special-cased*/, {}, 10},

@@ -263,6 +263,7 @@ class PreprocessorPatternTests(unittest.TestCase):
             b'void f(){int x = NO_SLOT("bad");}',
             b'void f(){NO_SLOT(NO_EQUIP("bad"))}',
             b'void f(){NO_EQUIP(NO_SLOT("bad"));}',
+            b'void f(){if(x) NO_SLOT("a") else return NO_SLOT("b");}',
             b'int f(){LUARET1(g, integer, 42)}',
             b'int f(){LUARET2(g, integer, 1, 2);}',
             b'void f(){LUAWRAP(g, work());}',
@@ -276,6 +277,8 @@ class PreprocessorPatternTests(unittest.TestCase):
             b'void f(){NO_EQUIP("bad")}',
             b'void f(){if(x) NO_SLOT("bad") else return;}',
             b'void f(){if(x) return; else NO_EQUIP("bad")}',
+            b'void f(){if(x) NO_SLOT("a") else NO_SLOT("b")}',
+            b'void f(){switch(x){case 1: if(y) NO_SLOT("a") else NO_SLOT("b") case 2: break;}}',
             b'void f(){switch(x){case 1: NO_SLOT("bad")}}',
         )
         with tempfile.TemporaryDirectory() as td:
