@@ -71,7 +71,7 @@ void forget_monster_memory(monster& mon, bool redraw)
 
     cell.clear_monster();
     if (redraw)
-        redraw_view_at(pos);
+        redraw_monster_at(pos);
 }
 
 static void _record_monster_memory(const coord_def& pos, monster& mon)
@@ -329,7 +329,7 @@ map_feature get_cell_map_feature(const map_cell& cell)
 }
 
 /// Iter over all known-but-unseen clouds & remove known-gone clouds.
-void update_cloud_knowledge()
+void remove_known_gone_clouds_from_knowledge()
 {
     for (int x = X_BOUND_1; x <= X_BOUND_2; ++x)
     {
@@ -595,9 +595,7 @@ bool magic_mapping(int map_radius, int proportion, bool suppress_msg,
                 set_terrain_seen(pos);
                 show_update_at(pos);
                 update_item_knowledge(pos);
-#ifdef USE_TILE
-                tile_draw_map_cell(pos);
-#endif
+                redraw_view_at(pos);
             }
             else
             {
@@ -683,6 +681,133 @@ void update_item_knowledge(coord_def pos)
     populate_map_cell_with_item(pos, env.map_knowledge(pos));
 }
 
+static monster* _monster_at(coord_def pos)
+{
+    monster* mons = monster_at(pos);
+    if (!mons)
+        return nullptr;
+    ASSERT(pos == mons->pos());
+    // [rob] The following in case asserts aren't enabled.
+    // [enne] - It's possible that env.mgrid and mons->x/y are out of
+    // sync because they are updated separately.
+    if (pos != mons->pos())
+    {
+        int s = mons->mindex();
+        // If this mprf triggers for you, please note any special
+        // circumstances so we can track down where this is coming
+        // from.
+        mprf(MSGCH_ERROR, "monster %s (%d) at (%d, %d) had an entry in"
+            " env.mgrid at (%d, %d). Updating env.mgrid.",
+            mons->name(DESC_PLAIN, true).c_str(), s,
+            mons->pos().x, mons->pos().y, pos.x, pos.y);
+        env.mgrid(mons->pos()) = s;
+        env.mgrid(pos) = NON_MONSTER;
+        // There isn't actually a monster here
+        mons = nullptr;
+    }
+    return mons;
+}
+
+/**
+ * Update map knowledge for monsters
+ *
+ * This function updates the map_knowledge grid with a monster_info if relevant.
+ * If the monster is not currently visible to the player, the map knowledge will
+ * be updated with a disturbance if necessary.
+ * @param mons  The monster at the relevant location.
+ *
+ * @return Whether the view was updated with some indicator for this monster.
+**/
+static bool _update_monster(monster* mons)
+{
+    const coord_def gp = mons->pos();
+
+    if (mons->visible_to(&you))
+    {
+        mons->ensure_has_client_id();
+        record_monster_seen_at(gp, *mons);
+        return true;
+    }
+
+    // From here on we're handling an invisible monster, possibly leaving an
+    // invisible monster indicator.
+
+    if (you.aware_of(*mons))
+    {
+        record_invisible_monster_seen_at(gp, *mons);
+        return true;
+    }
+
+    return false;
+}
+
+void update_monster_knowledge(coord_def pos)
+{
+    if (!in_bounds(pos))
+        return;
+
+    monster* mons = _monster_at(pos);
+    bool did_monster = false;
+    if (mons && mons->alive())
+        did_monster = _update_monster(mons);
+
+    // If there wasn't an actual monster here (that the player knows of),
+    // instead draw any remembered monster which used to be here.
+    if (!did_monster)
+    {
+        if (monster* old_mon = env.invis_knowledge.memory_at(pos))
+        {
+            env.map_knowledge(pos).set_old_invisible_monster(old_mon, pos);
+            did_monster = true;
+        }
+    }
+
+    if (!did_monster)
+        env.map_knowledge(pos).clear_monster();
+}
+
+static int _get_cloud_variety(const cloud_struct& cloud)
+{
+    const cloud_tile_info& tile_info = cloud_type_tile_info(cloud.type);
+    switch (tile_info.variation)
+    {
+    case CTVARY_VORTEX:
+        return get_vortex_phase(cloud.pos);
+
+    case CTVARY_DUR:
+    case CTVARY_MUTAGENIC:
+    default:
+        int dur = cloud.decay / 20;
+        if (dur < 0)
+            dur = 0;
+        else if (dur > 3)
+            dur = 3;
+        return dur;
+    }
+    return 0;
+}
+
+void update_cloud_knowledge(coord_def pos)
+{
+    if (!in_bounds(pos))
+        return;
+
+    const cloud_struct* cloud_ptr = cloud_at(pos);
+    if (!cloud_ptr)
+    {
+        env.map_knowledge(pos).clear_cloud();
+        return;
+    }
+    const cloud_struct& cloud = *cloud_ptr;
+    ASSERT(cloud.pos == pos);
+
+    const int variety = _get_cloud_variety(cloud);
+
+    cloud_info ci(cloud.type, get_cloud_colour(cloud), variety, 0, pos,
+                  cloud.killer);
+    env.map_knowledge(pos).set_cloud(ci);
+}
+
 static void _clear_remembered_invis_mon(const coord_def& pos)
 {
     if (in_bounds(pos))
@@ -690,7 +815,7 @@ static void _clear_remembered_invis_mon(const coord_def& pos)
         if (env.map_knowledge(pos).old_invisible_monster())
         {
             env.map_knowledge(pos).clear_monster();
-            redraw_view_at(pos);
+            redraw_monster_at(pos);
         }
     }
 }

@@ -13,6 +13,7 @@
 #include "act-iter.h"
 #include "colour.h"
 #include "command.h"
+#include "coordit.h"
 #include "dungeon.h"
 #include "end.h"
 #include "initfile.h"
@@ -362,6 +363,9 @@ namespace arena
             env.rock_colour = CYAN;
         if (!env.floor_colour)
             env.floor_colour = LIGHTGREY;
+
+        for (rectangle_iterator ri(0); ri; ++ri)
+            env.pgrid(*ri) |= FPROP_SEEN_OR_NOEXP;
 
 #ifdef USE_TILE
         tile_new_level(true);
