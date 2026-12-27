@@ -253,93 +253,6 @@ static void _update_item_at(coord_def gp)
         update_item_knowledge(gp);
 }
 
-static int _get_cloud_variety(cloud_struct& cloud)
-{
-    const cloud_tile_info& tile_info = cloud_type_tile_info(cloud.type);
-    switch (tile_info.variation)
-    {
-    case CTVARY_VORTEX:
-        return get_vortex_phase(cloud.pos);
-
-    case CTVARY_DUR:
-    case CTVARY_MUTAGENIC:
-    default:
-        int dur = cloud.decay / 20;
-        if (dur < 0)
-            dur = 0;
-        else if (dur > 3)
-            dur = 3;
-        return dur;
-    }
-    return 0;
-}
-
-static void _update_cloud(cloud_struct& cloud)
-{
-    const coord_def gp = cloud.pos;
-    const int variety = _get_cloud_variety(cloud);
-
-    cloud_info ci(cloud.type, get_cloud_colour(cloud), variety, 0, gp,
-                  cloud.killer);
-    env.map_knowledge(gp).set_cloud(ci);
-}
-
-static void _check_monster_pos(const monster* mons)
-{
-    int s = mons->mindex();
-    ASSERT(env.mgrid(mons->pos()) == s);
-
-    // [rob] The following in case asserts aren't enabled.
-    // [enne] - It's possible that env.mgrid and mons->x/y are out of
-    // sync because they are updated separately. If we can see this
-    // monster, then make sure that the env.mgrid is set correctly.
-    if (env.mgrid(mons->pos()) != s)
-    {
-        // If this mprf triggers for you, please note any special
-        // circumstances so we can track down where this is coming
-        // from.
-        mprf(MSGCH_ERROR, "monster %s (%d) at (%d, %d) was "
-             "improperly placed. Updating env.mgrid.",
-             mons->name(DESC_PLAIN, true).c_str(), s,
-             mons->pos().x, mons->pos().y);
-        env.mgrid(mons->pos()) = s;
-    }
-}
-
-/**
- * Update map knowledge for monsters
- *
- * This function updates the map_knowledge grid with a monster_info if relevant.
- * If the monster is not currently visible to the player, the map knowledge will
- * be updated with a disturbance if necessary.
- * @param mons  The monster at the relevant location.
- *
- * @return Whether the view was updated with some indicator for this monster.
-**/
-static bool _update_monster(monster* mons)
-{
-    _check_monster_pos(mons);
-    const coord_def gp = mons->pos();
-
-    if (mons->visible_to(&you))
-    {
-        mons->ensure_has_client_id();
-        record_monster_seen_at(gp, *mons);
-        return true;
-    }
-
-    // From here on we're handling an invisible monster, possibly leaving an
-    // invisible monster indicator.
-
-    if (you.aware_of(*mons))
-    {
-        record_invisible_monster_seen_at(gp, *mons);
-        return true;
-    }
-
-    return false;
-}
-
 /**
  * Updates the map knowledge at a location.
  * @param gp      The location to update.
@@ -351,8 +264,6 @@ void show_update_at(const coord_def &gp, layers_type layers)
         env.map_knowledge(gp).clear_data();
     else if (!env.map_knowledge(gp).known())
         return;
-    else
-        env.map_knowledge(gp).clear_monster();
 
     force_show_update_at(gp, layers);
 }
@@ -362,28 +273,12 @@ void force_show_update_at(const coord_def &gp, layers_type layers)
     // The sequence is grid, items, clouds, monsters.
     // XX it actually seems to be grid monsters clouds items??
     _update_feat_at(gp);
-    if (!in_bounds(gp))
-        return;
 
     if (layers & Layer::MONSTERS)
-    {
-        monster* mons = monster_at(gp);
-        bool did_monster = false;
-        if (mons && mons->alive())
-            did_monster = _update_monster(mons);
-
-        // If there wasn't an actual monster here (that the player knows of),
-        // instead draw any remembered monster which used to be here.
-        if (!did_monster)
-        {
-            if (monster* old_mon = env.invis_knowledge.memory_at(gp))
-                env.map_knowledge(gp).set_old_invisible_monster(old_mon, gp);
-        }
-    }
+        update_monster_knowledge(gp);
 
     if (layers & Layer::CLOUDS)
-        if (cloud_struct* cloud = cloud_at(gp))
-            _update_cloud(*cloud);
+        update_cloud_knowledge(gp);
 
     if (layers & Layer::ITEMS)
         _update_item_at(gp);
