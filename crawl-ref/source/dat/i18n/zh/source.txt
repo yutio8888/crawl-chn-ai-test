@@ -3414,6 +3414,9 @@ Can't re-do previous command from within a macro.
 can't reach some %s
 无法到达某些%s
 %%%%
+can't reach some %s without using a transporter
+不使用传送器无法到达某些%s
+%%%%
 cancellation
 消除
 %%%%
