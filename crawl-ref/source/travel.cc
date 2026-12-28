@@ -817,9 +817,11 @@ static void _explore_find_target_square()
                 const string inacc_list = comma_separated_line(inacc.begin(),
                     inacc.end(), T_(", "));
                 if (trans_found_place)
+                {
                     inacc_desc = make_stringf(
                         T_("can't reach some %s without using a transporter"),
                         inacc_list.c_str());
+                }
                 else
                     inacc_desc = make_stringf(T_("can't reach some %s"),
                                               inacc_list.c_str());
