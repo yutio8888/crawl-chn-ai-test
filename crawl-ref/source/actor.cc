@@ -1048,7 +1048,7 @@ void actor::collide(coord_def newpos, const actor *agent, int damage)
         {
             mprf(T_("%s %s into %s%s"),
                  name(DESC_THE).c_str(), verb_for_display(N_("slam")).c_str(),
-                 env.map_knowledge(newpos).known()
+                 env.map_knowledge(newpos).feat_known()
                  ? feature_description_at(newpos, false, DESC_THE)
                        .c_str()
                  : T_("something"),
