@@ -41,7 +41,7 @@ acrobat passive
 %%%%
 clarity passive
 
-你受到保护，不会不由自主地混乱、狂暴、畏惧和迷惑。
+你受到保护，免受不由自主的混乱、狂暴、恐惧与迷魂影响。
 %%%%
 resist mutation passive
 

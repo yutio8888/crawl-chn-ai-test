@@ -10,10 +10,10 @@ about to teleport monstatus
 %%%%
 afflicted by rimeblight monstatus
 
-这个生物每回合受到无视AC的寒冷伤害，有时会爆发出寒冰冲击，伤害附近的盟友。
-当它死亡时，可能会将霜疫传播给其他附近的盟友。
+这个生物每回合受到无视AC的寒冷伤害，有时会爆发出寒冰冲击，伤害其附近的盟友。
+当它死亡时，可能会将霜疫传播给它附近的其他盟友。
 
-自然、恶魔或神圣生物在生命值降到低点时会被立即杀死，并被冰霜之柱取代。
+自然、恶魔或神圣生物在生命值降到低点时会被立即杀死，并被霜柱取代。
 %%%%
 ally target monstatus
 
@@ -202,7 +202,7 @@ entangled in a web monstatus
 %%%%
 extremely poisoned monstatus
 
-这个生物每回合受到毒素伤害，且无法被进一步中毒。
+这个生物每回合受到毒素伤害，且中毒程度无法再加深。
 %%%%
 fast monstatus
 
@@ -240,7 +240,7 @@ fully charged monstatus
 %%%%
 grapneled monstatus
 
-这个生物被动能抓钩击中了。来自抓钩来源的下一次近战攻击将必定命中
+这个生物被动力抓钩击中了。发射抓钩者的下一次近战攻击将必定命中，
 并造成略微增加的伤害。
 %%%%
 heavily contaminated monstatus
@@ -268,7 +268,7 @@ indifferent monstatus
 %%%%
 infested monstatus
 
-这个生物被一只死亡圣甲虫寄生，虫将在其死后从尸体中钻出。
+这个生物被一只死亡圣甲虫寄生，圣甲虫将在其死后从尸体中钻出。
 %%%%
 inner flame monstatus
 
@@ -333,7 +333,7 @@ missing a shadow monstatus
 %%%%
 misshapen and mutated monstatus
 
-这个生物的AC降低了8点，其命中率、法术威力、武器特效伤害和意志力均中度降低。
+这个生物的AC降低了8点，其命中率、法术威力、铭印伤害和意志力均中度降低。
 %%%%
 more vulnerable to fire monstatus
 
@@ -426,7 +426,7 @@ reflecting injuries monstatus
 %%%%
 regenerating monstatus
 
-这个生物以与其最大生命值成比例的大幅提高的速度恢复生命值。
+这个生物恢复生命值的速度大幅提高，恢复量与其最大生命值成正比。
 %%%%
 retreating monstatus
 

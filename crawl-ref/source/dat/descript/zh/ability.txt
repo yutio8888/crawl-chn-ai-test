@@ -71,13 +71,13 @@ Begin Untransformation ability
 # 辛
 Recite ability
 
-在短暂的期间内，向附近的怪物传道辛的律令。
-吟诵结束后，不能在短期内再次使用它。
+在短暂的时间内，向附近的怪物宣讲辛的律令。
+吟诵结束后，短时间内不能再次使用。
 
 根据目标的不同，吟诵会产生不同的影响：
-混沌和不洁的怪物会受到强大、破坏性效果，亡灵和恶魔会受到较弱的斥责；
-其他有智慧的生物会陷入混乱，而异教徒以及信奉辛以外神祇的祭司会受到更重的惩罚。
-吟诵的效果能通过祈神技能和虔诚值的提升而提高。
+混沌和不洁的怪物会承受强力且具破坏性的效果，亡灵和恶魔会受到较弱的斥责；
+其他有智慧的生物会陷入混乱，而异教徒以及信奉辛以外神祇的祭司会受到更严厉的惩罚。
+吟诵的效果随祈神技能和虔诚值的提升而增强。
 %%%%
 Vitalisation ability
 
@@ -279,7 +279,7 @@ Brand Weapon With Distortion ability
 # 尼姆雷斯·索布
 Draw ability
 
-从能力牌组中抽取一张牌。
+从力量牌组中抽取一张牌。
 %%%%
 Triple Draw ability
 
@@ -298,9 +298,9 @@ Stack Five ability
 # 比欧弗
 Smiting ability
 
-[[Smiting spell]] 惩击的威力随祈神技能的提升而增强。
+[[Smiting spell]]惩击的威力随祈神技能的提升而增强。
 
-比欧弗不会允许你在神圣审判中直接对另一位使徒使用此能力。
+比欧弗不会允许你在神圣试炼中直接对另一位使徒使用此能力。
 %%%%
 # 费德哈
 Wall of Briars ability
@@ -335,7 +335,7 @@ Bend Time ability
 %%%%
 Temporal Distortion ability
 
-扭曲时间流，导致周围的怪物相对于你跳跃到未来的时间。
+扭曲时间流，使怪物相对于你额外经历一段时间的流逝。
 %%%%
 Slouch ability
 
@@ -386,8 +386,8 @@ Bribe Branch ability
 给哥萨戈3000金币，将其散布给当前分支的所有居住者，前提是该分支有智慧生物。
 这些怪物可能会失去与你战斗的兴趣（越强大的生物被贿赂的几率越大），
 并有很小的几率会加入你的行列，尽管他们还是不会离开自己的分支。
-接受贿赂的敌人会降低剩余的贿赂资金；
-当其耗尽时，如果贿赂的敌人没能成为盟友，他们将变得冷漠。
+接受贿赂的敌人会消耗剩余的贿赂资金；
+当资金耗尽时，被贿赂的敌人若未成为你的盟友，就会转为中立。
 %%%%
 # 卡兹拉尔
 Upheaval ability
@@ -418,7 +418,7 @@ Power Leap ability
 Apocalypse ability
 
 向敌人昭示入的真言，对视线内所有敌人造成严重伤害。
-受影响的生物可能会麻痹、减慢或流失其魔力。
+受影响的生物可能会陷入麻痹、减速，或被抽干法力。
 造成的伤害会随你的虔诚值和经验等级的提高而增加。
 %%%%
 Sacrifice Purity ability
@@ -507,11 +507,11 @@ Sacrifice Resistance ability
 %%%%
 Reject Sacrifices ability
 
-拒绝所有要求的舍弃。这意味着入将会花更多时间评估你对后面的舍弃所做的准备。
+拒绝当前提供的所有献祭。这意味着入将会花更多时间评估你是否已为后续献祭做好准备。
 只要现有的献祭提议仍待你决定，入就不会提出新的献祭。
 
-每个连续的拒绝都会显著增加舍弃的计时。
-接受舍弃会将计时重置到标准长度。
+每次连续拒绝都会显著延长献祭的等待计时。
+接受一项献祭会将计时重置为标准长度。
 %%%%
 # 乌斯卡亚
 Stomp ability
@@ -688,7 +688,7 @@ Brand Self ability
 %%%%
 Breathe Rust ability
 
-呼出一股氧化蒸汽，持续腐蚀和削弱站在其中的生物的攻击力。
+呼出一股氧化蒸汽，持续腐蚀站在其中的生物，并削弱其攻击力。
 这些云雾持续时间很长，但只造成极少伤害。
 %%%%
 Cacophony ability
@@ -907,13 +907,13 @@ Unleash Destruction ability
 
 引导地狱的{{
     if you.get_base_mutation_level("Gehenna destruction") == 1 then
-        return "穿透性火焰、熔岩（来自欣嫩谷的影响）、闪电或负能量"
+        return "火焰、熔岩（来自欣嫩谷的影响）、闪电或负能量（均可穿透目标）"
     elseif you.get_base_mutation_level("Cocytus destruction") == 1 then
-        return "穿透性冰霜（来自悲叹河的影响）、寒冷、闪电或负能量"
+        return "冰霜（来自悲叹河的影响）、寒冷、闪电或负能量（均可穿透目标）"
     elseif you.get_base_mutation_level("Tartarus destruction") == 1 then
-        return "穿透性火焰、寒冷、毁灭（来自塔尔塔罗斯的影响）或负能量"
+        return "火焰、寒冷、毁灭（来自塔尔塔罗斯的影响）或负能量（均可穿透目标）"
     elseif you.get_base_mutation_level("Dis destruction") == 1 then
-        return "穿透性火焰、寒冷、闪电、酸液或金属碎片（后两者来自迪斯的影响）"
+        return "火焰、寒冷、闪电、酸液或金属碎片（后两者来自迪斯的影响；均可穿透目标）"
     else
         return "火焰、寒冷、闪电或负能量"
     end
