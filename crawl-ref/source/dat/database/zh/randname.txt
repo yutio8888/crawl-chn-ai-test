@@ -489,11 +489,11 @@ w:2
 ######################################################
 Okawaru robe
 
-「@Okawaru armour@」
+@Okawaru armour@
 %%%%
 Okawaru body armour
 
-「@Okawaru armour@」
+@Okawaru armour@
 %%%%
 Okawaru armour
 
@@ -567,11 +567,11 @@ w:400
 ######################################################
 Xom robe
 
-「@Xom armour@」
+@Xom armour@
 %%%%
 Xom body armour
 
-「@Xom armour@」
+@Xom armour@
 %%%%
 Xom armour
 
@@ -2053,7 +2053,7 @@ w:40
 
 心不在焉
 
-娱悅
+愉悦
 
 阁楼
 

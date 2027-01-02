@@ -42,23 +42,23 @@ VISUAL:@The_monster@ 愤怒地看着你。
 
 @The_monster@ 闪烁了一下，仿佛不真实一般。
 
-@The_monster@ 对 @foe@ 说："你这种人以前来过这里。我现在明白了为什么。你渴望死亡……"
+@The_monster@ 对 @foe@ 说：“你这种人以前来过这里。我现在明白了为什么。你渴望死亡……”
 
-@The_monster@ 对 @foe@ 说："现在你看见我，现在你看不见……"
+@The_monster@ 对 @foe@ 说：“现在你看见我，现在你看不见……”
 
-@The_monster@ 对 @foe@ 说："别担心，我会让你死得很快。"
+@The_monster@ 对 @foe@ 说：“别担心，我会让你死得很快。”
 
-@The_monster@ 对 @foe@ 说："你很快就会忘记一切。"
+@The_monster@ 对 @foe@ 说：“你很快就会忘记一切。”
 
-@The_monster@ 对 @foe@ 说："看着我的眼睛。"
+@The_monster@ 对 @foe@ 说：“看着我的眼睛。”
 
-@The_monster@ 对 @foe@ 说："我就是你的命运。"
+@The_monster@ 对 @foe@ 说：“我就是你的命运。”
 
-@The_monster@ 对 @foe@ 尖叫道："死吧，怪物！"
+@The_monster@ 对 @foe@ 尖叫道：“死吧，怪物！”
 
-@The_monster@ 对 @foe@ 尖叫道："别想反抗！"
+@The_monster@ 对 @foe@ 尖叫道：“别想反抗！”
 
-@The_monster@ 咯咯笑着。"是时候收获你所播种的了。"
+@The_monster@ 咯咯笑着。“是时候收获你所播种的了。”
 
 VISUAL:@The_monster_possessive@双眼开始发出红色的光芒。
 
@@ -68,15 +68,15 @@ VISUAL:@The_monster_possessive@双手开始疯狂地闪烁。
 VISUAL:@The_monster@ 突然被苍白的 @_spell_colour_@ 光芒笼罩。
 %%%%
 _Sigmund_rare_
-@The_monster@ 问 @foe,@「你喜欢我吗？」
+@The_monster@ 问 @foe,@：“你喜欢我吗？”
 
-@The_monster@ 对 @foe@ 尖叫道："你永远也不会……永远！！！"
+@The_monster@ 对 @foe@ 尖叫道：“你永远也不会……永远！！！”
 
-@The_monster@ 对 @foe@ 尖叫道："我是佐特的天使！！！"
+@The_monster@ 对 @foe@ 尖叫道：“我是佐特的天使！！！”
 
-@The_monster@ 对 @foe@ 尖叫道："唯有死亡能让你解脱！"
+@The_monster@ 对 @foe@ 尖叫道：“唯有死亡能让你解脱！”
 
-@The_monster@ 对 @foe@ 低语道："你很快就会见识永恒。"
+@The_monster@ 对 @foe@ 低语道：“你很快就会见识永恒。”
 
 VISUAL:@The_monster@ 露出令人不寒而栗的微笑。
 %%%%
@@ -96,17 +96,17 @@ VISUAL:@The_monster@ 用 @possessive@链枷朝 @foe@ 比划了一下。
 
 @The_monster@ 清了清 @possessive@喉咙。
 
-@The_monster@ 说："你不会相信我花了多少钱买这把链枷。"
+@The_monster@ 说：“你不会相信我花了多少钱买这把链枷。”
 
-@The_monster@ 问 @foe,@「你见过我那了不起的哥哥吗？」
+@The_monster@ 问 @foe,@：“你见过我那了不起的哥哥吗？”
 
-@The_monster@ 对 @foe@ 说："我虽然不擅长魔法，但我还是能杀了你！"
+@The_monster@ 对 @foe@ 说：“我虽然不擅长魔法，但我还是能杀了你！”
 
-@The_monster@ 说："人人都觉得我哥最厉害。我觉得他疯了。"
+@The_monster@ 说：“人人都觉得我哥最厉害。我觉得他疯了。”
 
-@The_monster@ 说："我还挺擅长算数的。"
+@The_monster@ 说：“我还挺擅长算数的。”
 
-@The_monster@ 说："居然有人指控我是扒手！"
+@The_monster@ 说：“居然有人指控我是扒手！”
 %%%%
 _Edmund_rare_
 VISUAL:@The_monster@ 磨了磨@possessive@牙，然后叹了口气。
@@ -114,31 +114,31 @@ VISUAL:@The_monster@ 磨了磨@possessive@牙，然后叹了口气。
 w:1
 VISUAL:@The_monster@ 看起来相当嫉妒。
 
-@The_monster@ 说："链枷比镰刀强多了，一周哪一天都是！"
+@The_monster@ 说：“链枷比镰刀强多了，一周哪一天都是！”
 
 w:5
-@The_monster@ 说："法术到底有什么用？"
+@The_monster@ 说：“法术到底有什么用？”
 
 w:5
-@The_monster@ 咕哝道："谁需要法术啊？"
+@The_monster@ 咕哝道：“谁需要法术啊？”
 
-@The_monster@ 说："人人都记得我哥。'埃德蒙是谁？'他们都这么问！"
+@The_monster@ 说：“人人都记得我哥。‘埃德蒙是谁？’他们都这么问！”
 
-@The_monster@ 说："人们会记住我的！他们会记住我，然后死掉！"
-
-w:1
-@The_monster@ 说："也许我该买个爵位。埃德蒙伯爵听起来如何？"
+@The_monster@ 说：“人们会记住我的！他们会记住我，然后死掉！”
 
 w:1
-@The_monster@ 哀怨道："我父母从来没时间陪我！"
+@The_monster@ 说：“也许我该买个爵位。埃德蒙伯爵听起来如何？”
+
+w:1
+@The_monster@ 哀怨道：“我父母从来没时间陪我！”
 %%%%
 Edmund triumphant
 
-@The_monster@ 说："这下我哥该服气了吧！"
+@The_monster@ 说：“这下我哥该服气了吧！”
 
-@The_monster@ 说："我倒想看看镰刀能不能做到这个！"
+@The_monster@ 说：“我倒想看看镰刀能不能做到这个！”
 
-@The_monster@ 哀怨道："他们现在总该注意到我了吧！"
+@The_monster@ 哀怨道：“他们现在总该注意到我了吧！”
 %%%%
 ############ ERICA ### 脾气暴躁的触手女巫
 Erica
@@ -153,26 +153,26 @@ VISUAL:@The_monster@ 愤怒地扭动着她的触手。
 
 @The_monster@ 疯狂地咕噜着。
 
-@The_monster@ 对 @foe@ 说："我比你强太多了。"
+@The_monster@ 对 @foe@ 说：“我比你强太多了。”
 
-@The_monster@ 对 @foe@ 说："我喜欢吓人，但杀戮更棒。"
+@The_monster@ 对 @foe@ 说：“我喜欢吓人，但杀戮更棒。”
 
-@The_monster@ 对 @foe@ 说："又快又完美。这就是我的杀戮之道。"
+@The_monster@ 对 @foe@ 说：“又快又完美。这就是我的杀戮之道。”
 
-@The_monster@ 对 @foe@ 尖叫道："你的血会喷涌，你的皮会炸裂！"
+@The_monster@ 对 @foe@ 尖叫道：“你的血会喷涌，你的皮会炸裂！”
 %%%%
 _Erica_rare_
-@The_monster@ 对 @foe@ 尖叫道："快，死亡在等着你！"
+@The_monster@ 对 @foe@ 尖叫道：“快，死亡在等着你！”
 
-@The_monster@ 对 @foe@ 尖叫道："我绝不会告诉你在哪！"
+@The_monster@ 对 @foe@ 尖叫道：“我绝不会告诉你在哪！”
 
-@The_monster@ 对 @foe@ 尖叫道："你永远也得不到它！"
+@The_monster@ 对 @foe@ 尖叫道：“你永远也得不到它！”
 
-@The_monster@ 对 @foe@ 说："爪子跟吸盘比起来，不值一提！"
+@The_monster@ 对 @foe@ 说：“爪子跟吸盘比起来，不值一提！”
 
-@The_monster@ 对 @foe@ 夸耀道："如果恐怖是目标，我就是杰作！"
+@The_monster@ 对 @foe@ 夸耀道：“如果恐怖是目标，我就是杰作！”
 
-@The_monster@ 对 @foe@ 夸耀道："理性本应合理——要不是有我的话！"
+@The_monster@ 对 @foe@ 夸耀道：“理性本应合理——要不是有我的话！”
 %%%%
 Erica triumphant
 
@@ -191,56 +191,56 @@ VISUAL:@The_monster@ 邪恶地咧嘴笑着。
 
 VISUAL:@The_monster@ 停下来[研究|检查] @possessive@魔杖。
 
-@The_monster@ 对 @foe@ 尖叫道："继续实验的时间到！"
+@The_monster@ 对 @foe@ 尖叫道：“继续实验的时间到！”
 
-@The_monster@ 对 @foe@ 尖叫道："俺魔杖比你强！"
+@The_monster@ 对 @foe@ 尖叫道：“俺魔杖比你强！”
 
-@The_monster@ 对 @foe@ 尖叫道："全是俺的！"
+@The_monster@ 对 @foe@ 尖叫道：“全是俺的！”
 
-@The_monster@ 对 @foe@ 尖叫道："这层是俺的！全是俺的！"
+@The_monster@ 对 @foe@ 尖叫道：“这层是俺的！全是俺的！”
 
-@The_monster@ 对 @foe@ 尖叫道："{{
+@The_monster@ 对 @foe@ 尖叫道：“{{
     if you.skill("Evocations") >= 2 then
       return "俺接下来要学你的魔杖！"
     else
       return "你看起来是个好试验品！"
-    end }}" @player_only@
+    end }}” @player_only@
 %%%%
 _Ijyb_rare_
-@The_monster@ 对 @foe@ 尖叫道："别挡进步的道！"
+@The_monster@ 对 @foe@ 尖叫道：“别挡进步的道！”
 
-@The_monster@ 对 @foe@ 尖叫道："俺当神了！"
+@The_monster@ 对 @foe@ 尖叫道：“俺当神了！”
 
-@The_monster@ 尖叫道："他们都说俺疯了！"
+@The_monster@ 尖叫道：“他们都说俺疯了！”
 
 w:5
-@The_monster@ 对 @foe@ 尖叫道："俺还没见过谁能比魔杖聪明！"
+@The_monster@ 对 @foe@ 尖叫道：“俺还没见过谁能比魔杖聪明！”
 
-@The_monster@ 对 @foe@ 尖叫道："俺不喜欢你！"
+@The_monster@ 对 @foe@ 尖叫道：“俺不喜欢你！”
 %%%%
 confused Ijyb
-@The_monster@ 畏缩着尖叫道："俺的头！啊啊啊！快出去！"
+@The_monster@ 畏缩着尖叫道：“俺的头！啊啊啊！快出去！”
 
-@The_monster@ 对 @foe@ 尖叫道："俺把整层都给你！然后你别来烦俺！"
+@The_monster@ 对 @foe@ 尖叫道：“俺把整层都给你！然后你别来烦俺！”
 
-@The_monster@ 对 @foe@ 尖叫道："魔杖还是更强！你非常坏！"
+@The_monster@ 对 @foe@ 尖叫道：“魔杖还是更强！你非常坏！”
 
 w:5
-@The_monster@ 尖叫道："科学不该遭受这样的事！"
+@The_monster@ 尖叫道：“科学不该遭受这样的事！”
 
-@The_monster@ 对 @foe@ 尖叫道："俺会对你好！俺保证！"
+@The_monster@ 对 @foe@ 尖叫道：“俺会对你好！俺保证！”
 
-@The_monster@ 尖叫道："俺回画板去！"
+@The_monster@ 尖叫道：“俺回画板去！”
 
-@The_monster@ 对 @foe@ 尖叫道："别用坏魔法对俺！"
+@The_monster@ 对 @foe@ 尖叫道：“别用坏魔法对俺！”
 
 VISUAL:@The_monster@ 抱着 @possessive@头，摇摆着快速地胡言乱语。
 %%%%
 ijyb triumphant
 
-@The_monster@ 尖叫道："下一个实验的时间到！"
+@The_monster@ 尖叫道：“下一个实验的时间到！”
 
-@The_monster@ 呻吟道："好帮手太难找了！"
+@The_monster@ 呻吟道：“好帮手太难找了！”
 %%%%
 ############ JESSICA ### 冷峻的复仇者
 Jessica
@@ -255,24 +255,24 @@ VISUAL:@The_monster@ 邪恶地咧嘴笑着。
 
 VISUAL:@The_monster@ 看起来非常愤怒。
 
-@The_monster@ 对 @foe@ 喊道："你在打扰我！我只能杀了你！"
+@The_monster@ 对 @foe@ 喊道：“你在打扰我！我只能杀了你！”
 
 VISUAL:@The_monster@ 疯狂地比划着。
 
 @The_monster@ 咕哝着某种奇怪的东西。
 %%%%
 _Jessica_rare_
-@The_monster@ 对 @foe@ 说："你为什么要来这里？"
+@The_monster@ 对 @foe@ 说：“你为什么要来这里？”
 
-@The_monster@ 对 @foe@ 说："我真的不高兴了。"
+@The_monster@ 对 @foe@ 说：“我真的不高兴了。”
 
-@The_monster@ 非常冷淡地对 @foe@ 说："我讨厌你的陪伴。"
+@The_monster@ 非常冷淡地对 @foe@ 说：“我讨厌你的陪伴。”
 
-@The_monster@ 对 @foe@ 喊道："我不喜欢你这样的东西！"
+@The_monster@ 对 @foe@ 喊道：“我不喜欢你这样的东西！”
 
-@The_monster@ 对 @foe@ 喊道："别再烦我了，不然我杀了你！"
+@The_monster@ 对 @foe@ 喊道：“别再烦我了，不然我杀了你！”
 
-@The_monster@ 对 @foe@ 喊道："你真是个讨厌的麻烦精！"
+@The_monster@ 对 @foe@ 喊道：“你真是个讨厌的麻烦精！”
 %%%%
 ############ NATASHA ### 顽皮的猫妖
 Natasha
@@ -342,7 +342,7 @@ Natasha triumphant
 
 VISUAL:@The_monster@ 蜷缩起来，开始发出咕噜咕噜声。
 
-VISUAL:@The_monster@ 开始舔舐着 @possessive@毛，把它弄干净。
+VISUAL:@The_monster@ 开始把@possessive@毛发舔干净。
 %%%%
 ############ TERENCE ### 绝望的退役老兵
 Terence
@@ -359,46 +359,46 @@ VISUAL:@The_monster@ 露出了 @possessive@牙齿。
 
 VISUAL:@The_monster@ 看起来很烦躁。
 
-@The_monster@ 对 @foe@ 尖叫道："老子跟强壮的大象骑兵打过仗！你一点也不强！"
+@The_monster@ 对 @foe@ 尖叫道：“老子跟强壮的大象骑兵打过仗！你一点也不强！”
 
-@The_monster@ 上下打量着 @foe@。"你不是真正的战士！让你看看什么叫战士！"
+@The_monster@ 上下打量着 @foe@。“你不是真正的战士！让你看看什么叫战士！”
 
-@The_monster@ 对 @foe@ 说："我曾把一支支甲马人军团送进死地。连他们的大象一起。"
+@The_monster@ 对 @foe@ 说：“我曾把一支支甲马人军团送进死地。连他们的大象一起。”
 
-@The_monster@ 对 @foe@ 尖叫道："我恨甲马人！他们没有荣誉！"
+@The_monster@ 对 @foe@ 尖叫道：“我恨甲马人！他们没有荣誉！”
 
-@The_monster@ 对 @foe@ 说："我退休到这个地牢里。你想退到阴间去吗？"
+@The_monster@ 对 @foe@ 说：“我退休到这个地牢里。你想退到阴间去吗？”
 
-@The_monster@ 对 @foe@ 尖叫道："我退休了！滚开！"
+@The_monster@ 对 @foe@ 尖叫道：“我退休了！滚开！”
 
-@The_monster@ 对 @foe@ 尖叫道："我想一个人待着！"
+@The_monster@ 对 @foe@ 尖叫道：“我想一个人待着！”
 %%%%
 _Terence_rare_
-@The_monster@ 对 @foe@ 尖叫道："你那所谓的技巧救不了你！"
+@The_monster@ 对 @foe@ 尖叫道：“你那所谓的技巧救不了你！”
 
-@The_monster@ 对 @foe@ 尖叫道："你的力量哪去了？！"
+@The_monster@ 对 @foe@ 尖叫道：“你的力量哪去了？！”
 
-@The_monster@ 对 @foe@ 尖叫道："站住，懦夫！你想打，就拿出点荣誉来！"
+@The_monster@ 对 @foe@ 尖叫道：“站住，懦夫！你想打，就拿出点荣誉来！”
 
-@The_monster@ 对 @foe@ 说："我厌倦了战争。但如果你想要血，那就让你见血！"
+@The_monster@ 对 @foe@ 说：“我厌倦了战争。但如果你想要血，那就让你见血！”
 
-@The_monster@ 对 @foe@ 尖叫道："滚出去，别等我赶你出去！"
+@The_monster@ 对 @foe@ 尖叫道：“滚出去，别等我赶你出去！”
 
-@The_monster@ 对 @foe@ 尖叫道："我恨闯入者！"
+@The_monster@ 对 @foe@ 尖叫道：“我恨闯入者！”
 
-@The_monster@ 对 @foe@ 尖叫道："我挂了'请勿打扰'的牌子！你不识字吗？！"
+@The_monster@ 对 @foe@ 尖叫道：“我挂了‘请勿打扰’的牌子！你不识字吗？！”
 %%%%
 Terence triumphant
 
-@The_monster@ 说："终于，安静了。"
+@The_monster@ 说：“终于，安静了。”
 
-@The_monster@ 说："别再回来了！"
+@The_monster@ 说：“别再回来了！”
 
 # 艾拉，《时空之轮》
-@The_monster@ 说："赢则生，败则死。这就是生命的法则。"
+@The_monster@ 说：“赢则生，败则死。这就是生命的法则。”
 
 # 《亚特兰界》
-@The_monster@ 说："荣誉并不妨碍我利用战术优势。"
+@The_monster@ 说：“荣誉并不妨碍我利用战术优势。”
 %%%%
 ############ EROLCHA ### 凶残的施法食人魔
 Erolcha
@@ -415,30 +415,30 @@ _Erolcha_common_
 
 VISUAL:@The_monster@ 试图邪恶地咧嘴笑。
 
-@The_monster@ 对 @foe@ 尖叫道："死！"
+@The_monster@ 对 @foe@ 尖叫道：“死！”
 
-@The_monster@ 对 @foe@ 尖叫道："午餐！"
+@The_monster@ 对 @foe@ 尖叫道：“午餐！”
 
-@The_monster@ 对 @foe@ 尖叫道："伊罗查杀了你！"
+@The_monster@ 对 @foe@ 尖叫道：“伊罗查杀了你！”
 %%%%
 _Erolcha_rare_
-@The_monster@ 对 @foe@ 尖叫道："吃！"
+@The_monster@ 对 @foe@ 尖叫道：“吃！”
 
-@The_monster@ 对 @foe@ 尖叫道："站住！伊罗查打你！"
+@The_monster@ 对 @foe@ 尖叫道：“站住！伊罗查打你！”
 
-@The_monster@ 对 @foe@ 尖叫道："血！"
+@The_monster@ 对 @foe@ 尖叫道：“血！”
 
-@The_monster@ 对 @foe@ 尖叫道："伊罗查捏碎你的头！"
+@The_monster@ 对 @foe@ 尖叫道：“伊罗查捏碎你的头！”
 
-@The_monster@ 对 @foe@ 尖叫道："伊罗查很高兴杀你！"
+@The_monster@ 对 @foe@ 尖叫道：“伊罗查很高兴杀你！”
 
-@The_monster@ 对 @foe@ 尖叫道："伊罗查生气了！"
+@The_monster@ 对 @foe@ 尖叫道：“伊罗查生气了！”
 %%%%
 Erolcha banished
 __NONE
 
 w:1
-@The_monster@ 尖叫道："等等！该由伊罗查来做这件事！"
+@The_monster@ 尖叫道：“等等！该由伊罗查来做这件事！”
 %%%%
 ############ AIZUL ### 嗜睡的守护蛇
 Aizul
@@ -451,30 +451,30 @@ w:5
 _Aizul_common_
 VISUAL:@The_monster@ 打了个哈欠，然后假装@subjective@没打过。
 
-@The_monster@ 说："困了吗？"
+@The_monster@ 说：“困了吗？”
 
-@The_monster@ 说："我其实没在睡觉！"
+@The_monster@ 说：“我其实没在睡觉！”
 
 VISUAL:@The_monster@ 凶狠地嘶嘶作响。
 
-@The_monster@ 对 @foe@ 尖叫道："我会在你的噩梦里缠着你！"
+@The_monster@ 对 @foe@ 尖叫道：“我会在你的噩梦里缠着你！”
 %%%%
 _Aizul_rare_
-@The_monster@ 说："好梦！"
+@The_monster@ 说：“好梦！”
 
 @The_monster@ 哼着摇篮曲。
 
 VISUAL:@The_monster@ 盘起来，然后又展开了。
 
-@The_monster@ 说："每个人总得睡觉的。"
+@The_monster@ 说：“每个人总得睡觉的。”
 
-@The_monster@ 对 @foe@ 说："想来个午觉吗？"
+@The_monster@ 对 @foe@ 说：“想来个午觉吗？”
 
-@The_monster@ 说："他们说找了更好的人来！"
+@The_monster@ 说：“他们说找了更好的人来！”
 
-@The_monster@ 说："被取代了！被取代的滋味怎么样？"
+@The_monster@ 说：“被取代了！被取代的滋味怎么样？”
 
-@The_monster@ 哀叹道："没有工作机会了！谁会雇嗜睡的艾祖尔看守他们的宝藏？"
+@The_monster@ 哀叹道：“没有工作机会了！谁会雇嗜睡的艾祖尔看守他们的宝藏？”
 
 VISUAL:@The_monster@ 朝 @foe@ 眨了好几次眼。
 %%%%
@@ -489,28 +489,28 @@ w:5
 _Agnes_common_
 VISUAL:@The_monster@ 鞠了一躬。
 
-@The_monster@ 对 @foe@ 说："你辱没了你的祖先。"
+@The_monster@ 对 @foe@ 说：“你辱没了你的祖先。”
 
-@The_monster@ 对 @foe@ 说："我鄙视不光彩的对手。"
+@The_monster@ 对 @foe@ 说：“我鄙视不光彩的对手。”
 
-@The_monster@ 对 @foe@ 说："杀死你是我的职责，也是我的乐趣。"
+@The_monster@ 对 @foe@ 说：“杀死你是我的职责，也是我的乐趣。”
 
-@The_monster@ 咕哝道："我从来没训练过应对这种情况。"
+@The_monster@ 咕哝道：“我从来没训练过应对这种情况。”
 
-@The_monster@ 对 @foe@ 说："你会发现，在死亡中，平和之道很容易遵循。"
+@The_monster@ 对 @foe@ 说：“你会发现，在死亡中，平和之道很容易遵循。”
 %%%%
 _Agnes_rare_
-@The_monster@ 说："宝珠理当属于我。"
+@The_monster@ 说：“宝珠理当属于我。”
 
-@The_monster@ 对 @foe@ 喊道："我会像踢藤球一样踢你！"
+@The_monster@ 对 @foe@ 喊道：“我会像踢藤球一样踢你！”
 
-@The_monster@ 问："你看见我的短剑了吗？"
+@The_monster@ 问：“你看见我的短剑了吗？”
 
-@The_monster@ 咕哝道："我现在真想来个好吃的面包果。"
+@The_monster@ 咕哝道：“我现在真想来个好吃的面包果。”
 %%%%
 Agnes triumphant
 
-@The_monster@ 说："愿你下一世走上平和之道。"
+@The_monster@ 说：“愿你下一世走上平和之道。”
 %%%%
 ############ FANNAR ### 冷酷的冰法师
 Fannar
@@ -530,15 +530,15 @@ VISUAL:@The_monster@ 从 @possessive@长袍上拂去几片雪花。
 @The_monster@ 对着 @reflexive@ 低语了几句神秘的话语。
 %%%%
 _Fannar_rare_
-@The_monster@ 对 @foe@ 说："冻结！"
+@The_monster@ 对 @foe@ 说：“冻结！”
 
-@The_monster@ 对 @foe@ 说："我要把你冻到灵魂深处！"
+@The_monster@ 对 @foe@ 说：“我要把你冻到灵魂深处！”
 
-@The_monster@ 对 @foe@ 说："一个冰冷的拥抱在等着你……"
+@The_monster@ 对 @foe@ 说：“一个冰冷的拥抱在等着你……”
 
-@The_monster@ 对 @foe@ 说："你会成为一座精美的冰雕。"
+@The_monster@ 对 @foe@ 说：“你会成为一座精美的冰雕。”
 
-@The_monster@ 对 @foe@ 说："这难道不让你胆寒吗？"
+@The_monster@ 对 @foe@ 说：“这难道不让你胆寒吗？”
 %%%%
 ############ GASTRONOK ### 饥饿的法师蛞蝓
 Gastronok
@@ -552,9 +552,9 @@ _Gastronok_common_
 
 VISUAL:@The_monster@ 摇晃着发出噗噗声。
 
-@The_monster@ 咕噜道："我会吃了你的，一定会的！"
+@The_monster@ 咕噜道：“我会吃了你的，一定会的！”
 
-@The_monster@ 咕噜道："点心！点心！"
+@The_monster@ 咕噜道：“点心！点心！”
 
 @The_monster@ 发出咕噜声。
 
@@ -568,25 +568,25 @@ VISUAL:@The_monster@ 被一阵突然的微风吹得东倒西歪。
 
 VISUAL:@The_monster_possessive@眼柄晃动着，差点把 @possessive@巫师帽抖下来。
 
-@The_monster@ 咕噜道："你就跟我喜欢的食物一样——快餐！"
+@The_monster@ 咕噜道：“你就跟我喜欢的食物一样——快餐！”
 
-@The_monster@ 咕噜道："慢下来，让我吃了你。"
+@The_monster@ 咕噜道：“慢下来，让我吃了你。”
 
-@The_monster@ 咕噜道："你是法师吗？法师味道好……"
+@The_monster@ 咕噜道：“你是法师吗？法师味道好……”
 
-@The_monster@ 咕噜道："饿饿饿饿饿饿——！"
+@The_monster@ 咕噜道：“饿饿饿饿饿饿——！”
 
-@The_monster@ 咕噜道："真的，人如其食。"
+@The_monster@ 咕噜道：“真的，人如其食。”
 
-@The_monster@ 咕噜道："我打赌你会很好吃。"
+@The_monster@ 咕噜道：“我打赌你会很好吃。”
 %%%%
 Gastronok triumphant
 
-@The_monster@ 咕噜道："开吃的时间到了！"
+@The_monster@ 咕噜道：“开吃的时间到了！”
 
-@The_monster@ 咕噜道："终于。我快饿死了！"
+@The_monster@ 咕噜道：“终于。我快饿死了！”
 
-@The_monster@ 咕噜道："让我看看你是不是和那个法师一样好吃。"
+@The_monster@ 咕噜道：“让我看看你是不是和那个法师一样好吃。”
 %%%%
 ############ GRINDER ### 失业的低效拷问官
 Grinder
@@ -600,47 +600,47 @@ _Grinder_common_
 
 VISUAL:@The_monster@ 咧嘴露出锋利的牙齿。
 
-@The_monster@ 说："你看起来需要来一场好的拉肢刑。"
+@The_monster@ 说：“你看起来需要来一场好的拉肢刑。”
 
-@The_monster@ 说："我以前在黑市卖过脚趾甲。"
+@The_monster@ 说：“我以前在黑市卖过脚趾甲。”
 
-@The_monster@ 说："舌头只有一个好用处：割掉。"
+@The_monster@ 说：“舌头只有一个好用处：割掉。”
 
-@The_monster@ 说："大多数情况下我都没能让他们活下来。"
+@The_monster@ 说：“大多数情况下我都没能让他们活下来。”
 
-@The_monster@ 说："趴下！"
+@The_monster@ 说：“趴下！”
 
-@The_monster@ 叹了口气："没人欣赏我的工作。"
+@The_monster@ 叹了口气：“没人欣赏我的工作。”
 
-@The_monster@ 说："等一下。"
+@The_monster@ 说：“等一下。”
 
-@The_monster@ 说："就在那儿停一会儿……"
+@The_monster@ 说：“就在那儿停一会儿……”
 
-@The_monster@ 说："别动一根肌肉。"
+@The_monster@ 说：“别动一根肌肉。”
 
-@The_monster@ 说："告诉我你所有的秘密，否则我就杀了你。"
+@The_monster@ 说：“告诉我你所有的秘密，否则我就杀了你。”
 %%%%
 _Grinder_rare_
 
-@The_monster@ 说："你是鱼吗？"
+@The_monster@ 说：“你是鱼吗？”
 
-@The_monster@ 说："宇宙是为了什么？"
+@The_monster@ 说：“宇宙是为了什么？”
 
-@The_monster@ 说："我老板说我是废物。他的内脏说了相反的话。"
+@The_monster@ 说：“我老板说我是废物。他的内脏说了相反的话。”
 
-@The_monster@ 说："至少 @my_God@ 欣赏我的工作。"
+@The_monster@ 说：“至少 @my_God@ 欣赏我的工作。”
 
-@The_monster@ 说："表现得像棵树！"
+@The_monster@ 说：“像棵树一样！”
 
 VISUAL:@The_monster@ 翻了翻 @possessive@眼睛。
 %%%%
 Grinder triumphant
 
-@The_monster@ 说："真正的乐趣现在才开始！"
+@The_monster@ 说：“真正的乐趣现在才开始！”
 
-@The_monster@ 说："嘿，我还没折磨完你呢！"
+@The_monster@ 说：“嘿，我还没折磨完你呢！”
 
-@The_monster@ 叹了口气："已经死了？我要退款。"
+@The_monster@ 叹了口气：“已经死了？我要退款。”
 %%%%
 ############ GRUM ### 培育战犬的豺狼人
 Grum
@@ -661,13 +661,13 @@ VISUAL:@The_monster@ 露出了 @possessive@牙齿。
 
 VISUAL:@The_monster@ 嗅了嗅空气，随即飞快地环顾四周。
 
-@The_monster@ 用@possessive@手指指着 @foe@，@_Grum_verb_@："进攻！"
+@The_monster@ 用@possessive@手指指着 @foe@，@_Grum_verb_@：“进攻！”
 
-@The_monster@ 用@possessive@手指指着 @foe@，喊道："@_Grum_dog_name_@！上！"
+@The_monster@ 用@possessive@手指指着 @foe@，喊道：“@_Grum_dog_name_@！上！”
 
-@The_monster@ 环顾四周，喊道："@_Grum_dog_name_@！过来，好小子！"
+@The_monster@ 环顾四周，喊道：“@_Grum_dog_name_@！过来，好小子！”
 
-@The_monster@ 喊道："@_Grum_dog_name_@！乖孩子！"
+@The_monster@ 喊道：“@_Grum_dog_name_@！乖孩子！”
 %%%%
 ############ CRAZY YIUF ### 疯狂的隐士
 Crazy Yiuf
@@ -678,87 +678,87 @@ Crazy Yiuf
 Xom Crazy Yiuf
 
 # 苏格拉底
-@The_monster@ 说："未经审视的人生不值得过。"
+@The_monster@ 说：“未经审视的人生不值得过。”
 
 # 霍金
-@The_monster@ 说："我的目标很简单。那就是完全理解宇宙——它为何如此，以及它为何存在。"
+@The_monster@ 说：“我的目标很简单。那就是完全理解宇宙——它为何如此，以及它为何存在。”
 
 # 爱因斯坦
-@The_monster@ 说："可以说，世界永恒的神秘在于它的可理解性。"
+@The_monster@ 说：“可以说，世界永恒的神秘在于它的可理解性。”
 
 # 克尔凯郭尔
-@The_monster@ 说："什么更难？是唤醒一个睡着的人，还是唤醒一个醒着却梦见自己醒着的人？"
+@The_monster@ 说：“什么更难？是唤醒一个睡着的人，还是唤醒一个醒着却梦见自己醒着的人？”
 
 # 契诃夫
-@The_monster@ 说："每个人都有同样的神；只是人不同而已。"
+@The_monster@ 说：“每个人都有同样的神；只是人不同而已。”
 
 # 尼采
-@The_monster@ 说："面对无聊，即使是众神也徒劳挣扎。"
+@The_monster@ 说：“面对无聊，即使是众神也徒劳挣扎。”
 
 # 爱默生
-@The_monster@ 说："对我来说，没有什么是神圣的；也没有什么是亵渎的；我只是一个实验者，一个无休止的探索者，身后没有过去。"
+@The_monster@ 说：“对我来说，没有什么是神圣的；也没有什么是亵渎的；我只是一个实验者，一个无休止的探索者，身后没有过去。”
 
 # 罗伯特·英格索尔
-@The_monster@ 说："现在是所有过去的孩子——必然的孩子——也是所有未来的母亲。"
+@The_monster@ 说：“现在是所有过去的孩子——必然的孩子——也是所有未来的母亲。”
 
 # 休谟
-@The_monster@ 说："理性不过是我们灵魂中一种奇妙而不可理解的本能。"
+@The_monster@ 说：“理性不过是我们灵魂中一种奇妙而不可理解的本能。”
 
 # 康德
-@The_monster@ 说："期望从理性中获得启迪，却又事先规定理性必须倾向哪一边——这极其荒谬。"
+@The_monster@ 说：“期望从理性中获得启迪，却又事先规定理性必须倾向哪一边——这极其荒谬。”
 
 # 《混沌教典》
-@The_monster@ 说："真正的现实就在那里，但你所'知道'关于它的一切都在你的头脑里，随你怎么处置。"
+@The_monster@ 说：“真正的现实就在那里，但你所‘知道’关于它的一切都在你的头脑里，随你怎么处置。”
 
 VISUAL:@The_monster@ 思考着辩证唯物主义。
 
 VISUAL:@The_monster@ 思考着一个存在主义困境。
 
-VISUAL:@The_monster@ 把 @possessive@笔记塞到了 @possessive@斗篷下。
+VISUAL:@The_monster@ 在@possessive@斗篷下翻整着@possessive@笔记。
 
 VISUAL:@The_monster@ 在沉思中长叹一声。
 %%%%
 orb Crazy Yiuf
 
-@The_monster@ 说："等等我！"
+@The_monster@ 说：“等等我！”
 
-@The_monster@ 说："你找到了！"
+@The_monster@ 说：“你找到了！”
 
-@The_monster@ 说："把我弄出这个地方。"
+@The_monster@ 说：“把我弄出这个地方。”
 
-@The_monster@ 说："你回来找我了。"
+@The_monster@ 说：“你回来找我了。”
 %%%%
 confused Crazy Yiuf
-@The_monster@ 说："这胡子痒得厉害！"
+@The_monster@ 说：“这胡子痒得厉害！”
 
-@The_monster@ 说："我是不是忘了关窗。"
+@The_monster@ 说：“我是不是忘了关窗。”
 
 VISUAL:@The_monster@ 若有所思地挠了挠 @possessive@头。
 
-@The_monster@ 说："你看见我的眼镜了吗？"
+@The_monster@ 说：“你看见我的眼镜了吗？”
 
-@The_monster@ 说："也许晚餐吃羊肉吧。"
+@The_monster@ 说：“也许晚餐吃羊肉吧。”
 
-@The_monster@ 说："哦，这还挺不错的。"
+@The_monster@ 说：“哦，这还挺不错的。”
 
-@The_monster@ 说："你看见我的斗篷了吗？"
+@The_monster@ 说：“你看见我的斗篷了吗？”
 
 @The_monster@ 笑着。
 
 VISUAL:@The_monster@ 用 @possessive@手指算着什么东西。
 
-@The_monster@ 说："哎呀，我的头都转晕了！"
+@The_monster@ 说：“哎呀，我的头都转晕了！”
 
-@The_monster@ 说："我感觉相当奇怪。"
+@The_monster@ 说：“我感觉相当奇怪。”
 %%%%
 _crazy_yiuf_speech_
 
 w:300
-@The_monster@ @_crazy_yiuf_speech_verbs_@："@_crazy_yiuf_sentence_@"
+@The_monster@ @_crazy_yiuf_speech_verbs_@：“@_crazy_yiuf_sentence_@”
 
 VISUAL:@The_monster@ 朝你挥舞着 @possessive@长棍。 @player_only@
 
-@The_monster@ 喊道："你腿断了歌，不是吗？"
+@The_monster@ 喊道：“你腿断了歌，不是吗？”
 
 VISUAL:@The_monster@ 怒目而视。
 
@@ -766,20 +766,20 @@ VISUAL:@The_monster@ 在原地转着圈。
 
 VISUAL:@The_monster@ 拍打着 @possessive@斗篷。
 
-@The_monster@ 说："疯了？疯了！？豪猪！"
+@The_monster@ 说：“疯了？疯了！？豪猪！”
 
-@The_monster@ 唱道："树，树，树，马戏团！"
+@The_monster@ 唱道：“树，树，树，马戏团！”
 
 w:2
-@The_monster@ 说："我没疯！"
+@The_monster@ 说：“我没疯！”
 
 w:2
 # 《天堂的车床》
-@The_monster@ 说："什么样的正常人能活在这世界上而不疯掉？"
+@The_monster@ 说：“什么样的正常人能活在这世界上而不疯掉？”
 
 w:2
 # Harry Chapin, "Corey's Coming"
-@The_monster@ 说："现实不过是一个词。"
+@The_monster@ 说：“现实不过是一个词。”
 %%%%
 _crazy_yiuf_speech_verbs_
 w:20
@@ -818,73 +818,73 @@ w:6
 _Harold_common_
 VISUAL:@The_monster@ 看起来急于把这事了结。
 
-@The_monster@ 对 @foe@ 喊道："我可没一整天时间！"
+@The_monster@ 对 @foe@ 喊道：“我可没一整天时间！”
 
-@The_monster@ 对 @foe@ 嘟囔道："赶紧放弃吧，我想回家了！"
+@The_monster@ 对 @foe@ 嘟囔道：“赶紧放弃吧，我想回家了！”
 
-@The_monster@ 对 @foe@ 说："我本来希望最后一单工作更有挑战性的，但钱就是钱。"
+@The_monster@ 对 @foe@ 说：“我本来希望最后一单工作更有挑战性的，但钱就是钱。”
 
-@The_monster@ 对 @foe@ 喊道："你现在能死了吗？我今天还有别的计划！"
+@The_monster@ 对 @foe@ 喊道：“你现在能死了吗？我今天还有别的计划！”
 
-@The_monster@ 说："你知道有人愿意出多少钱来要你的命吗，@player_name@？" @player_only@
+@The_monster@ 说：“你知道有人愿意出多少钱来要你的命吗，@player_name@？” @player_only@
 
-@The_monster@ 对 @foe@ 说："咱们快点，好吗？我还有嘴要喂呢。"
+@The_monster@ 对 @foe@ 说：“咱们快点，好吗？我还有嘴要喂呢。”
 
-@The_monster@ 对 @foe@ 说："听着，这不是私人恩怨。只是工作而已。"
+@The_monster@ 对 @foe@ 说：“听着，这不是私人恩怨。只是工作而已。”
 
-@The_monster@ 对 @foe@ 说："这太令人兴奋了！用这个来结束我的职业生涯真是太好了！"
+@The_monster@ 对 @foe@ 说：“这太令人兴奋了！用这个来结束我的职业生涯真是太好了！”
 
-@The_monster@ 对 @foe@ 说："啊，我就是为了这个才入这行的！"
+@The_monster@ 对 @foe@ 说：“啊，我就是为了这个才入这行的！”
 %%%%
 _Harold_rare_
 VISUAL:@The_monster@ 停顿了片刻，@possessive@脸上带着微笑想象着什么。
 
-@The_monster@ 盘算道："我想用你的赏金买下@_Harold_retirement_plan_@……" @player_only@
+@The_monster@ 盘算道：“我想用你的赏金买下@_Harold_retirement_plan_@……” @player_only@
 
-@The_monster@ 问："你介意我把我的船命名为'@player_name@'号吗？毕竟是你的脑袋付的钱。" @player_only@
+@The_monster@ 问：“你介意我把我的船命名为‘@player_name@’号吗？毕竟是你的脑袋付的钱。” @player_only@
 
-@The_monster@ 高兴地说："你头上的悬赏能好好充实我的退休金了！" @player_only@
+@The_monster@ 高兴地说：“你头上的悬赏能好好充实我的退休金了！” @player_only@
 
-@The_monster@ 想了想，对 @foe@ 说："也许完事之后我会去学@_Harold_ret_hobby_@……"
+@The_monster@ 想了想，对 @foe@ 说：“也许完事之后我会去学@_Harold_ret_hobby_@……”
 
-@The_monster@ 说："往好处想。你的死能帮我的孩子们读完书。" @player_only@
+@The_monster@ 说：“往好处想。你的死能帮我的孩子们读完书。” @player_only@
 
-@The_monster@ 对 @foe@ 说："赏金猎人生涯很棒，但我等不及要退休了。"
+@The_monster@ 对 @foe@ 说：“赏金猎人生涯很棒，但我等不及要退休了。”
 
-@The_monster@ 对 @foe@ 说："我老婆不用再从我衣服上洗掉血渍了，她肯定会很感激的。"
+@The_monster@ 对 @foe@ 说：“我老婆不用再从我衣服上洗掉血渍了，她肯定会很感激的。”
 %%%%
 fleeing Harold
 
 __NEXT
 
 w:5
-@The_monster@ @_yells_@："我已经老得干不动这事了！"
+@The_monster@ @_yells_@：“我已经老得干不动这事了！”
 %%%%
 Harold killed
 
 __NONE
 
 w:4
-@The_monster@ 呻吟道："我的……家人……" 然后倒地而死。
+@The_monster@ 呻吟道：“我的……家人……” 然后倒地而死。
 
 w:3
-@The_monster@ 低头看着 @possessive@致命伤口，哭喊道："可是……这是我退休前的最后一天……"
+@The_monster@ 低头看着 @possessive@致命伤口，哭喊道：“可是……这是我退休前的最后一天……”
 
 w:2
-@The_monster@ 用 @possessive@ 最后一口气喘息道："真希望我以前少工作一些……"
+@The_monster@ 用 @possessive@ 最后一口气喘息道：“真希望我以前少工作一些……”
 
 w:1
-@The_monster@ 倒地，紧紧按着 @possessive@伤口。"但我本来要买下@_Harold_retirement_plan_@ 的……"
+@The_monster@ 倒地，紧紧按着 @possessive@伤口。“但我本来要买下@_Harold_retirement_plan_@ 的……”
 %%%%
 Harold triumphant
 
-@The_monster@ 说："等不及要告诉我的小家伙们了。"
+@The_monster@ 说：“等不及要告诉我的小家伙们了。”
 
-@The_monster@ 说："该退休了。"
+@The_monster@ 说：“该退休了。”
 
-@The_monster@ 叹了口气："终于，我可以买下@_Harold_retirement_plan_@，安定下来了。"
+@The_monster@ 叹了口气：“终于，我可以买下@_Harold_retirement_plan_@，安定下来了。”
 
-@The_monster@ 叹了口气："这之后，老 @the_monster@ 就只有 @_Harold_ret_hobby_@ 了。"
+@The_monster@ 叹了口气：“这之后，老 @the_monster@ 就只有 @_Harold_ret_hobby_@ 了。”
 %%%%
 _Harold_retirement_plan_
 
@@ -942,13 +942,13 @@ w:5
 @_Robin_rare_@
 %%%%
 _Robin_common_
-@The_monster@ 说："跪下，虫子！"
+@The_monster@ 说：“跪下，虫子！”
 
-@The_monster@ 说："我的军队是无敌的！"
+@The_monster@ 说：“我的军队是无敌的！”
 
-@The_monster@ 说："感到孤独了？"
+@The_monster@ 说：“感到孤独了？”
 
-@The_monster@ 说："趴下！"
+@The_monster@ 说：“趴下！”
 
 @The_monster@ 以一种极其得意的样子笑着。
 
@@ -958,25 +958,25 @@ VISUAL:@The_monster_possessive@角盔咔嗒作响。
 
 VISUAL:@The_monster@ 威胁地绷紧了一条肱二头肌。
 
-@The_monster@ 指着 @foe@。"杀！"
+@The_monster@ 指着 @foe@。“杀！”
 %%%%
 _Robin_rare_
-@The_monster@ 说："像你这样可怜的小 @player_genus@，永远也找不到宝珠！"
+@The_monster@ 说：“像你这样可怜的小 @player_genus@，永远也找不到宝珠！”
 
-@The_monster@ 说："向我这大地精中的最强者躬身行礼！"
+@The_monster@ 说：“向我这大地精中的最强者躬身行礼！”
 
-@The_monster@ 说："我的地精们会大啖你的骨头。"
+@The_monster@ 说：“我的地精们会大啖你的骨头。”
 
 w:2
-@The_monster@ 说："我们把山地矮人都灭了——你就是下一个！"
+@The_monster@ 说：“我们把山地矮人都灭了——你就是下一个！”
 %%%%
 Robin triumphant
 
 @The_monster@ 发出一声得意的笑声。
 
-@The_monster@ 喊道："来庆祝吧！该摆宴了！"
+@The_monster@ 喊道：“来庆祝吧！该摆宴了！”
 
-@The_monster@ 说："这就是为什么我是老大。"
+@The_monster@ 说：“这就是为什么我是老大。”
 %%%%
 ############ NELLIE ### 逃跑的马戏团大象
 Nellie
@@ -988,15 +988,15 @@ w:2
 %%%%
 _Nellie_common_
 
-@The_monster@ 说："你能在沙滩球上平衡吗？我能！"
+@The_monster@ 说：“你能在沙滩球上平衡吗？我能！”
 
-@The_monster@ 说："马戏团其实不过是监狱。"
+@The_monster@ 说：“马戏团其实不过是监狱。”
 
-@The_monster@ 说："我不会回去的，绝不！"
+@The_monster@ 说：“我不会回去的，绝不！”
 
-@The_monster@ 说："我再也不走钢索了！"
+@The_monster@ 说：“我再也不走钢索了！”
 
-@The_monster@ 说："别担心被喂给狮子。担心被喂给我。"
+@The_monster@ 说：“别担心被喂给狮子。担心被喂给我。”
 
 VISUAL:@The_monster@ 跺了跺地面。
 
@@ -1007,29 +1007,29 @@ VISUAL:@The_monster@ 扇动 @possessive@耳朵，试图飞行。
 _Nellie_rare_
 
 w:2
-@The_monster@ 说："你认识罗米吗？一个好朋友！"
+@The_monster@ 说：“你认识罗米吗？一个好朋友！”
 
-@The_monster@ 说："我曾经踩平过一个车队。"
+@The_monster@ 说：“我曾经踩平过一个车队。”
 
-@The_monster@ 说："不，我对老鼠没问题。"
+@The_monster@ 说：“不，我对老鼠没什么意见。”
 
-@The_monster@ 说："我觉得我记得你……"
+@The_monster@ 说：“我觉得我记得你……”
 %%%%
 ############ NERGALLE ### 兽人典籍守护者
 Nergalle
-@The_monster@ 说："你根本不知道真正一无所有意味着什么。我们会教你。"
+@The_monster@ 说：“你根本不知道真正一无所有意味着什么。我们会教你。”
 
-@The_monster@ 说："我活得足够长，已经看过一百个像你这样失败的人了。"
+@The_monster@ 说：“我活得足够长，已经看过一百个像你这样失败的人了。”
 
 VISUAL:@The_monster@ 查阅了一卷巨大的羊皮纸，点了点头。
 
 VISUAL:@The_monster@ 与 @objective@ 身边的空气进行了一场热烈的交谈。
 
-@The_monster@ 说："兽人的忠诚超越死亡这种小事。"
+@The_monster@ 说：“兽人的忠诚超越死亡这种小事。”
 
-@The_monster@ 说："从一个老妇人那里听听忠告：你的时间到了。"
+@The_monster@ 说：“从一个老妇人那里听听忠告：你的时间到了。”
 
-@The_monster@ 说："你会成为这地方石头上又一块血渍。"
+@The_monster@ 说：“你会成为这地方石头上又一块血渍。”
 %%%%
 ############ JOSEPH ### 乐在其中的佣兵守卫
 Joseph
@@ -1047,26 +1047,26 @@ VISUAL:@The_monster@ 开心地笑着。
 
 VISUAL:@The_monster@ 试图邪恶地咧嘴笑。
 
-@The_monster@ 对 @foe@ 说："见到你很高兴。杀了你也会很高兴。"
+@The_monster@ 对 @foe@ 说：“见到你很高兴。杀了你也会很高兴。”
 
-@The_monster@ 对 @foe@ 说："我等这一刻等了太久了。"
+@The_monster@ 对 @foe@ 说：“我等这一刻等了太久了。”
 
-@The_monster@ 对 @foe@ 说："不是私人恩怨，但我不得不杀你。"
+@The_monster@ 对 @foe@ 说：“不是私人恩怨，但我不得不杀你。”
 
-@The_monster@ 说："你永远也拿不到宝珠，抱歉。" @player_only@
+@The_monster@ 说：“你永远也拿不到宝珠，抱歉。” @player_only@
 
-@The_monster@ 对 @foe@ 喊道："我爱打架！我爱杀戮！"
+@The_monster@ 对 @foe@ 喊道：“我爱打架！我爱杀戮！”
 
-@The_monster@ 对 @foe@ 说："我是来杀闯入者的。我喜欢我的工作。"
+@The_monster@ 对 @foe@ 说：“我是来杀闯入者的。我喜欢我的工作。”
 
-@The_monster@ 对 @foe@ 说："你必须受到惩罚！或者说……我想惩罚你！"
+@The_monster@ 对 @foe@ 说：“你必须受到惩罚！或者说……我想惩罚你！”
 %%%%
 _Joseph_rare_
-@The_monster@ 对 @foe@ 喊道："终于，有点行动了！"
+@The_monster@ 对 @foe@ 喊道：“终于，有点行动了！”
 
-@The_monster@ 对 @foe@ 叹了口气："当守卫通常太无聊了……"
+@The_monster@ 对 @foe@ 叹了口气：“当守卫通常太无聊了……”
 
-@The_monster@ 对 @foe@ 喊道："哇！"
+@The_monster@ 对 @foe@ 喊道：“哇！”
 %%%%
 ############ JOSEPHINA ### 半冻结的巫妖
 Josephina
@@ -1087,22 +1087,22 @@ VISUAL:@The_monster@ 恶毒地咧嘴笑着。
 
 VISUAL:@The_monster@ 冰冷地闪烁着。
 
-@The_monster@ 对 @foe@ 尖叫道："死！"
+@The_monster@ 对 @foe@ 尖叫道：“死！”
 %%%%
 _Josephina_rare_
 VISUAL:@The_monster@ 磨着 @possessive@牙齿。
 
 VISUAL:@the_monster_possessive@一根冰冷手指掉了下来。
 
-@The_monster@ 对 @foe@ 说："我要用你的皮做地毯。"
+@The_monster@ 对 @foe@ 说：“我要用你的皮做地毯。”
 
-@The_monster@ 嚎叫道："地狱对我没有秘密！"
+@The_monster@ 嚎叫道：“地狱对我没有秘密！”
 
-@The_monster@ 对 @foe@ 喊道："你伤不了我！冰会重新凝聚……"
+@The_monster@ 对 @foe@ 喊道：“你伤不了我！冰会重新凝聚……”
 
-@The_monster@ 尖叫道："我永远不会死！我是不朽的！"
+@The_monster@ 尖叫道：“我永远不会死！我是不朽的！”
 
-@The_monster@ 对 @foe@ 尖叫道："我要拿你的脑袋去装饰地狱！"
+@The_monster@ 对 @foe@ 尖叫道：“我要拿你的脑袋去装饰地狱！”
 %%%%
 ############ AZRAEL ### 纵火的恶魔
 Azrael
@@ -1117,7 +1117,7 @@ _Azrael_common_
 
 @The_monster@ 愤怒地咆哮着。
 
-@The_monster@ 对 @foe@ 尖叫道："烧！烧！一切都必须烧掉！"
+@The_monster@ 对 @foe@ 尖叫道：“烧！烧！一切都必须烧掉！”
 
 VISUAL:@The_monster@ 吹出了烟圈。
 
@@ -1126,25 +1126,25 @@ VISUAL:@The_monster_possessive@眼睛看起来燃烧着火焰。
 VISUAL:@The_monster@ 短暂地被一团火焰遮蔽了。
 %%%%
 _Azrael_rare_
-@The_monster@ 咧嘴笑着问 @foe,@「你[易燃吗|可燃吗|感到热吗]？」
+@The_monster@ 咧嘴笑着问 @foe,@：“你[易燃吗|可燃吗|感到热吗]？”
 
-@The_monster@ 对 @foe@ 说："今晚我们有美味的 @foe_genus@ 烤肉串吃了！"
+@The_monster@ 对 @foe@ 说：“今晚我们有美味的 @foe_genus@ 烤肉串吃了！”
 
-@The_monster@ 对 @foe@ 尖叫道："不！不！对！不！"
+@The_monster@ 对 @foe@ 尖叫道：“不！不！对！不！”
 
 VISUAL:@The_monster@ 在原地转着圈。
 
-@The_monster@ 对 @foe@ 说："愿一千头骆驼的跳蚤在你的腋下安家。"
+@The_monster@ 对 @foe@ 说：“愿一千头骆驼的跳蚤在你的腋下安家。”
 
-@The_monster@ 对 @foe@ 纳闷道："你还在幻想自己勉强够格吗？"
+@The_monster@ 对 @foe@ 纳闷道：“你还在幻想自己勉强够格吗？”
 
-@The_monster@ 对 @foe@ 说："愿你的屁股痒个不停，而你的 @_player_arms_@ 短得挠不到。"
+@The_monster@ 对 @foe@ 说：“愿你的屁股痒个不停，而你的 @_player_arms_@ 短得挠不到。”
 
-@The_monster@ 对 @foe@ 说："你这没娘的山羊崽子。"
+@The_monster@ 对 @foe@ 说：“你这没娘的山羊崽子。”
 
-@The_monster@ 对 @foe@ 说："你这疯狗崽子！臭豺狼孙子！秃鹫曾孙子！"
+@The_monster@ 对 @foe@ 说：“你这疯狗崽子！臭豺狼孙子！秃鹫曾孙子！”
 
-@The_monster@ 对 @foe@ 说："愿一只豪猪在你的裤裆里住上一千天，又在里面死上一千零一天。"
+@The_monster@ 对 @foe@ 说：“愿一只豪猪在你的裤裆里住上一千天，又在里面死上一千零一天。”
 %%%%
 _player_arms_
 
@@ -1170,11 +1170,11 @@ w:6
 %%%%
 _Bai_Suzhen_common_
 
-@The_monster@ 咕哝道："那个嫉妒的龟和尚，该死。"
+@The_monster@ 咕哝道：“那个嫉妒的龟和尚，该死。”
 
 @The_monster@ 思念着 @possessive@ 失散的丈夫。
 
-@The_monster@ 咆哮道："就算是天条也不能永远分开我们！"
+@The_monster@ 咆哮道：“就算是天条也不能永远分开我们！”
 
 @The_monster@ 查看着 @possessive@ 采集的草药。
 
@@ -1183,14 +1183,14 @@ VISUAL:@The_monster@ 在暴风雨中扭动着 @possessive@身躯。
 _Bai_Suzhen_rare_
 @The_monster@ 抱怨着[不朽炼金术士的恶作剧|不懂事的妹妹们]。
 
-@The_monster@ 嘶嘶地说："这样的日子让我想念饮酒的时光。"
+@The_monster@ 嘶嘶地说：“这样的日子让我想念饮酒的时光。”
 
-@The_monster@ 对@reflexive@坚定地说："我们的爱会挺过这一切。"
+@The_monster@ 对@reflexive@坚定地说：“我们的爱会挺过这一切。”
 
-@The_monster@ 惆怅地遐想道："我是不是该再冥想一千年？"
+@The_monster@ 惆怅地遐想道：“我是不是该再冥想一千年？”
 
 w:5
-@The_monster@ 对@reflexive@低语道："我救过的每一个人……我害过的每一个人……"
+@The_monster@ 对@reflexive@低语道：“我救过的每一个人……我害过的每一个人……”
 
 w:5
 VISUAL:@The_monster_possessive@身影在雨中闪烁。
@@ -1205,13 +1205,13 @@ w:2
 %%%%
 _Louise_common_
 
-@The_monster@ 说："想来一次旅行吗？"
+@The_monster@ 说：“想来一次旅行吗？”
 
-@The_monster@ 说："就连深渊都没能杀死我！你凭什么觉得你能？"
+@The_monster@ 说：“就连深渊都没能杀死我！你凭什么觉得你能？”
 
-@The_monster@ 说："超越现实的力量任由我召唤！"
+@The_monster@ 说：“超越现实的力量任由我召唤！”
 
-@The_monster@ 说："需要一条通往宝珠的捷径吗？来，让我帮你！"
+@The_monster@ 说：“需要一条通往宝珠的捷径吗？来，让我帮你！”
 
 @The_monster@ 语无伦次地胡言乱语着。
 
@@ -1221,25 +1221,25 @@ _Louise_common_
 
 @The_monster@ 开始啜泣。
 
-@The_monster@ 问："你为什么不愿意做我的朋友？"
+@The_monster@ 问：“你为什么不愿意做我的朋友？”
 
 @_wizard_common_spell_@
 @_fake_spell_effect_@
 %%%%
 _Louise_rare_
 
-@The_monster@ 说："我感觉不太舒服……"
+@The_monster@ 说：“我感觉不太舒服……”
 
-@The_monster@ 说："你把我当成什么了，普通的雇佣兵？"
+@The_monster@ 说：“你把我当成什么了，普通的雇佣兵？”
 
-@The_monster@ 说："这是一年中最适合度假的季节！"
+@The_monster@ 说：“这是一年中最适合度假的季节！”
 %%%%
 Louise banished
 
 __NONE
 
 w:1
-@The_monster@ 说："我回来过一次……我会再回来！"
+@The_monster@ 说：“我回来过一次……我会再回来！”
 %%%%
 ############ MAGGIE ### 年幼的魔法学徒
 Maggie
@@ -1254,26 +1254,26 @@ VISUAL:@The_monster@ 练习着一个姿势。
 
 VISUAL:@The_monster@ 微笑着，但明显是假装的。
 
-@The_monster@ 对 @foe@ 说："现在离开吧，去传颂玛吉的仁慈！"
+@The_monster@ 对 @foe@ 说：“现在离开吧，去传颂玛吉的仁慈！”
 
-@The_monster@ 对 @foe@ 说："别怕。我会在我第一次杀戮的传说中让你不朽。"
+@The_monster@ 对 @foe@ 说：“别怕。我会在我第一次杀戮的传说中让你不朽。”
 
 VISUAL:@The_monster@ 给 @reflexive@ 加了一个魔法光环，但它很快就熄灭了。
 
 @The_monster@ 咕哝着咒语的词句，但顺序不对。
 %%%%
 _Maggie_rare_
-@The_monster@ 对 @foe@ 说："如果你死在地牢里，但周围没有人看到，那这重要吗？"
+@The_monster@ 对 @foe@ 说：“如果你死在地牢里，但周围没有人看到，那这重要吗？”
 
-@The_monster@ 对 @foe@ 说："是兰斯大师派你来的吗？"
+@The_monster@ 对 @foe@ 说：“是兰斯大师派你来的吗？”
 
-@The_monster@ 对 @foe@ 说："你见过龙吗？"
+@The_monster@ 对 @foe@ 说：“你见过龙吗？”
 
-@The_monster@ 对 @foe@ 说："住在这里的人怎么受得了这种与世隔绝的？"
+@The_monster@ 对 @foe@ 说：“住在这里的人怎么受得了这种与世隔绝的？”
 
-@The_monster@ 对 @foe@ 喊道："别烦我！"
+@The_monster@ 对 @foe@ 喊道：“别烦我！”
 
-@The_monster@ 对 @reflexive@ 咕哝道："兰斯大师不会要我回去了。这就是前进的路。"
+@The_monster@ 对 @reflexive@ 咕哝道：“兰斯大师不会要我回去了。这就是前进的路。”
 %%%%
 ############ MARA ### 幻象之主，强大的恶魔领主
 Mara
@@ -1286,13 +1286,13 @@ w:5
 _Mara_common_
 VISUAL:@The_monster_possessive@脸庞变幻了两次。
 
-@The_monster@ 说："我误导凡人的心灵！"
+@The_monster@ 说：“我误导凡人的心灵！”
 
-@The_monster@ 说："钢铁与魔法在我的幻象面前有什么用？"
+@The_monster@ 说：“钢铁与魔法在我的幻象面前有什么用？”
 
-@The_monster@ 说："被某种诗意的遐想迷住了，是吗？"
+@The_monster@ 说：“被某种诗意的遐想迷住了，是吗？”
 
-@The_monster@ 说："你已被重重陷阱束缚！"
+@The_monster@ 说：“你已被重重陷阱束缚！”
 
 @The_monster@ 低吼着。
 
@@ -1303,24 +1303,24 @@ VISUAL:@The_monster@ 炫耀般地一指。
 VISUAL:@The_monster@ 编织出一道幻象。
 %%%%
 _Mara_rare_
-@The_monster@ 尖叫道："愿你的诅咒加重十倍！"
+@The_monster@ 尖叫道：“愿你的诅咒加重十倍！”
 
-@The_monster_possessive@面容瞬间变成了你的模样。"你可愿杀死自己？"
+@The_monster_possessive@面容瞬间变成了你的模样。“你可愿杀死自己？”
 
-@The_monster@ 说："我凌驾于你之上，正如星辰高悬于海底之上。"
+@The_monster@ 说：“我凌驾于你之上，正如星辰高悬于海底之上。”
 
-@The_monster@ 得意地一笑。"我是寻求正道与真理之人。"
+@The_monster@ 得意地一笑。“我是寻求正道与真理之人。”
 
-@The_monster@ 说："你瘦削、丑陋，死亡就在你身边！"
+@The_monster@ 说：“你瘦削、丑陋，死亡就在你身边！”
 
-@The_monster@ 说："精进之道艰难，难以通过，难以踏入。"
+@The_monster@ 说：“精进之道艰难，难以通过，难以踏入。”
 
-@The_monster@ 高呼："停下！七日之后，帝国之轮将现！"
+@The_monster@ 高呼：“停下！七日之后，帝国之轮将现！”
 
-@The_monster@ 夸耀道："我是四大陆与两千毗邻岛屿之主。"
+@The_monster@ 夸耀道：“我是四大陆与两千毗邻岛屿之主。”
 %%%%
 Mara riddle
-@The_monster@ 得意地一笑。"我要出一个远比这难懂的谜语，考考你的眼力。"
+@The_monster@ 得意地一笑。“我要出一个远比这难懂的谜语，考考你的眼力。”
 %%%%
 ############ MAURICE ### 老练的小偷
 Maurice
@@ -1337,16 +1337,16 @@ VISUAL:@The_monster@ 试图潜行穿过阴影。
 
 VISUAL:@The_monster@ 抽动着藤蔓，咬牙切齿。
 
-@The_monster@ 说："好装备。能借我用用吗？"
+@The_monster@ 说：“好装备。能借我用用吗？”
 
-@The_monster@ 喊道："我的，全是我的！"
+@The_monster@ 喊道：“我的，全是我的！”
 %%%%
 _Maurice_rare_
-@The_monster@ 说："你肯定没想到这一手吧，嗯？"
+@The_monster@ 说：“你肯定没想到这一手吧，嗯？”
 
-@The_monster@ 对@foe@说："要钱还是要命？算了，我两个都要。"
+@The_monster@ 对@foe@说：“要钱还是要命？算了，我两个都要。”
 
-@The_monster@ 说："杀掉冒险者，拿走他们的东西。他当年是这么干的，我也是。"
+@The_monster@ 说：“杀掉冒险者，拿走他们的东西。他当年是这么干的，我也是。”
 %%%%
 ############ MENKAURE ### 不安宁的法老木乃伊
 Menkaure
@@ -1361,11 +1361,11 @@ VISUAL:@The_monster_possessive@裹尸布飘动着。
 
 @The_monster@ 用一种无法辨识的语言 @_Menkaure_verb_@。
 
-@The_monster@ @_wails_@："为什么你们不能让我安息？"
+@The_monster@ @_wails_@：“为什么你们不能让我安息？”
 
-@The_monster@ 咯咯笑道："这裹尸布好痒……"
+@The_monster@ 咯咯笑道：“这裹尸布好痒……”
 
-@The_monster@ @_Menkaure_verb_@："让我来履行仪式……"
+@The_monster@ @_Menkaure_verb_@：“让我来履行仪式……”
 
 VISUAL:@The_monster@ 朝你呼出了烟灰。
 
@@ -1375,40 +1375,40 @@ VISUAL:@The_monster@ 迸发出黑暗的能量！
 
 VISUAL:@The_monster@ 干巴巴地@_Menkaure_verb_@。
 
-@The_monster@ @_Menkaure_verb_@："如果你自己把脑子从鼻子里拉出来，其实不疼。"
+@The_monster@ @_Menkaure_verb_@：“如果你自己把脑子从鼻子里拉出来，其实不疼。”
 
 VISUAL:@The_monster@ 咧嘴一笑。
 %%%%
 _Menkaure_rare_
-@The_monster_possessive@脚踝释放出一缕尘烟，@subjective@坦白道："其实我不是真的木乃伊，你知道的。"
+@The_monster_possessive@脚踝释放出一缕尘烟，@subjective@坦白道：“其实我不是真的木乃伊，你知道的。”
 
 VISUAL:@The_monster@ 已被漫长岁月夺去了言语能力，忘记了如何说话。
 
 VISUAL:@The_monster@ 不祥地朝 @foe@ 打了个手势。
 
-@The_monster@ 对 @foe@ 喊道："你打扰了我的安息！死！"
+@The_monster@ 对 @foe@ 喊道：“你打扰了我的安息！死！”
 
-@The_monster@ 对 @foe@ @_Menkaure_verb_@："尘归尘，土归土。"
+@The_monster@ 对 @foe@ @_Menkaure_verb_@：“尘归尘，土归土。”
 
-@The_monster@ 对 @foe@ 喊道："时光之沙将把你从历史中抹去！"
+@The_monster@ 对 @foe@ 喊道：“时光之沙将把你从历史中抹去！”
 
-@The_monster@ 对 @foe@ 喊道："法老之诅咒降临于你！"
+@The_monster@ 对 @foe@ 喊道：“法老之诅咒降临于你！”
 
-VISUAL:@The_monster@ 在尘土中画下了"乌加特"之眼。
+VISUAL:@The_monster@ 在尘土中画下了“乌加特”之眼。
 %%%%
 _Menkaure_verb_
 
-哼着
+低哼
 
-低语着
+低语
 
-叹着
+叹息
 
-咕哝着
+咕哝
 
-沙沙作响
+沙沙低语
 
-轻语着
+轻语
 %%%%
 ############ NESSOS ### 半人马神射手
 Nessos
@@ -1427,19 +1427,19 @@ _Nessos_common_
 %%%%
 _Nessos_rare_
 
-@The_monster@ 说："学学你的古典文学！"
+@The_monster@ 说：“学学你的古典文学！”
 
-@The_monster@ 说："我会教你。迟早会教你的！"
+@The_monster@ 说：“我会教你。迟早会教你的！”
 
-@The_monster@ 说："就算你是匹母马，我也杀！"
+@The_monster@ 说：“就算你是匹母马，我也杀！”
 
-@The_monster@ 吼道："我是半人！半马！而且是百分之百冷酷的杀手！"
-
-w:1
-@The_monster@ 说："站住别动，好吗？我有一记绝招想试试。"
+@The_monster@ 吼道：“我是半人！半马！而且是百分之百冷酷的杀手！”
 
 w:1
-@The_monster@ 说："我可是教训过那个大家伙。对付你不成问题。"
+@The_monster@ 说：“站住别动，好吗？我有一记绝招想试试。”
+
+w:1
+@The_monster@ 说：“我可是教训过那个大家伙。对付你不成问题。”
 
 w:1
 @The_monster@ 试图跟 @foe@ 讲一个关于多头蛇、@possessive@血和婚姻的复杂故事。
@@ -1447,33 +1447,33 @@ w:1
 ############ NIKOLA ### 痴迷于电的天才科学家
 Nikola
 
-@The_monster@ 喊道："危险！危险！高压电！"
+@The_monster@ 喊道：“危险！危险！高压电！”
 
-@The_monster@ 说："你的眼睛里有魔法的火花。"
+@The_monster@ 说：“你的眼睛里有魔法的火花。”
 
-@The_monster@ 狂热地说："你能感觉到吗？能感觉到吗？能感觉到吗？"
+@The_monster@ 狂热地说：“你能感觉到吗？能感觉到吗？能感觉到吗？”
 
-@The_monster@ 警告道："如果你看到我的魔像，小心靠近，它们会咬人。"
+@The_monster@ 警告道：“如果你看到我的魔像，小心靠近，它们会咬人。”
 
-@The_monster@ 问："你是绝缘的吗？"
+@The_monster@ 问：“你是绝缘的吗？”
 
-@The_monster@ 说："你看起来不像一个好的绝缘体。"
+@The_monster@ 说：“你看起来不像一个好的绝缘体。”
 
-@The_monster@ 咕哝道："嗯，我好奇你是不是导电的。"
+@The_monster@ 咕哝道：“嗯，我好奇你是不是导电的。”
 %%%%
 ############ NOBODY ### 无数人拼成的归来者
 Nobody
-@The_monster@ 沙哑地说："告诉我们……我们……是谁……"
+@The_monster@ 沙哑地说：“告诉我们……我们……是谁……”
 
-@The_monster@ 咆哮道："还给我们……我们的名字！"
+@The_monster@ 咆哮道：“还给我们……我们的名字！”
 
-@The_monster@ 沙哑地说："我们……会被……记住的！"
+@The_monster@ 沙哑地说：“我们……会被……记住的！”
 
-@The_monster@ 咕哝道："为什么……我们记不起来……？"
+@The_monster@ 咕哝道：“为什么……我们记不起来……？”
 
-@The_monster@ 沙哑地说："我们曾经……有那么多……"
+@The_monster@ 沙哑地说：“我们曾经……有那么多……”
 
-@The_monster@ 沙哑地说："火焰……一直在熄灭……"
+@The_monster@ 沙哑地说：“火焰……一直在熄灭……”
 
 w:50
 __NONE
@@ -1489,60 +1489,60 @@ w:5
 _Pikel_common_
 @The_monster@ 甩响了@possessive@鞭子。
 
-@The_monster@ 说："地狱也没那么糟。"
+@The_monster@ 说：“地狱也没那么糟。”
 
-@The_monster@ 说："你会成为一个不错的劣魔。" @player_only@
+@The_monster@ 说：“你会成为一个不错的劣魔。” @player_only@
 
-@The_monster@ 对 @foe@ 说："你会尝到我鞭子的滋味！"
+@The_monster@ 对 @foe@ 说：“你会尝到我鞭子的滋味！”
 
 VISUAL:@The_monster@ 朝你挥舞着@possessive@鞭子。
 %%%%
 _Pikel_rare_
-@The_monster@ 说："你会在塔尔塔罗斯烂掉！" @player_only@
+@The_monster@ 说：“你会在塔尔塔罗斯烂掉！” @player_only@
 
-@The_monster@ 说："你会在欣嫩谷焚烧！" @player_only@
+@The_monster@ 说：“你会在欣嫩谷焚烧！” @player_only@
 
-@The_monster@ 说："你会在悲叹河冻僵！" @player_only@
+@The_monster@ 说：“你会在悲叹河冻僵！” @player_only@
 
-@The_monster@ 说："你会在迪斯生锈！" @player_only@
+@The_monster@ 说：“你会在迪斯生锈！” @player_only@
 
 VISUAL:@The_monster@ 检查着 @possessive@钱袋，皱起眉头。
 
-@The_monster@ 对 @foe@ 说："时间就是金钱，而你在浪费我太多时间！"
+@The_monster@ 对 @foe@ 说：“时间就是金钱，而你在浪费我太多时间！”
 
-@The_monster@ 说："说到底，一切为了金子。"
+@The_monster@ 说：“说到底，一切为了金子。”
 
-@The_monster@ 说："我只想拿到报酬！"
+@The_monster@ 说：“我只想拿到报酬！”
 
-@The_monster@ 说："反正我相信他们会被善待的。"
+@The_monster@ 说：“反正我相信他们会被善待的。”
 
-@The_monster@ 说："我敢肯定兽人矿坑就在这附近的某个地方……"
+@The_monster@ 说：“我敢肯定兽人矿坑就在这附近的某个地方……”
 
-@The_monster@ 说："我就知道该带张地图来。"
+@The_monster@ 说：“我就知道该带张地图来。”
 
 VISUAL:@The_monster@ 阴沉着脸，用@possessive@双手在@possessive@长袍上擦了擦。
 
-@The_monster@ 说："地狱的所有领主都知道我的名字！"
+@The_monster@ 说：“地狱的所有领主都知道我的名字！”
 
-@The_monster@ 说："所有恶魔都认识我。他们敬重我。"
+@The_monster@ 说：“所有恶魔都认识我。他们敬重我。”
 
-@The_monster@ 说："阿斯摩蒂斯跟我是哥们。这条鞭子就是他给的。"
+@The_monster@ 说：“阿斯摩蒂斯跟我是哥们。这条鞭子就是他给的。”
 
-@The_monster@ 说："别告诉别人，但我觉得埃列什基伽勒喜欢我。"
+@The_monster@ 说：“别告诉别人，但我觉得埃列什基伽勒喜欢我。”
 
-@The_monster@ 说："安泰俄斯说我是他最中意的狗头人。我！"
+@The_monster@ 说：“安泰俄斯说我是他最中意的狗头人。我！”
 
-@The_monster@ 说："迪斯帕特话不多，但我知道他欣赏我。"
+@The_monster@ 说：“迪斯帕特话不多，但我知道他欣赏我。”
 
-@The_monster@ 说："我摸过格律翁的角一次。"
+@The_monster@ 说：“我摸过格律翁的角一次。”
 
 w:1
-@The_monster@ 说："给你句忠告：默里话可真多。"
+@The_monster@ 说：“给你句忠告：默里话可真多。”
 %%%%
 Pikel triumphant
-@The_monster@ 说："又一个拿去做交易的灵魂。"
+@The_monster@ 说：“又一个拿去做交易的灵魂。”
 
-@The_monster@ 说："地狱见！"
+@The_monster@ 说：“地狱见！”
 %%%%
 ############ PRINCE RIBBIT ### 不凡的蛙人王子
 Prince Ribbit
@@ -1561,11 +1561,11 @@ VISUAL:@The_monster@ 笨拙地跳来跳去。
 VISUAL:@The_monster@ 用@possessive@舌头抓住了一只@_frog_food_@。
 %%%%
 _Prince_Ribbit_rare_
-@The_monster@ 问 @foe,@「就亲一下？」
+@The_monster@ 问 @foe,@：“就亲一下？”
 
-@The_monster@ 对 @foe@ 叹了口气："当绿皮可不容易！"
+@The_monster@ 对 @foe@ 叹了口气：“长成一身绿可不容易！”
 
-@The_monster@ 对 @foe@ 说："你对我来说不过是又一只苍蝇。"
+@The_monster@ 对 @foe@ 说：“你对我来说不过是又一只苍蝇。”
 
 VISUAL:@The_monster@ 朝 @foe@ 眨了眨眼，撅起了@possessive@嘴唇。
 %%%%
@@ -1584,11 +1584,11 @@ VISUAL:@The_monster@ 惊恐地哭喊着。
 _Dowan_common_
 VISUAL:@The_monster@ 得意地笑着，朝 @foe@ 伸出一根修长的手指。
 
-@The_monster@ 对 @foe@ 说："我的弱点就是她的强项！"
+@The_monster@ 对 @foe@ 说：“我的弱点就是她的强项！”
 
-@The_monster@ 对 @foe@ 说："离我的脸远点！"
+@The_monster@ 对 @foe@ 说：“离我的脸远点！”
 
-@The_monster@ 对 @foe@ 说："魔法与剑，合在一起，将打败你。" @player_only@
+@The_monster@ 对 @foe@ 说：“魔法与剑，合在一起，将打败你。” @player_only@
 %%%%
 _Dowan_rare_
 VISUAL:@The_monster@ 抛起又接住一把魔法火焰，然后得意地笑了。
@@ -1599,24 +1599,24 @@ VISUAL:@The_monster_possessive@双脚短暂地与地面融为了一体。
 
 VISUAL:@The_monster@ 制造出一股清泉，然后残忍地笑了起来。
 
-@The_monster@ 对 @foe@ 低语道："不会太久了。"
+@The_monster@ 对 @foe@ 低语道：“不会太久了。”
 
-@The_monster@ 对 @foe@ 嘶嘶地说："侮辱我的美貌只会让我打得更狠！"
+@The_monster@ 对 @foe@ 嘶嘶地说：“侮辱我的美貌只会让我打得更狠！”
 
-@The_monster@ 对 @foe@ 说："剑失败的地方，魔法就会成功！"
+@The_monster@ 对 @foe@ 说：“剑失败的地方，魔法就会成功！”
 
-@The_monster@ 对 @foe@ 说："死亡中有一种美，你不觉得吗？"
+@The_monster@ 对 @foe@ 说：“死亡中有一种美，你不觉得吗？”
 
-@The_monster@ 嘲笑你。"别抱有妄想，你赢不了的！"
+@The_monster@ 嘲笑你。“别抱有妄想，你赢不了的！”
 %%%%
 Dowan_Duvessa_dies
-@The_monster@ 尖叫道："不！不！"
+@The_monster@ 尖叫道：“不！不！”
 
 VISUAL:@The_monster@ 似乎被悲伤淹没了。
 
-@The_monster@ 尖叫道："不！哦，不！"
+@The_monster@ 尖叫道：“不！哦，不！”
 
-@The_monster_possessive@眼神变得阴沉。"你犯了一个严重的错误。"
+@The_monster_possessive@眼神变得阴沉。“你犯了一个严重的错误。”
 %%%%
 ############ DUVESSA ### 双胞胎中的女战士
 Duvessa
@@ -1629,36 +1629,36 @@ w:2
 _Duvessa_common_
 VISUAL:@The_monster@ 用@possessive@武器朝 @foe@ 比划了一下。
 
-@The_monster@ 对 @foe@ 说："我的弱点就是他的强项！"
+@The_monster@ 对 @foe@ 说：“我的弱点就是他的强项！”
 
-@The_monster@ 对 @foe@ 说："魔法失败的地方，剑就会成功！"
+@The_monster@ 对 @foe@ 说：“魔法失败的地方，剑就会成功！”
 
-@The_monster@ 对 @foe@ 说："当魔法与剑合在一起，没什么能挡在它们面前。"
+@The_monster@ 对 @foe@ 说：“当魔法与剑合在一起，没什么能挡在它们面前。”
 %%%%
 _Duvessa_rare_
-@The_monster@ 对 @foe@ @_shouts_@："你可以跑，但别想永远逃开我们！" @player_only@
+@The_monster@ 对 @foe@ @_shouts_@：“你可以跑，但别想永远逃开我们！” @player_only@
 
-@The_monster@ 对 @foe@ 说："我不在乎外表，我在乎的是技巧！"
+@The_monster@ 对 @foe@ 说：“我不在乎外表，我在乎的是技巧！”
 
-@The_monster@ 对 @foe@ 说："你看见那个动作了吗？完美！"
+@The_monster@ 对 @foe@ 说：“你看见那个动作了吗？完美！”
 
-@The_monster@ 对 @foe@ 说："美貌只是表面的，而我的武器能穿透得比那深得多。"
+@The_monster@ 对 @foe@ 说：“美貌只是表面的，而我的武器能穿透得比那深得多。”
 
-@The_monster@ 对 @foe@ 说："练习，练习，练习！总有一天你会和我一样好。" @player_only@
+@The_monster@ 对 @foe@ 说：“练习，练习，练习！总有一天你会和我一样好。” @player_only@
 %%%%
 Duvessa_Dowan_dies
 @The_monster@ 愤怒地尖叫着。
 
-@The_monster@ 尖叫道："不！你怎么敢！"
+@The_monster@ 尖叫道：“不！你怎么敢！”
 
 VISUAL:@The_monster@ 哭泣着，朝 @foe@ 挥舞着 @possessive@武器。
 %%%%
 Duvessa_Dowan_dies_invisible
 @The_monster@ 愤怒地尖叫着。
 
-@The_monster@ 用充满怒火的声音尖叫道："不，不！"
+@The_monster@ 用充满怒火的声音尖叫道：“不，不！”
 
-@The_monster@ 愤怒地喊道："不！"
+@The_monster@ 愤怒地喊道：“不！”
 %%%%
 ############ EUSTACHIO ### 倒霉的盗贼
 Eustachio
@@ -1669,35 +1669,35 @@ w:5
 @_Eustachio_rare_@
 %%%%
 _Eustachio_common_
-@The_monster@ 对 @foe@ 尖叫道："我终于要复仇了！"
+@The_monster@ 对 @foe@ 尖叫道：“我终于要复仇了！”
 
-@The_monster@ 对 @foe@ 尖叫道："嘿，你杀了我最心爱的蝙蝠！"
+@The_monster@ 对 @foe@ 尖叫道：“嘿，你杀了我最心爱的蝙蝠！”
 
-@The_monster@ 对 @foe@ 说："召唤术真好玩！"
+@The_monster@ 对 @foe@ 说：“召唤术真好玩！”
 
-@The_monster@ 对 @foe@ 说："我的盟友会为我复仇。"
+@The_monster@ 对 @foe@ 说：“我的盟友会为我复仇。”
 
-@The_monster@ 尖叫道："这种暴行只能用鲜血来净化！"
+@The_monster@ 尖叫道：“这种暴行只能用鲜血来净化！”
 
-@The_monster@ 立下誓言："我要为朋友们而死！"
+@The_monster@ 立下誓言：“我要为朋友们而死！”
 
-@The_monster@ 低吼道："见鬼去吧，毫无荣誉感的恶棍！"
+@The_monster@ 低吼道：“见鬼去吧，毫无荣誉感的恶棍！”
 
-@The_monster@ 问："没有礼貌、美德与荣誉，你怎么活得下去？"
+@The_monster@ 问：“没有礼貌、美德与荣誉，你怎么活得下去？”
 %%%%
 _Eustachio_rare_
-@The_monster@ 对 @foe@ 喊道："发假誓的叛徒，去死！"
+@The_monster@ 对 @foe@ 喊道：“发假誓的叛徒，去死！”
 
 VISUAL:@The_monster@ 捻着@possessive@胡子。
 
 @The_monster@ 呼唤着阴影的力量！
 
-@The_monster@ 吹嘘道："我能从无垠深渊唤来魂灵。"
+@The_monster@ 吹嘘道：“我能从无垠深渊唤来魂灵。”
 %%%%
 Eustachio triumphant
 VISUAL:@The_monster@ 捻着@possessive@胡子。
 
-@The_monster@ 说："所有无荣誉的流氓都是这个下场。"
+@The_monster@ 说：“所有无荣誉的流氓都是这个下场。”
 %%%%
 ############ NORRIS ### 热爱生活的冲浪哲学家
 Norris
@@ -1716,52 +1716,52 @@ VISUAL:@The_monster@ 朝 @foe@ 微微一笑。
 
 VISUAL:@The_monster@ 看起来很放松。
 
-@The_monster@ 唱着："和平当下，自由当下！和平当下，自由当下！"
+@The_monster@ 唱着：“和平当下，自由当下！和平当下，自由当下！”
 
-@The_monster@ 对 @foe@ @_Norris_verb_@："人生就是苦难。我来帮你。"
+@The_monster@ 对 @foe@ @_Norris_verb_@：“人生就是苦难。我来帮你。”
 
-@The_monster@ 对 @foe@ @_Norris_verb_@："重回宇宙之流吧！"
+@The_monster@ 对 @foe@ @_Norris_verb_@：“重回宇宙之流吧！”
 
-@The_monster@ 对 @foe@ 说："有时候，沉下去比游着更好。"
+@The_monster@ 对 @foe@ 说：“有时候，沉下去比游着更好。”
 
-@The_monster@ 对 @foe@ 说："深呼吸。"
+@The_monster@ 对 @foe@ 说：“深呼吸。”
 
-@The_monster@ 对 @foe@ @_Norris_verb_@："平和！我为你带来永恒的平和！"
+@The_monster@ 对 @foe@ @_Norris_verb_@：“平和！我为你带来永恒的平和！”
 
-@The_monster@ 对 @foe@ @_Norris_verb_@："让浪涛带走你吧。"
+@The_monster@ 对 @foe@ @_Norris_verb_@：“让浪涛带走你吧。”
 
-@The_monster@ 对 @foe@ @_Norris_verb_@："顺其自然就好。"
+@The_monster@ 对 @foe@ @_Norris_verb_@：“顺其自然就好。”
 
-@The_monster@ 对 @foe@ @_Norris_verb_@："何必拖延那不可避免之事？"
+@The_monster@ 对 @foe@ @_Norris_verb_@：“何必拖延那不可避免之事？”
 
-@The_monster@ 对 @foe@ @_Norris_verb_@："先抓住小浪，再追大浪。"
+@The_monster@ 对 @foe@ @_Norris_verb_@：“先抓住小浪，再追大浪。”
 %%%%
 _Norris_rare_
 VISUAL:@The_monster@ 看起来非常心平气和。
 
-@The_monster@ 问："你见过我的冲浪板吗？"
+@The_monster@ 问：“你见过我的冲浪板吗？”
 
-@The_monster@ @_Norris_verb_@："我觉得我真该试一次死亡。"
+@The_monster@ @_Norris_verb_@：“我觉得我真该试一次死亡。”
 
-@The_monster@ 对 @foe@ @_Norris_verb_@："你对接下来发生的事就一点也不好奇吗？"
+@The_monster@ 对 @foe@ @_Norris_verb_@：“你对接下来发生的事就一点也不好奇吗？”
 
-@The_monster@ 对 @foe@ @_Norris_verb_@："宇宙就像一条大鱼。"
+@The_monster@ 对 @foe@ @_Norris_verb_@：“宇宙就像一条大鱼。”
 
-@The_monster@ @_Norris_verb_@："智慧在于知道何时该放弃。"
+@The_monster@ @_Norris_verb_@：“智慧在于知道何时该放弃。”
 
-@The_monster@ 对 @foe@ @_Norris_verb_@："只有傻瓜才怕死。我拥抱它。"
+@The_monster@ 对 @foe@ @_Norris_verb_@：“只有傻瓜才怕死。我拥抱它。”
 
-@The_monster@ 对 @foe@ @_Norris_verb_@："死后你会找到内心的平和。"
+@The_monster@ 对 @foe@ @_Norris_verb_@：“死后你会找到内心的平和。”
 
-@The_monster@ 沉思道："人能两次踏入同一条河流吗？"
+@The_monster@ 沉思道：“人能两次踏入同一条河流吗？”
 
-@The_monster@ 对 @foe@ 说："到头来，万物皆水。"
+@The_monster@ 对 @foe@ 说：“到头来，万物皆水。”
 
-@The_monster@ 对 @foe@ 叹气道："觉悟是一种沉重的责任。"
+@The_monster@ 对 @foe@ 叹气道：“觉悟是一种沉重的责任。”
 
-@The_monster@ 对 @foe@ @_Norris_verb_@："让我们一起喂天鲨吧。"
+@The_monster@ 对 @foe@ @_Norris_verb_@：“让我们一起喂天鲨吧。”
 
-@The_monster@ 对 @foe@ @_Norris_verb_@："我们都由神明构成。"
+@The_monster@ 对 @foe@ @_Norris_verb_@：“我们都由神明构成。”
 %%%%
 ############ ROXANNE ### 岩石学法师
 Roxanne
@@ -1774,42 +1774,42 @@ w:1
 @_Roxanne_rare_@
 %%%%
 _Roxanne_common_
-@The_monster@ 咕哝道："我说想要永生的时候……我想的可不是这个样子。"
+@The_monster@ 咕哝道：“我说想要永生的时候……我想的可不是这个样子。”
 
-@The_monster@ 对 @foe@ 说："至少我没有沦落到一个连说话的人都没有的地方。"
+@The_monster@ 对 @foe@ 说：“至少我没有沦落到一个连说话的人都没有的地方。”
 
-@The_monster@ 哀号道："不——！"
+@The_monster@ 哀号道：“不——！”
 
-@The_monster@ 对 @foe@ 说："走近些，亲爱的，我可不是铁石心肠。"
+@The_monster@ 对 @foe@ 说：“走近些，亲爱的，我可不是铁石心肠。”
 
 w:20
 __NONE
 %%%%
 _Roxanne_rare_
-@The_monster@ 对 @foe@ 喊道："要是能挪过去，我现在就踢烂你的屁股！"
+@The_monster@ 对 @foe@ 喊道：“要是能挪过去，我现在就踢烂你的屁股！”
 
-@The_monster@ 祈祷着能施放"化石为肉"法术。
+@The_monster@ 祈祷着能施放“化石为肉”法术。
 
-@The_monster@ 琢磨道："也许油会管用？大概不会。"
+@The_monster@ 琢磨道：“也许油会管用？大概不会。”
 
-@The_monster@ 对 @foe@ 断言道："过几分钟你就会成为虫子的大餐，而我则要忍受[数千年|亿万年]。"
+@The_monster@ 对 @foe@ 断言道：“过几分钟你就会成为虫子的大餐，而我将存续[数千年|亿万年]。”
 
-@The_monster@ 对 @foe@ 说："你或许是个勇猛的战士，但绝不是个石匠！"
+@The_monster@ 对 @foe@ 说：“你或许是个勇猛的战士，但绝不是个石匠！”
 
-@The_monster@ 对 @foe@ 说："他们说我为新护符疯了……结果他们说得没错。"
+@The_monster@ 对 @foe@ 说：“他们说我为新护符疯了……结果他们说得没错。”
 %%%%
 Roxanne blink_other_closer
 w:20
 __NONE
 
-@The_monster@ 对 @foe@ 说："再靠近一点，好吗？"
+@The_monster@ 对 @foe@ 说：“再靠近一点，好吗？”
 
-@The_monster@ 说："我把朋友留得近，把敌人留得更近。"
+@The_monster@ 说：“我把朋友留得近，把敌人留得更近。”
 
-@The_monster@ 说："来吧，握住我的手。"
+@The_monster@ 说：“来吧，握住我的手。”
 
 w:5
-@The_monster@ 对 @foe@ 说："别光站着！你能动的，对吧？"
+@The_monster@ 对 @foe@ 说：“别光站着！你能动的，对吧？”
 %%%%
 ############ SNORG ### 极度饥饿的巨魔
 Snorg
@@ -1830,9 +1830,9 @@ VISUAL:@the_monster_possessive@ 脸上一闪而过怒色。
 VISUAL:@The_monster@ 用@possessive@长爪轻轻划过 @possessive@肚皮。
 %%%%
 _Snorg_rare_
-@The_monster@ 对 @foe@ 感叹道："啊，我饿坏了！"
+@The_monster@ 对 @foe@ 感叹道：“啊，我饿坏了！”
 
-@The_monster@ 对 @foe@ 感叹道："啊，我能吃掉一匹半人马！"
+@The_monster@ 对 @foe@ 感叹道：“啊，我能吃掉一匹半人马！”
 %%%%
 ############ SONJA ### 冷酷的杀手
 Sonja
@@ -1843,9 +1843,9 @@ w:5
 @_Sonja_rare_@
 %%%%
 _Sonja_common_
-@The_monster@ 对 @foe@ 说："我可是受过学院训练的，你知道。"
+@The_monster@ 对 @foe@ 说：“我可是受过学院训练的，你知道。”
 
-@The_monster@ 对 @foe@ 喊道："太慢了！"
+@The_monster@ 对 @foe@ 喊道：“太慢了！”
 
 VISUAL:@The_monster@ 转起 @possessive@斗篷。
 
@@ -1853,26 +1853,26 @@ VISUAL:@The_monster@ 优雅地鞠了一躬。
 
 VISUAL:@The_monster@ 以芭蕾蹲姿扎稳@possessive@双脚。
 
-@The_monster@ 说："加入我的死亡之舞吧。"
+@The_monster@ 说：“加入我的死亡之舞吧。”
 %%%%
 _Sonja_rare_
-@The_monster@ 对 @foe@ 喊道："哈！又没打中我！"
+@The_monster@ 对 @foe@ 喊道：“哈！又没打中我！”
 
 w:1
-@The_monster@ 对 @foe@ 说："皇家芭蕾舞团不收狗头人。所以我才改行杀人。"
+@The_monster@ 对 @foe@ 说：“皇家芭蕾舞团不收狗头人。所以我才改行杀人。”
 
-@The_monster@ 对 @foe@ 说："要是老布热维特夫人能看到现在的我就好了！"
+@The_monster@ 对 @foe@ 说：“要是老布热维特夫人能看到现在的我就好了！”
 
-@The_monster@ 对 @foe@ 喊道："你这算什么舞伴！"
+@The_monster@ 对 @foe@ 喊道：“你这算什么舞伴！”
 
-@The_monster@ 对 @foe@ 说："有人雇我来杀你，不过我不该说是谁。"
+@The_monster@ 对 @foe@ 说：“有人雇我来杀你，不过我不该说是谁。”
 %%%%
 Sonja triumphant
 VISUAL:@The_monster@ 鞠了一躬。
 
 VISUAL:@The_monster@ 为 @reflexive@ 鼓起掌来。
 
-@The_monster@ 说："演出结束了。"
+@The_monster@ 说：“演出结束了。”
 %%%%
 ############ DONALD ### 永远在抱怨的冒险者
 # 唐纳德是一个贯穿全游戏的独特怪物，在不同分支有不同的抱怨内容
@@ -1883,559 +1883,559 @@ Swamp Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："这什么臭味道？简直像……呕。"
+@The_monster@ 说：“这什么臭味道？简直像……呕。”
 
-@The_monster@ 说："如果说有什么事比水更让我讨厌，那就是又咸又苦的沼泽水。"
+@The_monster@ 说：“如果说有什么事比水更让我讨厌，那就是又咸又苦的沼泽水。”
 
-@The_monster@ 说："我讨厌树。我讨厌沼泽水。我讨厌这地方。"
+@The_monster@ 说：“我讨厌树。我讨厌沼泽水。我讨厌这地方。”
 
-@The_monster@ 说："那嗡嗡声？我最讨厌那个。"
+@The_monster@ 说：“那嗡嗡声？我最讨厌那个。”
 
-@The_monster@ 说："蚊子要我的血干嘛？"
+@The_monster@ 说：“蚊子要我的血干嘛？”
 
-@The_monster@ 说："希望这些沼泽虫都淹死。"
+@The_monster@ 说：“希望这些沼泽虫都淹死。”
 
-@The_monster@ 说："该死，我把火焰剑忘在家里了。"
+@The_monster@ 说：“该死，我把火焰剑忘在家里了。”
 
-@The_monster@ 说："你不讨厌水蛭吗？反正我讨厌。"
+@The_monster@ 说：“你不讨厌水蛭吗？反正我讨厌。”
 
-@The_monster@ 说："我讨厌蚊子。差不多跟讨厌沼泽水一样。"
+@The_monster@ 说：“我讨厌蚊子。差不多跟讨厌沼泽水一样。”
 
-@The_monster@ 说："好歹有块干燥的陆地。我讨厌被弄湿。"
+@The_monster@ 说：“好歹有块干燥的陆地。我讨厌被弄湿。”
 
-@The_monster@ 说："这里是青蛙泛滥成灾了还是什么？至少不是蝗虫。"
+@The_monster@ 说：“这里是青蛙泛滥成灾了还是什么？至少不是蝗虫。”
 
-@The_monster@ 说："多头蛇的头越多，我就越讨厌它们。"
+@The_monster@ 说：“多头蛇的头越多，我就越讨厌它们。”
 %%%%
 Shoals Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："潮汐？我鄙视潮汐。不，等等，我恨潮汐！"
+@The_monster@ 说：“潮汐？我鄙视潮汐。不，等等，我恨潮汐！”
 
-@The_monster@ 说："我喜欢乌龟汤。我恨乌龟。"
+@The_monster@ 说：“我喜欢乌龟汤。我恨乌龟。”
 
-@The_monster@ 说："我还没看见海盗。我恨海盗。"
+@The_monster@ 说：“我还没看见海盗。我恨海盗。”
 
-@The_monster@ 说："至少这地方没有沼泽那么臭。"
+@The_monster@ 说：“至少这地方没有沼泽那么臭。”
 
-@The_monster@ 说："那些塞壬的声音开始震得我耳朵疼了。"
+@The_monster@ 说：“那些塞壬的声音开始震得我耳朵疼了。”
 
-@The_monster@ 说："塞壬就那声音？我唱得都比那好！"
+@The_monster@ 说：“塞壬就那声音？我唱得都比那好！”
 
-@The_monster@ 说："这海从哪来的？我还以为这地方是地下。"
+@The_monster@ 说：“这海从哪来的？我还以为这地方是地下。”
 
-@The_monster@ 说："我喜欢海滩，但我恨大海。"
+@The_monster@ 说：“我喜欢海滩，但我恨大海。”
 
-@The_monster@ 说："这潮汐也太快了。这不自然！"
+@The_monster@ 说：“这潮汐也太快了。这不自然！”
 
-@The_monster@ 说："至少这里没有鸭子。我恨鸭子。"
+@The_monster@ 说：“至少这里没有鸭子。我恨鸭子。”
 
-@The_monster@ 说："我全身湿透了。我讨厌被弄湿！"
+@The_monster@ 说：“我全身湿透了。我讨厌被弄湿！”
 
-@The_monster@ 说："那些海怪看起来根本不像真的。"
+@The_monster@ 说：“那些海怪看起来根本不像真的。”
 
-@The_monster@ 说："我在找美杜莎女士。你见过她吗？"
+@The_monster@ 说：“我在找美杜莎女士。你见过她吗？”
 
-@The_monster@ 说："这些人说的话我一半都听不懂。对我来说全是天书。"
+@The_monster@ 说：“这些人说的话我一半都听不懂。对我来说全是天书。”
 
-@The_monster@ 说："我还以为他们以诗歌闻名呢。"
+@The_monster@ 说：“我还以为他们以诗歌闻名呢。”
 
-@The_monster@ 说："我刚才滑了一跤。我讨厌那样。"
+@The_monster@ 说：“我刚才滑了一跤。我讨厌那样。”
 
-@The_monster@ 说："真希望这潮汐能拿定主意。进进出出，进进出出……"
+@The_monster@ 说：“真希望这潮汐能拿定主意。进进出出，进进出出……”
 
-@The_monster@ 说："有只乌龟咬了我。我恨乌龟。"
+@The_monster@ 说：“有只乌龟咬了我。我恨乌龟。”
 
-@The_monster@ 说："这根触手不知从哪冒出来碰了我一下。我讨厌触手！"
+@The_monster@ 说：“这根触手不知从哪冒出来碰了我一下。我讨厌触手！”
 %%%%
 Spider Donald
 
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："你脖子上有只蜘蛛！"
+@The_monster@ 说：“你脖子上有只蜘蛛！”
 
-@The_monster@ 说："我恨爬来爬去的东西。"
+@The_monster@ 说：“我恨爬来爬去的东西。”
 
-@The_monster@ 说："该有人清理一下这些角落。我恨蜘蛛网。"
+@The_monster@ 说：“该有人清理一下这些角落。我恨蜘蛛网。”
 
-@The_monster@ 说："我叔叔的阁楼有更大的蜘蛛网。我恨那个。"
+@The_monster@ 说：“我叔叔的阁楼有更大的蜘蛛网。我恨那个。”
 
-@The_monster@ 说："我讨厌被困住。"
+@The_monster@ 说：“我讨厌被困住。”
 
-@The_monster@ 说："会跳舞的蜘蛛？没有手杖也没有高帽？"
+@The_monster@ 说：“会跳舞的蜘蛛？没有手杖也没有高帽？”
 
-@The_monster@ 说："有东西爬进我裤子里了！啊啊啊！"
+@The_monster@ 说：“有东西爬进我裤子里了！啊啊啊！”
 
-@The_monster@ 说："我恨毒液。我恨被咬。"
+@The_monster@ 说：“我恨毒液。我恨被咬。”
 
-@The_monster@ 说："蜘蛛恐惧症不是病，是常识。"
+@The_monster@ 说：“蜘蛛恐惧症不是病，是常识。”
 
-@The_monster@ 说："那里，天花板上！还有那面墙上！"
+@The_monster@ 说：“那里，天花板上！还有那面墙上！”
 %%%%
 Slime Donald
 
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："战利品都哪去了？"
+@The_monster@ 说：“战利品都哪去了？”
 
-@The_monster@ 说："我现在真想吃个果冻三明治。"
+@The_monster@ 说：“我现在真想吃个果冻三明治。”
 
-@The_monster@ 说："这地方简直是个坑。"
+@The_monster@ 说：“这地方简直是个坑。”
 
-@The_monster@ 说："我恨绿色。"
+@The_monster@ 说：“我恨绿色。”
 
-@The_monster@ 说："在这里我什么都闻不到。我恨这个。"
+@The_monster@ 说：“在这里我什么都闻不到。我恨这个。”
 
-@The_monster@ 说："我脚上这恶心的黏液弄不掉了。"
+@The_monster@ 说：“我脚上这恶心的黏液弄不掉了。”
 
-@The_monster@ 说："我老觉得有人在看着我。好诡异。"
+@The_monster@ 说：“我老觉得有人在看着我。好诡异。”
 
-@The_monster@ 说："每次觉得有人在看我的时候，我就僵住了。"
+@The_monster@ 说：“每次觉得有人在看我的时候，我就僵住了。”
 
-@The_monster@ 说："酸液团让我想起胃反流。我恨反流。"
+@The_monster@ 说：“酸液团让我想起胃反流。我恨反流。”
 
-@The_monster@ 说："这些黏糊糊的东西是什么情况？简直是黏液世界。我恨黏液。"
+@The_monster@ 说：“这些黏糊糊的东西是什么情况？简直是黏液世界。我恨黏液。”
 
-@The_monster@ 说："有人说我可以靠酸来解决所有问题。结果只是让问题更糟了。"
+@The_monster@ 说：“有人说我可以靠酸来解决所有问题。结果只是让问题更糟了。”
 
-@The_monster@ 说："希望符文别是黏的。"
+@The_monster@ 说：“希望符文别是黏的。”
 
-@The_monster@ 说："一块石头在我的脚趾上把自己磕了一下。我讨厌这样。"
+@The_monster@ 说：“一块石头在我的脚趾上把自己磕了一下。我讨厌这样。”
 
-@The_monster@ 说："水银到底有什么神奇的啊？"
+@The_monster@ 说：“水银到底有什么神奇的啊？”
 %%%%
 Snake Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："你知道那种嘶嘶声吗？我讨厌那样。"
+@The_monster@ 说：“你知道那种嘶嘶声吗？我讨厌那样。”
 
-@The_monster@ 说："你知道那种滑行声吗？我讨厌那样。"
+@The_monster@ 说：“你知道那种滑行声吗？我讨厌那样。”
 
-@The_monster@ 说："我想把这些蛇做成手套，但我讨厌手套。"
+@The_monster@ 说：“我想把这些蛇做成手套，但我讨厌手套。”
 
-@The_monster@ 说："这地方简直是个蛇坑。"
+@The_monster@ 说：“这地方简直是个蛇坑。”
 
-@The_monster@ 说："纳迦要马铠有什么用？"
+@The_monster@ 说：“纳迦要马铠有什么用？”
 
-@The_monster@ 说："话说，马铠是什么？它会唱歌讨饭吃吗？"
+@The_monster@ 说：“话说，马铠是什么？它会唱歌讨饭吃吗？”
 
-@The_monster@ 说："长袍是给软蛋穿的。真正的战士穿重甲！"
+@The_monster@ 说：“长袍是给软蛋穿的。真正的战士穿重甲！”
 
-@The_monster@ 说："纳迦丑得很。我讨厌纳迦。"
+@The_monster@ 说：“纳迦丑得很。我讨厌纳迦。”
 
-@The_monster@ 说："这儿的战士都上过盾牌学校还是怎么的？"
+@The_monster@ 说：“这儿的战士都上过盾牌学校还是怎么的？”
 
-@The_monster@ 说："那么，那条蛇为什么要说话？"
+@The_monster@ 说：“那么，那条蛇为什么要说话？”
 
-@The_monster@ 说："话说'纳迦'算什么名字？它们连唠叨都不擅长。"
+@The_monster@ 说：“话说‘纳迦’算什么名字？它们连唠叨都不擅长。”
 
-@The_monster@ 说："至少这里没有迦楼罗。我讨厌迦楼罗。"
+@The_monster@ 说：“至少这里没有迦楼罗。我讨厌迦楼罗。”
 
-@The_monster@ 说："你可能会以为这里坑会更多。我一个也没见着。"
+@The_monster@ 说：“你可能会以为这里坑会更多。我一个也没见着。”
 
-@The_monster@ 说："我受够这地方了。也许那是中毒……"
+@The_monster@ 说：“我受够这地方了。也许那是中毒……”
 
-@The_monster@ 说："我讨厌变异巨蛇。"
+@The_monster@ 说：“我讨厌变异巨蛇。”
 
-@The_monster@ 说："纳迦很擅长潜行？别逗我笑了。"
+@The_monster@ 说：“纳迦很擅长潜行？别逗我笑了。”
 
-@The_monster@ 说："真希望它们快点别堵着走廊了。"
+@The_monster@ 说：“真希望它们快点别堵着走廊了。”
 
-@The_monster@ 说："老天，蜗牛都比这些家伙快。"
+@The_monster@ 说：“老天，蜗牛都比这些家伙快。”
 
-@The_monster@ 说："蛇怎么能射出闪电？"
+@The_monster@ 说：“蛇怎么能射出闪电？”
 
 w:1
-@The_monster@ 说："先是纳迦，再是沙罗曼蛇。接下来是什么，头上顶镜子的鳄鱼？"
+@The_monster@ 说：“先是纳迦，再是沙罗曼蛇。接下来是什么，头上顶镜子的鳄鱼？”
 %%%%
 Orc Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："兽人很爱抱怨，对吧？我讨厌这样。"
+@The_monster@ 说：“兽人很爱抱怨，对吧？我讨厌这样。”
 
-@The_monster@ 说："兽人身上真臭。呕。"
+@The_monster@ 说：“兽人身上真臭。呕。”
 
-@The_monster@ 说："至少有金子。但也弥补不了这个。"
+@The_monster@ 说：“至少有金子。但也弥补不了这个。”
 
-@The_monster@ 说："这么多金子我永远搬不完！我讨厌这样。"
+@The_monster@ 说：“这么多金子我永远搬不完！我讨厌这样。”
 
-@The_monster@ 说："他们到底在挖什么？我从没见过他们挖出过东西。"
+@The_monster@ 说：“他们到底在挖什么？我从没见过他们挖出过东西。”
 
-@The_monster@ 说："你见过兽人矿工吗？我也没见过。"
+@The_monster@ 说：“你见过兽人矿工吗？我也没见过。”
 
 VISUAL:@The_monster@ 踢开一块石头，阴沉着脸。
 
-@The_monster@ 说："为什么这么黑？他们没听说过火把吗？"
+@The_monster@ 说：“为什么这么黑？他们没听说过火把吗？”
 
-@The_monster@ 沉吟道："他们丑得要命！"
+@The_monster@ 沉吟道：“他们丑得要命！”
 
-@The_monster@ 说："我遇到一个兽人。他自称军阀，我问他打的是什么仗。"
+@The_monster@ 说：“我遇到一个兽人。他自称军阀，我问他打的是什么仗。”
 
-@The_monster@ 说："这些兽人蠢到可能把符文吃了。"
+@The_monster@ 说：“这些兽人蠢到可能把符文吃了。”
 
-@The_monster@ 说："我向他们打听符文的路，他们却朝我打嗝。"
+@The_monster@ 说：“我向他们打听符文的路，他们却朝我打嗝。”
 
-@The_monster@ 说："说实话，我更喜欢野兽巢穴。至少动物不抱怨。"
+@The_monster@ 说：“说实话，我更喜欢百兽之巢。至少动物不抱怨。”
 
-@The_monster@ 说："我实在太讨厌爱抱怨的人了。"
+@The_monster@ 说：“我实在太讨厌爱抱怨的人了。”
 %%%%
 Crypt Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："丧尸挺无聊的。"
+@The_monster@ 说：“丧尸挺无聊的。”
 
-@The_monster@ 说："老天，我等不及找到符文了。"
+@The_monster@ 说：“老天，我等不及找到符文了。”
 
-@The_monster@ 说："他们肯定做了几百年丧尸才填满这地方。"
+@The_monster@ 说：“他们肯定做了几百年丧尸才填满这地方。”
 
-@The_monster@ 说："我脖子疼。"
+@The_monster@ 说：“我脖子疼。”
 
-@The_monster@ 说："是它被诅咒了，还是它会诅咒人？我永远分不清。"
+@The_monster@ 说：“是它被诅咒了，还是它会诅咒人？我永远分不清。”
 
-@The_monster@ 说："诅咒骷髅头，诅咒脚趾头……下一个是什么？"
+@The_monster@ 说：“诅咒颅骨、诅咒趾……下一个是什么？”
 
-@The_monster@ 说："这地方甚至没那么阴森。"
+@The_monster@ 说：“这地方甚至没那么阴森。”
 
-@The_monster@ 说："这地方还挺神秘兮兮的。"
+@The_monster@ 说：“这地方还挺神秘兮兮的。”
 
-@The_monster@ 说："骷髅让我起鸡皮疙瘩。"
+@The_monster@ 说：“骷髅让我起鸡皮疙瘩。”
 
-@The_monster@ 说："我讨厌骷髅。"
+@The_monster@ 说：“我讨厌骷髅。”
 
-@The_monster@ 说："我讨厌尸鬼。"
+@The_monster@ 说：“我讨厌尸鬼。”
 
-@The_monster@ 说："我讨厌丧尸。"
+@The_monster@ 说：“我讨厌丧尸。”
 
-@The_monster@ 说："我讨厌吸血鬼。"
+@The_monster@ 说：“我讨厌吸血鬼。”
 
-@The_monster@ 说："那只食尸鬼害我胃灼热。"
+@The_monster@ 说：“那只食尸鬼害我胃灼热。”
 
-@The_monster@ 说："话说'食尸者'算什么名字？"
+@The_monster@ 说：“话说‘食尸者’算什么名字？”
 
-@The_monster@ 说："门都去哪了？"
+@The_monster@ 说：“门都去哪了？”
 
-@The_monster@ 说："你知道吗，我还以为墓穴里棺材会更多……"
+@The_monster@ 说：“你知道吗，我还以为墓穴里棺材会更多……”
 
-@The_monster@ 说："你见过装满财宝的石棺吗？我也没有。"
+@The_monster@ 说：“你见过装满财宝的石棺吗？我也没有。”
 
-@The_monster@ 说："我只希望战利品不是巫妖在看守。我讨厌巫妖。"
+@The_monster@ 说：“我只希望战利品不是巫妖在看守。我讨厌巫妖。”
 
-@The_monster@ 说："那木乃伊也不怎么样。"
+@The_monster@ 说：“那木乃伊也不怎么样。”
 
-@The_monster@ 说："这地方跟别处一样全是破烂。我讨厌那样。"
+@The_monster@ 说：“这地方跟别处一样全是破烂。我讨厌那样。”
 
-@The_monster@ 说："为什么这么安静？"
+@The_monster@ 说：“为什么这么安静？”
 
-@The_monster@ 说："还说什么亡灵令人不安。"
+@The_monster@ 说：“还说什么亡灵令人不安。”
 
-@The_monster@ 说："它们也不怎么蹒跚游荡，对吧？我讨厌那样。"
+@The_monster@ 说：“它们也不怎么蹒跚游荡，对吧？我讨厌那样。”
 
-@The_monster@ 说："它们连音乐都不放。"
+@The_monster@ 说：“它们连音乐都不放。”
 
-@The_monster@ 说："还陵墓呢。"
+@The_monster@ 说：“还陵墓呢。”
 
-@The_monster@ 说："我之前看到一只斯芬克斯。我讨厌那样。"
+@The_monster@ 说：“我之前看到一只斯芬克斯。我讨厌那样。”
 
-@The_monster@ 说："墓穴、陵墓，接下来呢？棺材？"
+@The_monster@ 说：“墓穴、陵墓，接下来呢？棺材？”
 
-@The_monster@ 说："这些吸血鬼气得我跳脚！"
+@The_monster@ 说：“这些吸血鬼气得我跳脚！”
 
-@The_monster@ 说："我讨厌归来者，但我不记得为什么了！而这一点我也讨厌！"
+@The_monster@ 说：“我讨厌归来者，但我不记得为什么了！而这一点我也讨厌！”
 
-@The_monster@ 说："我被尸鬼的木刺扎了一下。我讨厌那样。"
+@The_monster@ 说：“我被尸鬼的木刺扎了一下。我讨厌那样。”
 %%%%
 Zot Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："我看到一只不断变色的龙人。有些人真是优柔寡断。"
+@The_monster@ 说：“我看到一只不断变色的龙人。有些人真是优柔寡断。”
 
-@The_monster@ 说："怎么这下面人人都穿斗篷？"
+@The_monster@ 说：“怎么这下面人人都穿斗篷？”
 
-@The_monster@ 说："我拿备用的盔甲给一个龙人，他说不合身。"
+@The_monster@ 说：“我拿备用的盔甲给一个龙人，他说不合身。”
 
-@The_monster@ 说："我总觉得有东西在盯着我。是你吗？"
+@The_monster@ 说：“我总觉得有东西在盯着我。是你吗？”
 
-@The_monster@ 说："怎么用电做魔像？"
+@The_monster@ 说：“怎么用电做魔像？”
 
-@The_monster@ 说："话说，'宝珠守卫'是什么？"
+@The_monster@ 说：“话说，‘宝珠守卫’是什么？”
 
-@The_monster@ 说："火焰之球、毁灭法球、佐特宝珠……怎么全是球？"
+@The_monster@ 说：“火焰之球、毁灭法球、佐特宝珠……怎么全是球？”
 
-@The_monster@ 说："我讨厌宝珠。"
+@The_monster@ 说：“我讨厌宝珠。”
 
-@The_monster@ 说："我讨厌小丑。"
+@The_monster@ 说：“我讨厌小丑。”
 
-@The_monster@ 说："我讨厌龙人。"
+@The_monster@ 说：“我讨厌龙人。”
 
-@The_monster@ 说："我讨厌紫色。"
+@The_monster@ 说：“我讨厌紫色。”
 
-@The_monster@ 说："他们是要在这下面开马戏团吗？"
+@The_monster@ 说：“他们是要在这下面开马戏团吗？”
 
-@The_monster@ 说："这地方大概没什么游客。"
+@The_monster@ 说：“这地方大概没什么游客。”
 
-@The_monster@ 说："哦，原来那些符文是干这个用的！"
+@The_monster@ 说：“哦，原来那些符文是干这个用的！”
 
-@The_monster@ 说："为什么每层墙壁都换颜色？他们老是把油漆用光吗？"
+@The_monster@ 说：“为什么每层墙壁都换颜色？他们老是把油漆用光吗？”
 
-@The_monster@ 说："是什么阻止守卫们自己偷走宝珠？"
+@The_monster@ 说：“是什么阻止守卫们自己偷走宝珠？”
 
-@The_monster@ 说："希望我不会在这下面遇到寒冰之球！"
+@The_monster@ 说：“希望我不会在这下面遇到寒冰之球！”
 
-@The_monster@ 说："你带寒冰戒指了吗？"
+@The_monster@ 说：“你带寒冰戒指了吗？”
 
-@The_monster@ 说："力量宝珠在这里？那其他的呢？"
+@The_monster@ 说：“力量宝珠在这里？那其他的呢？”
 
-@The_monster@ 说："之前我看到些看着很美味的玉米，但它想吃掉我。我讨厌那样。"
+@The_monster@ 说：“之前我看到些看着很美味的玉米，但它想吃掉我。我讨厌那样。”
 %%%%
 Beogh Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："比欧弗肯定很虚荣，让所有信徒都按比欧弗的形象重塑。"
+@The_monster@ 说：“比欧弗肯定很虚荣，让所有信徒都按比欧弗的形象重塑。”
 
-@The_monster@ 说："有个祭司看起来要邀请我入伙……我猜她改了主意。"
+@The_monster@ 说：“有个祭司看起来要邀请我入伙……我猜她改了主意。”
 
-@The_monster@ 说："你觉得水上行走很酷？我会游泳。"
+@The_monster@ 说：“你觉得水上行走很酷？我会游泳。”
 
-@The_monster@ 说："总有人突然来挑战你，你还躲不开，烦不烦？"
+@The_monster@ 说：“总有人突然来挑战你，你还躲不开，烦不烦？”
 
-@The_monster@ 说："顶多只有三个信徒，我会腻的。"
+@The_monster@ 说：“顶多只有三个信徒，我会腻的。”
 
-@The_monster@ 说："你是怎么找到足够的灰烬和木炭，给他们全都涂上的？"
+@The_monster@ 说：“你是怎么找到足够的灰烬和木炭，给他们全都涂上的？”
 
-@The_monster@ 说："想跟我打，光靠兽人可不够。"
+@The_monster@ 说：“想跟我打，光靠兽人可不够。”
 
-@The_monster@ 说："你喜欢在山顶上布道吗？"
+@The_monster@ 说：“你喜欢在山顶上布道吗？”
 
-@The_monster@ 说："天意到底是什么？我讨厌那样。"
+@The_monster@ 说：“天意到底是什么？我讨厌那样。”
 
-@The_monster@ 说："你最好小心点。左边那个看起来容易迷路。"
+@The_monster@ 说：“你最好小心点。左边那个看起来容易迷路。”
 
-@The_monster@ 说："你以为你是救世主？我遇到过另一个也这么想的兽人。"
+@The_monster@ 说：“你以为你是救世主？我遇到过另一个也这么想的兽人。”
 
-@The_monster@ 说："救世主？我讨厌救世主。"
+@The_monster@ 说：“救世主？我讨厌救世主。”
 
-@The_monster@ 向你鞠躬臣服。"开玩笑的。"
+@The_monster@ 向你鞠躬臣服。“开玩笑的。”
 %%%%
 Kikubaaqudgha Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："奇库巴库……什么？这名字怎么念？"
+@The_monster@ 说：“奇库巴库……什么？这名字怎么念？”
 
-@The_monster@ 说："抱歉，没听清。你信谁？怎么拼？"
+@The_monster@ 说：“抱歉，没听清。你信谁？怎么拼？”
 
-@The_monster@ 说："你能拼给我听吗——慢点？"
+@The_monster@ 说：“你能拼给我听吗——慢点？”
 
-@The_monster@ 说："那个怎么发音？"
+@The_monster@ 说：“那个怎么发音？”
 
-@The_monster@ 说："我讨厌丧尸。"
+@The_monster@ 说：“我讨厌丧尸。”
 
-@The_monster@ 说："呕，你一身瘴气！"
+@The_monster@ 说：“呕，你一身瘴气！”
 
-@The_monster@ 说："我讨厌可怜虫。"
+@The_monster@ 说：“我讨厌可怜虫。”
 
-@The_monster@ 说："要挖多深才能有源源不断的可怜虫？"
+@The_monster@ 说：“要挖多深才能有源源不断的可怜虫？”
 
-@The_monster@ 说："你一定很爱痛苦。我讨厌它。"
+@The_monster@ 说：“你一定很爱痛苦。我讨厌它。”
 
-@The_monster@ 说："你是不是什么事都用死灵术解决？"
+@The_monster@ 说：“你是不是什么事都用死灵术解决？”
 
-@The_monster@ 说："为什么是'恶魔之神'？'丧尸之神'不是更贴切吗？"
+@The_monster@ 说：“为什么是‘恶魔之神’？‘丧尸之神’不是更贴切吗？”
 
-@The_monster@ 说："我讨厌毁灭。"
+@The_monster@ 说：“我讨厌破灭。”
 
-@The_monster@ 说："我讨厌绝望。"
+@The_monster@ 说：“我讨厌绝望。”
 %%%%
 Makhleb Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："至少你有恶魔作伴。"
+@The_monster@ 说：“至少你有恶魔作伴。”
 
-@The_monster@ 说："你确定召唤恶魔是个好主意？"
+@The_monster@ 说：“你确定召唤恶魔是个好主意？”
 
-@The_monster@ 说："嘿，扔那些能量箭的时候看着点！"
+@The_monster@ 说：“嘿，扔那些能量箭的时候看着点！”
 
-@The_monster@ 说："等一切都毁灭之后，你打算做什么？"
+@The_monster@ 说：“等一切都毁灭之后，你打算做什么？”
 
-@The_monster@ 说："我讨厌恶魔。"
+@The_monster@ 说：“我讨厌恶魔。”
 
-@The_monster@ 说："我讨厌血。"
+@The_monster@ 说：“我讨厌血。”
 
-@The_monster@ 说："我讨厌苦难。"
+@The_monster@ 说：“我讨厌苦难。”
 
-@The_monster@ 说："我讨厌烙印。"
+@The_monster@ 说：“我讨厌烙印。”
 
-@The_monster@ 说："我讨厌契约。"
+@The_monster@ 说：“我讨厌契约。”
 
-@The_monster@ 说："我讨厌地狱诸界。"
+@The_monster@ 说：“我讨厌地狱诸界。”
 
-@The_monster@ 说："我刚才踢到了脚趾。这算被净化了吗？"
+@The_monster@ 说：“我刚才踢到了脚趾。这算被净化了吗？”
 
-@The_monster@ 说："如果我在自己身上刻'滚开'，马科列布会照做吗？"
+@The_monster@ 说：“如果我在自己身上刻‘滚开’，马科列布会照做吗？”
 
-@The_monster@ 说："血肉熔炉是什么？某种高档烧烤店？"
+@The_monster@ 说：“血肉熔炉是什么？某种高档烧烤店？”
 %%%%
 Sif Muna Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："你不想要一个便携书柜吗？"
+@The_monster@ 说：“你不想要一个便携书柜吗？”
 
-@The_monster@ 说："想想为了满足你的爱好砍了多少树。"
+@The_monster@ 说：“想想为了满足你的爱好砍了多少树。”
 
-@The_monster@ 说："老天，那图书馆肯定很大。"
+@The_monster@ 说：“老天，那图书馆肯定很大。”
 
-@The_monster@ 说："找到你想要的法术了吗？"
+@The_monster@ 说：“找到你想要的法术了吗？”
 
-@The_monster@ 说："既然这么爱看书，怎么不去当图书管理员？"
+@The_monster@ 说：“既然这么爱看书，怎么不去当图书管理员？”
 
-@The_monster@ 说："你想起你忘记的那件事了吗？我讨厌这样。"
+@The_monster@ 说：“你想起你忘记的那件事了吗？我讨厌这样。”
 
-@The_monster@ 说："就像无限畅读……什么的。"
+@The_monster@ 说：“就像无限畅读……什么的。”
 
-@The_monster@ 说："我讨厌书。"
+@The_monster@ 说：“我讨厌书。”
 
-@The_monster@ 说："你能带的书的数量肯定有限吧。对吧？"
+@The_monster@ 说：“你能带的书的数量肯定有限吧。对吧？”
 
-@The_monster@ 说："不费吹灰之力就学会魔法，真不错。"
+@The_monster@ 说：“不费吹灰之力就学会魔法，真不错。”
 
-@The_monster@ 说："我讨厌法术。"
+@The_monster@ 说：“我讨厌法术。”
 
-@The_monster@ 说："你难道不讨厌法术失误吗？"
+@The_monster@ 说：“你难道不讨厌法术失误吗？”
 %%%%
 Trog Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："那么，你被允许看书吗？"
+@The_monster@ 说：“那么，你被允许看书吗？”
 
-@The_monster@ 说："你这穴居人！"
+@The_monster@ 说：“你这穴居人！”
 
-@The_monster@ 说："我听说特洛格有被抛弃的心理阴影。"
+@The_monster@ 说：“我听说特洛格有被抛弃的心理阴影。”
 
-@The_monster@ 说："我敢打赌特洛格的下一把斧头会把你送进深渊。"
+@The_monster@ 说：“我敢打赌特洛格的下一把斧头会把你送进深渊。”
 
-@The_monster@ 说："我考虑过信特洛格，但狂暴的后遗症吓到我了。"
+@The_monster@ 说：“我考虑过信特洛格，但狂暴的后遗症吓到我了。”
 
-@The_monster@ 说："我打赌你现在肯定希望自己能施法，对吧？"
+@The_monster@ 说：“我打赌你现在肯定希望自己能施法，对吧？”
 
-@The_monster@ 说："你确定你被允许读卷轴吗？"
+@The_monster@ 说：“你确定你被允许读卷轴吗？”
 
-@The_monster@ 说："嘿，我还以为魔杖也不许用呢！"
+@The_monster@ 说：“嘿，我还以为魔杖也不许用呢！”
 
-@The_monster@ 说："如果我说我讨厌魔法，你会来崇拜我吗？"
+@The_monster@ 说：“如果我说我讨厌魔法，你会来崇拜我吗？”
 
-@The_monster@ 说："我讨厌食人魔。"
+@The_monster@ 说：“我讨厌食人魔。”
 %%%%
 Ignis Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："别打得太拼！你会把自己烧光的。"
+@The_monster@ 说：“别打得太拼！你会把自己烧光的。”
 
-@The_monster@ 说："哈，这么说伊格尼斯会随你一起死……你听了是什么感觉？"
+@The_monster@ 说：“哈，这么说伊格尼斯会随你一起死……你听了是什么感觉？”
 
-@The_monster@ 说："你可能会以为火神会聪明一点。"
+@The_monster@ 说：“你可能会以为火神会聪明一点。”
 
-@The_monster@ 说："觉得自己的火焰快熄了？我讨厌那样。"
+@The_monster@ 说：“觉得自己的火焰快熄了？我讨厌那样。”
 
-@The_monster@ 说："当一个神只有你一个信徒时，你就该知道他是真能处了，对吧？"
+@The_monster@ 说：“当一个神只有你一个信徒时，你就知道他可真是个大赢家了，对吧？”
 
-@The_monster@ 说："哦，我还纳闷那股焦味是从哪来的。"
+@The_monster@ 说：“哦，我还纳闷那股焦味是从哪来的。”
 
-@The_monster@ 说："为什么不改信那些新兴的火焰神祇呢？"
+@The_monster@ 说：“为什么不改信那些新兴的火焰神祇呢？”
 
-@The_monster@ 说："一头撞穿天花板，不疼吗？"
+@The_monster@ 说：“一头撞穿天花板，不疼吗？”
 
-@The_monster@ 说："哇，你能升到更高的楼层……那不就是'爬楼梯'吗？"
+@The_monster@ 说：“哇，你能升到更高的楼层……那不就是‘爬楼梯’吗？”
 
-@The_monster@ 说："哇，到处都是火！我讨厌那样。"
+@The_monster@ 说：“哇，到处都是火！我讨厌那样。”
 %%%%
 Xom Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："佐姆？你疯了吗？"
+@The_monster@ 说：“佐姆？你疯了吗？”
 
-@The_monster@ 说："我搞不懂佐姆。"
+@The_monster@ 说：“我搞不懂佐姆。”
 
-@The_monster@ 说："我讨厌佐姆。"
+@The_monster@ 说：“我讨厌佐姆。”
 
-@The_monster@ 说："我讨厌狂笑。"
+@The_monster@ 说：“我讨厌狂笑。”
 
-@The_monster@ 说："我讨厌神罚闪电。"
+@The_monster@ 说：“我讨厌神罚闪电。”
 
-@The_monster@ 说："如果你想要变异，吉瓦不是更好的选择吗？"
+@The_monster@ 说：“如果你想要变异，吉瓦不是更好的选择吗？”
 
-@The_monster@ 说："希望你爱会跳舞的武器。我讨厌它们。"
+@The_monster@ 说：“希望你爱会跳舞的武器。我讨厌它们。”
 
-@The_monster@ 说："最近有没有被成群恶魔包围？我讨厌那样。"
+@The_monster@ 说：“最近有没有被成群恶魔包围？我讨厌那样。”
 
-@The_monster@ 说："佐姆就是不讲道理。我讨厌那样。"
+@The_monster@ 说：“佐姆就是不讲道理。我讨厌那样。”
 
-@The_monster@ 说："话说'佐姆'算什么名字？"
+@The_monster@ 说：“话说‘佐姆’算什么名字？”
 
-@The_monster@ 说："'随机数之神'又是什么东西？"
+@The_monster@ 说：“‘随机数之神’又是什么东西？”
 
-@The_monster@ 说："我以前有只泰迪熊。我讨厌它。"
+@The_monster@ 说：“我以前有只泰迪熊。我讨厌它。”
 %%%%
 _generic_Donald_
-@The_monster@ 说："你真丑。你知道吗？"
+@The_monster@ 说：“你真丑。你知道吗？”
 
-@The_monster@ 说："这真是个毫无意义的远征。"
+@The_monster@ 说：“这真是个毫无意义的远征。”
 
-@The_monster@ 说："没有宝珠，他们不让我加入他们的冒险俱乐部。"
+@The_monster@ 说：“没有宝珠，他们不让我加入他们的冒险俱乐部。”
 
-@The_monster@ 说："我恨这地方。"
+@The_monster@ 说：“我恨这地方。”
 
-@The_monster@ 说："我也恨你。"
+@The_monster@ 说：“我也恨你。”
 
-@The_monster@ 说："我的脚疼。"
+@The_monster@ 说：“我的脚疼。”
 
-@The_monster@ 说："我的手也疼。"
+@The_monster@ 说：“我的手也疼。”
 
-@The_monster@ 说："我觉得我开始咳嗽了。我恨那个。"
+@The_monster@ 说：“我觉得我开始咳嗽了。我恨那个。”
 
-@The_monster@ 说："我头疼。我恨那个。"
+@The_monster@ 说：“我头疼。我恨那个。”
 
-@The_monster@ 说："你穿的那颜色？我恨那个。"
+@The_monster@ 说：“你穿的那颜色？我恨那个。”
 
-@The_monster@ 说："就像我一直说的，罐子是半空的。"
+@The_monster@ 说：“就像我一直说的，罐子是半空的。”
 
-@The_monster@ 说："你还觉得你过得不好……"
+@The_monster@ 说：“你还觉得你过得不好……”
 
-@The_monster@ 说："我好奇这地方有没有尽头。"
+@The_monster@ 说：“我好奇这地方有没有尽头。”
 
-@The_monster@ 说："下面是无穷无尽的海龟吗？"
+@The_monster@ 说：“下面是无穷无尽的海龟吗？”
 
-@The_monster@ 说："建造这地方的人？他们肯定疯了。"
+@The_monster@ 说：“建造这地方的人？他们肯定疯了。”
 
-@The_monster@ 说："这里的空气臭死了。我恨那个。"
+@The_monster@ 说：“这里的空气臭死了。我恨那个。”
 
-@The_monster@ 说："我打赌宝珠根本没那么伟大。"
+@The_monster@ 说：“我打赌宝珠根本没那么伟大。”
 
-@The_monster@ 说："所以，这宝珠到底是什么东西啊？"
+@The_monster@ 说：“所以，这宝珠到底是什么东西啊？”
 
-@The_monster@ 说："希望我走了这么远不是只为了个高级镇纸。"
+@The_monster@ 说：“希望我走了这么远不是只为了个高级镇纸。”
 
-@The_monster@ 说："我不明白数字二十七有什么特别的。"
+@The_monster@ 说：“我不明白数字二十七有什么特别的。”
 
-@The_monster@ 说："这里的其他人真没礼貌。"
+@The_monster@ 说：“这里的其他人真没礼貌。”
 
-@The_monster@ 说："也许下一站去地狱吧。"
+@The_monster@ 说：“也许下一站去地狱吧。”
 
-@The_monster@ 说："宝库看起来有点无聊。"
+@The_monster@ 说：“宝库看起来有点无聊。”
 
-@The_monster@ 说："这些卷轴到底是说什么的，我老弄不明白。"
+@The_monster@ 说：“这些卷轴到底是说什么的，我老弄不明白。”
 
 @The_monster@ 叹了口气。
 
@@ -2445,19 +2445,19 @@ VISUAL:@The_monster@ 对你做了个粗鲁的手势。
 
 VISUAL:@The_monster@ 摇了摇 @possessive@头。
 
-@The_monster@ 说："哪个疯子会用门造房间？"
+@The_monster@ 说：“哪个疯子会用门造房间？”
 
-@The_monster@ 说："为什么会有人把剑放在一个小盒子里？"
+@The_monster@ 说：“为什么会有人把剑放在一个小盒子里？”
 
-@The_monster@ 说："我想我恨河流，但我不记得为什么了。"
+@The_monster@ 说：“我想我恨河流，但我不记得为什么了。”
 
-@The_monster@ 说："那个拿镰刀的家伙真刻薄。"
-
-w:1
-@The_monster@ 说："方特罗伊算什么名字？"
+@The_monster@ 说：“那个拿镰刀的家伙真刻薄。”
 
 w:1
-@The_monster@ 说："搞什么名堂？！"
+@The_monster@ 说：“方特罗伊算什么名字？”
+
+w:1
+@The_monster@ 说：“搞什么名堂？！”
 %%%%
 ############ BORIS ### 无法被杀死的古老战士
 Boris
@@ -2477,19 +2477,19 @@ VISUAL:@The_monster@ 凝视着@foe@。
 @_fake_spell_effect_@
 %%%%
 _Boris_rare_
-@The_monster@ 对 @foe@ 说："我可没邀请你。"
+@The_monster@ 对 @foe@ 说：“我可没邀请你。”
 
-@The_monster@ 对 @foe@ 说："世俗、肉体与魔鬼。"
+@The_monster@ 对 @foe@ 说：“世俗、肉体与魔鬼。”
 
-@The_monster@ 说："没有善与恶。只有力量与意志。"
+@The_monster@ 说：“没有善与恶。只有力量与意志。”
 
-@The_monster@ 说："你们全都忘记了死亡的滋味。"
+@The_monster@ 说：“你们全都忘记了死亡的滋味。”
 
-@The_monster@ 宣称："我才不在乎时间或死亡这等微不足道的力量。"
+@The_monster@ 宣称：“我才不在乎时间或死亡这等微不足道的力量。”
 
-@The_monster@ 说："魔法。你一无所知。"
+@The_monster@ 说：“魔法。你一无所知。”
 
-@The_monster@ 对 @foe@ 说："加入我由破碎者和失败者组成的军团。"
+@The_monster@ 对 @foe@ 说：“加入我由破碎者和失败者组成的军团。”
 %%%%
 Boris killed
 @_Boris_return_common_@
@@ -2499,17 +2499,17 @@ w:5
 %%%%
 Boris timeout
 
-@The_monster@ 说："你不能解雇我，我自己辞职！"
+@The_monster@ 说：“你不能解雇我，我自己辞职！”
 %%%%
 Boris triumphant
-@The_monster@ 说："这是我最后一次见到你了。"
+@The_monster@ 说：“这是我最后一次见到你了。”
 
-@The_monster@ 说："我倒想看看你这次怎么活过来。"
+@The_monster@ 说：“我倒想看看你这次怎么活过来。”
 
-@The_monster@ 说："我会好好珍藏这一次。"
+@The_monster@ 说：“我会好好珍藏这一次。”
 %%%%
 Boris riddle
-@The_monster@ 说："你竟敢拿这种琐碎问题来问一个已经破解了死亡本身的人？"
+@The_monster@ 说：“你竟敢拿这种琐碎问题来问一个已经破解了死亡本身的人？”
 %%%%
 ## END Boris ##
 %%%%
@@ -2527,17 +2527,17 @@ VISUAL:@The_monster@ 夸张地打了个哈欠。
 
 @The_monster@ 说了几句战术建议。
 
-@The_monster@ 说："如今的冒险者连走路都不会，更别提战斗了。"
+@The_monster@ 说：“如今的冒险者连走路都不会，更别提战斗了。”
 
-@The_monster@ 说："在我那个年代，当英雄是有分量的。现在嘛，只意味着你死得更快。"
+@The_monster@ 说：“在我那个年代，当英雄是有分量的。现在嘛，只意味着你死得更快。”
 
-@The_monster@ 说："你也配叫冒险者？哈！"
+@The_monster@ 说：“你也配叫冒险者？哈！”
 
-@The_monster@ 说："我今天已经宰了五个'冒险者'了。你会是第六个吗？"
+@The_monster@ 说：“我今天已经宰了五个‘冒险者’了。你会是第六个吗？”
 
-@The_monster@ 说："挑战我？就凭你和你那根本不存在的军队？" @player_only@
+@The_monster@ 说：“挑战我？就凭你和你那根本不存在的军队？” @player_only@
 
-@The_monster@ 对 @foe@ 说："我为什么要费心跟你这种人打？"
+@The_monster@ 对 @foe@ 说：“我为什么要费心跟你这种人打？”
 %%%%
 _Frederick_rare_
 VISUAL:@The_monster@ 擦拭着@possessive@单片眼镜。
@@ -2548,32 +2548,32 @@ VISUAL:@The_monster@ 叹了口气。
 
 @The_monster@ 慷慨激昂地痛斥荣誉的沦丧。
 
-@The_monster@ 说："你们这些冒险者在我眼里全都一个样！笨手笨脚的软蛋，一帮子！" @player_only@
+@The_monster@ 说：“你们这些冒险者在我眼里全都一个样！笨手笨脚的软蛋，一帮子！” @player_only@
 
 w:5
-@The_monster@ 说："对你而言，今天是你人生中最艰难的一战。对我嘛……嗯，我马上要去吃午饭了。" @player_only@
+@The_monster@ 说：“对你而言，今天是你人生中最艰难的一战。对我嘛……嗯，我马上要去吃午饭了。” @player_only@
 
-@The_monster@ 说："也许我该去当个伐木工。那些树说不定还能多撑一会儿。"
+@The_monster@ 说：“也许我该去当个伐木工。那些树说不定还能多撑一会儿。”
 
-@The_monster@ 说："杀你是个苦差事，而不是乐事。" @player_only@
+@The_monster@ 说：“杀你是个苦差事，而不是乐事。” @player_only@
 
-@The_monster@ 仔细打量着@foe@。"他们告诉我，只有够格的对手才能走到这一步。"
+@The_monster@ 仔细打量着@foe@。“他们告诉我，只有够格的对手才能走到这一步。”
 %%%%
 Frederick triumphant
-@The_monster@ 嗤笑道："你根本没有机会。"
+@The_monster@ 嗤笑道：“你根本没有机会。”
 
-@The_monster@ 叹气道："总有一天我会遇到真正的挑战。"
+@The_monster@ 叹气道：“总有一天我会遇到真正的挑战。”
 
-@The_monster@ 说："真是苦差事。"
+@The_monster@ 说：“真是苦差事。”
 
-@The_monster@ 说："你连怎么死都不会。"
+@The_monster@ 说：“你连怎么死都不会。”
 
-@The_monster@ 叹气道："杀死弱小的@player_genus_plural@丝毫不能证明我的优越。"
+@The_monster@ 叹气道：“杀死弱小的@player_genus_plural@丝毫不能证明我的优越。”
 
-@The_monster@ 叹气道："又浪费了一次时间。"
+@The_monster@ 叹气道：“又浪费了一次时间。”
 %%%%
 Frederick riddle
-@The_monster@ 叹气道："你的才智竟比你的爪子还要迟钝。"
+@The_monster@ 叹气道：“你的才智竟比你的爪子还要迟钝。”
 %%%%
 # ===================================
 # 共享库条目
@@ -2621,21 +2621,21 @@ VISUAL:@The_monster@ 凝视着@foe@。
 
 VISUAL:@The_monster@ 的身影泛起涟漪。
 
-@The_monster@ @_wails_@："你有什么是我没有的？"
+@The_monster@ @_wails_@：“你有什么是我没有的？”
 
-@The_monster@ 极缓慢地说："没有希望了。"
+@The_monster@ 极缓慢地说：“没有希望了。”
 
-@The_monster@ @_wails_@："你永远也得不到宝珠！" @player_only@
+@The_monster@ @_wails_@：“你永远也得不到宝珠！” @player_only@
 
-@The_monster@ 低语道："宝珠根本不存在。" @player_only@
+@The_monster@ 低语道：“宝珠根本不存在。” @player_only@
 
-@The_monster@ @_wails_@："他们骗了你。这个地牢只会一直向下、向下，永无尽头。"
+@The_monster@ @_wails_@：“他们骗了你。这个地牢只会一直向下、向下，永无尽头。”
 
-@The_monster@ @_wails_@："你很快就会来陪我了！"
+@The_monster@ @_wails_@：“你很快就会来陪我了！”
 
-@The_monster@ @_wails_@："我失败的地方，你绝不能成功！"
+@The_monster@ @_wails_@：“我失败的地方，你绝不能成功！”
 
-@The_monster@ 对 @foe@ 低语道："你没有未来。"
+@The_monster@ 对 @foe@ 低语道：“你没有未来。”
 %%%%
 _player_ghost_medium_
 @The_monster@ 疯狂地笑着。
@@ -2644,38 +2644,38 @@ VISUAL:@The_monster@ 邪恶地咧嘴一笑。
 
 @The_monster@ 发出锁链咔嗒作响的声音。
 
-@The_monster@ @_wails_@："我曾经也和你一样。"
+@The_monster@ @_wails_@：“我曾经也和你一样。”
 
-@The_monster@ @_wails_@："非常了不起。但没用的。什么都救不了你。"
+@The_monster@ @_wails_@：“非常了不起。但没用的。什么都救不了你。”
 
-@The_monster@ @_wails_@："我见过你的未来，已经耗尽了。"
+@The_monster@ @_wails_@：“我见过你的未来，已经耗尽了。”
 
-@The_monster@ @_wails_@："你以为诸神会保护你吗？"
+@The_monster@ @_wails_@：“你以为诸神会保护你吗？”
 
-@The_monster@ 尖叫道："谁想要宝珠，我就杀谁！" @player_only@
+@The_monster@ 尖叫道：“谁想要宝珠，我就杀谁！” @player_only@
 
-@The_monster@ 对 @foe@ 尖叫道："别想抵抗！你没有机会！"
+@The_monster@ 对 @foe@ 尖叫道：“别想抵抗！你没有机会！”
 
-@The_monster@ 尖叫道："佐特是神话，宝珠是传说，你很快就会成为故事！" @player_only@
+@The_monster@ 尖叫道：“佐特是神话，宝珠是传说，你很快就会成为故事！” @player_only@
 
-@The_monster@ 低语道："死亡即是解脱。"
+@The_monster@ 低语道：“死亡即是解脱。”
 
-@The_monster@ @_wails_@："死亡是你唯一的未来！"
+@The_monster@ @_wails_@：“死亡是你唯一的未来！”
 
-@The_monster@ 低语道："迎接死亡的虚空吧！"
+@The_monster@ 低语道：“迎接死亡的虚空吧！”
 
-@The_monster@ @_wails_@："我已经没有未来了！"
+@The_monster@ @_wails_@：“我已经没有未来了！”
 
-@The_monster@ 低语道："他们来找你了……"
+@The_monster@ 低语道：“他们来找你了……”
 
-@The_monster@ 低语道："相信我。放弃吧。"
+@The_monster@ 低语道：“相信我。放弃吧。”
 %%%%
 _fleeing_humanoid_common_
 w:20
 VISUAL:@The_monster@ 放弃了。
 
 w:20
-@The_monster@ @_yells_@："救命！"
+@The_monster@ @_yells_@：“救命！”
 
 VISUAL:@The_monster@ 逃跑时[差点|险些]绊倒。
 
@@ -2685,30 +2685,30 @@ VISUAL:@The_monster@ 逃跑时[差点|险些]绊倒。
 
 @The_monster@ 开始哭了起来。
 
-@The_monster@ 冲你喊道："走开！"
+@The_monster@ 冲你喊道：“走开！”
 
 @The_monster@ 语无伦次地嘟囔着。
 
 @The_monster@ 恐惧地嚎叫着。
 
-@The_monster@ [呻吟着|哭号着|哭泣着]："天哪！天哪！"
+@The_monster@ [呻吟着|哭号着|哭泣着]：“天哪！天哪！”
 
-@The_monster@ 对 @foe@ @_begs_@："求求你别杀我！"
+@The_monster@ 对 @foe@ @_begs_@：“求求你别杀我！”
 
 @The_monster@ 乞求饶命。
 
-@The_monster@ 对 @foe@ 哭喊道："饶命！"
+@The_monster@ 对 @foe@ 哭喊道：“饶命！”
 %%%%
 _fleeing_humanoid_rare_
-@The_monster@ 对 @foe@ @_begs_@："我们为什么不能好好相处呢？"
+@The_monster@ 对 @foe@ @_begs_@：“我们为什么不能好好相处呢？”
 
-@The_monster@ @_mutters_@："该死，真倒霉！"
+@The_monster@ @_mutters_@：“该死，真倒霉！”
 
-@The_monster@ 对 @foe@ 喊道："不！我再也不会那样做了！"
+@The_monster@ 对 @foe@ 喊道：“不！我再也不会那样做了！”
 
-@The_monster@ [抽噎着|哭喊着]："[妈妈|爸爸|唧——|救命——|咿咿咿|哦不不不不|哇啊啊啊]！"
+@The_monster@ [抽噎着|哭喊着]：“[妈妈|爸爸|唧——|救命——|咿咿咿|哦不不不不|哇啊啊啊]！”
 
-@The_monster@ 对 @foe@ @_begs_@："求你了！我有一大群孩子！"
+@The_monster@ 对 @foe@ @_begs_@：“求你了！我有一大群孩子！”
 
 VISUAL:@The_monster@ 看起来[惊魂未定|吓得僵住|魂不附体]。
 
@@ -2720,7 +2720,7 @@ VISUAL:@The_monster@ 绝望地寻找着逃跑路线。
 
 VISUAL:@The_monster@ 试图恢复@possessive@镇定。
 
-@The_monster@ @_mutters_@："真是倒霉透顶！"
+@The_monster@ @_mutters_@：“真是倒霉透顶！”
 
 VISUAL:@The_monster@ 试图找回@possessive@失去的勇气。
 %%%%
@@ -2788,21 +2788,21 @@ VISUAL:@The_monster@ 啃着一根骨头——这是从哪儿来的？
 # ===================================
 
 default hostile confused Donald
-@The_monster@ 说："这么说，一切都没事了？"
+@The_monster@ 说：“这么说，一切都没事了？”
 
-@The_monster@ 说："说真的，我喜欢你。"
+@The_monster@ 说：“说真的，我喜欢你。”
 
-@The_monster@ 说："好家伙，好家伙，好家伙！"
+@The_monster@ 说：“好家伙，好家伙，好家伙！”
 
-@The_monster@ 说："哎呀，呸！"
+@The_monster@ 说：“哎呀，呸！”
 
-@The_monster@ 说："可我有老婆！还有孩子！有吗？"
+@The_monster@ 说：“可我有老婆！还有孩子！有吗？”
 
 @The_monster@ 尖叫着。
 
 @The_monster@ 发出嘎嘎的叫声。
 
-@The_monster@ 说："我的腿！我的腿！我的腿怎么了？"
+@The_monster@ 说：“我的腿！我的腿！我的腿怎么了？”
 
 @The_monster@ 五音不全地唱着歌。
 
@@ -2898,114 +2898,114 @@ Abyss Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："可我不想再往深处走了！"
+@The_monster@ 说：“可我不想再往深处走了！”
 
-@The_monster@ 说："话说，'诡异'到底是什么意思？"
+@The_monster@ 说：“话说，‘诡异’到底是什么意思？”
 
-@The_monster@ 说："我脑子里一直有奇怪的尖叫声。我讨厌那样。"
+@The_monster@ 说：“我脑子里一直有奇怪的尖叫声。我讨厌那样。”
 
-@The_monster@ 说："我从没听说过星星会诅咒什么东西。"
+@The_monster@ 说：“我从没听说过星星会诅咒什么东西。”
 
-@The_monster@ 说："我从没听说过星星会生出什么东西。"
+@The_monster@ 说：“我从没听说过星星会生出什么东西。”
 
-@The_monster@ 摊开@possessive@双手说："好吧，我承认，我迷路了！"
+@The_monster@ 摊开@possessive@双手说：“好吧，我承认，我迷路了！”
 
-@The_monster@ 说："我讨厌被撕裂般的感觉。"
+@The_monster@ 说：“我讨厌被撕裂般的感觉。”
 
-@The_monster@ 说："触手和星星到底有什么深渊可言？"
+@The_monster@ 说：“触手和星星到底有什么深渊可言？”
 
-@The_monster@ 说："尖叫的折射？下一步是什么，会唱约德尔歌的巨石？"
+@The_monster@ 说：“尖叫的折射？下一步是什么，会唱约德尔歌的巨石？”
 %%%%
 Zin Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："还传播什么福音呢；你只会挨一记老拳。"
+@The_monster@ 说：“还传播什么福音呢；你只会挨一记老拳。”
 
-@The_monster@ 说："这本小册子没说诵经到底有什么意义。"
+@The_monster@ 说：“这本小册子没说吟诵到底有什么意义。”
 
-@The_monster@ 说："我想当冒险者，不想当传教士！"
+@The_monster@ 说：“我想当冒险者，不想当传教士！”
 
-@The_monster@ 说："话说，辛要我们的金子做什么？"
+@The_monster@ 说：“话说，辛要我们的金子做什么？”
 
-@The_monster@ 说："一个要收钱的神，总让人觉得有点不对劲。"
+@The_monster@ 说：“一个要收钱的神，总让人觉得有点不对劲。”
 
-@The_monster@ 说："我有两百枚金币。够治好这些变异吗？"
+@The_monster@ 说：“我有两百枚金币。够治好这些变异吗？”
 
-@The_monster@ 说："你不喜欢自己的角吗？"
+@The_monster@ 说：“你不喜欢自己的角吗？”
 
-@The_monster@ 说："如果我给你二十枚金币，你能帮我治掉这身讨厌的鳞片吗？"
+@The_monster@ 说：“如果我给你二十枚金币，你能帮我治掉这身讨厌的鳞片吗？”
 
-@The_monster@ 捂住@possessive@耳朵。"闭嘴！"
+@The_monster@ 捂住@possessive@耳朵。“闭嘴！”
 
-@The_monster@ 说："同样的钱，哥萨戈那边不是更划算吗？"
+@The_monster@ 说：“同样的钱，哥萨戈那边不是更划算吗？”
 %%%%
 Ashenzari Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："你看起来像个无所不知的人。我讨厌那样。"
+@The_monster@ 说：“你看起来像个无所不知的人。我讨厌那样。”
 
-@The_monster@ 说："就算全知，要是啥也做不了，又有什么意义？"
+@The_monster@ 说：“就算全知，要是啥也做不了，又有什么意义？”
 
-@The_monster@ 朝你做了个鬼脸，喊道："该死！"
+@The_monster@ 朝你做了个鬼脸，喊道：“该死！”
 
-@The_monster@ 说："我以前被钉在天空上过一次。其实也没什么大不了的。"
+@The_monster@ 说：“我以前被钉在天空上过一次。其实也没什么大不了的。”
 
-@The_monster@ 说："我讨厌窥私癖。"
+@The_monster@ 说：“我讨厌窥私癖。”
 
-@The_monster@ 说："一个神到底要怎么做才会被诅咒？"
+@The_monster@ 说：“一个神到底要怎么做才会被诅咒？”
 %%%%
 Fedhas Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："那些真菌是怎么回事？"
+@The_monster@ 说：“那些真菌是怎么回事？”
 
-@The_monster@ 说："我讨厌[树木|植物|真菌]。"
+@The_monster@ 说：“我讨厌[树木|植物|真菌]。”
 
-@The_monster@ 说："你喜欢园艺吗？我讨厌园艺。"
+@The_monster@ 说：“你喜欢园艺吗？我讨厌园艺。”
 
-@The_monster@ 说："那么，你都是怎么对付杂草的？"
+@The_monster@ 说：“那么，你都是怎么对付杂草的？”
 
-@The_monster@ 说："有棵植物朝我喷了酸液。我讨厌那样。"
+@The_monster@ 说：“有棵植物朝我喷了酸液。我讨厌那样。”
 
-@The_monster@ 说："最好祈祷你不会过敏。"
+@The_monster@ 说：“最好祈祷你不会过敏。”
 %%%%
 Cheibriados Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："慢点！"
+@The_monster@ 说：“慢点！”
 
-@The_monster@ 说："你反应不太快，是吧？"
+@The_monster@ 说：“你反应不太快，是吧？”
 
-@The_monster@ 说："你知道吗，你要是想，我认识一个很棒的体态教练。"
+@The_monster@ 说：“你知道吗，你要是想，我认识一个很棒的体态教练。”
 
-@The_monster@ 说："是我说得太快了吗？"
+@The_monster@ 说：“是我说得太快了吗？”
 
-@The_monster@ 说："看我！我在跑，我在跑！"
+@The_monster@ 说：“看我！我在跑，我在跑！”
 
-@The_monster@ 说："快，快跑！"
+@The_monster@ 说：“快，快跑！”
 
-@The_monster@ 说："要不咱们赛跑来一决胜负？"
+@The_monster@ 说：“要不咱们赛跑来一决胜负？”
 %%%%
 No God Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："没有神，你不觉得孤单吗？"
+@The_monster@ 说：“没有神，你不觉得孤单吗？”
 
-@The_monster@ 说："我讨厌诸神。"
+@The_monster@ 说：“我讨厌诸神。”
 
-@The_monster@ 说："我讨厌无神论者。"
+@The_monster@ 说：“我讨厌无神论者。”
 
 w:5
-@The_monster@ 说："我恨诸神，诸神也恨我。"
+@The_monster@ 说：“我恨诸神，诸神也恨我。”
 
-@The_monster@ 说："你一定把能用来赌咒的神都骂光了吧。"
+@The_monster@ 说：“你一定把能用来赌咒的神都骂光了吧。”
 
-@The_monster@ 说："你错过了普世神殿吗？"
+@The_monster@ 说：“你错过了普世神殿吗？”
 %%%%
 Gozag permabribe
 @The_monster@ 朝 @foe@ 贪婪地咧嘴笑着，叮当地晃着一袋钱币。
@@ -3022,18 +3022,18 @@ _Jory_common_
 w:50
 @_Jory_silent_@
 
-@The_monster@ 说："别管我！"
+@The_monster@ 说：“别管我！”
 
 @The_monster@ 用一种无法理解的语言嘶嘶作声。
 
-@The_monster@ 说："山楂伤不了我。"
+@The_monster@ 说：“山楂伤不了我。”
 
-@The_monster@ 说："牧师吓不到我。"
+@The_monster@ 说：“牧师吓不到我。”
 
-@The_monster@ 说："滚出去，滚出去，滚出去！"
+@The_monster@ 说：“滚出去，滚出去，滚出去！”
 
 w:2
-@The_monster@ 说："我的妻子抛弃了我，但我已经报了仇。"
+@The_monster@ 说：“我的妻子抛弃了我，但我已经报了仇。”
 %%%%
 _Jory_silent_
 
@@ -3081,44 +3081,44 @@ VISUAL:@The_monster@ 用@possessive@独眼瞪着@foe@。
 
 @The_monster@ 嗜血地嚎叫着。
 
-@The_monster@ 眯起眼睛，对 @foe@ 说："你是我见过最丑的鹰身女妖。"
+@The_monster@ 眯起眼睛，对 @foe@ 说：“你是我见过最丑的鹰身女妖。”
 
-@The_monster@ 眯起眼睛，对 @foe@ 说："我这只独眼也许不太好使，但用它看你这种鹰身女妖，绰绰有余。"
+@The_monster@ 眯起眼睛，对 @foe@ 说：“我这只独眼也许不太好使，但用它看你这种鹰身女妖，绰绰有余。”
 
-@The_monster@ 眯起眼睛，对 @foe@ 尖叫道："鹰身女妖？去死吧，你这该死的秃鹫！"
+@The_monster@ 眯起眼睛，对 @foe@ 尖叫道：“鹰身女妖？去死吧，你这该死的秃鹫！”
 
-@The_monster@ 眯起眼睛，对 @foe@ 尖叫道："我一眼就能认出鹰身女妖！"
+@The_monster@ 眯起眼睛，对 @foe@ 尖叫道：“我一眼就能认出鹰身女妖！”
 
-@The_monster@ 眯起眼睛，然后耸耸肩，咕哝道："差不多得了。"
+@The_monster@ 眯起眼睛，然后耸耸肩，咕哝道：“差不多得了。”
 
-@The_monster@ 咧嘴一笑，说："是时候切几只火鸡了。"
+@The_monster@ 咧嘴一笑，说：“是时候切几只火鸡了。”
 
-@The_monster@ 对 @foe@ 尖叫道："鸟脑子！"
+@The_monster@ 对 @foe@ 尖叫道：“鸟脑子！”
 
-@The_monster@ 对 @foe@ 尖叫道："准备被拔光羽毛吧！"
+@The_monster@ 对 @foe@ 尖叫道：“准备被拔光羽毛吧！”
 
-@The_monster@ 对 @foe@ 尖叫道："复仇！"
+@The_monster@ 对 @foe@ 尖叫道：“复仇！”
 
-@The_monster@ 对 @foe@ 尖叫道："去死吧，鹰身女妖！"
+@The_monster@ 对 @foe@ 尖叫道：“去死吧，鹰身女妖！”
 
-@The_monster@ 对 @foe@ 尖叫道："你们这些鹰身女妖都得死！"
+@The_monster@ 对 @foe@ 尖叫道：“你们这些鹰身女妖都得死！”
 
-@The_monster@ 对 @foe@ 尖叫道："为我这只眼睛偿命！"
+@The_monster@ 对 @foe@ 尖叫道：“为我这只眼睛偿命！”
 
-@The_monster@ 对 @foe@ 尖叫道："诅咒你的眼睛！"
+@The_monster@ 对 @foe@ 尖叫道：“诅咒你的眼睛！”
 
-@The_monster@ 对 @foe@ 尖叫道："老子要杀了你！现在！"
+@The_monster@ 对 @foe@ 尖叫道：“老子要杀了你！现在！”
 %%%%
 _Urug_rare_
 VISUAL:@The_monster@ 朝 @foe@ 使了个眼色……或者只是眨了眨眼。
 
-@The_monster@ 对 @foe@ 尖叫道："你那些该死的亲戚夺走了我唯一的好眼睛。现在你去死吧，鹰身女妖！"
+@The_monster@ 对 @foe@ 尖叫道：“你那些该死的亲戚夺走了我唯一的好眼睛。现在你去死吧，鹰身女妖！”
 
-@The_monster@ 对 @foe@ 说："他们叫我独眼乌鲁格。等我收拾完你，他们就得叫你无头@player_name@了。" @player_only@
+@The_monster@ 对 @foe@ 说：“他们叫我独眼乌鲁格。等我收拾完你，他们就得叫你无头@player_name@了。” @player_only@
 
-@The_monster@ 对 @foe@ 尖叫道："你已经是个死人了。"
+@The_monster@ 对 @foe@ 尖叫道：“你已经是个死人了。”
 
-@The_monster@ 咕哝道："有时候我在想，它们是不是真的都是鹰身女妖。"
+@The_monster@ 咕哝道：“有时候我在想，它们是不是真的都是鹰身女妖。”
 %%%%
 ############ ASTERION ### 迷宫中的牛头人
 Asterion
@@ -3132,27 +3132,27 @@ VISUAL:@The_monster@ 喷着鼻息，用蹄子刨着地面。
 
 VISUAL:@The_monster@ 缓缓地用@possessive@武器敲击着@possessive@手掌。
 
-@The_monster@ 说："很快你的灵魂就将属于马科列布。" @player_only@
+@The_monster@ 说：“很快你的灵魂就将属于马科列布。” @player_only@
 
-@The_monster@ 说："马科列布赐予了我毁灭之力。"
+@The_monster@ 说：“马科列布赐予了我毁灭之力。”
 
-@The_monster@ 说："你的尸体会装点我的城堡墙壁。" @player_only@
+@The_monster@ 说：“你的尸体会装点我的城堡墙壁。” @player_only@
 
-@The_monster@ 说："在我的王国里，像你这样的弱者会被斩于剑下。" @player_only@
+@The_monster@ 说：“在我的王国里，像你这样的弱者会被斩于剑下。” @player_only@
 
-@The_monster@ 说："没有迷宫能困住我。"
+@The_monster@ 说：“没有迷宫能困住我。”
 
-@The_monster@ 说："进了我的屋子，我就帮你脱离邪恶。" @player_only@
+@The_monster@ 说：“进了我的屋子，我就帮你脱离邪恶。” @player_only@
 
-@The_monster@ 说："我的母亲，她是一位女王。" @player_only@
+@The_monster@ 说：“我的母亲，她是一位女王。” @player_only@
 
-@The_monster@ 尖叫道："别盯着我看！" @player_only@
+@The_monster@ 尖叫道：“别盯着我看！” @player_only@
 
-@The_monster@ 吼道："我的家有十四扇门！"
+@The_monster@ 吼道：“我的家有十四扇门！”
 
 @The_monster@ 向马科列布吟诵祷文。
 
-@The_monster@ 对 @foe@ 说："你的财物放进我的金库正合适。" @player_only@
+@The_monster@ 对 @foe@ 说：“你的财物放进我的金库正合适。” @player_only@
 %%%%
 _Asterion_rare_
 @The_monster@ 发出一声令人毛骨悚然的咆哮。
@@ -3162,28 +3162,28 @@ _Asterion_rare_
 @The_monster_possessive@眼睛发出光芒。
 你听到了恶魔般的笑声。
 
-@The_monster@ 说："{{
+@The_monster@ 说：“{{
     if you.skill("Spellcasting") >= 5 then
       return "啊，一位法师！我会享受听你乞求饶命。"
     else
       return "你不是战士。你打得像个农夫！"
-    end }}" @player_only@
+    end }}” @player_only@
 
-@The_monster@ 说："{{
+@The_monster@ 说：“{{
     if you.god() == "Makhleb" then
       return "以我们神的名义，献出你的生命！"
     else
       return "跪在马科列布面前，不信者！"
-    end }}" @player_only@
+    end }}” @player_only@
 
-@The_monster@ 对 @foe@ 尖叫道："什么宝珠？！我拥有整整一个王国！" @player_only@
+@The_monster@ 对 @foe@ 尖叫道：“什么宝珠？！我拥有整整一个王国！” @player_only@
 
-@The_monster@ 对 @foe@ 尖叫道："在你们的王面前跪下！跪！跪！！" @player_only@
+@The_monster@ 对 @foe@ 尖叫道：“在你们的王面前跪下！跪！跪！！” @player_only@
 %%%%
 Asterion triumphant
-@The_monster@ 尖叫道："马科列布的力量！"
+@The_monster@ 尖叫道：“马科列布的力量！”
 
-@The_monster@ 吼道："我是王！所有人都要跪拜！"
+@The_monster@ 吼道：“我是王！所有人都要跪拜！”
 %%%%
 ############ JEREMIAH ### 被梦境囚禁的做梦者
 Jeremiah
@@ -3194,17 +3194,17 @@ w:3
 @_Jeremiah_rare_@
 %%%%
 _Jeremiah_common_
-@The_monster@ 说："哦，这真是个非常奇怪的梦。"
+@The_monster@ 说：“哦，这真是个非常奇怪的梦。”
 
-@The_monster@ 问："我在做梦吗？这是真的吗？"
+@The_monster@ 问：“我在做梦吗？这是真的吗？”
 
-@The_monster@ 喊道："停下！别让我继续了！"
+@The_monster@ 喊道：“停下！别让我继续了！”
 
-@The_monster@ 对 @foe@ 说："我不想伤害你。只是——走吧！跑！"
+@The_monster@ 对 @foe@ 说：“我不想伤害你。只是——走吧！跑！”
 
-@The_monster@ 问："我在哪里？你为什么要跟我打架？"
+@The_monster@ 问：“我在哪里？你为什么要跟我打架？”
 
-@The_monster@ 低语道："我服从。我服从。我服从。"
+@The_monster@ 低语道：“我服从。我服从。我服从。”
 
 VISUAL:@The_monster_possessive@眼睛短暂地闭上，然后猛地睁开。
 
@@ -3219,29 +3219,29 @@ VISUAL:@The_monster@ 盯着 @possessive@宝珠，像被迷住了一样。
 VISUAL:@The_monster@ 困惑地看着 @possessive@武器。
 %%%%
 _Jeremiah_rare_
-@The_monster@ 嚎道："为什么我醒不来？"
+@The_monster@ 嚎道：“为什么我醒不来？”
 
-@The_monster@ 哀泣道："结束这一切吧！放我走！"
+@The_monster@ 哀泣道：“结束这一切吧！放我走！”
 
-@The_monster@ 抽泣道："我不想要。让它停下！让它停下！"
+@The_monster@ 抽泣道：“我不想要。让它停下！让它停下！”
 
-@The_monster@ 说："哦，这一定是个梦。这完全不合理。"
+@The_monster@ 说：“哦，这一定是个梦。这完全不合理。”
 
-@The_monster@ 说："哦，到处都是漂亮的闪光和彩虹！"
+@The_monster@ 说：“哦，到处都是漂亮的闪光和彩虹！”
 
-@The_monster@ 问@foe@："你看见过碎梦石吗？我……我需要它……"
+@The_monster@ 问@foe@：“你看见过碎梦石吗？我……我需要它……”
 
-@The_monster@ 低语道："一旦你死了，一切都会好起来。它保证的。"
+@The_monster@ 低语道：“一旦你死了，一切都会好起来。它保证的。”
 
-@The_monster@ 说："打完这架，我想该打个盹了。"
+@The_monster@ 说：“打完这架，我想该打个盹了。”
 
-@The_monster@ 问@foe@："能麻烦你叫醒我吗？非常感谢。"
+@The_monster@ 问@foe@：“能麻烦你叫醒我吗？非常感谢。”
 
-@The_monster@ 哀号道："它想要自由！它想奴役所有人！"
+@The_monster@ 哀号道：“它想要自由！它想奴役所有人！”
 
-@The_monster@ 问@foe@："这把三叉戟是哪来的？是你的吗？"
+@The_monster@ 问@foe@：“这把三叉戟是哪来的？是你的吗？”
 
-@The_monster@ 咯咯笑道："梦境，梦境，快出来玩！"
+@The_monster@ 咯咯笑道：“梦境，梦境，快出来玩！”
 
 VISUAL:@The_monster@ 掐了掐 @reflexive@。
 %%%%
@@ -3263,40 +3263,40 @@ VISUAL:@The_monster@ 短暂地被一圈@_blorkula_colour_@光环环绕。
 
 VISUAL:@The_monster_possessive@眼睛泛着 @_blorkula_colour_@ 光芒。
 
-@The_monster@ 对 @foe@ 说："你需要换个视角。"
+@The_monster@ 对 @foe@ 说：“你需要换个视角。”
 
-@The_monster@ 对 @foe@ 尖叫道："让我给你看看世界能有多少种颜色！"
+@The_monster@ 对 @foe@ 尖叫道：“让我给你看看世界能有多少种颜色！”
 
-@The_monster@ 说："比欧弗赐予了我如此之多可以饮用的颜色。"
+@The_monster@ 说：“比欧弗赐予了我如此之多可以饮用的颜色。”
 
-@The_monster@ 说："成为兽人之前我很弱小，但现在我很强壮。而且我会变得更强。"
+@The_monster@ 说：“成为兽人之前我很弱小，但现在我很强壮。而且我会变得更强。”
 
-@The_monster@ 说："自从那位传教士给了我这副吊裤带，一切都变得不一样了。"
+@The_monster@ 说：“自从那位传教士给了我这副吊裤带，一切都变得不一样了。”
 
-@The_monster@ 咕哝道："到处都是这么漂亮的颜色……"
+@The_monster@ 咕哝道：“到处都是这么漂亮的颜色……”
 
-@The_monster@ 说："我最喜欢的血的颜色是@_blorkula_colour_@。等等，不对，是@_blorkula_colour_@。"
+@The_monster@ 说：“我最喜欢的血的颜色是@_blorkula_colour_@。等等，不对，是@_blorkula_colour_@。”
 
-@The_monster@ 尖叫道："你在看什么，@player_name@？我很有型！" @player_only@
+@The_monster@ 尖叫道：“你在看什么，@player_name@？我很有型！” @player_only@
 %%%%
 _Blorkula_rare_
-@The_monster@ 对 @foe@ 尖叫道："你内里是什么样的？我要把你撬开看看！"
+@The_monster@ 对 @foe@ 尖叫道：“你内里是什么样的？我要把你撬开看看！”
 
-@The_monster@ 对 @foe@ 尖叫道："这一切都是真的！你只需要相信！"
+@The_monster@ 对 @foe@ 尖叫道：“这一切都是真的！你只需要相信！”
 
-@The_monster@ 对 @foe@ 尖叫道："看穿表象！一切都不是看上去的样子！"
+@The_monster@ 对 @foe@ 尖叫道：“看穿表象！一切都不是看上去的样子！”
 
-@The_monster@ 对 @foe@ 尖叫道："我会让你看清事物的真实面目！"
+@The_monster@ 对 @foe@ 尖叫道：“我会让你看清事物的真实面目！”
 
-@The_monster@ 对 @foe@ 说："这世上有那么多颜色。让我展示给你看。"
+@The_monster@ 对 @foe@ 说：“这世上有那么多颜色。让我展示给你看。”
 
 VISUAL:@The_monster@ 琢磨着比欧弗的神庙刷成@_blorkula_colour_@会不会更好看。
 
-@The_monster@ 对 @foe@ 说："问题在于，你看一切都非黑即白。"
+@The_monster@ 对 @foe@ 说：“问题在于，你看一切都非黑即白。”
 
-@The_monster@ 咕哝道："怎么突然间一切都变成@_blorkula_colour_@了？"
+@The_monster@ 咕哝道：“怎么突然间一切都变成@_blorkula_colour_@了？”
 
-@The_monster@ 说："事物不再灰暗了！自从我有了伟大的洞见！"
+@The_monster@ 说：“事物不再灰暗了！自从我有了伟大的洞见！”
 %%%%
 ############ FRANCES ### 烦躁的猎人
 Frances
@@ -3314,35 +3314,35 @@ VISUAL:@The_monster@ 用手指抚过@possessive@伤疤。
 
 @The_monster@ 咕哝出一个几乎不可言说的词。
 
-@The_monster@ 说："拿出你征服的战绩给我看，我就称你为伟大的冒险者。" @player_only@
+@The_monster@ 说：“拿出你征服的战绩给我看，我就称你为伟大的冒险者。” @player_only@
 
-@The_monster@ 说："我统率着一支魔鬼大军。你统率着什么？" @player_only@
+@The_monster@ 说：“我统率着一支魔鬼大军。你统率着什么？” @player_only@
 
-@The_monster@ 说："我看重力量与权势。而在你身上，我一点也看不到。" @player_only@
+@The_monster@ 说：“我看重力量与权势。而在你身上，我一点也看不到。” @player_only@
 
-@The_monster@ 说："我说的是恶魔的语言！"
+@The_monster@ 说：“我说的是恶魔的语言！”
 
 @The_monster@ 嚎叫出一句难以形容的诅咒。
 
-@The_monster@ 说："我见过超乎一切想象的世界与宇宙。"
+@The_monster@ 说：“我见过超乎一切想象的世界与宇宙。”
 %%%%
 _Frances_rare_
 VISUAL:@The_monster@ 摆出了防御架势。
 
 @The_monster@ 低吼出一连串喉音音节。
 
-@The_monster@ 说："恶魔之中有一种奇异的美，你不觉得吗？"
+@The_monster@ 说：“恶魔之中有一种奇异的美，你不觉得吗？”
 
-@The_monster@ 说："明知我的力量，你还敢挑战我吗？"
+@The_monster@ 说：“明知我的力量，你还敢挑战我吗？”
 
-@The_monster@ 说："在单打独斗中我未尝一败。"
+@The_monster@ 说：“在单打独斗中我未尝一败。”
 
-@The_monster@ 说："战士为战争与搏斗而生。你配称自己为战士吗？"
+@The_monster@ 说：“战士为战争与搏斗而生。你配称自己为战士吗？”
 
 w:1
-@The_monster@ 说："就连地狱的大殿也困不住我。"
+@The_monster@ 说：“就连地狱的大殿也困不住我。”
 
-@The_monster@ 说："我会打败你，对此我毫不怀疑！" @player_only@
+@The_monster@ 说：“我会打败你，对此我毫不怀疑！” @player_only@
 %%%%
 ############ KILLER KLOWN ### 杀人的小丑
 Killer Klown
@@ -3383,9 +3383,9 @@ VISUAL:@The_monster@ 又长出四颗脑袋，摘下来抛接起来！
 
 VISUAL:@The_monster@ 蹦蹦跳跳了一阵。
 
-@The_monster@ 对 @foe@ 说："来和我玩吧！"
+@The_monster@ 对 @foe@ 说：“来和我玩吧！”
 
-@The_monster@ 说："相信我，我是医生。"
+@The_monster@ 说：“相信我，我是医生。”
 %%%%
 hound
 
@@ -3447,7 +3447,7 @@ w:5
 %%%%
 _tormentor_common_
 w:15
-@The_monster@ 对 @foe@ 说："我会一根一根地碾碎你的骨头。"
+@The_monster@ 对 @foe@ 说：“我会一根一根地碾碎你的骨头。”
 
 VISUAL:@The_monster@ 邪恶地咧嘴笑着。
 
@@ -3455,32 +3455,32 @@ VISUAL:@The_monster@ 疯狂地咧嘴笑着。
 
 VISUAL:@The_monster@ 恶毒地咧嘴笑着。
 
-@The_monster@ 对 @foe@ 说："我会让你见识什么是痛苦。"
+@The_monster@ 对 @foe@ 说：“我会让你见识什么是痛苦。”
 
-@The_monster@ 对 @foe@ 说："等我抓到你，你会恨不得去死。"
+@The_monster@ 对 @foe@ 说：“等我抓到你，你会恨不得去死。”
 
-@The_monster@ 对 @foe@ 说："我知道你的命运。那就是痛苦。"
+@The_monster@ 对 @foe@ 说：“我知道你的命运。那就是痛苦。”
 
-@The_monster@ 对 @foe@ 尖叫道："你会死得惨不忍睹！"
+@The_monster@ 对 @foe@ 尖叫道：“你会死得惨不忍睹！”
 %%%%
 _tormentor_rare_
 @The_monster@ 疯狂地笑着。
 
-@The_monster@ 对 @foe@ 说："我就是你所有噩梦的化身。"
+@The_monster@ 对 @foe@ 说：“我就是你所有噩梦的化身。”
 
-@The_monster@ 对 @foe@ 说："我要让你在自己的鲜血里溺亡。"
+@The_monster@ 对 @foe@ 说：“我要让你在自己的鲜血里溺亡。”
 
-@The_monster@ 对 @foe@ 说："我要吃掉你的肝脏。"
+@The_monster@ 对 @foe@ 说：“我要吃掉你的肝脏。”
 
-@The_monster@ 对 @foe@ 说："我知道一千零一种杀死你的方法。"
+@The_monster@ 对 @foe@ 说：“我知道一千零一种杀死你的方法。”
 
-@The_monster@ 对 @foe@ 说："我来带你参观我的刑房！"
+@The_monster@ 对 @foe@ 说：“我来带你参观我的刑房！”
 
-@The_monster@ 对 @foe@ 说："准备好了！痛苦的折磨在等着你。"
+@The_monster@ 对 @foe@ 说：“准备好了！痛苦的折磨在等着你。”
 
-@The_monster@ 对 @foe@ 喊道："准备好迎接我的千针之痛吧！"
+@The_monster@ 对 @foe@ 喊道：“准备好迎接我的千针之痛吧！”
 
-@The_monster@ 对 @foe@ 喊道："我要把你撕成碎片！"
+@The_monster@ 对 @foe@ 喊道：“我要把你撕成碎片！”
 %%%%
 _truckle_
 
@@ -3542,50 +3542,50 @@ w:5
 嘲弄道
 %%%%
 _hostile_orc_beogh_unbeliever_speech_common_
-@The_monster@ @_orc_says_to_foe_@："比欧弗管不着老子！"
+@The_monster@ @_orc_says_to_foe_@：“比欧弗管不着老子！”
 
-@The_monster@ 对 @foe@ @_shouts_@："你不是救世主，老子才是！"
+@The_monster@ 对 @foe@ @_shouts_@：“你不是救世主，老子才是！”
 %%%%
 _hostile_orc_beogh_believer_speech_common_
-@The_monster@ 对 @foe@ 嘟囔道："你可不是兽人的救世主。"
+@The_monster@ 对 @foe@ 嘟囔道：“你可不是兽人的救世主。”
 
-@The_monster@ 对 @foe@ 抱怨道："你连个像样的兽人都不是……"
+@The_monster@ 对 @foe@ 抱怨道：“你连个像样的兽人都不是……”
 
-@The_monster@ @_orc_says_to_foe_@："比欧弗怎么可能选你？"
+@The_monster@ @_orc_says_to_foe_@：“比欧弗怎么可能选你？”
 
 @The_monster@ 嘟囔了些难听的话。
 
-@The_monster@ @_orc_says_to_foe_@："比欧弗定会因你的傲慢惩罚你！"
+@The_monster@ @_orc_says_to_foe_@：“比欧弗定会因你的傲慢惩罚你！”
 
-@The_monster@ 对 @foe@ 咕哝道："你？救世主？你连个样子都不像！"
+@The_monster@ 对 @foe@ 咕哝道：“你？救世主？你连个样子都不像！”
 
-@The_monster@ @_orc_says_to_foe_@："救世主绝不会是个 {{ return crawl.t_(you.race()) }}！"
+@The_monster@ @_orc_says_to_foe_@：“救世主绝不会是个 {{ return crawl.t_(you.race()) }}！”
 
-@The_monster@ @_orc_says_to_foe_@："救世主必定是个真正的兽人！"
+@The_monster@ @_orc_says_to_foe_@：“救世主必定是个真正的兽人！”
 
-@The_monster@ 对 @foe@ @_shouts_@："去死吧，@_orc_heathen_@！"
+@The_monster@ 对 @foe@ @_shouts_@：“去死吧，@_orc_heathen_@！”
 
-@The_monster@ @_shouts_@："去死吧，@foe_name@，竟敢玷污比欧弗之名！"
+@The_monster@ @_shouts_@：“去死吧，@foe_name@，竟敢玷污比欧弗之名！”
 
 VISUAL:@The_monster@ 做了个鬼脸。
 %%%%
 _hostile_orc_beogh_unbeliever_speech_rare_
-@The_monster@ @_orc_says_to_foe_@："兽人不需要比欧弗！"
+@The_monster@ @_orc_says_to_foe_@：“兽人不需要比欧弗！”
 
-@The_monster@ @_orc_says_to_foe_@："比欧弗的救世主不过是童话故事罢了。"
+@The_monster@ @_orc_says_to_foe_@：“比欧弗的救世主不过是童话故事罢了。”
 
-@The_monster@ 对 @foe@ 说："就算真有救世主，也轮不到你。"
+@The_monster@ 对 @foe@ 说：“就算真有救世主，也轮不到你。”
 %%%%
 _hostile_orc_beogh_believer_speech_rare_
-@The_monster@ 对 @foe@ 笑道："你，我们的救世主？！"
+@The_monster@ 对 @foe@ 笑道：“你，我们的救世主？！”
 
-@The_monster@ 对 @foe@ @_shouts_@："兽人们！@foe_name@ 在撒谎！"
+@The_monster@ 对 @foe@ @_shouts_@：“兽人们！@foe_name@ 在撒谎！”
 
-@The_monster@ @_orc_says_to_foe_@："身为救世主，你看起来可真够[可怜的|窝囊的|凄惨的]。"
+@The_monster@ @_orc_says_to_foe_@：“身为救世主，你看起来可真够[可怜的|窝囊的|凄惨的]。”
 
-@The_monster@ @_orc_says_to_foe_@："你的[伪装|假扮|花招]可[骗|蒙]不了我。"
+@The_monster@ @_orc_says_to_foe_@：“你的[伪装|假扮|花招]可[骗|蒙]不了我。”
 
-@The_monster@ @_orc_says_to_foe_@："我倒要看看，比欧弗会不会让你复活？"
+@The_monster@ @_orc_says_to_foe_@：“我倒要看看，比欧弗会不会让你复活？”
 
 VISUAL:@The_monster@ 摇了摇@possessive@头。
 
@@ -3603,67 +3603,67 @@ _friendly_beogh_speech_common_
 w:5
 @The_monster@ @_loudly_or_repeatedly_@ @_shouts_@，发出鼓励的话语@_orc_modifier_@
 
-@The_monster@ 喊道："兽人为比欧弗杀，兽人为比欧弗死！"
+@The_monster@ 喊道：“兽人为比欧弗杀，兽人为比欧弗死！”
 
-@The_monster@ 说："你的出现改变了我的一生！"
+@The_monster@ 说：“你的出现改变了我的一生！”
 
-@The_monster@ @_says_or_shouts_@："为比欧弗而死，我的人生才有了意义。"
+@The_monster@ @_says_or_shouts_@：“为比欧弗而死，我的人生才有了意义。”
 
-@The_monster@ @_shouts_@："以比欧弗之名洒血！"
+@The_monster@ @_shouts_@：“以比欧弗之名洒血！”
 
-@The_monster@ 喊道："所有敌人都得死！"
+@The_monster@ 喊道：“所有敌人都得死！”
 
-@The_monster@ @_shouts_@："谁敢挡路，就[杀了|砸烂|烧死|砍翻]谁！"
+@The_monster@ @_shouts_@：“谁敢挡路，就[杀了|砸烂|烧死|砍翻]谁！”
 
-@The_monster@ @_orc_says_@："有比欧弗相助，我们将推翻所有伪神！"
+@The_monster@ @_orc_says_@：“有比欧弗相助，我们将推翻所有伪神！”
 
-@The_monster@ @_shouts_@："消灭 @_orc_heathen_@！"
+@The_monster@ @_shouts_@：“消灭 @_orc_heathen_@！”
 
-@The_monster@ @_shouts_@："夺回属于我们的一切！"
+@The_monster@ @_shouts_@：“夺回属于我们的一切！”
 
 # 由 Lemuel 提交的消息
-@The_monster@ @_says_or_shouts_@："效力为荣，赴死无悔。"
+@The_monster@ @_says_or_shouts_@：“效力为荣，赴死无悔。”
 
-@The_monster@ 说："愿比欧弗对你微笑，@player_name@。"
+@The_monster@ 说：“愿比欧弗对你微笑，@player_name@。”
 
-@The_monster@ 喊道："别怕，@player_name@！比欧弗对战场上的阵亡者微笑！"
+@The_monster@ 喊道：“别怕，@player_name@！比欧弗对战场上的阵亡者微笑！”
 
 @The_monster@ 以比欧弗之名发出一连串肮脏的咒骂。
 
-@The_monster@ @_says_or_shouts_@："我为 @player_name@ 而战，比欧弗牧养众生！"
+@The_monster@ @_says_or_shouts_@：“我为 @player_name@ 而战，比欧弗牧养众生！”
 
-@The_monster@ @_says_or_shouts_@："兽人会把他们都杀光！"
+@The_monster@ @_says_or_shouts_@：“兽人会把他们都杀光！”
 
-@The_monster@ @_shouts_@："兽人统治一切！"
+@The_monster@ @_shouts_@：“兽人统治一切！”
 
-@The_monster@ 说："我只愿为你效死，@player_name@！"
+@The_monster@ 说：“我只愿为你效死，@player_name@！”
 
-@The_monster@ 说："比欧弗可不介意这些杀戮，你知道的。"
+@The_monster@ 说：“比欧弗可不介意这些杀戮，你知道的。”
 %%%%
 _friendly_beogh_speech_rare_
-@The_monster@ @_says_or_shouts_@："比欧弗伟大，@player_name@ 也同样伟大！"
+@The_monster@ @_says_or_shouts_@：“比欧弗伟大，@player_name@ 也同样伟大！”
 
-@The_monster@ @_says_or_shouts_@："真高兴能遇到你。"
+@The_monster@ @_says_or_shouts_@：“真高兴能遇到你。”
 
-@The_monster@ @_orc_says_@："死了的 @_orc_heathen_@ 就不会再折磨我的灵魂了。"
+@The_monster@ @_orc_says_@：“死了的 @_orc_heathen_@ 就不会再折磨我的灵魂了。”
 
-@The_monster@ 说："我以前从没见过异象。"
+@The_monster@ 说：“我以前从没见过异象。”
 
-@The_monster@ @_says_or_shouts_@："我们倒下的兄弟不会被遗忘。"
+@The_monster@ @_says_or_shouts_@：“我们倒下的兄弟不会被遗忘。”
 
 VISUAL:@The_monster@紧张地@at_foe/around@。
 
-@The_monster@ 看着 @foe@ 说："我实在不想为你效劳而死，@player_name@。"
+@The_monster@ 看着 @foe@ 说：“我实在不想为你效劳而死，@player_name@。”
 
-@The_monster@ 吟诵道："我必不怕邪恶，因 @player_name@ 是我的救主。"
+@The_monster@ 吟诵道：“我必不怕邪恶，因 @player_name@ 是我的救主。”
 
-@The_monster@ 说："身为兽人，我自豪。"
+@The_monster@ 说：“身为兽人，我自豪。”
 
-@The_monster@ 说："我是兽人，你也是兽人，没毛病。"
+@The_monster@ 说：“我是兽人，你也是兽人，没毛病。”
 
-@The_monster@ 看起来 @subjective@ 想对你说些什么，但又停住了。
+看@The_monster@的样子，@subjective@似乎想对你说些什么，但又停住了。
 
-@The_monster@ @_mutters_@："等这都结束了，我要去开个蘑菇农场。"
+@The_monster@ @_mutters_@：“等这都结束了，我要去开个蘑菇农场。”
 %%%%
 orc high priest
 
@@ -3687,7 +3687,7 @@ __NONE
 %%%%
 orc_apostle_dismissed
 
-@The_monster@ 说："我永远不会忘记你！"
+@The_monster@ 说：“我永远不会忘记你！”
 
 @The_monster@ 离开，去地面传播比欧弗的福音。
 
@@ -3697,18 +3697,18 @@ orc_apostle_unbanished
 
 VISUAL:@The_monster@ 从靴子里拽出一截断掉的触手，重重地叹了口气。
 
-@The_monster@ 咧嘴笑道："连无形者都挡不住比欧弗的选民！"
+@The_monster@ 咧嘴笑道：“连无形者都挡不住比欧弗的选民！”
 
-@The_monster@ 得意地喊道："现在是谁在笑了？！"
+@The_monster@ 得意地喊道：“现在是谁在笑了？！”
 
-@The_monster@ 打了个寒颤。"刚才我好像觉得脑袋都长到胳膊肘上去了……"
+@The_monster@ 打了个寒颤。“刚才我好像觉得脑袋都长到胳膊肘上去了……”
 
-@The_monster@ 说："我想我再也无法用同样的眼光看星星了。"
+@The_monster@ 说：“我想我再也无法用同样的眼光看星星了。”
 
-@The_monster@ 吼道："有种再来一次！老子奉陪！"
+@The_monster@ 吼道：“有种再来一次！老子奉陪！”
 
 w:1
-@The_monster@ 轻声喃喃道："不过是一只蝴蝶而已……"
+@The_monster@ 轻声喃喃道：“不过是一只蝴蝶而已……”
 
 VISUAL:@The_monster@ 摇摇晃晃地站着，但朝你竖了个大拇指。
 %%%%
@@ -3721,20 +3721,20 @@ VISUAL:@The_monster_possessive@双眼发出红光。
 
 VISUAL:@The_monster_possessive@尾巴抽动着。
 
-@The_monster@ 对 @foe@ 喝道："你以为你比本座更高贵？"
+@The_monster@ 对 @foe@ 喝道：“你以为你比本座更高贵？”
 
-@The_monster@ 对 @foe@ 说："怕被蛰一下吗？"
+@The_monster@ 对 @foe@ 说：“怕被蛰一下吗？”
 %%%%
 _Amaemon_rare_
-@The_monster@哀号道："他们说过我很特别。看看我现在！"
+@The_monster@哀号道：“他们说过我很特别。看看我现在！”
 
-@The_monster@叹息道："恶魔才是你唯一能真正依靠的伙伴。"
+@The_monster@叹息道：“恶魔才是你唯一能真正依靠的伙伴。”
 
-@The_monster@ 对 @foe@ 说："需要解药吗？别担心，你可以信任我。"
+@The_monster@ 对 @foe@ 说：“需要解药吗？别担心，你可以信任我。”
 
-@The_monster@低语道："等我找到宝珠，我就能被治愈。我就能恢复正常了！"
+@The_monster@低语道：“等我找到宝珠，我就能被治愈。我就能恢复正常了！”
 
-@The_monster@哼唱道："闭上眼，心跳停，晚安好梦送你行……"
+@The_monster@哼唱道：“闭上眼，心跳停，晚安好梦送你行……”
 %%%%
 _Bennu_death_
 VISUAL:@The_monster@在火焰中重铸@reflexive@！
@@ -3742,46 +3742,46 @@ VISUAL:@The_monster@在火焰中重铸@reflexive@！
 _Boris_medium_
 @The_monster@发出大笑。
 
-@The_monster@ 对 @foe@ 说："你无法想象我的力量。"
+@The_monster@ 对 @foe@ 说：“你无法想象我的力量。”
 
-@The_monster@说："你想得到宝珠？你永远得不到。" @player_only@
+@The_monster@说：“你想得到宝珠？你永远得不到。” @player_only@
 
-@The_monster@以哀号般的回声夸耀道："我的力量无边无际。"
+@The_monster@以哀号般的回声夸耀道：“我的力量无边无际。”
 
-@The_monster@宣称："你们凡人，唯一的独特之处在于你们崩溃的方式。"
+@The_monster@宣称：“你们凡人，唯一的独特之处在于你们崩溃的方式。”
 
-@The_monster@ 对 @foe@ 说："你无法以一种有意义的方式杀死我。"
+@The_monster@ 对 @foe@ 说：“你无法以一种有意义的方式杀死我。”
 
-@The_monster@ 对 @foe@ 说："我知道永生的秘密。你呢？"
+@The_monster@ 对 @foe@ 说：“我知道永生的秘密。你呢？”
 
-@The_monster@ 对 @foe@ 说："我知道你的未来。你的未来就是死亡。"
+@The_monster@ 对 @foe@ 说：“我知道你的未来。你的未来就是死亡。”
 
-@The_monster@ 对 @foe@ 说："谁想长生不死？我。"
+@The_monster@ 对 @foe@ 说：“谁想长生不死？我。”
 
-@The_monster@ 对 @foe@ 说："对你们所有人，只有一个解决方案。去死。"
+@The_monster@ 对 @foe@ 说：“对你们所有人，只有一个解决方案。去死。”
 
-@The_monster@ 对 @foe@ 说："你永远赢不了。"
+@The_monster@ 对 @foe@ 说：“你永远赢不了。”
 %%%%
 _Boris_return_common_
-@The_monster@ 对 @foe@ 说："你还会再见到我的！"
+@The_monster@ 对 @foe@ 说：“你还会再见到我的！”
 
-@The_monster@ 对 @foe@ 说："下次我不会放过你！"
+@The_monster@ 对 @foe@ 说：“下次我不会放过你！”
 
-@The_monster@ 对 @foe@ 说："这事还没完！"
+@The_monster@ 对 @foe@ 说：“这事还没完！”
 
-@The_monster@说："我会回来的！"
+@The_monster@说：“我会回来的！”
 
-@The_monster@说："这不是结束，这才刚刚开始！"
+@The_monster@说：“这不是结束，这才刚刚开始！”
 %%%%
 _Boris_return_rare_
-@The_monster@ 对 @foe@ 说："杀死我？我不这么认为！"
+@The_monster@ 对 @foe@ 说：“杀死我？我不这么认为！”
 
-@The_monster@ 对 @foe@ 说："你不可能这么轻易击败我！"
+@The_monster@ 对 @foe@ 说：“你不可能这么轻易击败我！”
 
-@The_monster@ 对 @foe@ 说："我们还会再见面的！"
+@The_monster@ 对 @foe@ 说：“我们还会再见面的！”
 
 w:5
-@The_monster@ 问："我看起来像是会死的那种人吗？"
+@The_monster@ 问：“我看起来像是会死的那种人吗？”
 %%%%
 _Grum_dog_name_
 
@@ -3853,37 +3853,37 @@ _Grum_dog_name_
 _Grum_rare_
 VISUAL:@The_monster@被@possessive@毛皮里的一只跳蚤短暂分神。
 
-@The_monster@ @_Grum_verb_@着对 @foe@ 说："我会日夜追猎你！"
+@The_monster@ @_Grum_verb_@着对 @foe@ 说：“我会日夜追猎你！”
 
-@The_monster@ @_Grum_verb_@着对 @foe@ 说："我和我的狗今晚将大快朵颐……"
+@The_monster@ @_Grum_verb_@着对 @foe@ 说：“我和我的狗今晚将大快朵颐……”
 
-@The_monster@ @_Grum_verb_@着对 @foe@ 说："你看起来很好吃。"
+@The_monster@ @_Grum_verb_@着对 @foe@ 说：“你看起来很好吃。”
 
-@The_monster@ @_Grum_verb_@着对 @foe@ 说："我要像踩扁小狗一样踩扁你。"
+@The_monster@ @_Grum_verb_@着对 @foe@ 说：“我要像踩扁小狗一样踩扁你。”
 
-@The_monster@ 厌恶地看着 @foe@，@_Grum_verb_@："你不是俺的朋友。"
+@The_monster@ 厌恶地看着 @foe@，@_Grum_verb_@：“你不是俺的朋友。”
 
-@The_monster@ 高兴地说："今晚格鲁姆不吃狗肉了！"
+@The_monster@ 高兴地说：“今晚格鲁姆不吃狗肉了！”
 
-@The_monster@@_Grum_verb_@着说："你是狗粮，@player_name@！"
+@The_monster@@_Grum_verb_@着说：“你是狗粮，@player_name@！”
 
-@The_monster@问道："@player_genus_plural@的骨头是什么样的？我的狗儿们急着想知道。" @player_only@
+@The_monster@问道：“@player_genus_plural@的骨头是什么样的？我的狗儿们急着想知道。” @player_only@
 
-@The_monster@ 对 @foe@ 说："想知道我的秘诀吗？我用@player_genus_plural@喂我的狗。这样它们的毛皮又漂亮又亮泽。" @player_only@
+@The_monster@ 对 @foe@ 说：“想知道我的秘诀吗？我用@player_genus_plural@喂我的狗。这样它们的毛皮又漂亮又亮泽。” @player_only@
 
-@The_monster@ 看着 @foe@，@_Grum_verb_@："该处理掉这窝里的劣种了。"
+@The_monster@ 看着 @foe@，@_Grum_verb_@：“该处理掉这窝里的劣种了。”
 
-@The_monster@ @_Grum_verb_@着对 @foe@ 说："我和@_Grum_dog_name_@要用你的骨头玩接球游戏！"
+@The_monster@ @_Grum_verb_@着对 @foe@ 说：“我和@_Grum_dog_name_@要用你的骨头玩接球游戏！”
 
-@The_monster@@_Grum_verb_@着说："谁是乖孩子？没错，@_Grum_dog_name_@……就是你！"
+@The_monster@@_Grum_verb_@着说：“谁是乖孩子？没错，@_Grum_dog_name_@……就是你！”
 
-@The_monster@ @_Grum_verb_@着对 @foe@ 说："你要跟我打？这可就……难缠了！"
+@The_monster@ @_Grum_verb_@着对 @foe@ 说：“你要跟我打？这可就……难缠了！”
 
-@The_monster@ 喊道："放狗！"
+@The_monster@ 喊道：“放狗！”
 
-@The_monster@ 对 @foe@ 说："俺在卖这些上等皮子。"
+@The_monster@ 对 @foe@ 说：“俺在卖这些上等皮子。”
 
-@The_monster@ 喊道："快点，@_Grum_dog_name_@！咬！咬！"
+@The_monster@ 喊道：“快点，@_Grum_dog_name_@！咬！咬！”
 %%%%
 _Grum_verb_
 
@@ -3914,50 +3914,50 @@ VISUAL:@the_monster_possessive@一只爪子脱落了。
 
 VISUAL:@The_monster@拍了拍一块缺毛的地方，叹了口气。
 
-@The_monster@ @_Grum_verb_@着对 @foe@ 说："我和我的狗今晚将大快朵颐……"
+@The_monster@ @_Grum_verb_@着对 @foe@ 说：“我和我的狗今晚将大快朵颐……”
 
-@The_monster@ @_Grum_verb_@着对 @foe@ 说："我已经不需要吃东西了，但可以为你破例一回。"
+@The_monster@ @_Grum_verb_@着对 @foe@ 说：“我已经不需要吃东西了，但可以为你破例一回。”
 
-@The_monster@问道："@player_genus_plural@的骨头是什么样的？我的狗儿们急着想知道。" @player_only@
+@The_monster@问道：“@player_genus_plural@的骨头是什么样的？我的狗儿们急着想知道。” @player_only@
 
-@The_monster@ 看着 @foe@，@_Grum_verb_@："该处理掉这窝里的劣种了。"
+@The_monster@ 看着 @foe@，@_Grum_verb_@：“该处理掉这窝里的劣种了。”
 
-@The_monster@ @_Grum_verb_@着对 @foe@ 说："我和@_Grum_dog_name_@要用你的骨头玩接球游戏！"
+@The_monster@ @_Grum_verb_@着对 @foe@ 说：“我和@_Grum_dog_name_@要用你的骨头玩接球游戏！”
 
-@The_monster@ 喊道："快点，@_Grum_dog_name_@！咬！咬！"
+@The_monster@ 喊道：“快点，@_Grum_dog_name_@！咬！咬！”
 
 @The_monster@发出了一声漫长而悲伤的哀鸣。
 
-@The_monster@说："出卖灵魂也没那么糟。反正都是地狱了，对吧？"
+@The_monster@说：“出卖灵魂也没那么糟。反正都是地狱了，对吧？”
 
-@The_monster@呻吟道："好冷……太冷了。"
+@The_monster@呻吟道：“好冷……太冷了。”
 %%%%
 _Ignacio_common_
 VISUAL:@The_monster@看了看@possessive@斧子，又看了看@foe@，又看了看@possessive@斧子，又看了看@foe@……
 
 VISUAL:@The_monster@露出喜悦的狞笑。
 
-@The_monster@高呼道："太好了！我们会玩得很开心！"
+@The_monster@高呼道：“太好了！我们会玩得很开心！”
 
-@The_monster@ 对 @foe@ 说："痛苦是我的营生；你会见识到的！"
+@The_monster@ 对 @foe@ 说：“痛苦是我的营生；你会见识到的！”
 
-@The_monster@ 对 @foe@ 吼道："砍掉你的脑袋！"
+@The_monster@ 对 @foe@ 吼道：“砍掉你的脑袋！”
 %%%%
 _Ignacio_rare_
-@The_monster@说："我享受死亡。我喜欢那气味。我喜欢冷却血液那油腻的触感。"
+@The_monster@说：“我享受死亡。我喜欢那气味。我喜欢冷却血液那油腻的触感。”
 
-@The_monster@说："我得说，我欣赏美丽与完美。我喜欢看着它们死亡。凋零时的对比美极了。"
+@The_monster@说：“我得说，我欣赏美丽与完美。我喜欢看着它们死亡。凋零时的对比美极了。”
 
-@The_monster@用平静而沙哑的声音说："倒下了一百七十三个。还剩一百万。"
+@The_monster@用平静而沙哑的声音说：“倒下了一百七十三个。还剩一百万。”
 
-@The_monster@说："致命一击很有趣，但真正的乐趣在于事先的折磨。"
+@The_monster@说：“致命一击很有趣，但真正的乐趣在于事先的折磨。”
 
-@The_monster@ 对 @foe@ 说："绞架不在手边，那就斩首吧。"
+@The_monster@ 对 @foe@ 说：“绞架不在手边，那就斩首吧。”
 %%%%
 _Ilsuiw_common_
-@The_monster@ 问 @foe,@「你不来和我一起游泳吗？」
+@The_monster@ 问 @foe,@：“你不来和我一起游泳吗？”
 
-@The_monster@ 对 @foe@ 低语道："来吧，水里很舒服。"
+@The_monster@ 对 @foe@ 低语道：“来吧，水里很舒服。”
 
 @The_monster@唱起了一首[古怪的|阴森的][船歌|旋律]。
 
@@ -3966,69 +3966,69 @@ VISUAL:@The_monster@用@possessive@手指梳理着@possessive@绿色长发。
 _Ilsuiw_rare_
 VISUAL:@The_monster@[催眠般地|诱惑地]凝视着@foe@。
 
-@The_monster@唱道："入睡吧，入睡吧……或许就此沉没。"
+@The_monster@唱道：“入睡吧，入睡吧……或许就此沉没。”
 
-@The_monster@ 对 @foe@ 说："波光之下美极了——你会看到的！"
+@The_monster@ 对 @foe@ 说：“波光之下美极了——你会看到的！”
 
-@The_monster@ 问 @foe,@「你敢行走在这片沙滩上吗？」
+@The_monster@ 问 @foe,@：“你敢行走在这片沙滩上吗？”
 
-@The_monster@ 对 @foe@ 说："抓住我，触碰我，爱我，喂我！"
+@The_monster@ 对 @foe@ 说：“抓住我，触碰我，爱我，喂我！”
 
-@The_monster@ 天真地对 @foe@ 低语道："别信那些传说，信我！"
+@The_monster@ 天真地对 @foe@ 低语道：“别信那些传说，信我！”
 
-@The_monster@ 对 @foe@ 说："此情此景，唯有你我，在这片沙滩上……"
+@The_monster@ 对 @foe@ 说：“此情此景，唯有你我，在这片沙滩上……”
 %%%%
 _Jorgrun_common_
-@The_monster@ 对 @foe@ 说："愿大地吞噬你！"
+@The_monster@ 对 @foe@ 说：“愿大地吞噬你！”
 
-@The_monster@ 对 @foe@ 说："此地将成为你的坟墓！"
+@The_monster@ 对 @foe@ 说：“此地将成为你的坟墓！”
 
 @The_monster@低声对@reflexive@念诵着咒语。
 %%%%
 _Jorgrun_rare_
-@The_monster@ 对 @foe@ 说："大地是俺的家，而你是个闯入者！"
+@The_monster@ 对 @foe@ 说：“大地是俺的家，而你是个闯入者！”
 
-@The_monster@ 对 @foe@ 说："你丫就是不够接地气。"
+@The_monster@ 对 @foe@ 说：“你丫就是不够接地气。”
 
-@The_monster@说："俺还从没见过这种岩石构造呢。"
+@The_monster@说：“俺还从没见过这种岩石构造呢。”
 
-@The_monster@说："这里那里再敲掉几面墙，这整个地方就要塌了。"
+@The_monster@说：“这里那里再敲掉几面墙，这整个地方就要塌了。”
 %%%%
 _Lodul_common_
 @The_monster@发出一声狂野的战吼。
 
 VISUAL:@The_monster@摇了摇一只沉重的钱袋，眨了眨眼。
 
-@The_monster@ 对 @foe@ 吼道："闯入者！"
+@The_monster@ 对 @foe@ 吼道：“闯入者！”
 
-@The_monster@ 对 @foe@ 说："我守着宝库，很好！你不许进！"
+@The_monster@ 对 @foe@ 说：“我守着宝库，很好！你不许进！”
 
 VISUAL:@The_monster@跺了跺@possessive@脚。
 %%%%
 _Lodul_rare_
-@The_monster@ 对 @foe@ 说："给我干活？我出好价钱。"
+@The_monster@ 对 @foe@ 说：“给我干活？我出好价钱。”
 
-@The_monster@ 对 @foe@ 吼道："尝尝雷霆！"
+@The_monster@ 对 @foe@ 吼道：“尝尝雷霆！”
 
 VISUAL:@The_monster@调整了一下@possessive@装置。
 
-@The_monster@吼道："电击！哈哈哈，吓了你一跳。"
+@The_monster@吼道：“电击！哈哈哈，吓了你一跳。”
 
-@The_monster@咆哮道："我铁打的！你废铜……烂铁！"
+@The_monster@咆哮道：“我铁缚的！你黄铜……废渣！”
 
-@The_monster@邪恶地咧嘴一笑，说："钱让世界转。"
+@The_monster@邪恶地咧嘴一笑，说：“钱让世界转。”
 
-@The_monster@ 朝 @foe@ 眨了眨眼，说："万物皆有价。"
+@The_monster@ 朝 @foe@ 眨了眨眼，说：“万物皆有价。”
 
-@The_monster@说："一切财富都是劳动的产物。"
+@The_monster@说：“一切财富都是劳动的产物。”
 
-@The_monster@说："有生产力的食人魔是快乐的食人魔。"
+@The_monster@说：“有生产力的食人魔是快乐的食人魔。”
 
-@The_monster@说："我为我的员工自豪。"
+@The_monster@说：“我为我的员工自豪。”
 
-@The_monster@说："罗杜尔座右铭：宝库安全？我的功劳！"
+@The_monster@说：“罗杜尔座右铭：宝库安全？我的功劳！”
 
-@The_monster@ 朝 @foe@ 皱起眉头，说："你正在违反区域安全条例。"
+@The_monster@ 朝 @foe@ 皱起眉头，说：“你正在违反区域安全条例。”
 %%%%
 _Margery_common_
 VISUAL:@The_monster@打出手势。
@@ -4042,32 +4042,32 @@ VISUAL:你感到一阵[诅咒|厄运]降临。
 w:5
 VISUAL:@The_monster@向你抛来一些紫色粉末。
 
-@The_monster@ 对 @foe@ 说："死！"
+@The_monster@ 对 @foe@ 说：“死！”
 
-@The_monster@ 对 @foe@ 尖叫道："你必须受到惩罚！"
+@The_monster@ 对 @foe@ 尖叫道：“你必须受到惩罚！”
 
-@The_monster@ 对 @foe@ 尖叫道："你承受不了我的力量！"
+@The_monster@ 对 @foe@ 尖叫道：“你承受不了我的力量！”
 
-@The_monster@ 对 @foe@ 尖叫道："所有擅闯者都得死！"
+@The_monster@ 对 @foe@ 尖叫道：“所有擅闯者都得死！”
 %%%%
 _Margery_rare_
-@The_monster@ 对 @foe@ 尖叫道："厄吉昌特格·雷兹塔哈！"
+@The_monster@ 对 @foe@ 尖叫道：“厄吉昌特格·雷兹塔哈！”
 
 VISUAL:@The_monster@显得极为自信。
 
-@The_monster@ 对 @foe@ 说："你死定了。"
+@The_monster@ 对 @foe@ 说：“你死定了。”
 
-@The_monster@ 对 @foe@ 尖叫道："你得先过我这关！"
+@The_monster@ 对 @foe@ 尖叫道：“你得先过我这关！”
 
-@The_monster@ 对 @foe@ 尖叫道："你注定灭亡！"
+@The_monster@ 对 @foe@ 尖叫道：“你注定灭亡！”
 
-@The_monster@ 对 @foe@ 尖叫道："谁也帮不了你。"
+@The_monster@ 对 @foe@ 尖叫道：“谁也帮不了你。”
 
-@The_monster@ 对 @foe@ 尖叫道："死亡是我的中间名！"
+@The_monster@ 对 @foe@ 尖叫道：“死亡是我的中间名！”
 
-@The_monster@ 对 @foe@ 尖叫道："我屠过无数条龙！"
+@The_monster@ 对 @foe@ 尖叫道：“我屠过无数条龙！”
 
-@The_monster@尖叫道："宝珠只是个传说，但我还是照杀不误！" @player_only@
+@The_monster@尖叫道：“宝珠只是个传说，但我还是照杀不误！” @player_only@
 %%%%
 _Margery_spell_results_
 
@@ -4089,15 +4089,15 @@ VISUAL:@The_monster@眼神恍惚，似乎在翻阅窃取的记忆。
 
 
 
-@The_monster@说："丢了什么东西吗？"
+@The_monster@说：“丢了什么东西吗？”
 
 
 
-@The_monster@说："非常有趣。"
+@The_monster@说：“非常有趣。”
 
 
 
-@The_monster@说："有金币可以施舍吗？"
+@The_monster@说：“有金币可以施舍吗？”
 %%%%
 _Murray_common_
 VISUAL:@The_monster@在地上转了一圈。
@@ -4112,33 +4112,33 @@ VISUAL:@The_monster@露出邪恶的笑容。
 
 @The_monster_possessive@牙齿发出响亮的咔嗒声。
 
-@The_monster@ 对 @foe@ 咯咯笑道："我将统治世界！"
+@The_monster@ 对 @foe@ 咯咯笑道：“我将统治世界！”
 %%%%
 _Murray_rare_
-@The_monster@ 对 @foe@ 说："你是我见过第二大的傻瓜！"
+@The_monster@ 对 @foe@ 说：“你是我见过第二大的傻瓜！”
 
-@The_monster@ 对 @foe@ 尖叫道："我要是有腿，你早就死了二十回了！"
+@The_monster@ 对 @foe@ 尖叫道：“我要是有腿，你早就死了二十回了！”
 
-@The_monster@ 对 @foe@ 吼道："把你的头给我，我要把它插在长矛上！"
+@The_monster@ 对 @foe@ 吼道：“把你的头给我，我要把它插在长矛上！”
 
-@The_monster@ 对 @foe@ 吼道："让邪恶与巫毒的力量吞噬你吧！"
+@The_monster@ 对 @foe@ 吼道：“让邪恶与巫毒的力量吞噬你吧！”
 
-@The_monster@ 对 @foe@ 吼道："我可是强大的恶魔之力！"
+@The_monster@ 对 @foe@ 吼道：“我可是强大的恶魔之力！”
 
-@The_monster@ 对 @foe@ 吼道："我的面容在整个地牢都赫赫有名！"
+@The_monster@ 对 @foe@ 吼道：“我的面容在整个地牢都赫赫有名！”
 %%%%
 _Norris_verb_
 
 
-哼着调子
+轻哼道
 
 
 
-大笑着
+笑道
 
 
 
-低语着
+喃喃道
 
 
 
@@ -4146,11 +4146,11 @@ _Norris_verb_
 
 
 
-叹息着
+叹息道
 
 
 
-咕哝着
+咕哝道
 
 
 
@@ -4158,51 +4158,51 @@ _Norris_verb_
 
 
 
-低语着
+低语道
 
 
 
 ## END Norris ##
 %%%%
 _Parghit_common_
-@The_monster@ 对 @foe@ 咆哮道："走！开！"
+@The_monster@ 对 @foe@ 咆哮道：“走！开！”
 
 VISUAL:@The_monster@小心地环顾四周。
 
 @The_monster@发出威胁的嘶嘶声。
 
-@The_monster@ 对 @foe@ 咆哮道："我的地牢！出去！"
+@The_monster@ 对 @foe@ 咆哮道：“我的地牢！出去！”
 %%%%
 _Parghit_rare_
 VISUAL:@The_monster@咬紧了@possessive@牙。
 
 VISUAL:@The_monster@攥紧了@possessive@爪子。
 
-@The_monster@ 对 @foe@ 发出嘶嘶声："我咬！"
+@The_monster@ 对 @foe@ 发出嘶嘶声：“我咬！”
 
-@The_monster@咆哮道："我把你挂在项链上！"
+@The_monster@咆哮道：“我把你挂在项链上！”
 
-@The_monster@对@foe@警告道："我吃欺负人的家伙！"
+@The_monster@对@foe@警告道：“我吃欺负人的家伙！”
 
-@The_monster@低吼道："你比龙还强吗？"
+@The_monster@低吼道：“你比龙还强吗？”
 %%%%
 _Pargi_common_
-@The_monster@ 对 @foe@ 咆哮道："走！开！"
+@The_monster@ 对 @foe@ 咆哮道：“走！开！”
 
 VISUAL:@The_monster@紧张地环顾四周。
 
 @The_monster@发出威胁的嘶嘶声。
 
-@The_monster@ 对 @foe@ 咆哮道："我的家！出去！"
+@The_monster@ 对 @foe@ 咆哮道：“我的家！出去！”
 %%%%
 _Pargi_rare_
 VISUAL:@The_monster@咬紧了@possessive@牙。
 
 VISUAL:@The_monster@攥紧了@possessive@爪子。
 
-@The_monster@ 对 @foe@ 发出嘶嘶声："我咬！"
+@The_monster@ 对 @foe@ 发出嘶嘶声：“我咬！”
 
-@The_monster@ 对 @foe@ 哀求道："别打我！"
+@The_monster@ 对 @foe@ 哀求道：“别打我！”
 
 VISUAL:@The_monster@一瞬间显得非常悲伤。
 %%%%
@@ -4213,11 +4213,11 @@ VISUAL:@The_monster@对@foe@疯狂地转动着@possessive@眼睛。
 
 @The_monster@ @_shouts_@，命令@possessive@宠物们出击！
 
-@The_monster@ 对 @foe@ @_shouts_@："你会成为一顿美味点心！"
+@The_monster@ 对 @foe@ @_shouts_@：“你会成为一顿美味点心！”
 
-@The_monster@ @_shouts_@："出击，我的宠物们！出击！"
+@The_monster@ @_shouts_@：“出击，我的宠物们！出击！”
 
-@The_monster@ 对 @foe@ 说："想从我这里逃走是@_pointless_@的！"
+@The_monster@ 对 @foe@ 说：“想从我这里逃走是@_pointless_@的！”
 %%%%
 _Polyphemus_rare_
 VISUAL:@The_monster@似乎在打量@foe@，盘算着@possessive@下一顿大餐。
@@ -4226,16 +4226,16 @@ VISUAL:@The_monster@愤怒地在@surface@上跺脚。
 
 VISUAL:@The_monster@四处张望，想找点重的东西砸向@foe@。
 
-@The_monster@ 对 @foe@ 说："你喜欢玩'接球'吗？"
+@The_monster@ 对 @foe@ 说：“你喜欢玩‘接球’吗？”
 
-@The_monster@ 对 @foe@ 说："@Foe_genus@肉当晚餐？听起来美味！"
+@The_monster@ 对 @foe@ 说：“@Foe_genus@肉当晚餐？听起来美味！”
 %%%%
 _Roxanne_medium_
-@The_monster@ 问 @foe,@「亲爱的，能帮我把这个护符捡起来吗？」
+@The_monster@ 问 @foe,@：“亲爱的，能帮我把这个护符捡起来吗？”
 
-@The_monster@ 问 @foe,@「喂，能帮我挠挠背吗？」
+@The_monster@ 问 @foe,@：“喂，能帮我挠挠背吗？”
 
-@The_monster@ 叹了口气，说："要不是那些鸟粪，倒也不算太糟。"
+@The_monster@ 叹了口气，说：“要不是那些鸟粪，倒也不算太糟。”
 %%%%
 _Rupert_common_
 VISUAL:@The_monster@鼓起肌肉。
@@ -4244,79 +4244,79 @@ VISUAL:@The_monster@用@possessive@拳头捶打@possessive@胸膛。
 
 VISUAL:汗水从@the_monster_possessive@胸膛滴落。
 
-@The_monster@说："力量统治这个世界！"
+@The_monster@说：“力量统治这个世界！”
 
-@The_monster@ 对 @foe@ 说："你太弱了。"
+@The_monster@ 对 @foe@ 说：“你太弱了。”
 
-@The_monster@说："我像碾虫子一样碾碎你！"
+@The_monster@说：“我像碾虫子一样碾碎你！”
 
-@The_monster@说："我把你撕成碎片！"
+@The_monster@说：“我把你撕成碎片！”
 
-@The_monster@ 对 @foe@ 说："杀你让我胃口大开。"
+@The_monster@ 对 @foe@ 说：“杀你让我胃口大开。”
 %%%%
 _Rupert_rare_
 VISUAL:@The_monster@做了一些快速的呼吸练习。
 
-@The_monster@问道："有我这样的身材还穿什么衣服？"
+@The_monster@问道：“有我这样的身材还穿什么衣服？”
 
 @The_monster@发出一阵震耳欲聋的大笑，岩石和碎片纷纷落下。
 
 w:3
-@The_monster@鼓起肌肉，说："免费肌肉秀门票！"
+@The_monster@鼓起肌肉，说：“免费肌肉秀门票！”
 
-@The_monster@说："我保持水分……用敌人的血！"
+@The_monster@说：“我保持水分……用敌人的血！”
 
-@The_monster@ 对 @foe@ 说："你看起来就像我……当我还是个瘦弱无力的小男孩时。"
+@The_monster@ 对 @foe@ 说：“你看起来就像我……当我还是个瘦弱无力的小男孩时。”
 
-@The_monster@ 对 @foe@ 说："你的头骨会成为极好的酒杯。"
+@The_monster@ 对 @foe@ 说：“你的头骨会成为极好的酒杯。”
 %%%%
 _Saint Roka generic_
 w:2
 @_generic_orc_speech_@
 
-@The_monster@喊道："兽人们！跟在我身后！"
+@The_monster@喊道：“兽人们！跟在我身后！”
 
-@The_monster@喊道："这里只有比欧弗说了算！"
+@The_monster@喊道：“这里只有比欧弗说了算！”
 
-@The_monster@ 对 @foe@ 说："我要击溃你，粉碎你。"
+@The_monster@ 对 @foe@ 说：“我要击溃你，粉碎你。”
 
 @The_monster@发出一声雄壮的战吼！
 
-@The_monster@喊道："比欧弗赐我力量！"
+@The_monster@喊道：“比欧弗赐我力量！”
 
-@The_monster@喊道："以比欧弗之名，死！"
+@The_monster@喊道：“以比欧弗之名，死！”
 %%%%
 _Saint Roka rival_
-@The_monster@ 对 @foe@ 吼道："你竟敢挑战我作为救世主的资格？"
+@The_monster@ 对 @foe@ 吼道：“你竟敢挑战我作为救世主的资格？”
 
-@The_monster@ 对 @foe@ 吼道："救世主只能有一个：就是我！"
+@The_monster@ 对 @foe@ 吼道：“救世主只能有一个：就是我！”
 
-@The_monster@ 对 @foe@ 绝望道："这里到处都是假先知！"
+@The_monster@ 对 @foe@ 绝望道：“这里到处都是假先知！”
 
-@The_monster@喊道："兽人们，注意了：这个骗子不过是个{{ return crawl.t_(you.race()) }}！"
+@The_monster@喊道：“兽人们，注意了：这个骗子不过是个{{ return crawl.t_(you.race()) }}！”
 %%%%
 _Sojobo_advice_
-@The_monster@ 对 @foe@ 说："强而示弱，弱而示强。"
+@The_monster@ 对 @foe@ 说：“强而示弱，弱而示强。”
 
-@The_monster@ 对 @foe@ 说："知彼知己，百战不殆。"
+@The_monster@ 对 @foe@ 说：“知彼知己，百战不殆。”
 
-@The_monster@ 对 @foe@ 说："难知如阴。"
+@The_monster@ 对 @foe@ 说：“难知如阴。”
 
-@The_monster@ 对 @foe@ 说："兵者，诡道也。"
+@The_monster@ 对 @foe@ 说：“兵者，诡道也。”
 
-@The_monster@ 对 @foe@ 说："善战者，避无谓之战。"
+@The_monster@ 对 @foe@ 说：“善战者，避无谓之战。”
 
-@The_monster@ 对 @foe@ 说："制敌之秘，全在惑敌。"
+@The_monster@ 对 @foe@ 说：“制敌之秘，全在惑敌。”
 
-@The_monster@ 对 @foe@ 说："避实而击虚。"
+@The_monster@ 对 @foe@ 说：“避实而击虚。”
 
-@The_monster@ 对 @foe@ 说："进攻乃防守之要。"
+@The_monster@ 对 @foe@ 说：“进攻乃防守之要。”
 
-@The_monster@ 对 @foe@ 说："善战者，致人而不致于人。"
+@The_monster@ 对 @foe@ 说：“善战者，致人而不致于人。”
 
-@The_monster@ 对 @foe@ 说："出其所不趋，趋其所不意。"
+@The_monster@ 对 @foe@ 说：“出其所不趋，趋其所不意。”
 
-@The_monster@ 对 @foe@ 说："谋定而后动。"
+@The_monster@ 对 @foe@ 说：“谋定而后动。”
 %%%%
 _Sojobo_common_
 VISUAL:@The_monster@摆出一个剑术架势。
@@ -4330,76 +4330,76 @@ VISUAL:@The_monster@露出恶魔般的笑容。
 VISUAL:@the_monster_possessive@爪子上迸出短促的火花。
 %%%%
 _Sojobo_rare_
-@The_monster@ 对 @foe@ 说："此战根本不值一提！"
+@The_monster@ 对 @foe@ 说：“此战根本不值一提！”
 
-@The_monster@ 对 @foe@ 呵斥道："你的架势糟糕透顶！"
+@The_monster@ 对 @foe@ 呵斥道：“你的架势糟糕透顶！”
 
-@The_monster@ 对 @foe@ 嗤笑道："你的战术中有一千零一处破绽！"
+@The_monster@ 对 @foe@ 嗤笑道：“你的战术中有一千零一处破绽！”
 
 w:2
-@The_monster@说："如晴天霹雳，我将死亡带给你。"
+@The_monster@说：“如晴天霹雳，我将死亡带给你。”
 %%%%
 _Sprozz_common_
 
 
-@The_monster@说："请容我展示未来的蜜蜂！"
+@The_monster@说：“请容我展示未来的蜜蜂！”
 
 
 
-@The_monster@说："既能酿蜜，又能杀虫。天才！"
+@The_monster@说：“既能酿蜜，又能杀虫。天才！”
 
 
 
-@The_monster@说："机械蜂蜜的含铁量至少高出35%！营养丰富。"
+@The_monster@说：“机械蜂蜜的含铁量至少高出35%！营养丰富。”
 
 
 
-@The_monster@说："甲壳素即将成为过去！"
+@The_monster@说：“甲壳素即将成为过去！”
 
 
 
-@The_monster@咧嘴笑道："很快，每个养蜂场都会想从斯普罗兹的生意里分一杯羹！"
+@The_monster@咧嘴笑道：“很快，每个养蜂场都会想从斯普罗兹的生意里分一杯羹！”
 
 
 
-@The_monster@说："我的新毒刺需要一个测试对象。我推荐你。"
+@The_monster@说：“我的新毒刺需要一个测试对象。我推荐你。”
 
 
 
-@The_monster@说："告诉我这有多疼，好吗？我需要更多数据。"
+@The_monster@说：“告诉我这有多疼，好吗？我需要更多数据。”
 
 
 
-@The_monster@咕哝道："也许翅膀里应该多加一点锌……"
+@The_monster@咕哝道：“也许翅膀里应该多加一点锌……”
 
 
 
-@The_monster@嘟囔道："下次我用直齿轮。噪音小些。"
+@The_monster@嘟囔道：“下次我用直齿轮。噪音小些。”
 
 
 
-@The_monster@咕哝道："花粉收集效率仍然低41%。必须改进。"
+@The_monster@咕哝道：“花粉收集效率仍然低41%。必须改进。”
 
 
 
-@The_monster@咕哝道："花蜜收集效率仍然低37%。必须改进。"
+@The_monster@咕哝道：“花蜜收集效率仍然低37%。必须改进。”
 %%%%
 _Sprozz_thief_
 
 
-@The_monster@喊道："专利小偷！你逃不掉的！"
+@The_monster@喊道：“专利小偷！你逃不掉的！”
 
 
 
-@The_monster@叫道："是我先想出来的！还给我！"
+@The_monster@叫道：“是我先想出来的！还给我！”
 
 
 
-@The_monster@抱怨道："我敢打赌你的蜜蜂还在用铜齿轮！"
+@The_monster@抱怨道：“我敢打赌你的蜜蜂还在用铜齿轮！”
 
 
 
-@The_monster@吼道："谁在卖我的蓝图？告诉我！"
+@The_monster@吼道：“谁在卖我的蓝图？告诉我！”
 %%%%
 _Vashnia_common_
 VISUAL:@The_monster@打出一串神秘的手势，然后指向 @foe@。
@@ -4413,59 +4413,59 @@ VISUAL:@The_monster@打量着@foe@，仿佛在筹划@possessive@下一次攻击�
 VISUAL:@The_monster@瞪了@possessive@队伍一眼，示意安静。
 %%%%
 _Vashnia_naga_
-@The_monster@ 对 @foe@ 说："你是我们种族的叛徒！"
+@The_monster@ 对 @foe@ 说：“你是我们种族的叛徒！”
 
-@The_monster@ 对 @foe@ 嗤笑道："异端！"
+@The_monster@ 对 @foe@ 嗤笑道：“异端！”
 
-@The_monster@ 对 @foe@ 说："宣誓效忠我们的女王，你或许还可饶命！"
+@The_monster@ 对 @foe@ 说：“宣誓效忠我们的女王，你或许还可饶命！”
 %%%%
 _Vashnia_nonnaga_
-@The_monster@ 对 @foe@ 说："立刻杀死那只@foe_genus@！" @player_only@
+@The_monster@ 对 @foe@ 说：“立刻杀死那只@foe_genus@！” @player_only@
 
-@The_monster@ 对 @foe@ 说："我们对闯入者可不友善！"
+@The_monster@ 对 @foe@ 说：“我们对闯入者可不友善！”
 
-@The_monster@对@possessive@队伍说："别让那只@foe_genus@跑了！"
+@The_monster@对@possessive@队伍说：“别让那只@foe_genus@跑了！”
 %%%%
 _Vashnia_rare_
-@The_monster@ 对 @foe@ 低语道："正中眉心……"
+@The_monster@ 对 @foe@ 低语道：“正中眉心……”
 
-@The_monster@ 对 @foe@ 说："你会成为一个漂亮的针垫。"
+@The_monster@ 对 @foe@ 说：“你会成为一个漂亮的针垫。”
 
-@The_monster@ 对 @foe@ 说："别动，你让这一击变难了。"
+@The_monster@ 对 @foe@ 说：“别动，你让这一击变难了。”
 %%%%
 _Wiglaf_common_
-@The_monster@ 对 @foe@ 说："俺给你在岩浆里好好洗个澡。"
+@The_monster@ 对 @foe@ 说：“俺给你在岩浆里好好洗个澡。”
 
-@The_monster@ 对 @foe@ 吼道："以俺列祖列宗的胡子起誓，你活不过明天！"
+@The_monster@ 对 @foe@ 吼道：“以俺列祖列宗的胡子起誓，你活不过明天！”
 
-@The_monster@说："该拿的俺拿到了，但谁肯错过一场痛快的干架？"
+@The_monster@说：“该拿的俺拿到了，但谁肯错过一场痛快的干架？”
 
-@The_monster@说："你甭想从矮人这儿拿走他的东西！"
+@The_monster@说：“你甭想从矮人这儿拿走他的东西！”
 
-@The_monster@说："使点劲儿打，你个憨头憨脑的呆子！"
+@The_monster@说：“使点劲儿打，你个憨头憨脑的呆子！”
 
-@The_monster@说："哼，你这是自找的。"
+@The_monster@说：“哼，你这是自找的。”
 
 VISUAL:@The_monster@抚平了@possessive@帽子上的一道褶痕。
 %%%%
 _Wiglaf_nondwarf_
 w:5
-@The_monster@ 对 @foe@ 说："你可比不了矮人的火炮。"
+@The_monster@ 对 @foe@ 说：“你可比不了矮人的火炮。”
 
-@The_monster@ 对 @foe@ 说："你就没跟矮人打过仗？"
+@The_monster@ 对 @foe@ 说：“你就没跟矮人打过仗？”
 %%%%
 _Wiglaf_rare_
 
 
-@The_monster@咕哝道："小狗头人还以为他们懂什么叫大炮。"
+@The_monster@咕哝道：“小狗头人还以为他们懂什么叫大炮。”
 
 
 
-@The_monster@低吼道："你每撕破一道缝，俺就打断一根骨头。"
+@The_monster@低吼道：“你每撕破一道缝，俺就打断一根骨头。”
 
 
 
-@The_monster@嘟囔道："非要问的话，是俺奶奶给俺缝的。"
+@The_monster@嘟囔道：“非要问的话，是俺奶奶给俺缝的。”
 
 
 
@@ -4473,37 +4473,37 @@ _Wiglaf_rare_
 
 
 
-@The_monster@说："俺可有年头没走这条路了。他们重新装修了。"
+@The_monster@说：“俺可有年头没走这条路了。他们重新装修了。”
 
 
 
-@The_monster@说："俺听说兽人们最近做的糊糊还挺有滋味。"
+@The_monster@说：“俺听说兽人们最近做的糊糊还挺有滋味。”
 
 %%%%
 _Xak'krixis_monster_thoughts_
 
 
-@The_monster@沉吟道："唉，若能像跳跃蜘蛛一般自由跃动……"
+@The_monster@沉吟道：“唉，若能像跳跃蜘蛛一般自由跃动……”
 
 
 
-@The_monster@沉吟道："唉，若能像幽灵蛾一般悄然飞翔……"
+@The_monster@沉吟道：“唉，若能像幽灵蛾一般悄然飞翔……”
 
 
 
-@The_monster@沉吟道："唉，若能像太阳蛾一般耀眼夺目……"
+@The_monster@沉吟道：“唉，若能像太阳蛾一般耀眼夺目……”
 
 
 
-@The_monster@沉吟道："唉，若能像帝王蝎一般坚不可摧……"
+@The_monster@沉吟道：“唉，若能像帝王蝎一般坚不可摧……”
 
 
 
-@The_monster@沉吟道："唉，若能像愤怒飞蛾一般激发炽热激情……"
+@The_monster@沉吟道：“唉，若能像愤怒飞蛾一般激发炽热激情……”
 
 
 
-@The_monster@嘟囔道："唉，若能像那该死的法老蚁一样毁掉我所有的标本……"
+@The_monster@嘟囔道：“唉，若能像那该死的法老蚁一样毁掉我所有的标本……”
 
 %%%%
 _Xtahua_common_
@@ -4511,26 +4511,26 @@ _Xtahua_common_
 
 VISUAL:@The_monster@瞪着@foe@。
 
-@The_monster@ 对 @foe@ 低吼道："汝，实在令吾厌烦。"
+@The_monster@ 对 @foe@ 低吼道：“汝，实在令吾厌烦。”
 
-@The_monster@ 对 @foe@ 咆哮道："蝼蚁，受死！"
+@The_monster@ 对 @foe@ 咆哮道：“蝼蚁，受死！”
 
-@The_monster@ 对 @foe@ 咆哮道："承受吾之怒火！"
+@The_monster@ 对 @foe@ 咆哮道：“承受吾之怒火！”
 
-@The_monster@ 对 @foe@ 咆哮道："来这儿，是你最后的错误！"
+@The_monster@ 对 @foe@ 咆哮道：“来这儿，是你最后的错误！”
 
-@The_monster@咆哮道："吾已屠灭数百冒险者！" @player_only@
+@The_monster@咆哮道：“吾已屠灭数百冒险者！” @player_only@
 %%%%
 _Xtahua_rare_
-@The_monster@ 对 @foe@ 隆隆道："你连零食都算不上。"
+@The_monster@ 对 @foe@ 隆隆道：“你连零食都算不上。”
 
-@The_monster@ 对 @foe@ 隆隆道："你看起来美味可口。"
+@The_monster@ 对 @foe@ 隆隆道：“你看起来美味可口。”
 
-@The_monster@ 对 @foe@ 咆哮道："吾厌恶被叨扰！"
+@The_monster@ 对 @foe@ 咆哮道：“吾厌恶被叨扰！”
 
-@The_monster@ 对 @foe@ 咆哮道："但愿汝口感不错！"
+@The_monster@ 对 @foe@ 咆哮道：“但愿汝口感不错！”
 
-@The_monster@咆哮道："哼！该死的冒险者。" @player_only@
+@The_monster@咆哮道：“哼！该死的冒险者。” @player_only@
 %%%%
 _Zenata_common_
 VISUAL:@The_monster@擦拭着一把刀刃。
@@ -4539,24 +4539,24 @@ VISUAL:@The_monster@擦拭着一把刀刃。
 
 VISUAL:一把散落的刀刃划破了@the_monster_possessive@皮肤。@Subjective@毫不在意。
 
-@The_monster@ 对 @foe@ 嚎叫道："我要把你剥得一丝不剩！"
+@The_monster@ 对 @foe@ 嚎叫道：“我要把你剥得一丝不剩！”
 
-@The_monster@ 对 @foe@ 吼道："我要把你锤成熔渣！"
+@The_monster@ 对 @foe@ 吼道：“我要把你锤成熔渣！”
 
-@The_monster@尖叫道："我差一点就懂了……别挡我的路！"
+@The_monster@尖叫道：“我差一点就懂了……别挡我的路！”
 %%%%
 _Zenata_rare_
-@The_monster@说："看看我对自己做了什么！你以为你能做得更狠吗？"
+@The_monster@说：“看看我对自己做了什么！你以为你能做得更狠吗？”
 
-@The_monster@ 对 @foe@ 笑道："你以为你比我更锋利？"
+@The_monster@ 对 @foe@ 笑道：“你以为你比我更锋利？”
 
-@The_monster@嗤笑道："你怎么能挑战一台完美不朽的机器？"
+@The_monster@嗤笑道：“你怎么能挑战一台完美不朽的机器？”
 
-@The_monster@思忖道："当我切开你的时候，会发现什么秘密呢？"
+@The_monster@思忖道：“当我切开你的时候，会发现什么秘密呢？”
 
-@The_monster@喃喃道："我能听见她的低语……但她已经死了。她已经死了！"
+@The_monster@喃喃道：“我能听见她的低语……但她已经死了。她已经死了！”
 
-@The_monster@说："我会把逝者带回来。归来之后，便会向我展示……一切……"
+@The_monster@说：“我会把逝者带回来。归来之后，便会向我展示……一切……”
 %%%%
 _axioms_of_law_
 
@@ -4617,23 +4617,23 @@ _chuck_generic_
 
 
 
-@The_monster@说："俺喜欢石头。"
+@The_monster@说：“俺喜欢石头。”
 
 
 
-@The_monster@说："俺有好多石头。"
+@The_monster@说：“俺有好多石头。”
 
 
 
-@The_monster@说："想看俺的石头吗？"
+@The_monster@说：“想看俺的石头吗？”
 
 
 
-@The_monster@说："你看起来有点像石头。"
+@The_monster@说：“你看起来有点像石头。”
 
 
 
-@The_monster@说："大石头，小石头，大块头！魔法石头！"
+@The_monster@说：“大石头，小石头，大块头！魔法石头！”
 
 
 
@@ -4642,7 +4642,7 @@ VISUAL:@The_monster@流了一点口水。
 _chuck_rare_
 
 
-@The_monster@说："俺有最好的石头。"
+@The_monster@说：“俺有最好的石头。”
 
 
 
@@ -4650,27 +4650,27 @@ VISUAL:@The_monster@怀疑地审视着你。
 
 
 
-@The_monster@说："不准偷石头！"
+@The_monster@说：“不准偷石头！”
 
 
 
-@The_monster@尖叫道："小偷！"
+@The_monster@尖叫道：“小偷！”
 
 
 
-@The_monster@说："你拿走了。俺看见了。"
+@The_monster@说：“你拿走了。俺看见了。”
 
 
 
-@The_monster@说："最好的石头！石头！"
+@The_monster@说：“最好的石头！石头！”
 
 
 
-@The_monster@说："石头！"
+@The_monster@说：“石头！”
 
 
 
-@The_monster@说："俺的石头！"
+@The_monster@说：“俺的石头！”
 
 ### End CHUCK ###
 %%%%
@@ -4678,7 +4678,7 @@ _confused_humanoid_common_
 w:20
 VISUAL:@The_monster@ 胡乱地挥舞着手臂。
 
-@The_monster@ 喊道："发生了什么？！"
+@The_monster@ 喊道：“发生了什么？！”
 
 VISUAL:@The_monster@ 大哭起来。
 
@@ -4701,44 +4701,44 @@ VISUAL:@The_monster@沉思着当前的情况。
 
 
 
-@The_monster@说："我有点迷糊。"
+@The_monster@说：“我有点迷糊。”
 
 
 
-@The_monster@问道："我在哪儿？"
+@The_monster@问道：“我在哪儿？”
 
 
 
-@The_monster@思忖道："我在这儿干什么？"
+@The_monster@思忖道：“我在这儿干什么？”
 
 
 
-@The_monster@说："为什么一切都在旋转？"
+@The_monster@说：“为什么一切都在旋转？”
 
 
 
-@The_monster@尖叫道："我还是一样要杀了你！"
+@The_monster@尖叫道：“我还是一样要杀了你！”
 %%%%
 _confused_humanoid_rare_
-@The_monster@ 喊道："把他们从我身上弄走！"
+@The_monster@ 喊道：“把他们从我身上弄走！”
 
-@The_monster@ 喊道："不！"
+@The_monster@ 喊道：“不！”
 
-@The_monster@ 嚎叫道："我的鼻孔！"
+@The_monster@ 嚎叫道：“我的鼻孔！”
 
-@The_monster@ 喊道："好！"
+@The_monster@ 喊道：“好！”
 
 VISUAL:@The_monster@ 浑身颤抖。
 
 VISUAL:@The_monster@ 突然对地牢显露出极大的愤怒。
 
-@The_monster@ 问 @foe,@「你是谁？」
+@The_monster@ 问 @foe,@：“你是谁？”
 
-@The_monster@ 问 @foe,@「我们到底在这儿干什么？嗯，我明白了……」
+@The_monster@ 问 @foe,@：“我们到底在这儿干什么？嗯，我明白了……”
 
-@The_monster@ 哭喊道："我的头！我的头！！！"
+@The_monster@ 哭喊道：“我的头！我的头！！！”
 
-@The_monster@ 尖叫道："不！我受不了这么大的噪音。"
+@The_monster@ 尖叫道：“不！我受不了这么大的噪音。”
 %%%%
 _crazy_yiuf_wordlist1_
 
@@ -5377,47 +5377,47 @@ _crazy_yiuf_wordlist2_
 # Nemelex's deck of destruction
 _deck_of_destruction_line_
 
-@The_monster@抽到了退化。"有太多方法可以变异了！"
+@The_monster@抽到了退化。“有太多方法可以变异了！”
 
-@The_monster@抽到了宝珠。"毁灭之球可疼了！"
+@The_monster@抽到了法球。“毁灭法球可疼了！”
 
-@The_monster@抽到了痛苦。"死灵术可疼了！"
+@The_monster@抽到了痛苦。“死灵术可疼了！”
 
-@The_monster@抽到了风暴。"到处都是雷与电！"
+@The_monster@抽到了风暴。“到处都是雷与电！”
 
-@The_monster@抽到了硫酸。"强酸可疼了！"
+@The_monster@抽到了硫酸。“强酸可疼了！”
 
-@The_monster@抽到了狂野魔法。"魔法出错的方式有千千万！"
+@The_monster@抽到了狂野魔法。“魔法出错的方式有千千万！”
 %%%%
 # Nemelex's deck of escape
 _deck_of_escape_line_
 
-@The_monster@抽到了云雾。"敌人别想呼吸新鲜空气！"
+@The_monster@抽到了云雾。“敌人别想呼吸新鲜空气！”
 
-@The_monster@抽到了灵药。"回血又回魔？哇呼！"
+@The_monster@抽到了灵药。“回血又回魔？哇呼！”
 
-@The_monster@抽到了放逐。"深渊可是个可怕的地方！"
+@The_monster@抽到了放逐。“深渊可是个可怕的地方！”
 
-@The_monster@抽到了坟墓。"我可不想被封在没窗户的地方！"
+@The_monster@抽到了墓穴。“我可不想被封在没窗户的地方！”
 
 # Kenny Rogers, "The Gambler"
 
-@The_monster@抽到了速度。"知道何时该走，知道何时该跑。"
+@The_monster@抽到了速度。“知道何时该走，知道何时该跑。”
 %%%%
 # Nemelex's deck of summoning
 _deck_of_summoning_line_
 
-@The_monster@抽到了舞蹈。"希望武器的准头不错！"
+@The_monster@抽到了舞蹈。“希望武器的准头不错！”
 
-@The_monster@抽到了元素。"到处都是元素兽！"
+@The_monster@抽到了元素。“到处都是元素兽！”
 
-@The_monster@抽到了幻象。"我现在有个分身了！"
+@The_monster@抽到了幻象。“我现在有个分身了！”
 
-@The_monster@抽到了五芒星。"希望恶魔友善点！"
+@The_monster@抽到了五芒星。“希望恶魔友善点！”
 
-@The_monster@抽到了游侠。"会射击的新朋友！"
+@The_monster@抽到了游侠。“会射击的新朋友！”
 
-@The_monster@抽到了虫群。"蜜蜂，到处都是蜜蜂！"
+@The_monster@抽到了虫群。“蜜蜂，到处都是蜜蜂！”
 %%%%
 _deck_of_oddities_card_
 
@@ -5442,7 +5442,7 @@ _deck_of_oddities_card_
 
 
 
-精灵
+灯神
 
 
 
@@ -5455,46 +5455,46 @@ _deck_of_oddities_card_
 _deck_of_punishment_line_
 
 
-@The_monster@抽到了猪化。"我现在是猪了！"
+@The_monster@抽到了猪。“我现在是猪了！”
 
 
 
-@The_monster@抽到了折磨。"一半生命没了？哎呀！"
+@The_monster@抽到了折磨。“一半生命没了？哎呀！”
 
 
 
-@The_monster@抽到了幽魂。"衰竭真难受！"
+@The_monster@抽到了幽魂。“衰竭真难受！”
 
 
 
-@The_monster@抽到了神怒。"神明惩罚你的方式太多了！"
+@The_monster@抽到了神怒。“神明惩罚你的方式太多了！”
 %%%%
 _demon_taunt_
-@The_monster@ 对 @foe@ @says@："@demon_taunt@"
+@The_monster@ 对 @foe@ @says@：“@demon_taunt@”
 %%%%
 _dissolution_rare_
-@The_monster@说："吾等由黏液而来，亦终归黏液。"
+@The_monster@说：“吾等由黏液而来，亦终归黏液。”
 
 w:1
-@The_monster@说："自黏液而生，归黏液而去。"
+@The_monster@说：“自黏液而生，归黏液而去。”
 
-@The_monster@说："下定决液，化散一切！"
+@The_monster@说：“下定决液，化散一切！”
 
-@The_monster@预言道："一场酸洪将蚀尽世间渣滓！"
+@The_monster@预言道：“一场酸洪将蚀尽世间渣滓！”
 
 w:2
-@The_monster@说："世上有一位解题大师，@possessive@名字叫溶解君！"
+@The_monster@说：“世上有一位解题大师，@possessive@名字叫溶解君！”
 %%%%
 _dissolution_speech_
-@The_monster@说："与吾融为一体，直至永恒！"
+@The_monster@说：“与吾融为一体，直至永恒！”
 
-@The_monster@说："化入吾的悲伤之中！"
+@The_monster@说：“化入吾的悲伤之中！”
 
-@The_monster@说："黏泥归于黏泥之神！"
+@The_monster@说：“黏液归于黏液之神！”
 
-@The_monster@说："酸比水浓。"
+@The_monster@说：“酸比水浓。”
 
-@The_monster@说："酸归酸，泥归泥。"
+@The_monster@说：“酸归酸，黏液归黏液。”
 
 w:5
 @_dissolution_rare_@
@@ -5569,11 +5569,11 @@ _laughs_
 _friendly_confused_common_
 
 
-@The_monster@尖叫道："救命！"
+@The_monster@尖叫道：“救命！”
 
 
 
-@The_monster@喊道："发生了什么？！"
+@The_monster@喊道：“发生了什么？！”
 
 
 
@@ -5598,7 +5598,7 @@ _friendly_confused_medium_
 
 
 
-@The_monster@尖叫道："@player_name@！怎么回事？！"
+@The_monster@尖叫道：“@player_name@！怎么回事？！”
 
 
 
@@ -5606,7 +5606,7 @@ _friendly_confused_medium_
 
 
 
-@The_monster@对着空气傻笑，说："抓不到我！"
+@The_monster@对着空气傻笑，说：“抓不到我！”
 
 
 
@@ -5623,11 +5623,11 @@ VISUAL:@The_monster@来回跺脚。
 _friendly_confused_rare_
 
 
-@The_monster@喊道："我失控了！"
+@The_monster@喊道：“我失控了！”
 
 
 
-@The_monster@喊道："耶！"
+@The_monster@喊道：“耶！”
 
 
 
@@ -5635,11 +5635,11 @@ _friendly_confused_rare_
 
 
 
-@The_monster@尖叫道："@player_name@！救命！"
+@The_monster@尖叫道：“@player_name@！救命！”
 
 
 
-@The_monster@说："@player_name@，我有点迷糊！"
+@The_monster@说：“@player_name@，我有点迷糊！”
 
 
 
@@ -5650,84 +5650,84 @@ VISUAL:@The_monster@似乎迷上了@foe@。
 _friendly_family_
 
 
-@The_monster@说："我喜欢你，表亲！"
+@The_monster@说：“我喜欢你，表亲！”
 
 
 
-@The_monster@说："家人永远团结一致，@player_name@！"
+@The_monster@说：“家人永远团结一致，@player_name@！”
 
 
 
-@The_monster@说："@player_genus@一族必须团结！"
+@The_monster@说：“@player_genus@一族必须团结！”
 
 
 
-@The_monster@喊道："@player_genus_plural@是最棒的！"
+@The_monster@喊道：“@player_genus_plural@是最棒的！”
 
 
 
-@The_monster@开心地说："你我是一家人。"
+@The_monster@开心地说：“你我是一家人。”
 %%%%
 _friendly_fleeing_common_
 w:20
 VISUAL:@The_monster@试图找地方躲起来。
 
-@The_monster@尖叫道："救命！"
+@The_monster@尖叫道：“救命！”
 
-@The_monster@喊道："掩护我！"
+@The_monster@喊道：“掩护我！”
 
-@The_monster@尖叫道："@player_name@！救救我！"
+@The_monster@尖叫道：“@player_name@！救救我！”
 
 @The_monster@祈祷求助。
 %%%%
 _friendly_fleeing_rare_
 
 
-@The_monster@@_shouts_@："等等我，@player_name@！你能帮帮我吗？"
+@The_monster@@_shouts_@：“等等我，@player_name@！你能帮帮我吗？”
 
 
 
-@The_monster@哭喊道："别忘了你的朋友！"
+@The_monster@哭喊道：“别忘了你的朋友！”
 
 
 
-@The_monster@喊道："请保护我！"
+@The_monster@喊道：“请保护我！”
 
 ## END friendly fleeing humanoid ##
 %%%%
 _friendly_humanoid_common_
-@The_monster@喊道："跑！我来掩护你！"
+@The_monster@喊道：“跑！我来掩护你！”
 
-@The_monster@ 对 @foe@ 喊道："去死吧，怪物！"
+@The_monster@ 对 @foe@ 喊道：“去死吧，怪物！”
 
 VISUAL:@The_monster@看着你。
 
 VISUAL:@The_monster@对你微笑。
 
-@The_monster@说："@player_name@，我喜欢你。"
+@The_monster@说：“@player_name@，我喜欢你。”
 
 VISUAL:@The_monster@向你挥手。
 
-@The_monster@说："小心！"
+@The_monster@说：“小心！”
 
-@The_monster@说："我永远不会离开你。"
+@The_monster@说：“我永远不会离开你。”
 %%%%
 _friendly_humanoid_medium_
 
 
-@The_monster@说："有朋友真好。"
+@The_monster@说：“有朋友真好。”
 
 
 
-@The_monster@说："@player_name@，你是我唯一的朋友。"
+@The_monster@说：“@player_name@，你是我唯一的朋友。”
 
 
 
-@The_monster@喊道："不留活口！杀光他们！"
+@The_monster@喊道：“不留活口！杀光他们！”
 
 
 
-@The_monster@说："别担心。我在这里陪着你。"
+@The_monster@说：“别担心。我在这里陪着你。”
 
 
 
@@ -5735,7 +5735,7 @@ VISUAL:@The_monster@开心地笑了。
 
 
 
-@The_monster@喊道："小心怪物！"
+@The_monster@喊道：“小心怪物！”
 %%%%
 _friendly_humanoid_rare_
 
@@ -5769,36 +5769,36 @@ VISUAL:@The_monster@吐着烟圈。
 
 
 
-@The_monster@说："好的，老大！"
+@The_monster@说：“好的，老大！”
 
 
 
-@The_monster@说："宝珠全归你了。"
+@The_monster@说：“宝珠全归你了。”
 
 
 
-@The_monster@说："有朋友不是更有趣吗？"
+@The_monster@说：“有朋友不是更有趣吗？”
 %%%%
 _friendly_imp_rare_
 
 
-@The_monster@说："哎哟！等等。好。"
+@The_monster@说：“哎哟！等等。好。”
 
 
 
-@The_monster@说："你比我上一任老大好太多了。"
+@The_monster@说：“你比我上一任老大好太多了。”
 
 
 
-@The_monster@喊道："退后！这可能是个[计谋|诡计|花招|陷阱]！"
+@The_monster@喊道：“退后！这可能是个[计谋|诡计|花招|陷阱]！”
 
 
 
-@The_monster@喊道："这边！我找到了！"
+@The_monster@喊道：“这边！我找到了！”
 
 
 
-@The_monster@说："只要告诉我不该杀谁就行。"
+@The_monster@说：“只要告诉我不该杀谁就行。”
 
 ## END _friendly_imp_ ##
 %%%%
@@ -5881,7 +5881,7 @@ _good_god_
 艾利维隆
 %%%%
 _hell_lord_taunt_
-@The_monster@ 对 @foe@ @says@："@demon_taunt@"
+@The_monster@ 对 @foe@ @says@：“@demon_taunt@”
 %%%%
 _high_priest_
 @_high_priest_common_@
@@ -5912,30 +5912,30 @@ _high_priest_common_
 _high_priest_medium_
 VISUAL:@The_monster@打出了一个怪异的手势。
 
-@The_monster@ 对 @foe@ 吼道："你是个异端，必须被毁灭！"
+@The_monster@ 对 @foe@ 吼道：“你是个异端，必须被毁灭！”
 
-@The_monster@ 对 @foe@ 说："你会成为一个上好的祭品。"
+@The_monster@ 对 @foe@ 说：“你会成为一个上好的祭品。”
 
-@The_monster@ 对 @foe@ 吼道："你必须受到惩罚！"
+@The_monster@ 对 @foe@ 吼道：“你必须受到惩罚！”
 
-@The_monster@ 对 @foe@ 说："所有罪人都得死。"
+@The_monster@ 对 @foe@ 说：“所有罪人都得死。”
 
-@The_monster@ 对 @foe@ 说："不信者，归于湮灭。"
+@The_monster@ 对 @foe@ 说：“不信者，归于湮灭。”
 %%%%
 _high_priest_rare_
-@The_monster@ 对 @foe@ 说："偏偏在我布道到一半的时候。"
+@The_monster@ 对 @foe@ 说：“偏偏在我布道到一半的时候。”
 
-@The_monster@ 对 @foe@ 说："罪的工价乃是死，你知道的。"
+@The_monster@ 对 @foe@ 说：“罪的工价乃是死，你知道的。”
 
-@The_monster@ 对 @foe@ 低语道："你接我的班，我就饶了你。"
+@The_monster@ 对 @foe@ 低语道：“你接我的班，我就饶了你。”
 
-@The_monster@ 对 @foe@ 低语道："内心深处，有时如此空虚。"
+@The_monster@ 对 @foe@ 低语道：“内心深处，有时如此空虚。”
 
-@The_monster@ 对 @foe@ 说："@my_God@的怒火将会临到你。"
+@The_monster@ 对 @foe@ 说：“@my_God@的怒火将会临到你。”
 
-@The_monster@ 对 @foe@ 说："尝尝神圣的能量的厉害，蠢货。"
+@The_monster@ 对 @foe@ 说：“尝尝神圣能量的厉害，蠢货。”
 
-@The_monster@ 对 @foe@ 说："你的苦难将净化你的异端。"
+@The_monster@ 对 @foe@ 说：“你的苦难将净化你的异端。”
 %%%%
 _holy_being_
 w:2
@@ -5943,16 +5943,16 @@ w:2
 VISUAL:一阵宁静感笼罩了你。
 
 w:1
-@The_monster@ 对 @foe@ 说："汝在与邪恶的战斗中必须保持纯洁。"
+@The_monster@ 对 @foe@ 说：“汝在与邪恶的战斗中必须保持纯洁。”
 
 w:1
-@The_monster@ 对 @foe@ 说："愿@foe_god@永远照耀着你，@foe_name@！"
+@The_monster@ 对 @foe@ 说：“愿@foe_god@永远照耀着你，@foe_name@！”
 
 w:1
-@The_monster@ 对 @foe@ 说："@foe_god@与你同在，凡人！" @player_only@
+@The_monster@ 对 @foe@ 说：“@foe_god@与你同在，凡人！” @player_only@
 
 w:1
-@The_monster@ 对 @foe@ 说："赞美天上@_good_god_@！"
+@The_monster@ 对 @foe@ 说：“赞美天上@_good_god_@！”
 %%%%
 _hostile_orc_beogh_believer_speech_
 @_hostile_orc_beogh_believer_speech_common_@
@@ -6063,39 +6063,39 @@ VISUAL:@The_monster@看起来非常不友善。
 
 VISUAL:@The_monster@露出邪恶的笑容。
 
-@The_monster@ 对 @foe@ 尖叫道："走错一步我就杀了你。"
+@The_monster@ 对 @foe@ 尖叫道：“走错一步我就杀了你。”
 
-@The_monster@ 对 @foe@ 尖叫道："我现在就要杀了你！"
+@The_monster@ 对 @foe@ 尖叫道：“我现在就要杀了你！”
 
-@The_monster@喊道："你永远得不到宝珠！" @player_only@
+@The_monster@喊道：“你永远得不到宝珠！” @player_only@
 
-@The_monster@ 对 @foe@ 说："这里不允许擅自进入。"
+@The_monster@ 对 @foe@ 说：“这里不允许擅自进入。”
 
-@The_monster@ 对 @foe@ 说："把你在这里发现的所有东西都放下，回家去。"
+@The_monster@ 对 @foe@ 说：“把你在这里发现的所有东西都放下，回家去。”
 
-@The_monster@ 对 @foe@ 说："归还所有被盗的物品！"
+@The_monster@ 对 @foe@ 说：“归还所有被盗的物品！”
 
-@The_monster@ 对 @foe@ 吼道："闯入者！"
+@The_monster@ 对 @foe@ 吼道：“闯入者！”
 
-@The_monster@ 对 @foe@ 尖叫道："你必须受到惩罚！"
+@The_monster@ 对 @foe@ 尖叫道：“你必须受到惩罚！”
 %%%%
 _mercenary_guard_medium_
-@The_monster@ 对 @foe@ 说："现在你走到了旅程的终点。"
+@The_monster@ 对 @foe@ 说：“现在你走到了旅程的终点。”
 
-@The_monster@ 对 @foe@ 说："不是针对你个人。"
+@The_monster@ 对 @foe@ 说：“不是针对你个人。”
 
-@The_monster@ 对 @foe@ 说："来这里是你最后的错误。"
+@The_monster@ 对 @foe@ 说：“来这里是你最后的错误。”
 
-@The_monster@ 对 @foe@ 说："最好的进攻就是出色的进攻。"
+@The_monster@ 对 @foe@ 说：“最好的进攻就是出色的进攻。”
 
-@The_monster@ 对 @foe@ 吼道："立刻返回，否则我要你的命！"
+@The_monster@ 对 @foe@ 吼道：“立刻返回，否则我要你的命！”
 %%%%
 _mercenary_guard_rare_
-@The_monster@说："死掉的冒险者才是好冒险者。" @player_only@
+@The_monster@说：“死掉的冒险者才是好冒险者。” @player_only@
 
-@The_monster@ 对 @foe@ 吼道："派对结束了！"
+@The_monster@ 对 @foe@ 吼道：“派对结束了！”
 
-@The_monster@ 对 @foe@ 吼道："投降然后死吧！"
+@The_monster@ 对 @foe@ 吼道：“投降然后死吧！”
 %%%%
 _misplaced_card_
 
@@ -6187,33 +6187,33 @@ _player_ghost_rare_
 
 # Hamlet
 
-@The_monster@@_wails_@："死去，睡去，仅此而已。"
+@The_monster@@_wails_@：“死去，睡去，仅此而已。”
 
 
 
-@The_monster@低语道："永恒的沉默在等待着你……"
+@The_monster@低语道：“永恒的沉默在等待着你……”
 
 
 
-@The_monster@低语道："死亡不疼。你感受到的是生命。"
+@The_monster@低语道：“死亡不疼。你感受到的是生命。”
 
 
 
-@The_monster@低语道："片刻之后，你会更理解我。"
+@The_monster@低语道：“片刻之后，你会更理解我。”
 
 
 
 # The Mysterious Stranger
 
-@The_monster@低语道："一切都是一场梦——一场荒诞而愚蠢的梦。"
+@The_monster@低语道：“一切都是一场梦——一场荒诞而愚蠢的梦。”
 
 
 
-@The_monster@低语道："很快你就有时间了，很多很多的时间……"
+@The_monster@低语道：“很快你就有时间了，很多很多的时间……”
 
 
 
-@The_monster@@_wails_@："你绝不能在我成功之处失败！"
+@The_monster@@_wails_@：“你绝不能在我成功之处失败！”
 %%%%
 _pointless_
 
@@ -6241,7 +6241,7 @@ w:80
 
 变异，以及如何避免它们。
 
-变异药剂——恶魔的酿造！
+变异药水——恶魔的酿造！
 
 内科塞克与泽科齐尔——愿它们全部被消灭！
 
@@ -6302,7 +6302,7 @@ _recites_start_
 着手进行
 %%%%
 _says_imp_taunt_
-@The_monster@ 对 @foe@ @says@："@imp_taunt@"
+@The_monster@ 对 @foe@ @says@：“@imp_taunt@”
 %%%%
 _says_or_shouts_
 
@@ -6548,16 +6548,16 @@ VISUAL:@The_monster@身体一瞬间变大。
 
 VISUAL:@The_monster_possessive@双眼开始发光。
 
-@The_monster@ 对 @foe@ 吼道："你承受不了我的力量！"
+@The_monster@ 对 @foe@ 吼道：“你承受不了我的力量！”
 
-@The_monster@ 对 @foe@ 吼道："你完蛋了！"
+@The_monster@ 对 @foe@ 吼道：“你完蛋了！”
 %%%%
 _wizard_rare_
-@The_monster@ 对 @foe@ 说："阿加塔克斯·内特拉诺克·德特克斯。"
+@The_monster@ 对 @foe@ 说：“阿加塔克斯·内特拉诺克·德特克斯。”
 
-@The_monster@ 对 @foe@ 说："多格鲁·努特·伯格。"
+@The_monster@ 对 @foe@ 说：“多格鲁·努特·伯格。”
 
-@The_monster@ 对 @foe@ 吼道："恩特拉姆·莫斯·德格·乌拉格！"
+@The_monster@ 对 @foe@ 吼道：“恩特拉姆·莫斯·德格·乌拉格！”
 %%%%
 _yells_
 
@@ -6583,53 +6583,53 @@ _yells_
 _yredelemnul_Donald_
 
 
-@The_monster@说："话说骨龙到底是怎么飞的？"
+@The_monster@说：“话说骨龙到底是怎么飞的？”
 
 
 
-@The_monster@说："话说鬼魂到底是怎么剥皮的？"
+@The_monster@说：“话说到底要怎么给幽灵剥皮？”
 
 
 
-@The_monster@说："呸！你连个真正的死灵法师都算不上。"
+@The_monster@说：“呸！你连个真正的死灵法师都算不上。”
 
 
 
-@The_monster@说："你是从死灵术学校辍学了还是怎么的？"
+@The_monster@说：“你是从死灵术学校辍学了还是怎么的？”
 
 
 
-@The_monster@说："啊。那些丧尸是你搞出来的吧。"
+@The_monster@说：“啊。那些丧尸是你搞出来的吧。”
 
 
 
-@The_monster@说："我讨厌丧尸。"
+@The_monster@说：“我讨厌丧尸。”
 
 
 
-@The_monster@说："丧尸？幽灵？没有真正的同伴，你不无聊吗？"
+@The_monster@说：“丧尸？幽灵？没有真正的同伴，你不无聊吗？”
 
 
 
-@The_monster@说："涂黑的天使早就过时了。"
+@The_monster@说：“涂黑的天使早就过时了。”
 
 
 
-@The_monster@说："你要是想暗一点，说一声不就行了。"
+@The_monster@说：“你要是想暗一点，说一声不就行了。”
 
-@The_monster@说："你干嘛非要投下这么大的影子？这是在比赛吗？"
-
-
-
-@The_monster@说："什么火炬一层楼只能点一次？"
+@The_monster@说：“你干嘛非要投下这么大的影子？这是在比赛吗？”
 
 
 
-@The_monster@说："你把火炬的火焰四处乱扔，它怎么还亮着？"
+@The_monster@说：“什么火炬一层楼只能点一次？”
 
 
 
-@The_monster@说："我讨厌被束缚。"
+@The_monster@说：“你把火炬的火焰四处乱扔，它怎么还亮着？”
+
+
+
+@The_monster@说：“我讨厌被束缚。”
 %%%%
 Amaemon
 @_Amaemon_common_@
@@ -6643,42 +6643,42 @@ Antaeus
 @_hell_lord_taunt_@
 %%%%
 Arachne
-@The_monster@说："小家伙们，跟着我走。"
+@The_monster@说：“小家伙们，跟着我走。”
 
-@The_monster@说："我曾憎恨这副躯体，可有哪个人类能造出我所造之物？"
+@The_monster@说：“我曾憎恨这副躯体，可有哪个人类能造出我所造之物？”
 
-@The_monster@怒喝道："我不会再被赶出去了。"
+@The_monster@怒喝道：“我不会再被赶出去了。”
 
-@The_monster@ 对 @foe@ 说："靠近些，小飞虫。"
+@The_monster@ 对 @foe@ 说：“靠近些，小飞虫。”
 
-@The_monster@ 对 @foe@ 说："我为艺术受苦已经够了；该换成你来受苦了。"
+@The_monster@ 对 @foe@ 说：“我为艺术受苦已经够了；该换成你来受苦了。”
 
-@The_monster@ 对 @foe@ 说："我的蛛丝足以对抗钢铁与法术。"
+@The_monster@ 对 @foe@ 说：“我的蛛丝足以对抗钢铁与法术。”
 
-@The_monster@ 对 @foe@ 说："我会为我们大家织一个新家。"
+@The_monster@ 对 @foe@ 说：“我会为我们大家织一个新家。”
 %%%%
 %%%%
 Cassandra
-@The_monster@说："所有追寻宝珠之人，都将迎来可怕的命运——而你的下场最为凄惨。" @player_only@
+@The_monster@说：“所有追寻宝珠之人，都将迎来可怕的命运——而你的下场最为凄惨。” @player_only@
 
-@The_monster@向你恳求道："放弃你的任务吧，否则一个可怕的结局将降临我们所有人。" @player_only@
+@The_monster@向你恳求道：“放弃你的任务吧，否则一个可怕的结局将降临我们所有人。” @player_only@
 
-@The_monster@喊道："趁还能回头，赶紧折返！"
+@The_monster@喊道：“趁还能回头，赶紧折返！”
 
-@The_monster@说："你所走的路只有一个终点，你甚至不愿将它加诸于你的敌人。"
+@The_monster@说：“你所走的路只有一个终点，你甚至不愿将它加诸于你的敌人。”
 
-@The_monster@哭喊道："你根本不知道这里攸关着什么！"
+@The_monster@哭喊道：“你根本不知道这里攸关着什么！”
 
-@The_monster@说："你永远无法分辨好运与厄运。这是因为你看不穿未来。"
+@The_monster@说：“你永远无法分辨好运与厄运。这是因为你看不穿未来。”
 
-@The_monster@说："听从我的话语，否则我们都将承受其后果。"
+@The_monster@说：“听从我的话语，否则我们都将承受其后果。”
 
-@The_monster@说："我见过无人应见之事。"
+@The_monster@说：“我见过无人应见之事。”
 
-@The_monster@说："知识本身就是诅咒。"
+@The_monster@说：“知识本身就是诅咒。”
 
 w:5
-@The_monster@说："纵使我们不过是命运的奴隶，我仍将讲出真相，直至最后一息。"
+@The_monster@说：“纵使我们不过是命运的奴隶，我仍将讲出真相，直至最后一息。”
 %%%%
 Dissolution
 @_dissolution_common_@
@@ -6742,53 +6742,53 @@ VISUAL:@The_monster@咬紧@possessive@牙齿。
 
 @The_monster@疯狂地大笑。
 
-@The_monster@ 对 @foe@ 说："我要用你的皮做张毯子。"
+@The_monster@ 对 @foe@ 说：“我要用你的皮做张毯子。”
 
-@The_monster@ 对 @foe@ 说："来个斩首怎么样？"
+@The_monster@ 对 @foe@ 说：“来个斩首怎么样？”
 
-@The_monster@ 对 @foe@ 尖叫道："死！"
+@The_monster@ 对 @foe@ 尖叫道：“死！”
 
-@The_monster@ 对 @foe@ 尖叫道："我给你准备了特别的东西。"
+@The_monster@ 对 @foe@ 尖叫道：“我给你准备了特别的东西。”
 
-@The_monster@ 对 @foe@ 尖叫道："我要用你的脑袋装饰我的小屋！"
+@The_monster@ 对 @foe@ 尖叫道：“我要用你的脑袋装饰我的小屋！”
 %%%%
 Khufu
-@The_monster@声如洪钟道："所有人都将崇拜胡夫——除了你！"
+@The_monster@声如洪钟道：“所有人都将崇拜胡夫——除了你！”
 
-@The_monster@宣告道："等我了结你之后，我就要挑战诸神！"
+@The_monster@宣告道：“等我了结你之后，我就要挑战诸神！”
 
-@The_monster@质问道："我的子民为我建了一座金字塔——你的子民为你建了什么？"
+@The_monster@质问道：“我的子民为我建了一座金字塔——你的子民为你建了什么？”
 
-@The_monster@说："这种打了就跑的打法也太有失身份了。"
+@The_monster@说：“这种打了就跑的打法也太有失身份了。”
 
-@The_monster@说："我是超然，你是蒸发。"
+@The_monster@说：“我是超然，你是蒸发。”
 
-@The_monster@ 对 @foe@ 说："你的尸体会玷污任何陵墓。"
+@The_monster@ 对 @foe@ 说：“你的尸体会玷污任何陵墓。”
 
-@The_monster@ 对 @foe@ 说："你会成为有史以来最丑陋的木乃伊。"
+@The_monster@ 对 @foe@ 说：“你会成为有史以来最丑陋的木乃伊。”
 
-@The_monster@说："我追随北极星。"
+@The_monster@说：“我追随北极星。”
 
-@The_monster@ 对 @foe@ 喊道："滚下尼罗河去！"
+@The_monster@ 对 @foe@ 喊道：“滚下尼罗河去！”
 %%%%
 Kirke
-VISUAL:@The_monster@ 朝 @foe@ 泼洒了一瓶药剂。
+VISUAL:@The_monster@ 朝 @foe@ 泼洒了一瓶药水。
 
 VISUAL:@The_monster@ 朝 @foe@ 抛来一些[奇怪的|诡异的|神秘的]粉末。
 
-@The_monster@ 对 @foe@ 说："奥狄斯是个好人；你可真糟糕。"
+@The_monster@ 对 @foe@ 说：“奥狄斯是个好人；你可真糟糕。”
 
-@The_monster@捧着@possessive@肚子，对 @foe@ 说："你会在我的脚下吃土。"
+@The_monster@捧着@possessive@肚子，对 @foe@ 说：“你会在我的脚下吃土。”
 
-@The_monster@ 对 @foe@ 低语道："就算神圣莫莉也救不了你。"
+@The_monster@ 对 @foe@ 低语道：“就算神圣的摩里草也救不了你。”
 
-@The_monster@说："我们能停战吗？我有些好酒给你……" @player_only@
+@The_monster@说：“我们能停战吗？我有些好酒给你……” @player_only@
 
-@The_monster@ 对 @foe@ 吼道："你这头猪！我要让你看起来配得上你的德性。"
+@The_monster@ 对 @foe@ 吼道：“你这头猪！我要让你看起来配得上你的德性。”
 
-@The_monster@ 对 @foe@ 低语道："你蜷着一条小卷尾巴的样子应该很可爱。"
+@The_monster@ 对 @foe@ 低语道：“你蜷着一条小卷尾巴的样子应该很可爱。”
 
-@The_monster@ 对 @foe@ 低语道："没有哪个@player_genus@能抵抗我……"
+@The_monster@ 对 @foe@ 低语道：“没有哪个@player_genus@能抵抗我……”
 
 @_wizard_common_spell_@
 
@@ -6815,7 +6815,7 @@ w:5
 Nobody triumph
 
 
-@The_monster@嘶哑道："如今……你也是……无名之人了。"
+@The_monster@嘶哑道：“如今……你也是……无名之人了。”
 %%%%
 Parghit
 @_Parghit_common_@
@@ -6845,9 +6845,9 @@ Saint Roka
 w:7
 @_Saint Roka generic_@
 
-@The_monster@ 对 @foe@ 说："在这下面，你不做兽人就什么都不是。"
+@The_monster@ 对 @foe@ 说：“在这下面，你不做兽人就什么都不是。”
 
-@The_monster@ 对 @foe@ 说："在兽人矿坑里，兽人专杀你们这种东西！"
+@The_monster@ 对 @foe@ 说：“在兽人矿坑里，兽人专杀你们这种东西！”
 %%%%
 Sojobo
 @_Sojobo_common_@
@@ -6887,22 +6887,22 @@ w:5
 Xak'krixis
 @The_monster@思考着@player_genus_plural@在本地生态系统中扮演着什么角色。
 
-@The_monster@说："我一定会把这场战斗写进我的报告！"
+@The_monster@说：“我一定会把这场战斗写进我的报告！”
 
-@The_monster@说："我们全都必须为科学的进步做出贡献。"
+@The_monster@说：“我们全都必须为科学的进步做出贡献。”
 
-@The_monster@ 对 @foe@ 吼道："你正在给我提供如此精彩的数据！"
+@The_monster@ 对 @foe@ 吼道：“你正在给我提供如此精彩的数据！”
 
 VISUAL:@The_monster@用一只空闲的肢体疯狂地记录着笔记。
 
 VISUAL:@The_monster_possessive@上颚若有所思地咔嗒作响。
 
-@The_monster@说："{{
+@The_monster@说：“{{
     if you.skill("Alchemy") >= 10 then
       return "啊，一位同道炼金术士！你一定会欣赏我在这里学到的东西。"
     else
       return "请容我展示我的发现。"
-    end }}" @player_only@
+    end }}” @player_only@
 
 w:20
 @_Xak'krixis_monster_thoughts_@
@@ -6924,7 +6924,7 @@ VISUAL:@The_monster@在无形的风中摇曳招引。
 
 VISUAL:@The_monster_possessive@枝叶泛起光芒与泡沫。
 
-@The_monster@说道："既然你不愿[共舞|行礼]，那我便送客了。" @player_only@
+@The_monster@说道：“既然你不愿[共舞|行礼]，那我便送客了。” @player_only@
 
 w:20
 __NONE
@@ -7098,11 +7098,11 @@ VISUAL:@The_monster@哭泣。
 
 VISUAL:@The_monster@抽泣。
 
-@The_monster@尖叫道："好痛，好痛啊！"
+@The_monster@尖叫道：“好痛，好痛啊！”
 
 VISUAL:@The_monster@开始咳血。
 
-@The_monster@喊道："求求你，杀了我吧！"
+@The_monster@喊道：“求求你，杀了我吧！”
 
 w:1
 VISUAL:@The_monster@开始过度换气。
@@ -7111,25 +7111,25 @@ VISUAL:@The_monster@在痛苦中扭动。
 
 VISUAL:@The_monster@茫然地盯着@possessive@那双丑陋畸形的双手。
 
-@The_monster@问道："我到底怎么了？"
+@The_monster@问道：“我到底怎么了？”
 
-@The_monster@问道："他们对我做了什么？"
+@The_monster@问道：“他们对我做了什么？”
 
 VISUAL:@The_monster@祈求援助。
 
-@The_monster@说道："我想我已经死了……我想我早就是死人了……"
+@The_monster@说道：“我想我已经死了……我想我早就是死人了……”
 
 w:3
-@The_monster@哀号道："好痒啊！痒、痒、痒！永远都在痒！"
+@The_monster@哀号道：“好痒啊！痒、痒、痒！永远都在痒！”
 
 VISUAL:@The_monster@发出咯咯声，无法成言。
 
 w:1
-@The_monster@喊道："我一定要找那个把我变成这样的怪物报仇！"
+@The_monster@喊道：“我一定要找那个把我变成这样的怪物报仇！”
 
-@The_monster@咕哝道："把我的皮全拿走了，全没了，全没了……"
+@The_monster@咕哝道：“把我的皮全拿走了，全没了，全没了……”
 
-@The_monster@说道："我曾经也很美丽。看看现在的我。"
+@The_monster@说道：“我曾经也很美丽。看看现在的我。”
 
 VISUAL:@The_monster@扭动着@possessive@触手。
 
@@ -7152,16 +7152,16 @@ VISUAL:@the_monster_possessive@眼睑下绽开了化脓的疮口。
 
 VISUAL:@The_monster@看着@possessive@身体，无泪而泣。
 
-@The_monster@尖叫道："我只是一个病态、怪异、面目全非的造物。"
+@The_monster@尖叫道：“我只是一个病态、怪异、面目全非的造物。”
 %%%%
 dream sheep
 
 
-@The_monster@恶意地"咩——"叫。
+@The_monster@恶意地“咩——”叫。
 
 
 
-@The_monster@困倦地"咩——"叫。
+@The_monster@困倦地“咩——”叫。
 %%%%
 erythrospite
 
@@ -7182,11 +7182,11 @@ VISUAL:@The_monster@从@possessive@一副牌中摊开了几张。
 
 VISUAL:@The_monster_possessive@牌组短暂地闪耀出诡异的七彩光芒。
 
-@The_monster@吟唱道："知道何时该出手，知道何时该收手……"
+@The_monster@吟唱道：“知道何时该出手，知道何时该收手……”
 
 @The_monster@赞美着@possessive_God@。
 
-@The_monster@咧嘴笑道："这么多牌！全都拜@my_God@所赐！"
+@The_monster@咧嘴笑道：“这么多牌！全都拜@my_God@所赐！”
 
 @The_monster@拒绝接受保险。
 
@@ -7203,29 +7203,29 @@ w:10
 @_deck_of_punishment_line_@
 
 w:5
-@The_monster@抽出了@_deck_of_oddities_card_@。"等等，这张牌不该在这里！"
+@The_monster@抽出了@_deck_of_oddities_card_@。“等等，这张牌不该在这里！”
 
 w:5
-@The_monster@抽出了@_misplaced_card_@。"等等，这牌是哪来的？"
+@The_monster@抽出了@_misplaced_card_@。“等等，这牌是哪来的？”
 
 w:5
-@The_monster@失手掉了一张牌。"哎呀！"
+@The_monster@失手掉了一张牌。“哎呀！”
 
 w:1
-@The_monster@说道："我本来想当双足飞龙骑手的，但@my_God@另有安排！"
+@The_monster@说道：“我本来想当双足飞龙骑手的，但@my_God@另有安排！”
 %%%%
 good god '&'
 w:20
 @_demon_taunt_@
 
 w:1
-@The_monster@ 对 @foe@ 尖叫道："@Foe_god@保护不了你，@foe_name@！"
+@The_monster@ 对 @foe@ 尖叫道：“@Foe_god@保护不了你，@foe_name@！”
 
 w:1
-@The_monster@ 对 @foe@ 尖叫道："@Foe_god@对我来说不过是个麻烦，凡人！"
+@The_monster@ 对 @foe@ 尖叫道：“@Foe_god@对我来说不过是个麻烦，凡人！”
 
 w:1
-@The_monster@ 对 @foe@ 尖叫道："@Foe_god@会在我剥你尸体的皮的时候哭泣的！"
+@The_monster@ 对 @foe@ 尖叫道：“@Foe_god@会在我剥你尸体的皮的时候哭泣的！”
 %%%%
 hell lord
 
@@ -7271,7 +7271,7 @@ VISUAL:@The_monster@愤怒地挥舞着@possessive@触角。
 nekomata
 {{
   if you.race() == "Felid" then
-    return '@The_monster@ 对 @foe@ 咕哝道："年轻的后辈该知道自己的本分。"'
+    return '@The_monster@ 对 @foe@ 咕哝道：“年轻的后辈该知道自己的本分。”'
   else
     return 'VISUAL:@The_monster@审视着你的形态，发出深深的轻蔑咆哮。'
   end
@@ -7279,7 +7279,7 @@ nekomata
 
 {{
   if you.race() == "Felid" then
-    return [[@The_monster@叹了口气，评论道："你连第二条尾巴都还没长出来呢。"]]
+    return [[@The_monster@叹了口气，评论道：“你连第二条尾巴都还没长出来呢。”]]
   elseif you.skill("Spellcasting") >= 5 then
     return 'VISUAL:@The_monster@对你那微不足道的魔法嗤之以鼻。'
   else
@@ -7289,14 +7289,14 @@ nekomata
 
 {{
   if you.race() == "Felid" then
-    return '@The_monster@ 对 @foe@ 劝告道："优雅与欺诈。世间所需，仅此而已。"'
+    return '@The_monster@ 对 @foe@ 劝告道：“优雅与欺诈。世间所需，仅此而已。”'
   else
     return 'VISUAL:@The_monster@暂时无视了你，去扑打几只召唤出来的人魂火。'
   end
 }} @player_only@
 
 w:1
-@The_monster@陈述道："并非只有恶魔才会玷污他们无法得到的一切。"
+@The_monster@陈述道：“并非只有恶魔才会玷污他们无法得到的一切。”
 %%%%
 obsidian bat
 VISUAL:@The_monster@窜入地牢的黑暗中，消失了一瞬。
@@ -7351,26 +7351,26 @@ w:100
 __NONE
 
 w:2
-@The_monster@啼叫道："永不复还！"
+@The_monster@啼叫道：“永不复还！”
 %%%%
 reaper
-@The_monster@低语道："时间到了，@foe_name@！"
+@The_monster@低语道：“时间到了，@foe_name@！”
 
 VISUAL:@The_monster@向@foe@招手。
 
 VISUAL:@The_monster@无唇而笑。
 
-@The_monster@ 对 @foe@ 喊道："我来找你了，@foe_name@！"
+@The_monster@ 对 @foe@ 喊道：“我来找你了，@foe_name@！”
 
-@The_monster@ 对 @foe@ 喊道："死亡在等待着你！"
+@The_monster@ 对 @foe@ 喊道：“死亡在等待着你！”
 
-@The_monster@ 对 @foe@ 说道："每个人终有一死，你的时辰到了。"
+@The_monster@ 对 @foe@ 说道：“每个人终有一死，你的时辰到了。”
 
 VISUAL:@The_monster@用手指划过@possessive@喉咙。
 
-@The_monster@ 对 @foe@ 喊道："你必须马上死！"
+@The_monster@ 对 @foe@ 喊道：“你必须马上死！”
 
-@The_monster@ 对 @foe@ 喊道："去死吧，@foe_name@！"
+@The_monster@ 对 @foe@ 喊道：“去死吧，@foe_name@！”
 %%%%
 spectator
 @_spectator_speech_@
@@ -7433,14 +7433,14 @@ w:5
 Antaeus triumphant
 
 
-@The_monster@说道："你的灵魂将被囚禁在寒冰中一万年。"
+@The_monster@说道：“你的灵魂将被囚禁在寒冰中一万年。”
 
 ## END Antaeus
 %%%%
 Arachne triumphant
 
 
-@The_monster@喊道："这里现在是我的领地了；擅入者后果自负！"
+@The_monster@喊道：“这里现在是我的领地了；擅入者后果自负！”
 %%%%
 Bennu killed
 
@@ -7464,25 +7464,25 @@ Blorkula the Orcula triumphant
 
 # Rainbow Raider winning against Batman
 
-@The_monster@喊道："我相信我自己！"
+@The_monster@喊道：“我相信我自己！”
 %%%%
 Cassandra killed
 
 
-@The_monster@用@possessive@最后一口气喘息道："我……曾试图警告你……"
+@The_monster@用@possessive@最后一口气喘息道：“我……曾试图警告你……”
 
 
 
-@The_monster@用@possessive@最后一口气喘息道："从来没有人……肯听我的……"
+@The_monster@用@possessive@最后一口气喘息道：“从来没有人……肯听我的……”
 
 
 
-@The_monster@用@possessive@最后一口气喘息道："你的命运……由你自己承担……"
+@The_monster@用@possessive@最后一口气喘息道：“你的命运……由你自己承担……”
 %%%%
 Cassandra triumphant
 
 
-@The_monster@喘息着说："我……我终于改变了未来吗？"
+@The_monster@喘息着说：“我……我终于改变了未来吗？”
 %%%%
 Dowan_Duvessa_dies_bytwin
 
@@ -7497,13 +7497,13 @@ Dowan_Duvessa_dies_distance
 Dowan_Duvessa_dies_invisible
 
 
-@The_monster@尖叫道："不！不！不！"
+@The_monster@尖叫道：“不！不！不！”
 %%%%
 Duvessa_Dowan_dies_bytwin
 @The_monster@惊恐地尖叫。
 
 w:1
-@The_monster@尖叫道："不！我做了什么？"
+@The_monster@尖叫道：“不！我做了什么？”
 %%%%
 Duvessa_Dowan_dies_distance
 
@@ -7513,31 +7513,31 @@ Duvessa_Dowan_dies_distance
 Jeremiah triumphant
 
 
-@The_monster@问道："发生了什么？你……你死了吗？"
+@The_monster@问道：“发生了什么？你……你死了吗？”
 
 
 
-@The_monster@哀号道："我没想杀人的！我不是杀人犯！"
+@The_monster@哀号道：“我没想杀人的！我不是杀人犯！”
 
 
 
-@The_monster@问道："结束了吗？我现在能醒了吗？"
+@The_monster@问道：“结束了吗？我现在能醒了吗？”
 
 
 
-@The_monster@说道："可畏者啊，你的意志已经实现。"
+@The_monster@说道：“可畏者啊，你的意志已经实现。”
 
 ## END Jeremiah ##
 %%%%
 Jory killed
 
 
-@The_monster@尖叫道："不，不！"随后炸成一团血雾！
+@The_monster@尖叫道：“不，不！”随后炸成一团血雾！
 %%%%
 Jory triumphant
 
 
-@The_monster@尖叫道："好，好！"
+@The_monster@尖叫道：“好，好！”
 %%%%
 Killer Klown triumphant
 
@@ -7567,50 +7567,50 @@ __NONE
 @The_monster@扑向你的口袋却绊倒了。
 
 w:5
-@The_monster@走调地唱着："有没有钱给我呀？"
+@The_monster@走调地唱着：“有没有钱给我呀？”
 %%%%
 Maurice nonstealing
 
 
-@The_monster@咕哝道："该死的！"
+@The_monster@咕哝道：“该死的！”
 
 
 
-@The_monster@嘟囔道："你把它藏哪了？"
+@The_monster@嘟囔道：“你把它藏哪了？”
 
 
 
-@The_monster@呻吟道："你是什么，苦行僧吗？"
+@The_monster@呻吟道：“你是什么，苦行僧吗？”
 %%%%
 Nobody killed
 
 
-@The_monster@化为灰烬时低语道："你也会被遗忘……"
+@The_monster@化为灰烬时低语道：“你也会被遗忘……”
 %%%%
 Norris triumphant
 
 
-@The_monster@说道："哇哦，我嫉妒了！"
+@The_monster@说道：“哇哦，我嫉妒了！”
 
 
 
-@The_monster@说道："享受永恒吧。"
+@The_monster@说道：“享受永恒吧。”
 
 
 
-@The_monster@说道："朋友，我们在另一边见。"
+@The_monster@说道：“朋友，我们在另一边见。”
 %%%%
 Polyphemus killed
 w:50
 __NONE
 
 w:1
-@The_monster@怒吼道："你骗了我！"
+@The_monster@怒吼道：“你骗了我！”
 %%%%
 Polyphemus triumphant
 
 
-@The_monster@说道："你什么都不是。"
+@The_monster@说道：“你什么都不是。”
 
 ## END Polyphemus ##
 %%%%
@@ -7622,65 +7622,65 @@ Rupert triumphant
 ## END Rupert ##
 %%%%
 Saint Roka triumphant
-@The_monster@吼道："赞美比欧弗！"
+@The_monster@吼道：“赞美比欧弗！”
 %%%%
 Sojobo triumphant
 
 
-@The_monster@说道："胜负早在意料之中。"
+@The_monster@说道：“胜负早在意料之中。”
 
 
 
-@The_monster@说道："一切尽在掌握。"
+@The_monster@说道：“一切尽在掌握。”
 
 ## END Sojobo
 %%%%
 Sprozz triumphant
 {{
   if spells.memorised("launch clockwork bee") then
-    return '@The_monster@喊道："我就*知道*我的更好！"'
+    return '@The_monster@喊道：“我就*知道*我的更好！”'
   else
-    return '@The_monster@说道："这样的进步没有人能阻止！"'
+    return '@The_monster@说道：“这样的进步没有人能阻止！”'
   end
 }}
 %%%%
 Urug triumphant
 
 
-@The_monster@尖叫道："终于报仇了！"
+@The_monster@尖叫道：“终于报仇了！”
 
 
 
-@The_monster@说道："又一只鹰身女妖死了。"
+@The_monster@说道：“又一只鹰身女妖死了。”
 
 ## END Urug ##
 %%%%
 Vashnia triumphant
 
 
-@The_monster@说道："爆头。"
+@The_monster@说道：“爆头。”
 
 
 
-@The_monster@说道："入侵者已清除。"
+@The_monster@说道：“入侵者已清除。”
 
 
 
-@The_monster@说道："安全。继续搜索。"
+@The_monster@说道：“安全。继续搜索。”
 
 ## END Vashnia ##
 %%%%
 Xak'krixis triumphant
 
 
-@The_monster@说道："等我的研究成果发表时，一定把你列为合著者！"
+@The_monster@说道：“等我的研究成果发表时，一定把你列为合著者！”
 
 ## END Xak'krixis ##
 %%%%
 Xtahua riddle
 
 
-@The_monster@对你咆哮道："小小一口食物，口气倒不小！"
+@The_monster@对你咆哮道：“小小一口食物，口气倒不小！”
 
 ## END Xtahua ##
 %%%%
@@ -7695,20 +7695,20 @@ VISUAL:@The_monster@打了一个长长的、得意的火焰嗝。
 
 
 
-@The_monster@低吼道："来到这里是你最后的错误。"
+@The_monster@低吼道：“来到这里是你最后的错误。”
 
 
 
-@The_monster@隆隆地说道："该尝一口了。"
+@The_monster@隆隆地说道：“该尝一口了。”
 %%%%
 Zenata triumphant
 
 
-@The_monster@说道："不过是添进火里的废料罢了。"
+@The_monster@说道：“不过是添进火里的废料罢了。”
 
 
 
-@The_monster@说道："让我们看看你里面是什么。"
+@The_monster@说道：“让我们看看你里面是什么。”
 %%%%
 alderking triumphant
 
@@ -7751,11 +7751,11 @@ beogh_converted_orc_reaction_sight
 beogh_converted_orc_resurrection
 
 
-@The_monster@喊道："你救了我！"
+@The_monster@喊道：“你救了我！”
 
 
 
-@The_monster@说道："你真的是救世主。"
+@The_monster@说道：“你真的是救世主。”
 
 
 
@@ -7763,18 +7763,18 @@ beogh_converted_orc_resurrection
 
 
 
-@The_monster@说道："我就知道可以依靠你。"
+@The_monster@说道：“我就知道可以依靠你。”
 
 
 
-@The_monster@说道："现在我可以活下来再战了。"
+@The_monster@说道：“现在我可以活下来再战了。”
 %%%%
 beogh_converted_orc_speech_battle
-@Subjective@喊道："我愿意追随你！饶我一命！"
+@Subjective@喊道：“我愿意追随你！饶我一命！”
 
-@Subjective@说道："你一定是救世主，我现在明白了！"
+@Subjective@说道：“你一定是救世主，我现在明白了！”
 
-@Subjective@喊道："我遵从比欧弗之言，我发誓！"
+@Subjective@喊道：“我遵从比欧弗之言，我发誓！”
 %%%%
 beogh_converted_orc_speech_battle_follower
 
@@ -7782,20 +7782,20 @@ beogh_converted_orc_speech_battle_follower
 @beogh_converted_orc_speech_battle@
 %%%%
 beogh_converted_orc_speech_sight
-@Subjective@喊道："@player_name@是我们的人！"
+@Subjective@喊道：“@player_name@是我们的人！”
 
-@Subjective@喊道："一定是比欧弗派你来的！"
+@Subjective@喊道：“一定是比欧弗派你来的！”
 
-@Subjective@问道："你是我们的救世主吗？"
+@Subjective@问道：“你是我们的救世主吗？”
 
-@Subjective@说道："真高兴你现在来了。"
+@Subjective@说道：“真高兴你现在来了。”
 %%%%
 beogh_converted_orc_speech_vengeance
-@Subjective@喊道："你已经报仇了！放我走吧！"
+@Subjective@喊道：“你已经报仇了！放我走吧！”
 
-@Subjective@喊道："饶了我，你永远不会再见到我！"
+@Subjective@喊道：“饶了我，你永远不会再见到我！”
 
-@Subjective@说道："我罪该万死，但比欧弗是仁慈的！"
+@Subjective@说道：“我罪该万死，但比欧弗是仁慈的！”
 %%%%
 beogh_converted_orc_speech_vengeance_follower
 
@@ -7833,15 +7833,15 @@ VISUAL:@The_monster@向你行礼。
 holy_being_pacification_speech
 
 
-@The_monster@对你喊道："继续你的征程吧，凡人！"
+@The_monster@对你喊道：“继续你的征程吧，凡人！”
 
 
 
-@The_monster@对你说道："勇往直前，艾利维隆的仆人！"
+@The_monster@对你说道：“勇往直前，艾利维隆的仆人！”
 
 
 
-@The_monster@对你说道："继续前进，凡人。"
+@The_monster@对你说道：“继续前进，凡人。”
 %%%%
 laughing skull triumphant
 
@@ -8002,35 +8002,35 @@ nobody_recollection xxx
 orc_apostle_yield
 
 
-@The_monster@喊道："我投降！你确实是天选之人！"
+@The_monster@喊道：“我投降！你确实是天选之人！”
 
 
 
-@The_monster@喊道："我投降！胜利属于你！"
+@The_monster@喊道：“我投降！胜利属于你！”
 
 
 
 @The_monster@以@possessive@双膝跪倒在地，表示臣服。
 %%%%
 orc_priest_apostate
-祭司喊道："不忠的恶棍，从我眼前消失！"
+祭司喊道：“不忠的恶棍，从我眼前消失！”
 
-祭司咆哮道："只有你滚了我才会饶你一命！滚！"
+祭司咆哮道：“只有你滚了我才会饶你一命！滚！”
 
-祭司咒骂道："你那毫无信仰的假虔诚让我恶心！"
+祭司咒骂道：“你那毫无信仰的假虔诚让我恶心！”
 
-祭司冷笑道："比欧弗也许会原谅你，但我不会！"
+祭司冷笑道：“比欧弗也许会原谅你，但我不会！”
 
-祭司喊道："给过你机会了，叛教渣滓！"
+祭司喊道：“给过你机会了，叛教渣滓！”
 %%%%
 orc_priest_preaching
-@The_monster@喊道："比欧弗甚至对你这种人也会施以仁慈。加入我们，重获新生！"
+@The_monster@喊道：“比欧弗甚至对你这种人也会施以仁慈。加入我们，重获新生！”
 
-@The_monster@喊道："万神殿不值得任何人的忠诚。让我们指引你走上真正的道路！"
+@The_monster@喊道：“万神殿不值得任何人的忠诚。让我们指引你走上真正的道路！”
 
-@The_monster@喊道："向比欧弗投降，我们就饶你一命！"
+@The_monster@喊道：“向比欧弗投降，我们就饶你一命！”
 
-@The_monster@威胁道："比欧弗的愤怒如其仁慈一般无边。做出你的选择！"
+@The_monster@威胁道：“比欧弗的愤怒如其仁慈一般无边。做出你的选择！”
 %%%%
 silent Jory killed
 
@@ -8044,11 +8044,11 @@ VISUAL:@The_monster@悲痛地颤抖。
 
 
 
-@The_monster@说道："我会找到她的！我会把她带回来！"
+@The_monster@说道：“我会找到她的！我会把她带回来！”
 
 
 
-@The_monster@说道："她不会永远消失的！"
+@The_monster@说道：“她不会永远消失的！”
 %%%%
 twin_banished Duvessa
 
@@ -8061,7 +8061,7 @@ VISUAL:@The_monster@咬紧@possessive@牙关，凝神专注。
 
 
 
-@The_monster@说道："我会把他带回来的！"
+@The_monster@说道：“我会把他带回来的！”
 %%%%
 twin_died Dowan
 
@@ -8070,19 +8070,19 @@ VISUAL:@The_monster@悲痛地颤抖。
 
 
 
-@The_monster@说道："魔法终将战胜一切！"
+@The_monster@说道：“魔法终将战胜一切！”
 
 
 
-@The_monster@说道："她的死不会白费的！"
+@The_monster@说道：“她的死不会白费的！”
 
 
 
-@The_monster@说道："没有她，我该怎么活下去？"
+@The_monster@说道：“没有她，我该怎么活下去？”
 
 
 
-@The_monster@轻声说出："而她是我唯一的……"
+@The_monster@轻声说出：“而她是我唯一的……”
 %%%%
 twin_died Duvessa
 
@@ -8095,19 +8095,19 @@ VISUAL:@The_monster@咬紧@possessive@牙关，凝神专注。
 
 
 
-@The_monster@说道："利剑终将斩断悲伤！"
+@The_monster@说道：“利剑终将斩断悲伤！”
 
 
 
-@The_monster@说道："他的死不会白费！"
+@The_monster@说道：“他的死不会白费！”
 
 
 
-@The_monster@说道："我会为他报仇的！"
+@The_monster@说道：“我会为他报仇的！”
 
 
 
-@The_monster@说道："我将前往地狱把他找回来！"
+@The_monster@说道：“我将前往地狱把他找回来！”
 
 
 
@@ -8124,11 +8124,11 @@ VISUAL:@The_monster@惊恐地瞪大了眼睛。
 
 
 
-@The_monster@摇着@possessive@头说道："不，不，不！"
+@The_monster@摇着@possessive@头说道：“不，不，不！”
 
 
 
-@The_monster@尖叫道："不！我做了什么？"
+@The_monster@尖叫道：“不！我做了什么？”
 %%%%
 twin_ikilled Duvessa
 
@@ -8137,11 +8137,11 @@ VISUAL:@The_monster@在悲痛和恐惧中颤抖。
 
 
 
-@The_monster@说道："我做了什么？我做了什么？"
+@The_monster@说道：“我做了什么？我做了什么？”
 
 
 
-@The_monster@说道："在这之后我该怎么活下去？"
+@The_monster@说道：“在这之后我该怎么活下去？”
 
 
 
@@ -8154,11 +8154,11 @@ VISUAL:@The_monster@悲痛地颤抖。
 
 
 
-@The_monster@说道："我会找到办法挽回这一切！"
+@The_monster@说道：“我会找到办法挽回这一切！”
 
 
 
-@The_monster@说道："把她变回来！立刻！"
+@The_monster@说道：“把她变回来！立刻！”
 %%%%
 weeping skull triumphant
 
@@ -8207,13 +8207,13 @@ weeping skull triumphant
 VISUAL:@The_monster@抽动着@possessive@胡须。
 %%%%
 _friendly_imp_greeting
-@The_monster@说道："我来了！"
+@The_monster@说道：“我来了！”
 
-@The_monster@说道："你叫我？"
+@The_monster@说道：“你叫我？”
 
-@The_monster@说道："让我们@_cause_or_spread_@@_mayhem_@！"
+@The_monster@说道：“让我们@_cause_or_spread_@@_mayhem_@！”
 
-@The_monster@说道："@_suck_up_address_@@_suck_up_adj1_@、@_suck_up_adj2_@@_suck_up_noun_@！我向你@_truckle_@，甘愿@_vassalage_@！"
+@The_monster@说道：“@_suck_up_address_@@_suck_up_adj1_@、@_suck_up_adj2_@@_suck_up_noun_@！我向你@_truckle_@，甘愿@_vassalage_@！”
 
 w:300
 __NONE
@@ -8224,78 +8224,78 @@ Air Magic player ghost
 VISUAL:@The_monster@ 被一阵火花包围。
 
 
-@The_monster@ 说："我对这场战斗充满了激情。"
+@The_monster@ 说：“我对这场战斗充满了激情。”
 
 
-@The_monster@ 说："抵抗是徒劳的！"
+@The_monster@ 说：“抵抗是徒劳的！”
 %%%%
 Alchemy player ghost
 
 
-@The_monster@ 说："这种小擦伤当然无伤大雅。"
+@The_monster@ 说：“这种小擦伤当然无伤大雅。”
 
 
-@The_monster@ 对 @foe@ 说："跑吧，尽管跑。"
+@The_monster@ 对 @foe@ 说：“跑吧，尽管跑。”
 
 
-@The_monster@ 对 @foe@ 说："杀了我又如何。你还是会死。"
+@The_monster@ 对 @foe@ 说：“杀了我又如何。你还是会死。”
 
 
-@The_monster@ 对 @foe@ 说："别动，不然毒会更快要你的命。"
+@The_monster@ 对 @foe@ 说：“别动，不然毒会更快要你的命。”
 
 
-@The_monster@ 对 @foe@ 说："我已经不需要呼吸了，但你还得喘气！"
+@The_monster@ 对 @foe@ 说：“我已经不需要呼吸了，但你还得喘气！”
 %%%%
 Armour player ghost
 
 
-@The_monster@ 说："你伤不了我！"
+@The_monster@ 说：“你伤不了我！”
 
 
-@The_monster@ 说："我是无敌的！"
+@The_monster@ 说：“我是无敌的！”
 
 
-@The_monster@ 说："我是钢铁铸就的！"
+@The_monster@ 说：“我是钢铁铸就的！”
 %%%%
 Ashenzari Frederick triumphant
-@The_monster@ 悲哀地摇了摇@possessive@头，"甘愿戴上神祇的枷锁……可悲。"
+@The_monster@ 悲哀地摇了摇@possessive@头，“甘愿戴上神祇的枷锁……可悲。”
 
 @Frederick@
 %%%%
 Ashenzari player ghost
 
 
-@The_monster@ 对 @foe@ 说："生命即是诅咒，你很快便会明白。"
+@The_monster@ 对 @foe@ 说：“生命即是诅咒，你很快便会明白。”
 
 
-@The_monster@ 对 @foe@ 说："你的未来连黯淡都谈不上。"
+@The_monster@ 对 @foe@ 说：“你的未来连黯淡都谈不上。”
 
 
-@The_monster@ 对 @foe@ 说："你将永远被钉在大地上。"
+@The_monster@ 对 @foe@ 说：“你将永远被钉在大地上。”
 
 
-@The_monster@ 低语道："通过死亡，我看到了自己的错误，还有更多人的错误……"
+@The_monster@ 低语道：“通过死亡，我看到了自己的错误，还有更多人的错误……”
 
 
-@The_monster@ 笑着说："而我早就知道自己会落得如此下场……"
+@The_monster@ 笑着说：“而我早就知道自己会落得如此下场……”
 
 
-@The_monster@ 许诺道："我会从你的内脏中读出你的未来。"
+@The_monster@ 许诺道：“我会从你的内脏中读出你的未来。”
 %%%%
 Axes player ghost
 
 
-@The_monster@ 说："我要把你劈成两半！"
+@The_monster@ 说：“我要把你劈成两半！”
 
 
-@The_monster@ 嘟囔道："在我眼里，它们全都像枕套……"
+@The_monster@ 嘟囔道：“在我眼里，它们全都像枕套……”
 
 
-@The_monster@ 说："尽量少流点血。"
+@The_monster@ 说：“尽量少流点血。”
 %%%%
 Beogh Frederick
 w:2
-@The_monster@ 说："你带的援兵不够。等叫齐了再来！"
+@The_monster@ 说：“你带的援兵不够。等叫齐了再来！”
 
 w:30
 @Frederick@
@@ -8303,7 +8303,7 @@ w:30
 Beogh Frederick triumphant
 
 
-@The_monster@ 叹了口气，"你的同族只会拖你后腿，@player_genus@。"
+@The_monster@ 叹了口气，“你的同族只会拖你后腿，@player_genus@。”
 
 
 @Frederick@
@@ -8311,18 +8311,18 @@ Beogh Frederick triumphant
 Beogh player ghost
 
 
-@The_monster@ 说："没人愿意追随一个死去的弥赛亚！"
+@The_monster@ 说：“没人愿意追随一个死去的弥赛亚！”
 
 
-@The_monster@ 说："我从前能踏水而行。如今只能飞过去了。"
+@The_monster@ 说：“我从前能踏水而行。如今只能飞过去了。”
 
 
-@The_monster@ 对 @foe@ 说："杀你用不着千军万马！"
+@The_monster@ 对 @foe@ 说：“杀你用不着千军万马！”
 %%%%
 Cheibriados Frederick triumphant
 
 
-@The_monster@ 说："高兴点吧——你再也不能比死更慢了。"
+@The_monster@ 说：“高兴点吧——你再也不能比死更慢了。”
 
 
 @Frederick@
@@ -8330,10 +8330,10 @@ Cheibriados Frederick triumphant
 Cheibriados player ghost
 
 
-@The_monster@ 对 @foe@ 说："急什么？反正你总会死的。"
+@The_monster@ 对 @foe@ 说：“急什么？反正你总会死的。”
 
 
-@The_monster@ 对 @foe@ 说："跑得掉，躲不了！"
+@The_monster@ 对 @foe@ 说：“跑得掉，躲不了！”
 %%%%
 Conjurations player ghost
 
@@ -8341,7 +8341,7 @@ Conjurations player ghost
 VISUAL:@The_monster@ 开始瞄准。
 
 
-@The_monster@ 说："我要把你炸成碎片。"
+@The_monster@ 说：“我要把你炸成碎片。”
 
 
 @The_monster@ [熟练地吟诵|念错]了一段几乎无法言说的咒语。
@@ -8364,24 +8364,24 @@ Dithmenos Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："听起来你侍奉的神祇可真够阴险的。"
+@The_monster@ 说：“听起来你侍奉的神祇可真够阴险的。”
 
-@The_monster@ 说："我打赌你的未来一片黑暗。"
+@The_monster@ 说：“我打赌你的未来一片黑暗。”
 
-@The_monster@ 眯起眼睛环顾四周。"我什么都看不见。我讨厌这样。"
+@The_monster@ 眯起眼睛环顾四周。“我什么都看不见。我讨厌这样。”
 
-@The_monster@ 说："我讨厌影子。"
+@The_monster@ 说：“我讨厌影子。”
 
-@The_monster@ 说："我讨厌没有星星的夜晚。"
+@The_monster@ 说：“我讨厌没有星星的夜晚。”
 
-@The_monster@ 说："你到现在还怕黑吗？"
+@The_monster@ 说：“你到现在还怕黑吗？”
 
-@The_monster@ 说："小心点；说不定会被自己的影子绊倒。"
+@The_monster@ 说：“小心点；说不定会被自己的影子绊倒。”
 %%%%
 Dithmenos Frederick triumphant
 
 
-@The_monster@ 说："该你消失在黑暗中了。"
+@The_monster@ 说：“该你消失在黑暗中了。”
 
 
 @Frederick@
@@ -8389,64 +8389,64 @@ Dithmenos Frederick triumphant
 Dithmenos player ghost
 
 
-@The_monster@ 对 @foe@ 说："我将送你堕入暗影！"
+@The_monster@ 对 @foe@ 说：“我将送你堕入暗影！”
 
 
-@The_monster@ 对 @foe@ 说："乖乖让黑暗吞噬你吧。"
+@The_monster@ 对 @foe@ 说：“乖乖让黑暗吞噬你吧。”
 
 
-@The_monster@ 对 @foe@ 说："我行走于暗影之中，很快你也会如此。"
+@The_monster@ 对 @foe@ 说：“我行走于暗影之中，很快你也会如此。”
 %%%%
 Dodging player ghost
 
 
-@The_monster@ 说："没打中！"
+@The_monster@ 说：“没打中！”
 
 
-@The_monster@ 俯身躲过，说："太高了！"
+@The_monster@ 俯身躲过，说：“太高了！”
 
 
-@The_monster@ 闪身避开，说："太慢了！"
+@The_monster@ 闪身避开，说：“太慢了！”
 %%%%
 Donald banished
 w:100
 __NONE
 
 w:1
-@The_monster@ 说："被放逐到深渊了。我讨厌这样。"
+@The_monster@ 说：“被放逐到深渊了。我讨厌这样。”
 %%%%
 Donald killed
 w:100
 __NONE
 
 w:1
-@The_monster@ 说："我要死了。我讨厌这样。"
+@The_monster@ 说：“我要死了。我讨厌这样。”
 %%%%
 Donald marionette
 
 
-@The_monster@ 说："别把我当廉价的布偶来用。我讨厌这样。"
+@The_monster@ 说：“别把我当廉价的布偶来用。我讨厌这样。”
 %%%%
 Donald riddle
 
 
-@The_monster@ 说："这谜语大家早都知道了。有点创意行不行。"
+@The_monster@ 说：“这谜语大家早都知道了。有点创意行不行。”
 %%%%
 Donald triumphant
 
 
-@The_monster@ 说："我赢了。我……倒也不讨厌这个。"
+@The_monster@ 说：“我赢了。我……倒也不讨厌这个。”
 
 
-@The_monster@ 说："嗯，也许你也没那么差劲嘛。"
+@The_monster@ 说：“嗯，也许你也没那么差劲嘛。”
 %%%%
 Earth Magic player ghost
 
 
-@The_monster@ 说："滚石总能滚到一大票 @foe_name@。"
+@The_monster@ 说：“滚石总能滚到一大票 @foe_name@。”
 
 
-@The_monster@ 说："大地万物皆听我号令。"
+@The_monster@ 说：“大地万物皆听我号令。”
 
 
 VISUAL:大地震颤了一瞬。
@@ -8455,40 +8455,40 @@ Elf Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："前门开到矿洞里是图什么？愚蠢。"
+@The_monster@ 说：“前门开到矿洞里是图什么？愚蠢。”
 
-@The_monster@ 说："真希望这符文值得跑一趟！"
+@The_monster@ 说：“真希望这符文值得跑一趟！”
 
-@The_monster@ 说："我还以为能跟精灵好好聚一聚。不了。"
+@The_monster@ 说：“我还以为能跟精灵好好聚一聚。不了。”
 
-@The_monster@ 说："看着是漂亮，但也实在太无聊了。我讨厌这样。"
+@The_monster@ 说：“看着是漂亮，但也实在太无聊了。我讨厌这样。”
 
-@The_monster@ 说："怎么老是比比划划的？我讨厌这样。"
+@The_monster@ 说：“怎么老是比比划划的？我讨厌这样。”
 
-@The_monster@ 说："这些精灵没一个会打架的。我讨厌这样。"
+@The_monster@ 说：“这些精灵没一个会打架的。我讨厌这样。”
 
-@The_monster@ 说："话说回来，建个刀锋殿堂又有什么意义？"
+@The_monster@ 说：“话说回来，建个刀锋殿堂又有什么意义？”
 %%%%
 Elyvilon Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："'首要之务是不伤害'这话怎么说来着？"
+@The_monster@ 说：“说好的‘首要之务是不伤害’上哪儿去了？”
 
-@The_monster@ 说："治疗你的敌人，听起来不是很蠢吗？"
+@The_monster@ 说：“治疗你的敌人，听起来不是很蠢吗？”
 
-@The_monster@ 说："也许你该开始祈祷了。"
+@The_monster@ 说：“也许你该开始祈祷了。”
 
-@The_monster@ 说："我把武器给你，你能别管我吗？"
+@The_monster@ 说：“我把武器给你，你能别管我吗？”
 
-@The_monster@ 说："来啊。提出一个我无法拒绝的和平条件！"
+@The_monster@ 说：“来啊。提出一个我无法拒绝的和平条件！”
 
-@The_monster@ 说："你每放过一个怪物，我就杀三个。"
+@The_monster@ 说：“你每放过一个怪物，我就杀三个。”
 %%%%
 Elyvilon Frederick triumphant
 
 
-@The_monster@ 说："医者，自医吧。"
+@The_monster@ 说：“医者，自医吧。”
 
 
 @Frederick@
@@ -8496,23 +8496,23 @@ Elyvilon Frederick triumphant
 Elyvilon player ghost
 
 
-@The_monster@ 对 @foe@ 说："若是在生前，也许我会治愈你。"
+@The_monster@ 对 @foe@ 说：“若是在生前，也许我会治愈你。”
 
 
-@The_monster@ 说："我曾以为暴力解决不了任何事，但它解决了我。"
+@The_monster@ 说：“我曾以为暴力解决不了任何事，但它解决了我。”
 
 
-@The_monster@ 若有所思地说："杀戮比我想象中有趣多了。"
+@The_monster@ 若有所思地说：“杀戮比我想象中有趣多了。”
 %%%%
 Evocations player ghost
 
 
-@The_monster@ 对 @foe@ 说："你确定你那根魔杖指的是对的方向？"
+@The_monster@ 对 @foe@ 说：“你确定你那根魔杖指的是对的方向？”
 %%%%
 Fedhas Frederick triumphant
 
 
-@The_monster@ 说："你只是杂草罢了，凡人。"
+@The_monster@ 说：“你只是杂草罢了，凡人。”
 
 
 @Frederick@
@@ -8520,82 +8520,82 @@ Fedhas Frederick triumphant
 Fedhas player ghost
 
 
-@The_monster@ 呻吟道："我为什么要信靠植物来保命？"
+@The_monster@ 呻吟道：“我为什么要信靠植物来保命？”
 
 
-@The_monster@ 对 @foe@ 说："我不能再播撒生命，但仍能带给你死亡！"
+@The_monster@ 对 @foe@ 说：“我不能再播撒生命，但仍能带给你死亡！”
 
 
-@The_monster@ 说："你会变成上好的肥料。"
+@The_monster@ 说：“你会变成上好的肥料。”
 
 
-@The_monster@ 说："生命周而复始。再过不久，你就会转生为一条绦虫。"
+@The_monster@ 说：“生命周而复始。再过不久，你就会转生为一条绦虫。”
 %%%%
 Fighting player ghost
 
 
-@The_monster@ 夸口道："我打败过的怪物你见都没见过。"
+@The_monster@ 夸口道：“我打败过的怪物你见都没见过。”
 
 
 VISUAL:@The_monster@ 摆出格斗姿态。
 
 
-@The_monster@ 说："我的无敌战术保证你败亡无疑。"
+@The_monster@ 说：“我的无敌战术保证你败亡无疑。”
 
 
-@The_monster@ 说："你愿意战死吗？我愿意过！"
+@The_monster@ 说：“你愿意战死吗？我愿意过！”
 
 
-@The_monster@ 嘲讽道："这也叫战斗？"
+@The_monster@ 嘲讽道：“这也叫战斗？”
 
 
-@The_monster@ 大笑，"你以为你能找到宝珠？我拿到过的。然后我把它交出去，就为了再偷一次。"
+@The_monster@ 大笑，“你以为你能找到宝珠？我拿到过的。然后我把它交出去，就为了再偷一次。”
 %%%%
 Fire Magic player ghost
 
 
-@The_monster@ 说："我喜欢烧焦皮肉的味道。"
+@The_monster@ 说：“我喜欢烧焦皮肉的味道。”
 
 
-@The_monster@ 说："想要火葬吗？"
+@The_monster@ 说：“想要火葬吗？”
 
 
-@The_monster@ 说："别担心，马上你就暖和了。"
+@The_monster@ 说：“别担心，马上你就暖和了。”
 %%%%
 Forgecraft player ghost
 
 
 # 奥兹曼迪亚斯
 
-@The_monster@ 对 @foe@ 说："看我的伟业，绝望吧！"
+@The_monster@ 对 @foe@ 说：“看我的伟业，绝望吧！”
 
 
-@The_monster@ 对 @foe@ 说："我的造物会活得比你久。"
+@The_monster@ 对 @foe@ 说：“我的造物会活得比你久。”
 %%%%
 Gozag Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："赏点硬币？"
+@The_monster@ 说：“赏点硬币？”
 
-@The_monster@ 说："我讨厌有钱人。"
+@The_monster@ 说：“我讨厌有钱人。”
 
-@The_monster@ 说："我打赌你交朋友都得花钱。"
+@The_monster@ 说：“我打赌你交朋友都得花钱。”
 
-@The_monster@ 说："药剂不够用了？"
+@The_monster@ 说：“找不到足够的药水了？”
 
-@The_monster@ 说："这里的商店还满足不了你？"
+@The_monster@ 说：“这里的商店还满足不了你？”
 
-@The_monster@ 说："那边有金币。快，赶紧去捡！"
+@The_monster@ 说：“那边有金币。快，赶紧去捡！”
 
-@The_monster@ 说："话说回来，药剂跟金币之神有什么关系？"
+@The_monster@ 说：“话说回来，药水跟金币之神有什么关系？”
 
-@The_monster@ 说："把你全部金币给我，我保证也会做你的朋友。"
+@The_monster@ 说：“把你全部金币给我，我保证也会做你的朋友。”
 %%%%
 Gozag Frederick triumphant
 
 
-@The_monster@ 说："你的贪婪拖了你的后腿。"
+@The_monster@ 说：“你的贪婪拖了你的后腿。”
 
 
 @Frederick@
@@ -8606,53 +8606,53 @@ Gozag player ghost
 VISUAL:@The_monster@ 向你晃了晃一个鼓鼓的钱袋。
 
 
-@The_monster@ 说："你真像金子一样好。"
+@The_monster@ 说：“你真像金子一样好。”
 
 
-@The_monster@ 说："看来美好的来世是买不来的。"
+@The_monster@ 说：“看来美好的来世是买不来的。”
 %%%%
 Hepliaklqana Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："我参加过家族聚会。我讨厌那回事。"
+@The_monster@ 说：“我参加过家族聚会。我讨厌那回事。”
 
-@The_monster@ 说："谁会想记住自己的祖先？他们都死了。"
+@The_monster@ 说：“谁会想记住自己的祖先？他们都死了。”
 
-@The_monster@ 说："你祖先要真有那么厉害，他怎么死的？"
+@The_monster@ 说：“你祖先要真有那么厉害，他怎么死的？”
 
-@The_monster@ 说："顺带问一句，你记不记得宝珠在哪？"
+@The_monster@ 说：“顺带问一句，你记不记得宝珠在哪？”
 
-@The_monster@ 说："鬼故事？哦哟，吓死我了！"
+@The_monster@ 说：“鬼故事？哦哟，吓死我了！”
 
-@The_monster@ 说："你祖先永远知道怎么打架，真方便不是吗？"
+@The_monster@ 说：“你祖先永远知道怎么打架，真方便不是吗？”
 
-@The_monster@ 说："我忘了我刚才想说什么。我讨厌这样。"
+@The_monster@ 说：“我忘了我刚才想说什么。我讨厌这样。”
 %%%%
 Hepliaklqana Frederick triumphant
 
 
-@The_monster@ 说："依赖祖先的功绩并没有给你带来荣耀。"
+@The_monster@ 说：“依赖祖先的功绩并没有给你带来荣耀。”
 
 
 @Frederick@
 %%%%
 Hepliaklqana player ghost
-@The_monster@ 对 @foe@ 说："现在杀不了你，以后我也会帮我的后代杀了你。"
+@The_monster@ 对 @foe@ 说：“现在杀不了你，以后我也会帮我的后代杀了你。”
 
 
-@The_monster@ 对 @foe@ 说："我会给你一场永生难忘的战斗！"
+@The_monster@ 对 @foe@ 说：“我会给你一场永生难忘的战斗！”
 
 
-@The_monster@ 对 @foe@ 说："我正在把你的招式铭记于心。"
+@The_monster@ 对 @foe@ 说：“我正在把你的招式铭记于心。”
 %%%%
 Hexes player ghost
 
 
-@The_monster@ 对 @foe@ 说："很快你就会无力抵抗我的力量。"
+@The_monster@ 对 @foe@ 说：“很快你就会无力抵抗我的力量。”
 
 
-@The_monster@ 对 @foe@ 说："等我打个响指，你就会以为自己是一只鸡。"
+@The_monster@ 对 @foe@ 说：“等我打个响指，你就会以为自己是一只鸡。”
 %%%%
 Ice Magic player ghost
 
@@ -8660,15 +8660,15 @@ Ice Magic player ghost
 VISUAL:一股寒意沿着你的脊背蔓延。 @player_only@
 
 
-@The_monster@ 对 @foe@ 说："希望下一个遇到你的怪物喜欢冷冻食品！"
+@The_monster@ 对 @foe@ 说：“希望下一个遇到你的怪物喜欢冷冻食品！”
 
 
-@The_monster@ 对 @foe@ 说："把你做成冰雕放在这儿应该挺好看。"
+@The_monster@ 对 @foe@ 说：“把你做成冰雕放在这儿应该挺好看。”
 %%%%
 Ignis Frederick triumphant
 
 
-@The_monster@ 说："崇拜一个火焰比你还要暗淡的神祇，真是愚蠢。"
+@The_monster@ 说：“崇拜一个火焰比你还要暗淡的神祇，真是愚蠢。”
 
 
 @Frederick@
@@ -8676,13 +8676,13 @@ Ignis Frederick triumphant
 Ignis player ghost
 
 
-@The_monster@ 说："我燃烧得加倍明亮，看看我落得了什么下场……"
+@The_monster@ 说：“我燃烧得加倍明亮，看看我落得了什么下场……”
 
 
 VISUAL:@The_monster@ 像一根融化的蜡烛一样耷拉了下去。
 
 
-@The_monster@ 说："尘归尘……我也是，下一个便轮到你！"
+@The_monster@ 说：“尘归尘……我也是，下一个便轮到你！”
 %%%%
 Invocations player ghost
 
@@ -8690,16 +8690,16 @@ Invocations player ghost
 @The_monster@ 诅咒诸神。
 
 
-@The_monster@ 说："这就是依靠神祇的下场。"
+@The_monster@ 说：“这就是依靠神祇的下场。”
 
 
-@The_monster@ 对 @foe@ 嘲讽道："你的神现在在哪？"
+@The_monster@ 对 @foe@ 嘲讽道：“你的神现在在哪？”
 
 
-@The_monster@ 说："呸，诸神皆是废物！"
+@The_monster@ 说：“呸，诸神皆是废物！”
 
 
-@The_monster@ 咕哝道："许诺的死后生活也不过如此。"
+@The_monster@ 咕哝道：“许诺的死后生活也不过如此。”
 
 
 VISUAL:@The_monster@ 在祈祷。
@@ -8707,7 +8707,7 @@ VISUAL:@The_monster@ 在祈祷。
 Jivya Frederick triumphant
 
 
-@The_monster@ 说："我们的战斗和你侍奉的神祇一样，乏味无形。"
+@The_monster@ 说：“我们的战斗和你侍奉的神祇一样，乏味无形。”
 
 
 @Frederick@
@@ -8716,39 +8716,39 @@ Jiyva Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："跟我到史莱姆那边散个步！"
+@The_monster@ 说：“跟我到史莱姆那边散个步！”
 
-@The_monster@ 说："你看起来有点黏糊糊的。"
+@The_monster@ 说：“你看起来有点黏糊糊的。”
 
-@The_monster@ 说："啊。这下知道那些东西都去哪了。"
+@The_monster@ 说：“啊。这下知道那些东西都去哪了。”
 
-@The_monster@ 说："找到宝珠之后你打算开个果冻怪养殖场吗？"
+@The_monster@ 说：“找到宝珠之后你打算开个果冻怪养殖场吗？”
 
-@The_monster@ 说："我讨厌果冻怪占领一整层。"
+@The_monster@ 说：“我讨厌果冻怪占领一整层。”
 
-@The_monster@ 说："你的果冻怪吃了我的午餐。我讨厌这样。"
+@The_monster@ 说：“你的果冻怪吃了我的午餐。我讨厌这样。”
 
-@The_monster@ 说："我讨厌黏液。"
+@The_monster@ 说：“我讨厌黏液。”
 
-@The_monster@ 说："你一定很讨厌门。"
+@The_monster@ 说：“你一定很讨厌门。”
 
-@The_monster@ 说："我装成果冻怪的话，能拿你的东西吗？"
+@The_monster@ 说：“我装成果冻怪的话，能拿你的东西吗？”
 %%%%
 Jiyva player ghost
 
 
-@The_monster@ 对 @foe@ 说："还那么执着于那些亮闪闪的东西？"
+@The_monster@ 对 @foe@ 说：“还那么执着于那些亮闪闪的东西？”
 
 
-@The_monster@ 对 @foe@ 说："愚蠢的凡人，贪婪地渴求着战利品。"
+@The_monster@ 对 @foe@ 说：“愚蠢的凡人，贪婪地渴求着战利品。”
 
 
-@The_monster@ 对 @foe@ 说："生前不需要小玩意儿，死后也不需要。"
+@The_monster@ 对 @foe@ 说：“生前不需要小玩意儿，死后也不需要。”
 %%%%
 Kikubaaqudgha Frederick triumphant
 
 
-@The_monster@ 叹了口气，"加入你崇拜的尸堆中去吧，凡人。"
+@The_monster@ 叹了口气，“加入你崇拜的尸堆中去吧，凡人。”
 
 
 @Frederick@
@@ -8756,45 +8756,45 @@ Kikubaaqudgha Frederick triumphant
 Kikubaaqudgha player ghost
 
 
-@The_monster@ 说："我本来打算变成巫妖的，不过这样也差不多。"
+@The_monster@ 说：“我本来打算变成巫妖的，不过这样也差不多。”
 
 
-@The_monster@ 对 @foe@ 尖叫道："你无法想象等待你的痛苦和折磨！"
+@The_monster@ 对 @foe@ 尖叫道：“你无法想象等待你的痛苦和折磨！”
 
 
-@The_monster@ 对 @foe@ 尖叫道："你还没见过真正的毁灭和绝望！"
+@The_monster@ 对 @foe@ 尖叫道：“你还没见过真正的毁灭和绝望！”
 
 
-@The_monster@ 对 @foe@ 说："死亡终将战胜生命。"
+@The_monster@ 对 @foe@ 说：“死亡终将战胜生命。”
 
 
-@The_monster@ 对 @foe@ 说："你会成为一具不错的丧尸。"
+@The_monster@ 对 @foe@ 说：“你会成为一具不错的丧尸。”
 %%%%
 Long Blades player ghost
 VISUAL:@The_monster@ 将@possessive@利刃横在身前，严阵以待。
 
-@The_monster@ 说："以剑为生，亦将死于剑下。"
+@The_monster@ 说：“以剑为生，亦将死于剑下。”
 %%%%
 Lugonu Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："为什么要访问深渊？度假吗？"
+@The_monster@ 说：“为什么要访问深渊？度假吗？”
 
-@The_monster@ 说："我在深渊里从没被袭击过。"
+@The_monster@ 说：“我在深渊里从没被袭击过。”
 
-@The_monster@ 说："你也要放逐我吗？"
+@The_monster@ 说：“你也要放逐我吗？”
 
-@The_monster@ 说："这世道本来就够糟了，你还要去腐化它。"
+@The_monster@ 说：“这世道本来就够糟了，你还要去腐化它。”
 
-@The_monster@ 说："你一定很喜欢那些异界恐怖。我讨厌它们。"
+@The_monster@ 说：“你一定很喜欢那些异界恐怖。我讨厌它们。”
 
-@The_monster@ 说："一个神祇怎么会被放逐到深渊？"
+@The_monster@ 说：“一个神祇怎么会被放逐到深渊？”
 %%%%
 Lugonu Frederick triumphant
 
 
-@The_monster@ 说："给你一个更加永久的放逐方式，凡人。"
+@The_monster@ 说：“给你一个更加永久的放逐方式，凡人。”
 
 
 @Frederick@
@@ -8804,29 +8804,29 @@ Lugonu player ghost
 
 # 前两条只有在深渊之外才说得通
 
-@The_monster@ 遗憾地说："真希望我把这里的一切都腐化了！"
+@The_monster@ 遗憾地说：“真希望我把这里的一切都腐化了！”
 
 
-@The_monster@ 说："多荒凉的地方。可惜你再也没机会参观深渊了！"
+@The_monster@ 说：“多荒凉的地方。可惜你再也没机会参观深渊了！”
 
 
-@The_monster@ 骄傲地宣称："叛离的神祇配得上叛离的鬼魂。"
+@The_monster@ 骄傲地宣称：“叛离的神祇配得上叛离的鬼魂。”
 %%%%
 Maces & Flails player ghost
 
 
-@The_monster@ 对 @foe@ 说："等我完事之后，他们得把你从地上扫起来！"
+@The_monster@ 对 @foe@ 说：“等我完事之后，他们得把你从地上扫起来！”
 
 
 VISUAL:@The_monster@ 踩扁了附近一只虫子，哈哈大笑。
 
 
-@The_monster@ 对 @foe@ 说："把你砸成肉酱会非常疼。之后嘛？毫无痛苦！我保证！"
+@The_monster@ 对 @foe@ 说：“把你砸成肉酱会非常疼。之后嘛？毫无痛苦！我保证！”
 %%%%
 Makhleb Frederick triumphant
 
 
-@The_monster@ 说："把你的恶魔也带走吧。"
+@The_monster@ 说：“把你的恶魔也带走吧。”
 
 
 @Frederick@
@@ -8834,60 +8834,60 @@ Makhleb Frederick triumphant
 Makhleb player ghost
 
 
-@The_monster@ 说："对付你不需要恶魔支援。"
+@The_monster@ 说：“对付你不需要恶魔支援。”
 
 
-@The_monster@ 说："我死去，就是为了以毁灭你这种人为乐。"
+@The_monster@ 说：“我死去，就是为了以毁灭你这种人为乐。”
 
 
-@The_monster@ 说："毁灭是一门超越生死的职业。"
+@The_monster@ 说：“毁灭是一门超越生死的职业。”
 
 
-@The_monster@ 对 @foe@ 说："先让你受苦，再让你死。"
+@The_monster@ 对 @foe@ 说：“先让你受苦，再让你死。”
 
 
-@The_monster@ 夸口道："我熬过了血肉熔炉！如今已无所畏惧！"
+@The_monster@ 夸口道：“我熬过了血肉熔炉！如今已无所畏惧！”
 %%%%
 Necromancy player ghost
 
 
-@The_monster@ 说："死亡会终结你的痛苦。"
+@The_monster@ 说：“死亡会终结你的痛苦。”
 
 
-@The_monster@ 对 @foe@ 说："别担心，我不会浪费你的尸体。"
+@The_monster@ 对 @foe@ 说：“别担心，我不会浪费你的尸体。”
 
 
-@The_monster@ 对 @foe@ 说："杀了你之后，我会再杀你一次。"
+@The_monster@ 对 @foe@ 说：“杀了你之后，我会再杀你一次。”
 
 
-@The_monster@ 对 @foe@ 说："我需要你的骨头来施展一道法术。"
+@The_monster@ 对 @foe@ 说：“我需要你的骨头来施展一道法术。”
 %%%%
 Nemelex Xobeh Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："牌里有什么？你的未来吗？"
+@The_monster@ 说：“牌里有什么？你的未来吗？”
 
-@The_monster@ 说："我打赌你现在觉得自己很蠢，对吧？"
+@The_monster@ 说：“我打赌你现在觉得自己很蠢，对吧？”
 
-@The_monster@ 说："我抽一张牌，你能告诉我是什么牌吗？"
+@The_monster@ 说：“我抽一张牌，你能告诉我是什么牌吗？”
 
-@The_monster@ 说："你那些牌组都藏哪了？"
+@The_monster@ 说：“你那些牌组都藏哪了？”
 
-@The_monster@ 说："我肯定看到有张牌从牌组里掉了出来。"
+@The_monster@ 说：“我肯定看到有张牌从牌组里掉了出来。”
 
-@The_monster@ 说："这招我看过了。你把王牌藏袖子里了，对吧？"
+@The_monster@ 说：“这招我看过了。你把王牌藏袖子里了，对吧？”
 
-@The_monster@ 说："你得正视自己的赌博问题了。"
+@The_monster@ 说：“你得正视自己的赌博问题了。”
 
-@The_monster@ 说："来一把五十二张牌捡捡乐怎么样？"
+@The_monster@ 说：“来一把五十二张牌捡捡乐怎么样？”
 
-@The_monster@ 笑道："一个爆炸性的开局……我讨厌这样。"
+@The_monster@ 笑道：“一个爆炸性的开局……我讨厌这样。”
 %%%%
 Nemelex Xobeh Frederick triumphant
 
 
-@The_monster@ 说："看来你弃牌了，赌徒。"
+@The_monster@ 说：“看来你弃牌了，赌徒。”
 
 
 @Frederick@
@@ -8895,36 +8895,36 @@ Nemelex Xobeh Frederick triumphant
 Nemelex Xobeh player ghost
 
 
-@The_monster@ 对你说："牌面上你的未来可不好。"
+@The_monster@ 对你说：“牌面上你的未来可不好。”
 
 
-@The_monster@ 对 @foe@ 说："我要把死亡之牌发给你！"
+@The_monster@ 对 @foe@ 说：“我要把死亡之牌发给你！”
 %%%%
 Okawaru Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："奥卡瓦鲁总让我想起佛手瓜。"
+@The_monster@ 说：“奥卡瓦鲁总让我想起佛手瓜。”
 
-@The_monster@ 说："哦，嘿！我正想换个新盾牌。你有备用的吗？"
+@The_monster@ 说：“哦，嘿！我正想换个新盾牌。你有备用的吗？”
 
-@The_monster@ 说："装备不错。"
+@The_monster@ 说：“装备不错。”
 
-@The_monster@ 问道："你为了那双鞋杀了多少无辜生灵？"
+@The_monster@ 问道：“你为了那双鞋杀了多少无辜生灵？”
 
-@The_monster@ 说："奥卡瓦鲁的馈赠就是谋杀。"
+@The_monster@ 说：“奥卡瓦鲁的馈赠就是谋杀。”
 
-@The_monster@ 说："你一次只能穿一件斗篷，知道吧？"
+@The_monster@ 说：“你一次只能穿一件斗篷，知道吧？”
 
-@The_monster@ 说："你以为自己是英雄？我讨厌这样。"
+@The_monster@ 说：“你以为自己是英雄？我讨厌这样。”
 
-@The_monster@ 说："话说回来，快速挥舞手臂需要多少灵巧度？"
+@The_monster@ 说：“话说回来，快速挥舞手臂需要多少灵巧度？”
 
-@The_monster@ 说："公平决斗的话我能赢你。不许作弊！"
+@The_monster@ 说：“公平决斗的话我能赢你。不许作弊！”
 %%%%
 Okawaru Frederick
 w:2
-@The_monster@ 说："呸！靠神祇获取力量的人注定一事无成。"
+@The_monster@ 说：“呸！靠神祇获取力量的人注定一事无成。”
 
 w:30
 @Frederick@
@@ -8932,7 +8932,7 @@ w:30
 Okawaru Frederick triumphant
 
 
-@The_monster@ 说："现在你觉得我是值得尊敬的对手了吗？"
+@The_monster@ 说：“现在你觉得我是值得尊敬的对手了吗？”
 
 
 @Frederick@
@@ -8940,71 +8940,71 @@ Okawaru Frederick triumphant
 Okawaru player ghost
 
 
-@The_monster@ 说："我从前是一位伟大的战士，如今仍然是！"
+@The_monster@ 说：“我从前是一位伟大的战士，如今仍然是！”
 
 
-@The_monster@ 说："啊，又一次在战斗中证明自己的机会！"
+@The_monster@ 说：“啊，又一次在战斗中证明自己的机会！”
 %%%%
 Pakellas Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："我讨厌发明家。"
+@The_monster@ 说：“我讨厌发明家。”
 
-@The_monster@ 说："你带那么多小玩意儿，是开当铺的吗？"
+@The_monster@ 说：“你带那么多小玩意儿，是开当铺的吗？”
 
-@The_monster@ 说："你拿了宝珠打算干嘛？拿来做实验？"
+@The_monster@ 说：“你拿了宝珠打算干嘛？拿来做实验？”
 
-@The_monster@ 说："赌你这次[分析|发明]不出什么花样来。"
+@The_monster@ 说：“赌你这次[分析|发明]不出什么花样来。”
 
-@The_monster@ 说："能借你那[魔杖|灯|扇子]用一下吗？你肯定有多余的。"
+@The_monster@ 说：“能借你那[魔杖|灯|扇子]用一下吗？你肯定有多余的。”
 %%%%
 Pakellas player ghost
 
 
-@The_monster@ 说："你不过是又一个待解决的难题。"
+@The_monster@ 说：“你不过是又一个待解决的难题。”
 
 
-@The_monster@ 说："这次你肯定会大吃一惊。"
+@The_monster@ 说：“这次你肯定会大吃一惊。”
 
 
-@The_monster@ 说："法术？哈！我的装置会展示什么才是真正的魔法！"
+@The_monster@ 说：“法术？哈！我的装置会展示什么才是真正的魔法！”
 %%%%
 Polearms player ghost
 
 
-@The_monster@ 说："一串 @foe_genus@ 串烧，马上就好。"
+@The_monster@ 说：“一串 @foe_genus@ 串烧，马上就好。”
 
 
-@The_monster@ 对 @foe@ 说："把你的脑袋插在长矛上，跟这地面倒是很相配。"
+@The_monster@ 对 @foe@ 说：“把你的脑袋插在长矛上，跟这地面倒是很相配。”
 
 
-@The_monster@ 对 @foe@ 说："你的脑袋跟我的长矛很相配。"
+@The_monster@ 对 @foe@ 说：“你的脑袋跟我的长矛很相配。”
 %%%%
 Qazlal Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："整天被那些暴风云笼罩着，你怎么睡得着？"
+@The_monster@ 说：“整天被那些暴风云笼罩着，你怎么睡得着？”
 
-@The_monster@ 说："满天尘土肯定很难看清东西。"
+@The_monster@ 说：“满天尘土肯定很难看清东西。”
 
-@The_monster@ 说："我讨厌暴风雨。"
+@The_monster@ 说：“我讨厌暴风雨。”
 
-@The_monster@ 说："我讨厌灾难。"
+@The_monster@ 说：“我讨厌灾难。”
 
-@The_monster@ 说："我讨厌元素。"
+@The_monster@ 说：“我讨厌元素。”
 
-@The_monster@ 说："你说什么？抱歉，太吵了听不见。"
+@The_monster@ 说：“你说什么？抱歉，太吵了听不见。”
 
-@The_monster@ 说："嗯，起码你永远不缺伴。"
+@The_monster@ 说：“嗯，起码你永远不缺伴。”
 
-@The_monster@ 说："太好了。现在我的盾牌都脏了。"
+@The_monster@ 说：“太好了。现在我的盾牌都脏了。”
 %%%%
 Qazlal Frederick triumphant
 
 
-@The_monster@ 说："终于，我能清静一会儿了。"
+@The_monster@ 说：“终于，我能清静一会儿了。”
 
 
 @Frederick@
@@ -9012,13 +9012,13 @@ Qazlal Frederick triumphant
 Qazlal player ghost
 
 
-@The_monster@ 说："暴风雨即将来临……"
+@The_monster@ 说：“暴风雨即将来临……”
 
 
-@The_monster@ 说："让大自然来收拾你！"
+@The_monster@ 说：“让大自然来收拾你！”
 
 
-@The_monster@ 说："大地将毁灭你！"
+@The_monster@ 说：“大地将毁灭你！”
 %%%%
 Ranged Weapons player ghost
 
@@ -9026,7 +9026,7 @@ Ranged Weapons player ghost
 @_generic_ranged_@
 
 
-@The_monster@ 说："你有苹果吗？我有个想试试的射击技巧。"
+@The_monster@ 说：“你有苹果吗？我有个想试试的射击技巧。”
 
 
 VISUAL:@The_monster@ 在 @possessive@ 头顶上方挥舞着一把幽灵投石索。
@@ -9038,26 +9038,26 @@ Ru Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："缺了点什么？"
+@The_monster@ 说：“缺了点什么？”
 
-@The_monster@ 说："我讨厌献祭。"
+@The_monster@ 说：“我讨厌献祭。”
 
-@The_monster@ 说："我讨厌献祭者。"
+@The_monster@ 说：“我讨厌献祭者。”
 
-@The_monster@ 说："有一次，我戒肉戒了一周。我讨厌那样。"
+@The_monster@ 说：“有一次，我戒肉戒了一周。我讨厌那样。”
 
-@The_monster@ 说："有一次，我戒酒戒了一周。我讨厌那样。"
+@The_monster@ 说：“有一次，我戒酒戒了一周。我讨厌那样。”
 
-@The_monster@ 说："我讨厌隐藏的现实层次。"
+@The_monster@ 说：“我讨厌隐藏的现实层次。”
 
-@The_monster@ 说："我讨厌存在主义的怀疑。"
+@The_monster@ 说：“我讨厌存在主义的怀疑。”
 
-@The_monster@ 说："伟大的湮灭真理就是我讨厌你。"
+@The_monster@ 说：“伟大的湮灭真理就是我讨厌你。”
 %%%%
 Ru Frederick triumphant
 
 
-@The_monster@ 说："你舍弃了太多自身的东西。"
+@The_monster@ 说：“你舍弃了太多自身的东西。”
 
 
 @Frederick@
@@ -9065,23 +9065,23 @@ Ru Frederick triumphant
 Ru player ghost
 
 
-@The_monster@ 说："我献祭了自己的身体以换取终极力量！"
+@The_monster@ 说：“我献祭了自己的身体以换取终极力量！”
 
 
-@The_monster@ 说："我会向你展示伟大的湮灭真理！"
+@The_monster@ 说：“我会向你展示伟大的湮灭真理！”
 
 
-@The_monster@ 对你说："这一切都不重要。这一切都不是真的！"
+@The_monster@ 对你说：“这一切都不重要。这一切都不是真的！”
 
 
-@The_monster@ 对 @foe@ 说："先让你受苦，再让你死。"
+@The_monster@ 对 @foe@ 说：“先让你受苦，再让你死。”
 %%%%
 Shapeshifting player ghost
 
 
 # 心经
 
-@The_monster@ 说："色即是空，空即是色。"
+@The_monster@ 说：“色即是空，空即是色。”
 
 
 VISUAL:@The_monster@ 短暂地变得莫名地像@_form_@。
@@ -9092,19 +9092,19 @@ VISUAL:@The_monster@ 短暂地变成了@_form_@，然后变了回来。
 Shields player ghost
 
 
-@The_monster@ 说："你能打中我，但伤不了我。"
+@The_monster@ 说：“你能打中我，但伤不了我。”
 %%%%
 Short Blades player ghost
-@The_monster@ 说："刀刃不论大小，就看你怎么用。"
+@The_monster@ 说：“刀刃不论大小，就看你怎么用。”
 
-@The_monster@ 对 @foe@ 说："你嘲笑我的短刃，我就嘲笑你冰冷的尸体。"
+@The_monster@ 对 @foe@ 说：“你嘲笑我的短刃，我就嘲笑你冰冷的尸体。”
 
 VISUAL:@The_monster@ 用令人眼花缭乱的速度把@possessive@刀刃从一手抛到另一手。
 %%%%
 Sif Muna Frederick triumphant
 
 
-@The_monster@ 叹了口气，"依赖别人的知识让你一无所成，凡人。"
+@The_monster@ 叹了口气，“依赖别人的知识让你一无所成，凡人。”
 
 
 @Frederick@
@@ -9112,15 +9112,15 @@ Sif Muna Frederick triumphant
 Sif Muna player ghost
 
 
-@The_monster@ 说："死亡不过是求知路上的又一步阶梯。"
+@The_monster@ 说：“死亡不过是求知路上的又一步阶梯。”
 
 
-@The_monster@ 说："现在我有大把时间好好研究了。"
+@The_monster@ 说：“现在我有大把时间好好研究了。”
 %%%%
 Slings player ghost
 
 
-@The_monster@ 说："个头越大，倒下时摔得越重！"
+@The_monster@ 说：“个头越大，倒下时摔得越重！”
 
 
 VISUAL:@The_monster@ 在 @possessive@ 头顶上方挥舞着一把幽灵投石索。
@@ -9131,16 +9131,16 @@ VISUAL:@The_monster@ 在 @possessive@ 头顶上方挥舞着一把幽灵投石索
 Spellcasting player ghost
 
 
-@The_monster@ 说："我有什么情况都能应付的法术。"
+@The_monster@ 说：“我有什么情况都能应付的法术。”
 
 
-@The_monster@ 说："我就是知识即力量的证明。"
+@The_monster@ 说：“我就是知识即力量的证明。”
 
 
-@The_monster@ 说："瞪大眼睛看好了！"
+@The_monster@ 说：“瞪大眼睛看好了！”
 
 
-@The_monster@ 说："我死后练习了很多。"
+@The_monster@ 说：“我死后练习了很多。”
 
 
 VISUAL:@The_monster_possessive@指尖开始发光。
@@ -9149,12 +9149,12 @@ VISUAL:@The_monster_possessive@指尖开始发光。
 VISUAL:@The_monster@ 皱着眉头，全神贯注。
 
 
-@The_monster@ 说："我比你聪明！"
+@The_monster@ 说：“我比你聪明！”
 %%%%
 Staves player ghost
 
 
-@The_monster@ 说："我最擅长杖退那些羸弱的冒险者。"
+@The_monster@ 说：“我最擅长杖退那些羸弱的冒险者。”
 
 
 VISUAL:@The_monster@ 旋转着 @possessive@长棍。
@@ -9177,7 +9177,7 @@ VISUAL:@The_monster@ 轻声说了些什么，轻得你听不到 @objective@。
 VISUAL:你一时失去了 @the_monster@ 的踪影。
 
 
-@The_monster@ 低语道："悄悄地，悄悄地，我在猎杀 @player_genus_plural@。" @player_only@
+@The_monster@ 低语道：“悄悄地，悄悄地，我在猎杀 @player_genus_plural@。” @player_only@
 
 
 VISUAL:@the_monster@ 一时融入黑暗之中。
@@ -9185,57 +9185,57 @@ VISUAL:@the_monster@ 一时融入黑暗之中。
 Summonings player ghost
 
 
-@The_monster@ 说："独自冒险可是很危险的。"
+@The_monster@ 说：“独自冒险可是很危险的。”
 
 
 VISUAL:@The_monster@ 从 @possessive@帽子里拽出了一只短尾矮袋鼠。
 
 
-@The_monster@ 指着 @foe@ 大喊道："攻击！"
+@The_monster@ 指着 @foe@ 大喊道：“攻击！”
 
 
-@The_monster@ 说："有朋友真好。"
+@The_monster@ 说：“有朋友真好。”
 %%%%
 Temple Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："我从来找不到我想要的那个祭坛。"
+@The_monster@ 说：“我从来找不到我想要的那个祭坛。”
 
-@The_monster@ 说："太多神祇在争夺我的信仰。我讨厌这样。"
+@The_monster@ 说：“太多神祇在争夺我的信仰。我讨厌这样。”
 
-@The_monster@ 说："你带我来这儿就是为了看看神庙？"
+@The_monster@ 说：“你大老远带我来这儿，就为了看看神殿？”
 
-@The_monster@ 说："这里的财宝不够多。"
+@The_monster@ 说：“这里的财宝不够多。”
 
-@The_monster@ 说："你已经把这里的符文拿走了，是吧？"
+@The_monster@ 说：“你已经把这里的符文拿走了，是吧？”
 
-@The_monster@ 说："所谓的'善'神跟其他神一样邪恶。我讨厌伪善。"
+@The_monster@ 说：“所谓的‘善’神跟其他神一样邪恶。我讨厌伪善。”
 
-@The_monster@ 说："我讨厌神庙。"
+@The_monster@ 说：“我讨厌神殿。”
 
 w:5
-@The_monster@ 说："普世客栈怎么样？"
+@The_monster@ 说：“普世客栈怎么样？”
 %%%%
 The Shining One player ghost
 
 
-@The_monster@ 说："他们许诺给我神圣庇护。也就这么回事。"
+@The_monster@ 说：“他们许诺给我神圣庇护。也就这么回事。”
 
 
-@The_monster@ 说："生前我大战邪恶。现在我只是在战斗。"
+@The_monster@ 说：“生前我大战邪恶。现在我只是在战斗。”
 
 
-@The_monster@ 说："人说骑士精神已死。嗯，我也死了。"
+@The_monster@ 说：“人说骑士精神已死。嗯，我也死了。”
 
 
-@The_monster@ 低语道："我也成了它们中的一员。"
+@The_monster@ 低语道：“我也成了它们中的一员。”
 
 
-@The_monster@ 咕哝道："我们曾经征伐过邪恶的堡垒。如今我独自徘徊。"
+@The_monster@ 咕哝道：“我们曾经征伐过邪恶的堡垒。如今我独自徘徊。”
 
 
-@The_monster@ 念叨着："再也没灯指引我了……"
+@The_monster@ 念叨着：“再也没灯指引我了……”
 %%%%
 Throwing player ghost
 
@@ -9262,7 +9262,7 @@ VISUAL:@The_monster@ 朝 @foe@ 眨了眨眼。
 Trog Frederick triumphant
 
 
-@The_monster@ 说："我肯定你会成为一个不错的愤怒鬼魂。"
+@The_monster@ 说：“我肯定你会成为一个不错的愤怒鬼魂。”
 
 
 @Frederick@
@@ -9270,19 +9270,19 @@ Trog Frederick triumphant
 Trog player ghost
 
 
-@The_monster@ 吼道："谁能想到，即使死后砍杀也如此愉快！"
+@The_monster@ 吼道：“谁能想到，即使死后砍杀也如此愉快！”
 
 
-@The_monster@ 狂喜地尖叫道："一如生前，亦如死后：杀！杀！！杀！！！"
+@The_monster@ 狂喜地尖叫道：“一如生前，亦如死后：杀！杀！！杀！！！”
 %%%%
 Unarmed Combat player ghost
-@The_monster@ 嘲讽道："只有弱者才需要武器。"
+@The_monster@ 嘲讽道：“只有弱者才需要武器。”
 
 VISUAL:@The_monster@ 向[左|右]虚晃了一招。
 
 VISUAL:@The_monster@ 摆出摔跤架势。
 
-@The_monster@ 说："我以赤手空拳……断骨碎颅。"
+@The_monster@ 说：“我以赤手空拳……断骨碎颅。”
 
 VISUAL:@The_monster@ 向你挥动@possessive@拳头。 @player_only@
 
@@ -9292,24 +9292,24 @@ Uskayaw Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："跳舞？不了，我不跳舞。"
+@The_monster@ 说：“跳舞？不了，我不跳舞。”
 
-@The_monster@ 说："我讨厌鼓声。"
+@The_monster@ 说：“我讨厌鼓声。”
 
-@The_monster@ 说："我讨厌吟唱。"
+@The_monster@ 说：“我讨厌吟唱。”
 
-@The_monster@ 说："足尖诗篇？你不过是跺跺脚罢了。"
+@The_monster@ 说：“足尖诗篇？你不过是跺跺脚罢了。”
 
-@The_monster@ 说："你手舞足蹈的样子看上去真可笑。"
+@The_monster@ 说：“你手舞足蹈的样子看上去真可笑。”
 
-@The_monster@ 说："那不叫跳舞；那只是杀人的花哨方式。"
+@The_monster@ 说：“那不叫跳舞；那只是杀人的花哨方式。”
 
-@The_monster@ 说："什么舞会连观众一起炸飞的？"
+@The_monster@ 说：“什么舞会连观众一起炸飞的？”
 %%%%
 Uskayaw Frederick triumphant
 
 
-@The_monster@ 说："你已经跳完了最后的舞步。"
+@The_monster@ 说：“你已经跳完了最后的舞步。”
 
 
 @Frederick@
@@ -9317,68 +9317,68 @@ Uskayaw Frederick triumphant
 Uskayaw player ghost
 
 
-@The_monster@ 对 @foe@ 说："这是你的最后一支舞！"
+@The_monster@ 对 @foe@ 说：“这是你的最后一支舞！”
 
 
-@The_monster@ 对 @foe@ 说："让你见识一下真正的节奏。"
+@The_monster@ 对 @foe@ 说：“让你见识一下真正的节奏。”
 
 
-@The_monster@ 说："要么跟着节拍踩，要么被踩。"
+@The_monster@ 说：“要么跟着节拍踩，要么被踩。”
 
 
 # 跳舞人生，吉米·巴菲特
 
-@The_monster@ 说："我从前四处漂泊，追逐着跳舞的人生。看看我落得什么下场。"
+@The_monster@ 说：“我从前四处漂泊，追逐着跳舞的人生。看看我落得什么下场。”
 
 
-@The_monster@ 喊道："终于，一个像样的观众来了！"
+@The_monster@ 喊道：“终于，一个像样的观众来了！”
 %%%%
 Vaults Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："宝库？叫垃圾堆还差不多。"
+@The_monster@ 说：“宝库？叫垃圾堆还差不多。”
 
-@The_monster@ 说："不用找了，底下只有破烂。"
+@The_monster@ 说：“不用找了，底下只有破烂。”
 
-@The_monster@ 说："我问宝库看守符文在哪。她当面把门摔上了。"
+@The_monster@ 说：“我问宝库看守符文在哪。她当面把门摔上了。”
 
-@The_monster@ 说："我不记得收到过什么聚会的邀请函。"
+@The_monster@ 说：“我不记得收到过什么聚会的邀请函。”
 
-@The_monster@ 说："这地方谁设计的？就是一堆奇怪的小房间拼起来的。"
+@The_monster@ 说：“这地方谁设计的？就是一堆奇怪的小房间拼起来的。”
 
-@The_monster@ 说："为了放些破烂占这么大地方。"
+@The_monster@ 说：“为了放些破烂占这么大地方。”
 
-@The_monster@ 说："之前看到了一些牦牛人马，不过我先溜了。"
+@The_monster@ 说：“之前看到了一些牦牛人马，不过我先溜了。”
 
-@The_monster@ 说："之前看到了一条龙，不过我没靠太近——它脾气看起来挺善变的。"
+@The_monster@ 说：“之前看到了一条龙，不过我没靠太近——它脾气看起来挺善变的。”
 
-@The_monster@ 说："为什么是骚灵在守着这地方，而不是墓穴？"
+@The_monster@ 说：“为什么是骚灵在守着这地方，而不是墓穴？”
 %%%%
 Vehumet Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："什么神祇只给你法术却不给法术书？"
+@The_monster@ 说：“什么神祇只给你法术却不给法术书？”
 
-@The_monster@ 说："以地狱火终结一切？那为什么只有一种地狱火法术？"
+@The_monster@ 说：“以地狱火终结一切？那为什么只有一种地狱火法术？”
 
-@The_monster@ 说："我讨厌维胡梅特。"
+@The_monster@ 说：“我讨厌维胡梅特。”
 
-@The_monster@ 说："我讨厌地狱火。"
+@The_monster@ 说：“我讨厌地狱火。”
 
-@The_monster@ 说："话说回来，念法术有什么意义？"
+@The_monster@ 说：“话说回来，念法术有什么意义？”
 
-@The_monster@ 说："你现在施法是不是更容易了？"
+@The_monster@ 说：“你现在施法是不是更容易了？”
 
-@The_monster@ 说："我讨厌爆炸。"
+@The_monster@ 说：“我讨厌爆炸。”
 
-@The_monster@ 说："一个几乎不给力量的所谓神祇，却指望你把一切都炸掉？"
+@The_monster@ 说：“一个几乎不给力量的所谓神祇，却指望你把一切都炸掉？”
 %%%%
 Vehumet Frederick triumphant
 
 
-@The_monster@ 说："法师应该只靠自己的能力。"
+@The_monster@ 说：“法师应该只靠自己的能力。”
 
 
 @Frederick@
@@ -9386,37 +9386,37 @@ Vehumet Frederick triumphant
 Vehumet player ghost
 
 
-@The_monster@ 威胁道："地狱火是用完了，但你还是得完蛋。"
+@The_monster@ 威胁道：“地狱火是用完了，但你还是得完蛋。”
 
 
-@The_monster@ 说："彻底毁灭的执行者不会被死亡阻挡。"
+@The_monster@ 说：“彻底毁灭的执行者不会被死亡阻挡。”
 
 
-@The_monster@ 夸口道："解决了你之后，我会研究出一个吞噬世界的法术。"
+@The_monster@ 夸口道：“解决了你之后，我会研究出一个吞噬世界的法术。”
 
 
-@The_monster@ 威胁道："不要辜负我，伊斯肯德伦的火焰啊！"
+@The_monster@ 威胁道：“不要辜负我，伊斯肯德伦的火焰啊！”
 %%%%
 Wu Jian Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："道？哪里有什么道。"
+@The_monster@ 说：“道？哪里有什么道。”
 
-@The_monster@ 说："你在墙上跳来跳去？我讨厌这样。"
+@The_monster@ 说：“你在墙上跳来跳去？我讨厌这样。”
 
-@The_monster@ 说："看你转来转去我头都晕了。我讨厌这样。"
+@The_monster@ 说：“看你转来转去我头都晕了。我讨厌这样。”
 
-@The_monster@ 说："直接打不行吗，非要又转又翻的？"
+@The_monster@ 说：“直接打不行吗，非要又转又翻的？”
 
-@The_monster@ 说："整天听这些老家伙指手画脚，你不累吗？"
+@The_monster@ 说：“整天听这些老家伙指手画脚，你不累吗？”
 
-@The_monster@ 说："无道即是道？听着就像胡扯。"
+@The_monster@ 说：“无道即是道？听着就像胡扯。”
 %%%%
 Wu Jian Frederick triumphant
 
 
-@The_monster@ 说："你只应该依赖自己研习的技巧。"
+@The_monster@ 说：“你只应该依赖自己研习的技巧。”
 
 
 @Frederick@
@@ -9424,18 +9424,18 @@ Wu Jian Frederick triumphant
 Wu Jian player ghost
 
 
-@The_monster@ 对 @foe@ 说："你缺乏打败我的纪律。"
+@The_monster@ 对 @foe@ 说：“你欠缺打败我所需的修为。”
 
 
-@The_monster@ 对 @foe@ 说："让我看看你的身手如何。"
+@The_monster@ 对 @foe@ 说：“让我看看你的身手如何。”
 
 
-@The_monster@ 说："现在肉体不再束缚我，我灵活多了。"
+@The_monster@ 说：“现在肉体不再束缚我，我灵活多了。”
 %%%%
 Xom Frederick triumphant
 
 
-@The_monster@ 皱起眉头，"甘愿把自己当作佐姆的玩物……真是奇怪。"
+@The_monster@ 皱起眉头，“甘愿把自己当作佐姆的玩物……真是奇怪。”
 
 
 @Frederick@
@@ -9443,22 +9443,22 @@ Xom Frederick triumphant
 Xom player ghost
 
 
-@The_monster@ @_laughs_@："我杀人的时候笑。所以死的时候也要笑。笑！"
+@The_monster@ @_laughs_@：“我杀人的时候笑。所以死的时候也要笑。笑！”
 
 
-@The_monster@ 抱怨道："你是个容易杀的猎物，但不好玩。"
+@The_monster@ 抱怨道：“你是个容易杀的猎物，但不好玩。”
 
 
-@The_monster@ 回忆道："我想念那些礼物和恶作剧。"
+@The_monster@ 回忆道：“我想念那些礼物和恶作剧。”
 
 
-@The_monster@ 絮絮叨叨地说："我生前快快乐乐，死后也快快乐乐！"
+@The_monster@ 絮絮叨叨地说：“我生前快快乐乐，死后也快快乐乐！”
 
 
-@The_monster@ 咯咯笑道："嘿，死脑袋，看到你脑袋掉地真有趣！"
+@The_monster@ 咯咯笑道：“嘿，死脑袋，看到你脑袋掉地真有趣！”
 
 
-@The_monster@ 说："我需要剪刀！我好像把指甲弄崩了……"
+@The_monster@ 说：“我需要剪刀！我好像把指甲弄崩了……”
 
 
 @The_monster@ 试图做出一个搞笑的表情。
@@ -9472,7 +9472,7 @@ w:50
 Yredelemnul Frederick triumphant
 
 
-@The_monster@ 说："加入你崇拜的军团，从中找到安慰吧。"
+@The_monster@ 说：“加入你崇拜的军团，从中找到安慰吧。”
 
 
 @Frederick@
@@ -9480,15 +9480,15 @@ Yredelemnul Frederick triumphant
 Yredelemnul player ghost
 
 
-@The_monster@ 对 @foe@ 说："你的灵魂或许对我有用。"
+@The_monster@ 对 @foe@ 说：“你的灵魂或许对我有用。”
 
 
-@The_monster@ 对 @foe@ 说："先让你死，再让你受苦。"
+@The_monster@ 对 @foe@ 说：“先让你死，再让你受苦。”
 %%%%
 Zin Frederick triumphant
 
 
-@The_monster@ 说："比信徒更烦人的只有传教者。"
+@The_monster@ 说：“比信徒更烦人的只有传教者。”
 
 
 @Frederick@
@@ -9496,10 +9496,10 @@ Zin Frederick triumphant
 Zin player ghost
 
 
-@The_monster@ 对 @foe@ 说："我死得一贫如洗、徒劳无功，但至少不是个怪物。"
+@The_monster@ 对 @foe@ 说：“我死得一贫如洗、徒劳无功，但至少不是个怪物。”
 
 
-@The_monster@ 对 @foe@ 说："缴了那么多什一税，我本以为死后生活会比这更荣耀些。"
+@The_monster@ 对 @foe@ 说：“缴了那么多什一税，我本以为死后生活会比这更荣耀些。”
 %%%%
 default player ghost
 
@@ -9510,7 +9510,7 @@ friendly Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 唱道："玫瑰是红的 / 紫罗兰是蓝的 / 我讨厌很多东西 / 但最讨厌你！"
+@The_monster@ 唱道：“玫瑰是红的 / 紫罗兰是蓝的 / 我讨厌很多东西 / 但最讨厌你！”
 %%%%
 friendly Yredelemnul Donald
 
@@ -9524,23 +9524,23 @@ orb Donald
 w:25
 @_generic_Donald_@
 
-@The_monster@ 说："谢谢你帮我拿着力量宝珠。"
+@The_monster@ 说：“谢谢你帮我拿着力量宝珠。”
 
-@The_monster@ 说："那东西不重吗？我可以替你拿一会儿。"
+@The_monster@ 说：“那东西不重吗？我可以替你拿一会儿。”
 
-@The_monster@ 说："你不担心辐射吗？你最好把它放下。"
+@The_monster@ 说：“你不担心辐射吗？你最好把它放下。”
 
-@The_monster@ 说："你打算拿那颗宝珠做什么？"
+@The_monster@ 说：“你打算拿那颗宝珠做什么？”
 
-@The_monster@ 说："你不觉得力量宝珠被放在那么深的地方是有原因的吗？"
+@The_monster@ 说：“你不觉得力量宝珠被放在那么深的地方是有原因的吗？”
 
-@The_monster@ 说："我听说把它带到地表世界就会终结。"
+@The_monster@ 说：“我听说把它带到地表世界就会终结。”
 
-@The_monster@ 说："总会有人来找那颗宝珠的。"
+@The_monster@ 说：“总会有人来找那颗宝珠的。”
 
-@The_monster@ 说："你确定那是真的宝珠，不是什么廉价仿品？"
+@The_monster@ 说：“你确定那是真的宝珠，不是什么廉价仿品？”
 
-@The_monster@ 说："你拿到宝珠了。这一切值得吗？"
+@The_monster@ 说：“你拿到宝珠了。这一切值得吗？”
 %%%%
 player ghost
 @_player_ghost_common_@
@@ -9564,26 +9564,26 @@ the Shining One Donald
 w:50
 @_generic_Donald_@
 
-@The_monster@ 说："如果没人以骑士精神回报你，当骑士又有什么意义？"
+@The_monster@ 说：“如果没人以骑士精神回报你，当骑士又有什么意义？”
 
-@The_monster@ 说："我替一个地精开门；他一拳打在我脸上。我讨厌骑士精神。"
+@The_monster@ 说：“我替一个地精开门；他一拳打在我脸上。我讨厌骑士精神。”
 
-@The_monster@ 说："哈！大老远就看见你了。"
+@The_monster@ 说：“哈！大老远就看见你了。”
 
-@The_monster@ 说："你特扎眼。至少可以说，耀眼夺目。"
+@The_monster@ 说：“你特扎眼。至少可以说，耀眼夺目。”
 
-@The_monster@ 说："那这正能量戒指是用不着了，对吧？"
+@The_monster@ 说：“那这正能量戒指是用不着了，对吧？”
 
-@The_monster@ 说："你能把光芒调暗一点吗？太亮了看不清打哪。"
+@The_monster@ 说：“你能把光芒调暗一点吗？太亮了看不清打哪。”
 
-@The_monster@ 说："净化之焰？净化什么？地板？"
+@The_monster@ 说：“净化之焰？净化什么？地板？”
 
-@The_monster@ 说："我讨厌光环。"
+@The_monster@ 说：“我讨厌光环。”
 %%%%
 the Shining One Frederick triumphant
 
 
-@The_monster@ 说："燃烧得加倍明亮的冒险者，熄灭得也加倍快。"
+@The_monster@ 说：“燃烧得加倍明亮的冒险者，熄灭得也加倍快。”
 
 
 @Frederick@
@@ -9591,13 +9591,13 @@ the Shining One Frederick triumphant
 confused Nergalle
 
 
-@The_monster@ 咕哝道："我把那根羽毛笔放哪去了……"
+@The_monster@ 咕哝道：“我把那根羽毛笔放哪去了……”
 
 
-@The_monster@ 嘟囔道："别烦我，@orc name@。跟你说了我很忙……"
+@The_monster@ 嘟囔道：“别烦我，@orc name@。跟你说了我很忙……”
 
 
-@The_monster@ 嘟囔道："别再唱那该死的歌了，@orc name@。你唱歌一直难听得很。"
+@The_monster@ 嘟囔道：“别再唱那该死的歌了，@orc name@。你唱歌一直难听得很。”
 
 
 ## END Nergalle ##
@@ -9700,7 +9700,7 @@ SOUND:@The_monster@ 绕着小圈嗡嗡作响。
 default confused arachnid
 
 
-VISUAL:@The_monster@ 似乎不太协调 @possessive@八条腿。
+VISUAL:@The_monster@ 似乎难以协调好 @possessive@全部八条腿。
 %%%%
 default confused centipede
 
@@ -9731,7 +9731,7 @@ default confused insect
 VISUAL:@The_monster@ 疯狂地挥舞着 @possessive@触角。
 
 
-VISUAL:@The_monster@ 似乎不太协调 @possessive@六条腿。
+VISUAL:@The_monster@ 似乎难以协调好 @possessive@全部六条腿。
 %%%%
 default confused moth
 
@@ -9826,10 +9826,10 @@ friendly Cassandra
 @The_monster@ 恳求你重新考虑你的任务。
 
 
-@The_monster@ 哀求道："难道你连朋友的劝诫都不听，非要继续下去吗？"
+@The_monster@ 哀求道：“难道你连朋友的劝诫都不听，非要继续下去吗？”
 
 
-@The_monster@ 说："若你一意孤行，就连我也救不了你了。"
+@The_monster@ 说：“若你一意孤行，就连我也救不了你了。”
 
 %%%%
 
@@ -9862,28 +9862,28 @@ VISUAL:@The_monster@ 满怀希望地叼起一块浮木，望着你。
 friendly bfb orc
 
 
-@The_monster@ 喊道："为逝者复仇！"
+@The_monster@ 喊道：“为逝者复仇！”
 
 
-@The_monster@ 喊道："鲜血呼唤鲜血！"
+@The_monster@ 喊道：“鲜血呼唤鲜血！”
 
 
-@The_monster@ 哭喊道："杀光他们！比欧弗会认出自己的人！"
+@The_monster@ 哭喊道：“杀光他们！比欧弗会认出自己的人！”
 
 
 @The_monster@ 用 @possessive@武器敲打 @possessive@胸膛，嘶吼着。
 
 
-@The_monster@ 哭喊道："为了我们的同胞！为了所有死在他们之前的亡者！"
+@The_monster@ 哭喊道：“为了我们的同胞！为了所有死在他们之前的亡者！”
 
 
 @The_monster@ 用朱砂涂抹 @possessive@武器，高高举起。
 
 
-@The_monster@ 喊道："以眼还眼，以牙还牙，以命偿命！"
+@The_monster@ 喊道：“以眼还眼，以牙还牙，以命偿命！”
 
 
-@The_monster@ 哭喊道："将他们的痛苦百倍奉还！"
+@The_monster@ 哭喊道：“将他们的痛苦百倍奉还！”
 %%%%
 friendly cognitogaunt
 
@@ -9942,7 +9942,7 @@ related Saint Roka
 @_Saint Roka generic_@
 
 w:2
-@The_monster@ 喊道："加入我，否则就死！"
+@The_monster@ 喊道：“加入我，否则就死！”
 %%%%
 related Vashnia
 @_Vashnia_common_@
@@ -10062,7 +10062,7 @@ VISUAL:@The_monster@ 向你比划着，示意你安静。
 VISUAL:@The_monster@ 犹如在风中飘动。
 
 
-VISUAL:@The_monster@ 用 @possessive@幽灵般眼睛凝视着你。
+VISUAL:@The_monster@ 用 @possessive@幽灵般的眼睛凝视着你。
 
 
 VISUAL:@The_monster@ 忽隐忽现。
@@ -10088,7 +10088,7 @@ Goji
 
 @The_monster@喊道：“隐蔽是赢下*所有*战斗的关键。”
 
-@The_monster@说：“俺一直都是有出其不意的。”
+@The_monster@说：“出其不意这招，俺一直都有！”
 
 w:20
 VISUAL:{{

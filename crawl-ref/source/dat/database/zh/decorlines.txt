@@ -71,7 +71,7 @@ sparkling_message
 %%%%
 default fountain_sparkling
 
-闪闪发光的喷泉微光闪烁着淡淡的@any_colour@。
+闪闪发光的喷泉闪烁着淡淡的@any_colour@光。
 
 w:1
 你在喷泉上看到了@any_graffiti@。
@@ -383,7 +383,7 @@ Xom fountain_sparkling
 闪烁而无害的蝴蝶鱼从喷泉中怒视着你。
 
 w:1
-有那么一瞬间，你发誓佐姆在这里召唤了一只无形的水母。
+有那么一瞬间，你发誓佐姆在这里召唤了一只无形水母。
 
 %%%%
 Yredelemnul fountain_blood
@@ -451,7 +451,7 @@ w:2
 一些宝库守卫的备用口粮。填饱肚子。
 
 w:2
-一个神奇地新鲜的马戏团馅饼。欢乐的滋味。
+一个出奇新鲜的马戏团馅饼。欢乐的滋味。
 
 w:2
 一些星花果酱饼干。令人不安的味道。

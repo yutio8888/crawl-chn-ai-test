@@ -1573,11 +1573,11 @@ class MonspeakInventoryTests(unittest.TestCase):
         zh_text = (ROOT / "crawl-ref/source/dat/database/zh/monspeak.txt") \
             .read_text(encoding="utf-8")
         deleted = zh_text.replace(
-            '@The_monster@ 哀叹道："没有工作机会了！谁会雇嗜睡的艾祖尔看守他们'
-            '的宝藏？"\n\n'
+            '@The_monster@ 哀叹道：“没有工作机会了！谁会雇嗜睡的艾祖尔看守他们'
+            '的宝藏？”\n\n'
             'VISUAL:@The_monster@ 朝 @foe@ 眨了好几次眼。\n%%%%',
-            '@The_monster@ 哀叹道："没有工作机会了！谁会雇嗜睡的艾祖尔看守他们'
-            '的宝藏？"\n%%%%',
+            '@The_monster@ 哀叹道：“没有工作机会了！谁会雇嗜睡的艾祖尔看守他们'
+            '的宝藏？”\n%%%%',
             1)
         self.assertNotEqual(deleted, zh_text)
         with tempfile.TemporaryDirectory() as td:
@@ -1948,8 +1948,8 @@ class MonspeakInventoryTests(unittest.TestCase):
         zh_text = (ROOT / "crawl-ref/source/dat/database/zh/monspeak.txt") \
             .read_text(encoding="utf-8")
         mutated = zh_text.replace(
-            '@The_monster@说："请容我展示未来的蜜蜂！"',
-            'VISUAL:@The_monster@说："请容我展示未来的蜜蜂！"', 1)
+            '@The_monster@说：“请容我展示未来的蜜蜂！”',
+            'VISUAL:@The_monster@说：“请容我展示未来的蜜蜂！”', 1)
         self.assertNotEqual(mutated, zh_text)
         with tempfile.TemporaryDirectory() as td:
             root = Path(td) / "crawl-ref" / "source"
@@ -1993,8 +1993,8 @@ class MonspeakInventoryTests(unittest.TestCase):
         zh_text = (ROOT / "crawl-ref/source/dat/database/zh/monspeak.txt") \
             .read_text(encoding="utf-8")
         mutated = zh_text.replace(
-            '@The_monster@说："请容我展示未来的蜜蜂！"',
-            '\\x56ISUAL:@The_monster@说："请容我展示未来的蜜蜂！"', 1)
+            '@The_monster@说：“请容我展示未来的蜜蜂！”',
+            '\\x56ISUAL:@The_monster@说：“请容我展示未来的蜜蜂！”', 1)
         self.assertNotEqual(mutated, zh_text)
         with tempfile.TemporaryDirectory() as td:
             root = Path(td) / "crawl-ref" / "source"
