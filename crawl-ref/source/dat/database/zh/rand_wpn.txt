@@ -840,7 +840,7 @@ _evil_stuff_
 
 不可言说者
 
-鬼魅
+幽魂
 
 %%%%
 _catastrophe_name_
@@ -1689,7 +1689,7 @@ _monster_name_
 
 杀手小丑
 
-宝珠守护者
+宝珠守卫
 %%%%
 _short_killer_name_
 
