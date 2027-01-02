@@ -14,7 +14,7 @@ chaos (chaos) weapon ego
 %%%%
 concussion (concuss) weapon ego
 
-它会将命中的目标向后推开，并使其短暂眩晕。
+它会将命中的目标向后推开，并使其短暂失衡。
 若实体障碍阻止了这一过程，目标则会改为受到额外伤害，
 其平均值约为穿透目标护甲伤害的八分之三。
 %%%%
@@ -30,7 +30,7 @@ devious (devious) weapon ego
 %%%%
 draining (drain) weapon ego
 
-它会汲取活着的受害者（对怪物有1/2的概率）。
+它会使活着的受害者陷入衰竭（对怪物有1/2的概率）。
 这会造成额外负能量伤害，平均值约为穿透防御者护甲伤害的四分之一，
 并稍微削弱它们。负能量抗性会减轻这些效果。
 %%%%
@@ -260,7 +260,7 @@ positive energy (rN+) armour ego
 %%%%
 protection (AC+3) armour ego
 
-它可以保护你免受大多数伤害来源（AC +3）。
+它可以保护你免受大多数来源的伤害（AC +3）。
 %%%%
 pyromania (Pyromania) armour ego
 
@@ -269,8 +269,8 @@ pyromania (Pyromania) armour ego
 %%%%
 rampaging (Rampage) armour ego
 
-它使你在向敌人移动时可以多走一步，如果这导致了攻击，
-会短暂地眩晕它们。
+它使你在向敌人移动时可以多走一步；若这一步触发了攻击，
+还会使目标短暂失衡。
 %%%%
 reflection (Reflect) armour ego
 
