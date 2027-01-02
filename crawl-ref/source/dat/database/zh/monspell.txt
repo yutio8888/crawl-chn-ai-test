@@ -1061,15 +1061,15 @@ Divine Armament cast
 %%%%
 Dominate Undead vampire bloodprince cast
 
-@The_monster@施加了@possessive@权威的全部重量。
+@The_monster@施展出@possessive@全部威权。
 
 @The_monster@迫使死者服从。
 
-@The_monster@低语道："跪下。"
+@The_monster@低语道：“跪下。”
 %%%%
 Doomsaying Cassandra cast
 
-@The_monster@说："我已经看见了你的未来，@player_name@！回头吧，别等到被迫亲眼见证！"
+@The_monster@说：“我已经看见了你的未来，@player_name@！回头吧，别等到被迫亲眼见证！”
 %%%%
 Electrical Bolt shock serpent cast
 
@@ -1219,9 +1219,9 @@ Throw Bolas cast
 %%%%
 Vanquished Vanguard Nergalle cast
 
-@The_monster@呼唤道："@orc name@、@orc name@、@orc name@——到我这里来！"
+@The_monster@呼唤道：“@orc name@、@orc name@、@orc name@——到我这里来！”
 
-@The_monster@哭喊道："幽灵们！为你们亲手建造的家园而战！"
+@The_monster@哭喊道：“幽灵们！为你们亲手建造的家园而战！”
 %%%%
 Confuse sphinx marauder cast
 

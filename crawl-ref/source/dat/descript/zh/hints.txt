@@ -76,7 +76,7 @@ finished travel
 %%%%
 finished stashes
 
-你可以用 <input>$cmd[CMD_SEARCH_STASHES]</input> 命令搜索地牢中现存的所有物品。例如，<input>$cmd[CMD_SEARCH_STASHES]</input> <w>‘匕首’</w> 会列出所有匕首，并让你前往它们所在的位置。你甚至可以搜索地牢设施，例如 <w>‘商店’</w> 或 <w>‘祭坛’</w>。
+你可以用 <input>$cmd[CMD_SEARCH_STASHES]</input> 命令搜索地牢中现存的所有物品。例如，<input>$cmd[CMD_SEARCH_STASHES]</input> <w>“匕首”</w> 会列出所有匕首，并让你前往它们所在的位置。你甚至可以搜索地牢设施，例如 <w>“shop”</w>（商店）或 <w>“祭坛”</w>。
 %%%%
 finished random 0
 
@@ -99,7 +99,7 @@ HINT_SEEN_FIRST_OBJECT
 那个<console>$1 </console>是物品。走到那里并按
 <input>$cmd[CMD_PICKUP]</input><localtiles>，或在物品栏中用<input>左键单击</input>它</localtiles>，即可拾取。<console>物品通常以 <w>%?!"=()[</w> 之类的非字母符号显示。</console>有些物品<tiles>带有绿色边框，</tiles>会被自动拾取。
 
-物品进入物品栏后，<localtiles>用一次<input>Shift-左键单击</input>即可把它丢下。每当你用<input>右键单击</input>物品时</localtiles><console>按<input>$cmd[CMD_DROP]</input>即可把它丢下。每当你在物品栏（<input>$cmd[CMD_DISPLAY_INVENTORY]</input>）中查看物品时</console>，都能阅读它的属性和描述。
+物品进入物品栏后，<localtiles>用一次<input>Shift-左键单击</input>即可把它丢下。每当你用<input>右键单击</input>物品时</localtiles><nomouse>按<input>$cmd[CMD_DROP]</input>即可把它丢下。每当你在物品栏（<input>$cmd[CMD_DISPLAY_INVENTORY]</input>）中查看物品时</nomouse>，都能阅读它的属性和描述。
 %%%%
 HINT_ABYSS
 
@@ -260,7 +260,7 @@ HINT_HEAP_BRAND
 %%%%
 HINT_INVISIBLE_DANGER
 
-与看不见的怪物战斗很困难。如果你没有能看见隐形生物的手段，可以把隐形怪物引到浅水、不透明的云雾（例如迷雾卷轴制造的云雾）或走廊中；在这些地方，它们的行动更容易判断。如果情况变糟，试着传送离开，或者干脆离开这一层！
+与看不见的怪物战斗很困难。如果你没有能看见隐形生物的手段，可以把隐形怪物引到浅水、不透明的云雾（例如云雾卷轴制造的云雾）或走廊中；在这些地方，它们的行动更容易判断。如果情况变糟，试着传送离开，或者干脆离开这一层！
 %%%%
 HINT_ITEM_FLIGHT
 
@@ -303,12 +303,12 @@ HINT_MAP_VIEW
 HINT_MISCAST_ARMOUR
 
 穿戴重型身体护甲或使用盾牌，尤其是大型盾牌，会严重妨碍你的施法能力。
-你可以通过比较 <w>$cmd[CMD_CAST_SPELL]\?</w> 屏幕上穿戴和不穿戴该物品时
+你可以通过比较 <w>$cmd[CMD_CAST_SPELL]?</w> 屏幕上穿戴和不穿戴该物品时
 的失败率来检查其影响。
 %%%%
 HINT_MISCAST_CONTAMINATION_AND_MP
 
-你可以按 <w>$cmd[CMD_CAST_SPELL]\?</w> 或 <w>$cmd[CMD_DISPLAY_SPELLS]</w> 查看法术失败率。
+你可以按 <w>$cmd[CMD_CAST_SPELL]?</w> 或 <w>$cmd[CMD_DISPLAY_SPELLS]</w> 查看法术失败率。
 每次施法失误都会积累一定的魔法污染。轻微的失误通常没有其他有害效果，严重的失误则可能额外造成伤害或其他不良后果；失败率较高的法术风险也更大。魔法污染会随时间消退，但短时间内反复积累污染可能导致变异或其他有害影响。
 
 请注意，施法失误仍会消耗与成功施放该法术时相同的全部法力。
@@ -481,7 +481,7 @@ HINT_SEEN_MISC
 %%%%
 HINT_SEEN_MISSILES
 
-这是你捡到的第一叠投掷物<console>（“<w>$item[missile]</w>”）</console>。回旋镖、投掷网等投掷物可以徒手投掷；投掷技能越高，它们就越有效。
+这是你捡到的第一叠投掷物<console>（“<w>$item[missile]</w>”）</console>。回旋镖、投网等投掷物可以徒手投掷；投掷技能越高，它们就越有效。
 <localtiles><w>右键单击</w></localtiles><nomouse>选择</nomouse>物品栏（<w>$cmd[CMD_DISPLAY_INVENTORY]</w>）中的该物品，即可查看更多信息。
 
 {{
@@ -628,7 +628,7 @@ HINT_YOU_POISON
 %%%%
 HINT_YOU_RESIST
 
-游戏中的大多数攻击由你的 AC 防御。火焰、汲取等攻击还可由对应抗性进一步减轻；减速、混乱等妖术系效果则由意志力抵抗。你会找到能提升这两类抗性的物品。
+游戏中的大多数攻击由你的护甲（AC）防御。火焰、衰竭等攻击还可由对应抗性进一步减轻；减速、混乱等妖术系效果则由意志力抵抗。你会找到能提升这两类抗性的物品。
 
 要查看当前全部抗性，<localtiles><w>右键点击</w>角色人偶，或</localtiles>按 <w>$cmd[CMD_RESISTS_SCREEN]</w>。
 %%%%
@@ -809,7 +809,7 @@ HINT_ABILITIES_SCREEN
 %%%%
 HINT_SKILLS_SCREEN
 
-此界面显示你的角色技能。技能旁边的数字是你当前的技能等级，等级越高越好。<w>训练</w>显示训练百分比，<w>成本</w>显示相对训练成本，<w>目标</w>显示技能训练目标。按技能对应的字母可切换是否训练该技能。<darkgrey>灰色</darkgrey>技能不会得到训练，从而让其他技能更容易提升。
+此界面显示你的角色技能。技能旁边的数字是你当前的技能等级，等级越高越好。<w>训练</w>显示训练百分比，<w>消耗</w>显示相对训练成本，<w>目标</w>显示技能训练目标。按技能对应的字母可切换是否训练该技能。<darkgrey>灰色</darkgrey>技能不会得到训练，从而让其他技能更容易提升。
 %%%%
 HINT_SKILL_TRAINING
 
@@ -992,7 +992,7 @@ HINT_DESCRIBE_FADED_ALTAR_ATHEIST
 %%%%
 HINT_DESCRIBE_NONFADED_ALTAR_ATHEIST
 
-要了解<w>$1</w>，请站在祭坛上按 <w>$cmd[CMD_GO_DOWNSTAIRS]</w>。在改信相应神祇前，系统会要求你确认。
+要了解<w>$1</w>，请站在祭坛上按 <w>$cmd[CMD_GO_DOWNSTAIRS]</w>。在皈依相应神祇前，系统会要求你确认。
 %%%%
 HINT_DESCRIBE_FADED_ALTAR
 

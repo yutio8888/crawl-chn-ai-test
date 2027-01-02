@@ -78,7 +78,7 @@ CMD_DISPLAY_CHARACTER_STATUS
 %%%%
 CMD_DISPLAY_CHARACTER_STATUS verbose
 
-显示移动速度、命中、攻击速度、伤害等级，以及当前生效的强化或状态效果等详细信息。
+显示移动速度、命中、攻击速度、伤害评级，以及当前生效的强化或状态效果等详细信息。
 %%%%
 CMD_DISPLAY_KNOWN_OBJECTS
 
@@ -750,7 +750,7 @@ CMD_TARGET_SELECT_FORCE
 %%%%
 CMD_TARGET_SELECT_FORCE_ENDPOINT
 
-强制瞄准路径终点
+强制确认路径终点
 %%%%
 CMD_TARGET_CYCLE_QUIVER_FORWARD
 
@@ -766,11 +766,11 @@ CMD_TARGET_SELECT_ACTION
 %%%%
 CMD_TARGET_OBJ_CYCLE_FORWARD
 
-下一个物体
+下一个物品
 %%%%
 CMD_TARGET_OBJ_CYCLE_BACK
 
-上一个物体
+上一个物品
 %%%%
 CMD_TARGET_TOGGLE_BEAM
 

@@ -21,7 +21,7 @@ tutorial death
 tutorial1 start
 
 这一课中你将学习如何移动以及如何探索楼层。
-你可以用<localtiles>你的<input>鼠标</input>点击某个地方，
+你可以<localtiles>用<input>鼠标</input>点击某个地方，
 或</localtiles>用<input>方向键</input>进行移动。
 %%%%
 tutorial1 go_on
@@ -258,7 +258,7 @@ tutorial2 exit
   <input>$cmd[CMD_FIRE]$cmd[CMD_TARGET_SELECT]</input> 对预先选定的怪物使用快捷动作
   <input>Shift+Tab</input>, <input>p</input> 对最近的怪物使用快捷动作
   <input>$cmd[CMD_FIRE]$cmd[CMD_TARGET_CYCLE_FORWARD]</input> 瞄准另一个怪物<localtiles>
-  你还可以通过<input>点击</input>它来发射投射物，然后用<input>回车</input>确认目标。</localtiles>
+  你还可以在物品栏中<input>点击</input>投射物来发射，再用<input>回车</input>确认目标。</localtiles>
 
 <yellow>休息</yellow>
   <input>$cmd[CMD_WAIT]</input>  等待并休息一回合
@@ -360,13 +360,13 @@ tutorial3 wand_fire
 tutorial3 wand_digging
 
 挖掘魔杖可以摧毁岩墙。
-通过<input>$cmd[CMD_LOOK_AROUND]][$cmd[CMD_TARGET_DESCRIBE]</input> <localtiles>
+通过<input>$cmd[CMD_LOOK_AROUND][$cmd[CMD_TARGET_DESCRIBE]</input> <localtiles>
 或<input>鼠标悬停</input>/<input>右键</input> </localtiles>来查看墙壁类型。
 %%%%
 tutorial3 amulet
 
 按<input>$cmd[CMD_EQUIP]</input><localtiles>
-或在物品栏中<input>鼠标点击</input>首饰</localtiles>即可佩戴。
+或在物品栏中<input>鼠标点击</input>它</localtiles>即可佩戴首饰。
 %%%%
 tutorial3 drop
 
@@ -448,10 +448,10 @@ tutorial4 start
 %%%%
 tutorial4 spellbook
 
-从法术库中记忆法术通过<input>$cmd[CMD_MEMORISE_SPELL]</input><localtiles>
-或在记忆标签页中<input>点击</input>所选的法术贴图</localtiles>。
-当经验等级为1时，只有1级法术可供你使用。这会随你提升经验而改变。
-要获得新法术，需要捡到魔法书，法术才会被添入库中。
+你可以按<input>$cmd[CMD_MEMORISE_SPELL]</input><localtiles>，
+或<input>点击</input>记忆标签页并选择相应的法术贴图，</localtiles>从法术库中记忆法术。
+当经验等级为1时，你只能学习1级法术；随着经验提升，你将能学习更高阶的法术。
+要获得新法术，只需找到并捡起法术书，其中的法术就会加入你的法术库。
 %%%%
 tutorial4 spellcasting
 
@@ -505,9 +505,9 @@ tutorial4 aiming_clouds
 tutorial4 forget_spell
 
 提升经验等级和施法能力技能可以获得法术槽位。
-你也可以通过阅读失忆卷轴<w>忘记一个已记忆的法术</w>，为新法术腾出空间。
+你也可以通过阅读遗忘卷轴<w>忘记一个已记忆的法术</w>，为新法术腾出空间。
 阅读那张卷轴（通过<input>$cmd[CMD_READ]</input><localtiles>或<input>点击</input>它</localtiles>），
-然后选择要遗忘的法术。只要你有可用的法术槽，
+然后选择要遗忘的法术。只要你有可用的法术槽位，
 你稍后可以从你的法术库中重新学习被遗忘的法术。
 %%%%
 tutorial4 memorise2
@@ -649,7 +649,6 @@ tutorial5 exit
   <input>$cmd[CMD_DISPLAY_OVERMAP]</input> 显示地牢概览
   <input>$cmd[CMD_DISPLAY_COMMANDS]/</input>  搜索描述数据库
 %%%%
-%%%%
 tutorial4 spellquivering
 法术像弹药一样显示在快捷动作槽中，因此你可以使用
 <input>$cmd[CMD_QUIVER_ITEM]</input> 将法术设为快捷动作。使用
@@ -658,3 +657,4 @@ tutorial4 spellquivering
 
 一旦法力耗尽，撤退并用 <input>$cmd[CMD_REST]</input><localtiles> 或
 在命令面板中 <input>点击</input> 休息图标</localtiles> 来恢复法力。
+%%%%
