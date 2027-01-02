@@ -469,7 +469,7 @@ w:2
 
 @_the_subject_@，第@level@卷
 
-一本@book_name@入门法术
+@book_name@入门法术
 
 @_the_subject_@初级教程
 
@@ -566,7 +566,7 @@ moderate level book
 
 @_the_subject_@，第@level@卷
 
-一本@book_name@法术
+@book_name@法术
 
 高级@_subject_@
 
@@ -740,7 +740,7 @@ _difficult level book owner_
 
 @_the_subject_@，第@level@卷
 
-一本@book_name@至高法术
+@book_name@至高法术
 
 @_the_subject_@详尽指南
 
@@ -910,7 +910,7 @@ Conjuration
 
 咒法
 
-召唤术
+施咒
 
 咒术
 
@@ -2724,6 +2724,8 @@ w:2
 
 浸血
 
+皮膜
+
 夺命
 
 无生命
@@ -2838,7 +2840,7 @@ Alchemy adj
 
 可变
 
-致变
+诱变
 
 变异
 

@@ -954,11 +954,11 @@ Beogh apostle challenge
 Makhleb executioner chatter
 
 w:40
-"杀。杀。杀！"
+“杀。杀。杀！”
 
-"更多。更多。更多！"
+“更多。更多。更多！”
 
-"再来！再来！再来！"
+“再来！再来！再来！”
 
 “把。他们。杀光！”
 
@@ -970,7 +970,7 @@ Xom amulet slot
 
 @Your_item@ 脉动着！
 
-@Your_item@ 闪耀出 @any_glowing_colour@，然后恢复原状。
+@Your_item@ 闪耀出 @any_glowing_colour@ 光芒，然后恢复原状。
 
 @Your_item@ 短暂地飞起，盘旋在你的 @head@ 上方！
 
@@ -1022,7 +1022,7 @@ Xom divine lightning
 
 佐姆投掷出闪电的冲击波！
 
-"预备，瞄准，开火！"
+“预备，瞄准，开火！”
 
 %%%%
 Xom dragon armour
@@ -1032,7 +1032,7 @@ Xom dragon armour
 %%%%
 Xom drinkless confusion
 
-"尽情踉跄吧，我的宠物！"
+“尽情踉跄吧，我的宠物！”
 
 佐姆的力量短暂地触动了你的身心。
 
@@ -1058,9 +1058,9 @@ Xom eyes
 Xom fake shatter
 
 w:30
-"哗——垮！"
+“哗——垮！”
 
-"让混沌之力摧毁一切！"
+“让混沌之力摧毁一切！”
 
 佐姆重塑了大地。
 
@@ -1074,7 +1074,7 @@ Xom fast forward
 
 佐姆要求更快的节奏。
 
-"快点快点！"
+“快点快点！”
 
 %%%%
 Xom feature blood
@@ -1133,7 +1133,7 @@ Xom feature shallow water
 
 @The_feature@ 短暂地发出 @any_glowing_colour@ 光芒。
 
-@The_feature@ 短暂地闪烁着 @any_colour@。
+@The_feature@ 短暂地闪起 @any_colour@ 光。
 
 @The_feature@ 短暂地沸腾起来。
 
@@ -1165,7 +1165,7 @@ Xom feature stone arch
 
 @The_feature@ 的另一侧短暂地显示出一面被 @any_glowing_colour_pattern@ 覆盖的半透明墙壁。
 
-@The_feature@的另一侧短暂地显出一面布满涂鸦的半透明墙壁，涂鸦是这样的：@any_graffiti@
+@The_feature@ 的另一侧短暂地显示出一面半透明墙壁，墙上布满了@any_graffiti@。
 
 %%%%
 Xom feature translucent wall
@@ -1178,7 +1178,7 @@ Xom feature translucent wall
 
 @The_feature@ 被 @any_glowing_colour_pattern@ 短暂地覆盖了。
 
-@The_feature@上短暂地布满涂鸦，涂鸦是这样的：@any_graffiti@
+@The_feature@上短暂地布满了@any_graffiti@。
 
 %%%%
 Xom feature tree
@@ -1259,7 +1259,7 @@ Xom gloves slot
 %%%%
 Xom good hyper enchant monster
 
-"见证一位真正的[英雄|勇士]崛起！"
+“见证一位真正的[英雄|勇士]崛起！”
 
 佐姆要求在战斗中获得崇高的荣耀！
 
@@ -1343,7 +1343,7 @@ Xom kind door ring
 
 佐姆创建了一个安全的冒险者围栏。
 
-"想来点私人空间吗，凡人？"
+“想来点私人空间吗，凡人？”
 
 %%%%
 Xom leather armour
@@ -1404,7 +1404,7 @@ Xom mouth
 %%%%
 Xom multiple summons
 
-"服侍这位凡人吧，我的孩子们！"
+“服侍这位凡人吧，我的孩子们！”
 
 佐姆赐予了你一些临时的援助。
 
@@ -1434,7 +1434,7 @@ Xom pause
 佐姆踩住了时间，持续了一会儿。
 
 w:1
-佐姆为这个楼层准备好了独奏的观众！
+佐姆为这一层的独奏准备好了观众！
 
 %%%%
 Xom random body part plural
@@ -1469,9 +1469,9 @@ Xom scenery altar_xom
 
 佐姆对你的环境做了一些个性化的点缀。
 
-"那里，这样看起来好看多了。"
+“好了，这样看起来好看多了。”
 
-"只是一个小小的改进……"
+“只是一个小小的改进……”
 
 @Xom scenery generic@
 
@@ -1525,7 +1525,7 @@ Xom slow motion
 
 佐姆把时间弯成了结。
 
-"别那么着急！"
+“别那么着急！”
 
 %%%%
 Xom tail
@@ -1654,7 +1654,7 @@ Xom send in the clones
 
 佐姆温柔地将一面镜子砸在你的[@random_body_part_external_singular@|@random_body_part_external_plural@]上。
 
-"增多吧，出发吧！"
+“增多吧，出发吧！”
 %%%%
 Xom brain drain
 
